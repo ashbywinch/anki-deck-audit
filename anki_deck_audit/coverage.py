@@ -200,9 +200,10 @@ def _case_features(front: str, back: str, words: list[Word]) -> Iterable[Feature
     for word in words:
         if word.pos == "UNKN":
             yield ("unparsed", word.text, word.text)
+        elif word.pos == "VERB":
+            yield ("person", _person_combo(word), word.normalized)
+            yield ("verb", word.normalized, word.normalized)
     verb = _first_finite_verb(words)
-    if verb:
-        yield ("verb", verb.normalized, verb.normalized)
     case = _case_from_annotation(back)
     if case is None:
         case = next((w.case for w in words if w.pos == "NOUN" and w.case not in {None, "nomn"}), None)
@@ -212,8 +213,111 @@ def _case_features(front: str, back: str, words: list[Word]) -> Iterable[Feature
             yield ("verb_case", f"{verb.normalized}->{case}", verb.normalized)
 
 
+_PAYMENT_VERBS = {"платить", "заплатить", "выплатить", "отдавать", "отдать"}
+_SUPPORT_VERBS = {"болеть", "переживать", "заступаться", "вступаться"}
+_MOTION_VERBS = {
+    "идти", "ходить", "пойти", "ехать", "ездить", "поехать", "бежать", "бегать",
+    "побежать", "лететь", "летать", "полететь", "плыть", "плавать", "поплыть",
+    "прийти", "приходить", "приехать", "приезжать", "выйти", "выходить", "войти",
+    "входить", "зайти", "заходить", "подойти", "подходить", "проехать", "проезжать",
+    "уйти", "уходить", "уехать", "уезжать", "принести", "приносить", "подъехать",
+    "положить", "класть", "ставить", "поставить", "повесить", "вешать",
+    "спрятаться", "прятаться", "сесть", "садиться", "бросить", "кинуть",
+}
+_SURFACE_VERBS = {"ходить", "гулять", "ездить", "плыть", "плавать", "бегать", "кататься"}
+_COMM_DEVICES = {"телефон", "интернет", "телевизор", "радио", "почта"}
+_MATERIALS = {
+    "дерево", "стекло", "пластмасса", "пластик", "металл", "железо",
+    "бумага", "кожа", "золото", "серебро", "керамика",
+}
+_PURPOSE_VERBS = {"копить", "откладывать", "собирать", "зарабатывать", "экономить", "беречь"}
+_TIME_NOUNS = {
+    "минута", "час", "день", "неделя", "месяц", "год", "утро", "вечер", "ночь",
+    "зима", "весна", "лето", "осень", "пятница", "суббота", "воскресенье",
+    "время", "срок", "момент",
+}
+_CONTEXT_PREPS = {"за", "в", "на", "под", "по", "с", "из", "к", "через", "о", "об", "обо"}
+
+
+def _prep_context(
+    prep: str,
+    case: str,
+    verb_lemmas: set[str],
+    noun_lemmas: set[str],
+    head_noun: str | None,
+) -> str | None:
+    """Semantic usage context of a preposition phrase (None if not classified)."""
+    if prep == "за":
+        if case == "ablt":
+            return "behind-location"
+        if verb_lemmas & _PAYMENT_VERBS:
+            return "payment"
+        if verb_lemmas & _SUPPORT_VERBS:
+            return "support"
+        if verb_lemmas & _MOTION_VERBS:
+            return "behind-direction"
+        if noun_lemmas & _TIME_NOUNS:
+            return "duration"
+        return "other-accusative"
+    if prep == "в":
+        if case == "loct":
+            return "inside"
+        if verb_lemmas & _MOTION_VERBS:
+            return "into"
+        if noun_lemmas & _TIME_NOUNS:
+            return "time-on"
+        return "other-accusative"
+    if prep == "на":
+        if case == "loct":
+            return "on"
+        if verb_lemmas & _MOTION_VERBS:
+            return "onto"
+        if noun_lemmas & _TIME_NOUNS:
+            return "time-for"
+        if verb_lemmas & _PURPOSE_VERBS:
+            return "purpose"
+        return "other-accusative"
+    if prep == "под":
+        if case == "ablt":
+            return "under-location"
+        if noun_lemmas & _TIME_NOUNS:
+            return "around-time"
+        if verb_lemmas & _MOTION_VERBS:
+            return "under-direction"
+        return "other-accusative"
+    if prep == "по":
+        if case == "loct":
+            return "after"
+        if head_noun in _COMM_DEVICES:
+            return "via-device"
+        if noun_lemmas & _TIME_NOUNS:
+            return "regular-time"
+        if verb_lemmas & _SURFACE_VERBS:
+            return "along"
+        return "other-dative"
+    if prep == "с":
+        if case == "gent":
+            return "since" if noun_lemmas & _TIME_NOUNS else "from"
+        return "with"
+    if prep == "из":
+        return "made-of" if noun_lemmas & _MATERIALS else "out-of"
+    if prep == "к":
+        if noun_lemmas & _TIME_NOUNS:
+            return "until"
+        if verb_lemmas & _MOTION_VERBS:
+            return "towards"
+        return "other-dative"
+    if prep == "через":
+        return "time-later" if noun_lemmas & _TIME_NOUNS else "through"
+    if prep in {"о", "об", "обо"}:
+        return "about"
+    return None
+
+
 def _preposition_features(front: str, back: str, words: list[Word]) -> Iterable[Feature]:
     del front, back
+    verb_lemmas = {word.normalized for word in words if word.is_verb}
+    noun_lemmas = {word.normalized for word in words if word.pos == "NOUN"}
     for index, word in enumerate(words):
         if word.pos == "UNKN":
             yield ("unparsed", word.text, word.text)
@@ -221,6 +325,16 @@ def _preposition_features(front: str, back: str, words: list[Word]) -> Iterable[
             noun = next((w for w in words[index + 1 :] if w.pos == "NOUN"), None)
             if noun and noun.case and noun.case != "nomn":
                 yield ("prep_case", f"{word.normalized}/{noun.case}", word.normalized)
+                if word.normalized in _CONTEXT_PREPS:
+                    context = _prep_context(
+                        word.normalized, noun.case, verb_lemmas, noun_lemmas, noun.normalized
+                    )
+                    if context:
+                        yield (
+                            "prep_context",
+                            f"{word.normalized}/{noun.case}/{context}",
+                            word.normalized,
+                        )
 
 
 def _aspect_features(front: str, back: str, words: list[Word]) -> Iterable[Feature]:
@@ -228,6 +342,8 @@ def _aspect_features(front: str, back: str, words: list[Word]) -> Iterable[Featu
     for word in words:
         if word.pos == "UNKN":
             yield ("unparsed", word.text, word.text)
+        elif word.pos == "VERB":
+            yield ("person", _person_combo(word), word.normalized)
     verb = _first_finite_verb(words)
     if verb:
         yield ("aspect", verb.aspect or "?", verb.normalized)

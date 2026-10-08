@@ -65,6 +65,8 @@ install-hooks:
 
 audit run: setup
 	@$(UV) run --env-file .env python -m anki_deck_audit audit
+proposal: deps
+	@$(PYTHON) scripts/render_proposal.py proposals
 
 # The exact gate a push must pass — run identically by CI and the pre-push
 # hook (single source of truth; no test run — too slow for a hook, and CI's

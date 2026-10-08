@@ -1,0 +1,20 @@
+{
+  "deck": "_Русский Язык::Грамматика::Совершенный и несовершенный вид",
+  "gap": "68 of 103 notes are masculine-singular past tense; present tense has 3 notes, 2nd person 1, 1pl/3pl one each. These spread the aspect pairs across present (impf process/habit), future (perf result), and imperative — 12 everyday pairs, no feminine past forms.",
+  "direction": "eng→rus",
+  "cards": [
+    {"front": "I am reading the newspaper now.", "back": "Я сейчас читаю газету."},
+    {"front": "I will read this article tonight.", "back": "Я прочитаю эту статью вечером."},
+    {"front": "They are building a house on the outskirts.", "back": "Они строят дом на окраине."},
+    {"front": "They will build a factory here.", "back": "Они построят здесь завод."},
+    {"front": "We are getting ready for the holiday.", "back": "Мы готовимся к празднику."},
+    {"front": "We will prepare everything before the departure.", "back": "Мы подготовим всё к отъезду."},
+    {"front": "She is explaining the rule to the class.", "back": "Она объясняет правило классу."},
+    {"front": "I will explain it once more.", "back": "Я объясню это ещё раз."},
+    {"front": "He usually drinks coffee on the go.", "back": "Он обычно пьёт кофе на ходу."},
+    {"front": "Read the instructions carefully!", "back": "Внимательно прочитай инструкцию!"},
+    {"front": "We are waiting outside.", "back": "Мы ждём снаружи."},
+    {"front": "I am learning the poem.", "back": "Я учу стихотворение."},
+    {"front": "I will learn the text by heart.", "back": "Я выучу текст наизусть."}
+  ]
+}

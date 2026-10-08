@@ -1,0 +1,13 @@
+{
+  "deck": "_Русский Язык::Грамматика::Глаголы с Падежами",
+  "gap": "2nd person: 3 singular notes, ZERO plural. Cards exercise verbs the deck already teaches (верить, бояться, помогать, звонить, удивляться, обидеться) in ты/вы forms.",
+  "direction": "eng→rus",
+  "cards": [
+    {"front": "Do you believe him?", "back": "Ты веришь ему?"},
+    {"front": "Aren't you afraid of the dark?", "back": "Ты не боишься темноты?"},
+    {"front": "Do you help your parents?", "back": "Вы помогаете родителям?"},
+    {"front": "Do you call the hairdresser?", "back": "Ты звонишь парикмахеру?"},
+    {"front": "Are you surprised at his success?", "back": "Ты удивляешься его успеху?"},
+    {"front": "Don't you take offence at criticism?", "back": "Вы не обижаетесь на критику?"}
+  ]
+}

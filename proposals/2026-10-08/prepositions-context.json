@@ -1,0 +1,21 @@
+{
+  "deck": "_Русский Язык::Грамматика::Предлоги",
+  "gap": "Semantic usage contexts absent from the deck: за+acc payment (zero cards; за+duration and за+support also zero), на+purpose (zero), и single-card contexts в+time-on, о+about, по+regular-time, с+since, из+made-of, к+towards, через+time. под+acc under-direction has one card and a 30% Again-rate — needs variants.",
+  "direction": "eng→rus",
+  "cards": [
+    {"front": "I paid for the dinner.", "back": "Я заплатил за ужин."},
+    {"front": "I paid for the groceries.", "back": "Я заплатил за продукты."},
+    {"front": "Everybody was cheering for our team.", "back": "Все болели за нашу команду."},
+    {"front": "He managed the task in a week.", "back": "Он справился с заданием за неделю."},
+    {"front": "He is setting money aside for the vacation.", "back": "Он откладывает деньги на отпуск."},
+    {"front": "On Sunday the whole family has dinner together.", "back": "В воскресенье вся семья ужинает вместе."},
+    {"front": "We talked about the weather.", "back": "Мы поговорили о погоде."},
+    {"front": "The bus will arrive in twenty minutes.", "back": "Автобус приедет через двадцать минут."},
+    {"front": "We get up early on weekdays.", "back": "Мы встаём рано по будням."},
+    {"front": "I have been friends with him since childhood.", "back": "Я дружу с ним с детства."},
+    {"front": "The ring is made of silver.", "back": "Кольцо сделано из серебра."},
+    {"front": "He put the suitcase under the bed.", "back": "Он поставил чемодан под кровать."},
+    {"front": "Our train is pulling into the platform.", "back": "Наш поезд подходит к платформе."},
+    {"front": "The rabbit hid behind the bush.", "back": "Заяц спрятался за куст."}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "deck": "_Русский Язык::Грамматика::Возвратные глаголы",
+  "gap": "23 thin combos; return/get-dressed/wake-up/first-sight verbs have single notes; past feminine and neuter almost absent (feminine skipped per request). Second sentences for common reflexive verbs, mostly present/future so person coverage is practised.",
+  "direction": "eng→rus",
+  "cards": [
+    {"front": "I always wake up at seven.", "back": "Я всегда просыпаюсь в семь."},
+    {"front": "He got dressed quickly.", "back": "Он быстро оделся."},
+    {"front": "We met at the metro.", "back": "Мы встретились у метро."},
+    {"front": "Don't hurry, we have time.", "back": "Не торопись, у нас есть время."},
+    {"front": "The pupils are getting ready for the exam.", "back": "Ученики готовятся к экзамену."},
+    {"front": "My brother often smiles.", "back": "Мой брат часто улыбается."},
+    {"front": "I am learning to play the guitar.", "back": "Я учусь играть на гитаре."},
+    {"front": "We stayed at a hotel.", "back": "Мы остановились в гостинице."},
+    {"front": "The coffee shop opens at eight.", "back": "Кофейня открывается в восемь."}
+  ]
+}

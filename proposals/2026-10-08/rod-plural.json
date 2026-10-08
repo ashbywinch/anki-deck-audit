@@ -1,0 +1,31 @@
+{
+  "deck": "_Русский Язык::Говорение::Род",
+  "gap": "Plural agreement: only 9/364 notes have plural adjectives, 5 plural nouns, 3 plural past verbs. These add plural adjective+noun+verb agreement in everyday nouns.",
+  "direction": "eng→rus",
+  "cards": [
+    {"front": "The red apples fell.", "back": "Красные яблоки упали."},
+    {"front": "The fresh vegetables lay in the bowl.", "back": "Свежие овощи лежали в миске."},
+    {"front": "The old trees grew near the gate.", "back": "Старые деревья росли у ворот."},
+    {"front": "The hot cups stood on the shelf.", "back": "Горячие чашки стояли на полке."},
+    {"front": "The wide windows were open.", "back": "Широкие окна были открыты."},
+    {"front": "The wet boots stood by the doorstep.", "back": "Мокрые ботинки стояли у порога."},
+    {"front": "The clean towels hung in the bathroom.", "back": "Чистые полотенца висели в ванной."},
+    {"front": "The soft pillows lay on the sofa.", "back": "Мягкие подушки лежали на диване."},
+    {"front": "The warm blankets were drying on the line.", "back": "Тёплые одеяла сушились на верёвке."},
+    {"front": "The sweet oranges were juicy.", "back": "Сладкие апельсины были сочными."},
+    {"front": "The tall flowers grew in the garden.", "back": "Высокие цветы росли в саду."},
+    {"front": "The brown eggs were in the basket.", "back": "Коричневые яйца лежали в корзине."},
+    {"front": "The sharp knives lay in the drawer.", "back": "Острые ножи лежали в ящике."},
+    {"front": "The white plates stood in the cupboard.", "back": "Белые тарелки стояли в шкафу."},
+    {"front": "The wooden chairs stood against the wall.", "back": "Деревянные стулья стояли у стены."},
+    {"front": "The heavy boxes blocked the corridor.", "back": "Тяжёлые коробки загораживали коридор."},
+    {"front": "The grey clouds covered the sky.", "back": "Серые тучи закрывали небо."},
+    {"front": "The bright stars shone at night.", "back": "Яркие звёзды светили ночью."},
+    {"front": "The loud trams passed the square.", "back": "Громкие трамваи проезжали мимо площади."},
+    {"front": "The modern phones were expensive.", "back": "Современные телефоны были дорогими."},
+    {"front": "The tall towers lined the street.", "back": "Высокие башни стояли вдоль улицы."},
+    {"front": "The thin wires hung from the ceiling.", "back": "Тонкие провода свисали с потолка."},
+    {"front": "The old photos lay in the album.", "back": "Старые фотографии лежали в альбоме."},
+    {"front": "The small candles burned on the cake.", "back": "Маленькие свечи горели на торте."}
+  ]
+}

@@ -5,12 +5,14 @@ patterns match nothing and make the check pass vacuously
 (skill://archunitpython-glob-rules).
 
 Layers (one module each, bottom-up):
-  text        aki_deck_audit/morph.py        — stdlib + pymorphy3 only
-  io          aki_deck_audit/ankiconnect.py  — stdlib only
-  data        aki_deck_audit/pull.py         — io, text
-  analysis    coverage.py, performance.py    — data, io, text
-  output      aki_deck_audit/report.py       — analysis, data, io, text
-  cli         aki_deck_audit/__main__.py     — everything below
+  proposal    aki_deck_audit/proposal.py    — stdlib only (model + JSON loader)
+  text        aki_deck_audit/morph.py       — stdlib + pymorphy3 only
+  io          aki_deck_audit/ankiconnect.py — stdlib only
+  data        aki_deck_audit/pull.py        — io, text
+  coverage    aki_deck_audit/coverage.py    — data, io, text, proposal
+  performance aki_deck_audit/performance.py — coverage, data, io, text
+  output      aki_deck_audit/report.py      — coverage, performance, data, io, text
+  cli         aki_deck_audit/__main__.py    — everything below
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from archunitpython import project_layers
 
 ROOT = str(Path(__file__).resolve().parents[2])
 
+PROPOSAL = f"{ROOT}/anki_deck_audit/proposal.py"
 TEXT = f"{ROOT}/anki_deck_audit/morph.py"
 IO = f"{ROOT}/anki_deck_audit/ankiconnect.py"
 DATA = f"{ROOT}/anki_deck_audit/pull.py"
@@ -32,6 +35,7 @@ CLI = f"{ROOT}/anki_deck_audit/__main__.py"
 
 def test_architecture_layers() -> None:
     layers = project_layers()
+    layers = layers.layer("proposal").defined_by(PROPOSAL)
     layers = layers.layer("text").defined_by(TEXT)
     layers = layers.layer("io").defined_by(IO)
     layers = layers.layer("data").defined_by(DATA)
@@ -40,14 +44,15 @@ def test_architecture_layers() -> None:
     layers = layers.layer("output").defined_by(OUTPUT)
     layers = layers.layer("cli").defined_by(CLI)
 
+    layers = layers.where_layer("proposal").may_only_depend_on_layers()
     layers = layers.where_layer("text").may_only_depend_on_layers()
     layers = layers.where_layer("io").may_only_depend_on_layers()
     layers = layers.where_layer("data").may_only_depend_on_layers("io", "text")
-    layers = layers.where_layer("coverage").may_only_depend_on_layers("data", "io", "text")
+    layers = layers.where_layer("coverage").may_only_depend_on_layers("data", "io", "text", "proposal")
     layers = layers.where_layer("performance").may_only_depend_on_layers("coverage", "data", "io", "text")
     layers = layers.where_layer("output").may_only_depend_on_layers("coverage", "performance", "data", "io", "text")
     layers = layers.where_layer("cli").may_only_depend_on_layers(
-        "output", "coverage", "performance", "data", "io", "text"
+        "proposal", "output", "coverage", "performance", "data", "io", "text"
     )
 
     violations = layers.check()

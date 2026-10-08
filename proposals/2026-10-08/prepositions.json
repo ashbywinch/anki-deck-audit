@@ -1,0 +1,27 @@
+{
+  "deck": "_Русский Язык::Грамматика::Предлоги",
+  "gap": "25 single-note preposition/case combinations; direction-location pairs are imbalanced (за+acc 5 vs за+ablt 12, под+acc 4 vs под+ablt 8). Second sentences for the single-note prepositions, more за/под/в locative-accusative pairs.",
+  "direction": "eng→rus",
+  "cards": [
+    {"front": "Thanks to your help everything worked out.", "back": "Благодаря вашей помощи всё получилось."},
+    {"front": "Despite the storm the ship reached the shore.", "back": "Вопреки шторму корабль добрался до берега."},
+    {"front": "Due to the snowfall the road was closed.", "back": "Вследствие снегопада дорогу перекрыли."},
+    {"front": "The shop works all year except in August.", "back": "Магазин работает круглый год, кроме августа."},
+    {"front": "The guide came out to meet the tourists.", "back": "Навстречу туристам вышел гид."},
+    {"front": "According to the schedule the flight is delayed.", "back": "Согласно расписанию рейс задерживается."},
+    {"front": "The pharmacy is around the corner.", "back": "Аптека находится за углом."},
+    {"front": "We walked along the river.", "back": "Мы гуляли вдоль реки."},
+    {"front": "An aisle runs between the rows.", "back": "Между рядами проходит проход."},
+    {"front": "We drove past the park.", "back": "Мы проехали мимо парка."},
+    {"front": "A castle stood among the ruins.", "back": "Среди развалин стоял замок."},
+    {"front": "A swimming pool was built near the hospital.", "back": "Рядом с больницей построили бассейн."},
+    {"front": "A guard is on duty opposite the entrance.", "back": "Напротив входа дежурит охранник."},
+    {"front": "We live above the bakery.", "back": "Мы живём над пекарней."},
+    {"front": "An apple tree grows behind the garage.", "back": "За гаражом растёт яблоня."},
+    {"front": "I drink tea without sugar.", "back": "Я пью чай без сахара."},
+    {"front": "The cat came out from under the armchair.", "back": "Кот вылез из-под кресла."},
+    {"front": "We walk before bed.", "back": "Мы гуляем перед сном."},
+    {"front": "After the concert we went to a café.", "back": "После концерта мы зашли в кафе."},
+    {"front": "We walked up to the bridge.", "back": "Мы дошли до моста."}
+  ]
+}
