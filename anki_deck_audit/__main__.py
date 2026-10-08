@@ -8,11 +8,18 @@ from pathlib import Path
 
 from anki_deck_audit.ankiconnect import AnkiConnect, AnkiConnectError
 from anki_deck_audit.coverage import analyze_deck
+from anki_deck_audit.importing import (
+    backup_decks,
+    import_planned,
+    missing_decks,
+    plan_notes,
+)
 from anki_deck_audit.performance import (
     card_performance,
     deck_metrics,
     deck_performance,
 )
+from anki_deck_audit.proposal import load_proposals
 from anki_deck_audit.pull import (
     expand_roots,
     load_snapshots,
@@ -113,6 +120,34 @@ def _cmd_audit(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_import_proposal(args: argparse.Namespace) -> int:
+    proposals = load_proposals(Path(args.dir))
+    client = _client(args.url)
+    missing = missing_decks(client, proposals)
+    if missing:
+        raise SystemExit(f"proposal decks not in Anki: {missing}")
+    planned = plan_notes(proposals)
+    decks = sorted({note.deck for note in planned})
+    print(f"{len(planned)} notes across {len(decks)} decks")
+    if args.dry_run:
+        for deck in decks:
+            count = sum(1 for note in planned if note.deck == deck)
+            print(f"  would add {count:3d} -> {deck}")
+        print("Dry run — nothing written.")
+        return 0
+    backups: list[Path] = []
+    if not args.skip_backup:
+        backups = backup_decks(client, decks, args.backup_dir)
+    results = import_planned(client, planned)
+    for result in results:
+        print(f"  added {result.added:3d} -> {result.deck}")
+    for backup in backups:
+        print(f"backup: {backup}")
+    return 0
+
+
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="anki_deck_audit",
@@ -133,6 +168,19 @@ def build_parser() -> argparse.ArgumentParser:
     audit.add_argument("--refresh", action="store_true", help="force a fresh pull even if the cache exists")
     audit.add_argument("--report", type=Path, default=None, help="report path (default reports/audit-<date>.md)")
     audit.set_defaults(handler=_cmd_audit)
+
+    importing = sub.add_parser("import-proposal", help="Add proposed cards (Basic, English front) to the decks")
+    importing.add_argument("dir", help="proposals/<date> directory with the JSON proposal files")
+    importing.add_argument("--url", default=None, help="AnkiConnect base URL (default http://127.0.0.1:8765)")
+    importing.add_argument("--dry-run", action="store_true", help="validate and print the plan, write nothing")
+    importing.add_argument("--skip-backup", action="store_true", help="skip the per-deck .apkg backup")
+    importing.add_argument(
+        "--backup-dir",
+        type=Path,
+        default=Path(f"data/backups/{datetime.now(UTC).date().isoformat()}"),
+        help="where .apkg backups go (default data/backups/<date>)",
+    )
+    importing.set_defaults(handler=_cmd_import_proposal)
     return parser
 
 
