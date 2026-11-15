@@ -244,7 +244,9 @@ human-written Tatoeba sentences (`corpus.py`):
 - proper names are penalised (used only when no name-free candidate exists).
 
 `improve-sentences` writes a `sentences` patch; `mine-fix` applies it in
-place.  It replaced 2,163 low-word slots and 3,740 mining slots.  For rare
+place.  A field update that fills a formerly empty slot creates a card in
+the note's home deck; `route-word-deck` moves any such sentence card (and
+any ord-1 word card) out of the vocabulary deck by its `Length N` field.  It replaced 2,163 low-word slots and 3,740 mining slots.  For rare
 relational adjectives the corpus has nothing, so
 `fix_adjective_collocations.py` takes the noun from the existing first
 example and generates nominative/genitive/prepositional variants of that

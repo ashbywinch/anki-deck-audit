@@ -26,6 +26,7 @@ python -m anki_deck_audit mine-suspend [--manifest P] [--include-created] [--dry
 python -m anki_deck_audit mine-dedupe [--manifest P] [--dry-run] [--sync]
 python -m anki_deck_audit mine-verify MANIFEST [FIXES]
 python -m anki_deck_audit mine-fix FIXES [--dry-run]
+make route-word-deck [ARGS="--dry-run"]   # move stray sentence cards out of the word deck
 ```
 
 `make audit` = `audit` with defaults: roots

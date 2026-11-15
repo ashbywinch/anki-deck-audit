@@ -16,7 +16,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 
-.PHONY: help setup deps uv-sync install-hooks run audit weak-words low-words low-words-dry low-words-apply dictionary tatoeba improve-sentences fix-adjectives mining-candidates mining-review mining-by-state mining-author mining-templates mining-fix mining-suspend mining-dedupe mining-dry mining-apply mining-verify anki-sync sentences-review sentences-dry sentences-apply test test-e2e check lint lint-check lint-github typecheck typecheck-update-baseline format coverage clean
+.PHONY: help setup deps uv-sync install-hooks run audit weak-words low-words low-words-dry low-words-apply dictionary tatoeba improve-sentences fix-adjectives route-word-deck mining-candidates mining-review mining-by-state mining-author mining-templates mining-fix mining-suspend mining-dedupe mining-dry mining-apply mining-verify anki-sync sentences-review sentences-dry sentences-apply test test-e2e check lint lint-check lint-github typecheck typecheck-update-baseline format coverage clean
 
 # CHANGE: tool paths. uv is the package manager (installs itself if missing).
 PYTHON := .venv/bin/python
@@ -41,6 +41,7 @@ help:
 	@echo "  ${GREEN}make tatoeba${NC}      Download the Tatoeba Russian–English examples"
 	@echo "  ${GREEN}make improve-sentences ARGS=...${NC}  Replace lazy examples with corpus sentences"
 	@echo "  ${GREEN}make fix-adjectives ARGS=...${NC}   Use the first example's noun collocation"
+	@echo "  ${GREEN}make route-word-deck ARGS=...${NC} Move stray sentence cards out of the word deck"
 	@echo "  ${GREEN}make dictionary${NC}    Download the OpenRussian stress/gloss tables"
 	@echo "  ${GREEN}make mining-candidates${NC}  Classify mined words against the vocabulary deck"
 	@echo "  ${GREEN}make mining-review FILE=...${NC}  Render the candidate list for review"
@@ -111,6 +112,9 @@ improve-sentences: deps
 
 fix-adjectives: deps
 	@$(PYTHON) scripts/fix_adjective_collocations.py $(SELECTION) $(OUT)
+
+route-word-deck: deps
+	@$(PYTHON) scripts/route_word_deck_sentences.py $(ARGS)
 
 mining-candidates: deps
 	@$(UV) run --env-file .env python -m anki_deck_audit mine-candidates $(ARGS)

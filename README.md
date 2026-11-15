@@ -43,6 +43,7 @@ make low-words-apply  DIR=remedy/<date>
 make tatoeba                             # → data/tatoeba/
 make improve-sentences ARGS="--selection ... --out ..."
 make fix-adjectives SELECTION=... OUT=... # collocation from the first example
+make route-word-deck                     # move stray sentence cards out of the word deck
 
 # Sentence Mining → word cards: every content word not covered by the
 # vocabulary deck, classified against the 200-day known cutoff
