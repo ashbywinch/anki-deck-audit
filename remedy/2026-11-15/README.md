@@ -25,6 +25,8 @@ from the Sentence Mining batch.
 | `2026-11-15-low-words.json` | 922 generated sets applied, 927 word cards suspended |
 | `2026-11-15-low-words-manual2.json` | 9 manual/trusted sets applied |
 | `2026-11-15-low-words-fixes.json` | malformed headwords fixed (`заня́тие`, `занято́й`) |
+| `2026-11-15-quality.json` / `-manual*.json` | Tatoeba corpus replacements and manual fixes; no exact “это” remains |
+| `2026-11-15-low-words-collocations*.json` | adjective collocations from the first examples |
 
 ## Manual exceptions
 

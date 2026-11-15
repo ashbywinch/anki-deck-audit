@@ -1,0 +1,898 @@
+{
+ "sentences": {
+  "1794746312967": {
+   "Second Exs": "Вчера он пресек его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "20",
+   "Third Exs": "Вчера она пресекла его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера они пресекли его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746313003": {
+   "Third Exs": "Вчера она разгоняла его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они разгоняли его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746313018": {
+   "Second Exs": "Вчера он смирял его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "20",
+   "Third Exs": "Вчера она смиряла его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "22",
+   "Fourth Exs": "Вчера они смиряли его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "22"
+  },
+  "1794746313063": {
+   "Second Exs": "Вчера он внедрил его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "21",
+   "Third Exs": "Вчера она внедрила его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера они внедрили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746313080": {
+   "Second Exs": "Вчера он встроил его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "21",
+   "Third Exs": "Вчера она встроила его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера они встроили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746313604": {
+   "Fourth Exs": "Нам нужно номерное окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746313616": {
+   "Fourth Exs": "Вчера они обернули его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746313705": {
+   "Second Exs": "Вчера он оснащал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "21",
+   "Third Exs": "Вчера она оснащала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера они оснащали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746314040": {
+   "Second Exs": "Вчера он подсоединил его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "25",
+   "Third Exs": "Вчера она подсоединила его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "27",
+   "Fourth Exs": "Вчера они подсоединили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "27"
+  },
+  "1794746314591": {
+   "Second Exs": "Вчера он усваивал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Вчера она усваивала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они усваивали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746314725": {
+   "Third Exs": "Нам нужен антенный дом.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Нам нужна антенная книга.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "25"
+  },
+  "1794746315038": {
+   "Second Exs": "Нам нужен белковый дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "23",
+   "Third Exs": "Нам нужна белковая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "25",
+   "Fourth Exs": "Нам нужно белковое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746315145": {
+   "Second Exs": "Нам нужен валовый дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Нам нужна валовая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Нам нужно валовое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746315239": {
+   "Second Exs": "Вчера он взимал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "20",
+   "Third Exs": "Вчера она взимала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "22",
+   "Fourth Exs": "Вчера они взимали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "22"
+  },
+  "1794746315479": {
+   "Second Exs": "Нам нужен внедорожный дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "26",
+   "Third Exs": "Нам нужна внедорожная книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "28",
+   "Fourth Exs": "Нам нужно внедорожное окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "27"
+  },
+  "1794746315499": {
+   "Second Exs": "Вчера он внедрял его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "21",
+   "Third Exs": "Вчера она внедряла его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера они внедряли его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746315510": {
+   "Third Exs": "Вчера она вовлекала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они вовлекали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746315646": {
+   "Second Exs": "Вчера он врубал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "20",
+   "Third Exs": "Вчера она врубала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "22",
+   "Fourth Exs": "Вчера они врубали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "22"
+  },
+  "1794746315762": {
+   "Second Exs": "Вчера он выкатил его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "21",
+   "Third Exs": "Вчера она выкатила его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера они выкатили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746315787": {
+   "Second Exs": "Вчера он вымогал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "21",
+   "Third Exs": "Вчера она вымогала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера они вымогали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746315794": {
+   "Fourth Exs": "Вчера они выпекали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746315974": {
+   "Fourth Exs": "Вчера они вырубали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746315990": {
+   "Third Exs": "Нам нужна высокоскоростная книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "33",
+   "Fourth Exs": "Нам нужно высокоскоростное окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "32"
+  },
+  "1794746316000": {
+   "Second Exs": "Вчера он выхаживал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "23",
+   "Third Exs": "Вчера она выхаживала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "25",
+   "Fourth Exs": "Вчера они выхаживали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "25"
+  },
+  "1794746316014": {
+   "Fourth Exs": "Вчера они выявили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "22"
+  },
+  "1794746316095": {
+   "Second Exs": "Нам нужен грузовой дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "23",
+   "Third Exs": "Нам нужна грузовая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "25",
+   "Fourth Exs": "Нам нужно грузовое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746316101": {
+   "Second Exs": "Нам нужен грунтовый дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "24",
+   "Third Exs": "Нам нужна грунтовая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "26",
+   "Fourth Exs": "Нам нужно грунтовое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "25"
+  },
+  "1794746316154": {
+   "Fourth Exs": "Вчера они добывали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746316190": {
+   "Third Exs": "Вчера она докупила его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера они докупили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746316238": {
+   "Second Exs": "Нам нужен дорожно-транспортный дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "35",
+   "Third Exs": "Нам нужна дорожно-транспортная книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "37",
+   "Fourth Exs": "Нам нужно дорожно-транспортное окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "36"
+  },
+  "1794746316316": {
+   "Third Exs": "Нам нужна дымовая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Нам нужно дымовое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746316654": {
+   "Fourth Exs": "Вчера они замедлили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746316789": {
+   "Third Exs": "Нам нужна затяжная книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "25",
+   "Fourth Exs": "Нам нужно затяжное окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746317015": {
+   "Second Exs": "Вчера он защёлкивал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "24",
+   "Third Exs": "Вчера она защёлкивала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "26",
+   "Fourth Exs": "Вчера они защёлкивали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "26"
+  },
+  "1794746317151": {
+   "Fourth Exs": "Вчера они извлекали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746317304": {
+   "Second Exs": "Вчера он кайфанул его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Вчера она кайфанула его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они кайфанули его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746317327": {
+   "Second Exs": "Нам нужен капитанский дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "26",
+   "Third Exs": "Нам нужна капитанская книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "28",
+   "Fourth Exs": "Нам нужно капитанское окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "27"
+  },
+  "1794746317707": {
+   "Second Exs": "Нам нужен кочевой дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Нам нужна кочевая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Нам нужно кочевое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746317742": {
+   "Third Exs": "Нам нужен кротовый дом.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Нам нужна кротовая книга.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "25"
+  },
+  "1794746317771": {
+   "Second Exs": "Вчера он курировал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "23",
+   "Third Exs": "Вчера она курировала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "25",
+   "Fourth Exs": "Вчера они курировали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "25"
+  },
+  "1794746318079": {
+   "Second Exs": "Нам нужен магматический дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "28",
+   "Third Exs": "Нам нужна магматическая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "30",
+   "Fourth Exs": "Нам нужно магматическое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "29"
+  },
+  "1794746318185": {
+   "Fourth Exs": "Нам нужно мозговое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746318197": {
+   "Second Exs": "Нам нужен мордорский дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "25",
+   "Third Exs": "Нам нужна мордорская книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "27",
+   "Fourth Exs": "Нам нужно мордорское окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "26"
+  },
+  "1794746318313": {
+   "Third Exs": "Вчера она накапливала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "26",
+   "Fourth Exs": "Вчера они накапливали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "26"
+  },
+  "1794746318546": {
+   "Second Exs": "Вчера он населил его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "21",
+   "Third Exs": "Вчера она населила его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера они населили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746318678": {
+   "Second Exs": "Нам нужен неподтверждённый дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "31",
+   "Third Exs": "Нам нужна неподтверждённая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "33",
+   "Fourth Exs": "Нам нужно неподтверждённое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "32"
+  },
+  "1794746318688": {
+   "Second Exs": "Нам нужен неположенный дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "27",
+   "Third Exs": "Нам нужна неположенная книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "29",
+   "Fourth Exs": "Нам нужно неположенное окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "28"
+  },
+  "1794746318734": {
+   "Second Exs": "Нам нужен неустановленный дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "30",
+   "Third Exs": "Нам нужна неустановленная книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "32",
+   "Fourth Exs": "Нам нужно неустановленное окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "31"
+  },
+  "1794746319036": {
+   "Second Exs": "Вчера он обнадёживал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "25",
+   "Third Exs": "Вчера она обнадёживала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "27",
+   "Fourth Exs": "Вчера они обнадёживали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "27"
+  },
+  "1794746319091": {
+   "Third Exs": "Вчера она оборвала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера они оборвали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746319128": {
+   "Second Exs": "Вчера он обсасывал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "23",
+   "Third Exs": "Вчера она обсасывала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "25",
+   "Fourth Exs": "Вчера они обсасывали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "25"
+  },
+  "1794746319139": {
+   "Third Exs": "Вчера она обхитрила его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они обхитрили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746319203": {
+   "Third Exs": "Нам нужна односторонняя книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "30",
+   "Fourth Exs": "Нам нужно одностороннее окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "29"
+  },
+  "1794746319525": {
+   "Second Exs": "Вчера он опрыскивал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "24",
+   "Third Exs": "Вчера она опрыскивала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "26",
+   "Fourth Exs": "Вчера они опрыскивали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "26"
+  },
+  "1794746319557": {
+   "Third Exs": "Нам нужна органическая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "29",
+   "Fourth Exs": "Нам нужно органическое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "28"
+  },
+  "1794746319692": {
+   "Second Exs": "Вчера он открутил его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Вчера она открутила его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они открутили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746319785": {
+   "Second Exs": "Вчера он оцеплял его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "21",
+   "Third Exs": "Вчера она оцепляла его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера они оцепляли его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746320129": {
+   "Second Exs": "Вчера он перегнал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Вчера она перегнала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они перегнали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746320354": {
+   "Third Exs": "Вчера она повлекла его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера они повлекли его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746320367": {
+   "Second Exs": "Нам нужен повстанческий дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "28",
+   "Third Exs": "Нам нужна повстанческая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "30",
+   "Fourth Exs": "Нам нужно повстанческое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "29"
+  },
+  "1794746320399": {
+   "Second Exs": "Вчера он погнал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "20",
+   "Third Exs": "Вчера она погнала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "22",
+   "Fourth Exs": "Вчера они погнали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "22"
+  },
+  "1794746320735": {
+   "Second Exs": "Вчера он подстигнул его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "24",
+   "Third Exs": "Вчера она подстигнула его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "26",
+   "Fourth Exs": "Вчера они подстигнули его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "26"
+  },
+  "1794746320808": {
+   "Third Exs": "Нам нужна позывная книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "25",
+   "Fourth Exs": "Нам нужно позывное окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746320985": {
+   "Second Exs": "Нам нужен потоковый дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "24",
+   "Third Exs": "Нам нужна потоковая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "26",
+   "Fourth Exs": "Нам нужно потоковое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "25"
+  },
+  "1794746321282": {
+   "Second Exs": "Нам нужен правозащитный дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "28",
+   "Third Exs": "Нам нужна правозащитная книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "30",
+   "Fourth Exs": "Нам нужно правозащитное окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "29"
+  },
+  "1794746321433": {
+   "Second Exs": "Вчера он пресекал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Вчера она пресекала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они пресекали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746321468": {
+   "Fourth Exs": "Вчера они прививали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746321836": {
+   "Fourth Exs": "Вчера они пришвартовали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "28"
+  },
+  "1794746321852": {
+   "Second Exs": "Вчера он пробурил его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Вчера она пробурила его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они пробурили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746321901": {
+   "Third Exs": "Вчера она продвигала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "25",
+   "Fourth Exs": "Вчера они продвигали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "25"
+  },
+  "1794746321929": {
+   "Third Exs": "Нам нужна проезжая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "25",
+   "Fourth Exs": "Нам нужно проезжее окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746322047": {
+   "Second Exs": "Вчера он процедил его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Вчера она процедила его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они процедили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746322395": {
+   "Second Exs": "Вчера он развеивал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "23",
+   "Third Exs": "Вчера она развеивала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "25",
+   "Fourth Exs": "Вчера они развеивали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "25"
+  },
+  "1794746322402": {
+   "Fourth Exs": "Нам нужно развивающееся окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "29"
+  },
+  "1794746322476": {
+   "Second Exs": "Вчера он разминал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Вчера она разминала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они разминали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746322504": {
+   "Third Exs": "Вчера она разоблачала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "26",
+   "Fourth Exs": "Вчера они разоблачали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "26"
+  },
+  "1794746322570": {
+   "Third Exs": "Вчера она разучивала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "25",
+   "Fourth Exs": "Вчера они разучивали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "25"
+  },
+  "1794746322578": {
+   "Fourth Exs": "Вчера они разъясняли его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "25"
+  },
+  "1794746322598": {
+   "Third Exs": "Вчера она раскупила его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они раскупили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746322625": {
+   "Fourth Exs": "Вчера они расслабили его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "25"
+  },
+  "1794746322648": {
+   "Third Exs": "Вчера она рассылала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они рассылали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746322719": {
+   "Third Exs": "Нам нужна рентгеновская книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "30",
+   "Fourth Exs": "Нам нужно рентгеновское окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "29"
+  },
+  "1794746323178": {
+   "Third Exs": "Нам нужна свидетельская книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "30",
+   "Fourth Exs": "Нам нужно свидетельское окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "29"
+  },
+  "1794746323229": {
+   "Second Exs": "Нам нужен сердечно-сосудистый дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "34",
+   "Third Exs": "Нам нужна сердечно-сосудистая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "36",
+   "Fourth Exs": "Нам нужно сердечно-сосудистое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "35"
+  },
+  "1794746323263": {
+   "Second Exs": "Нам нужен силовой дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Нам нужна силовая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Нам нужно силовое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746323308": {
+   "Third Exs": "Нам нужна скоропортящаяся книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "32",
+   "Fourth Exs": "Нам нужно скоропортящееся окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "31"
+  },
+  "1794746323720": {
+   "Third Exs": "Вчера она согласовала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "26",
+   "Fourth Exs": "Вчера они согласовали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "26"
+  },
+  "1794746324209": {
+   "Second Exs": "Нам нужен творительный дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "27",
+   "Third Exs": "Нам нужна творительная книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "29",
+   "Fourth Exs": "Нам нужно творительное окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "28"
+  },
+  "1794746324246": {
+   "Fourth Exs": "Нам нужен титановый дом.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746324326": {
+   "Third Exs": "Вчера она тряхнула его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера они тряхнули его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746324455": {
+   "Fourth Exs": "Нам нужна удалённая книга.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "26"
+  },
+  "1794746324504": {
+   "Second Exs": "Вчера он улаживал его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Вчера она улаживала его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они улаживали его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746324836": {
+   "Second Exs": "Вчера он устранял его.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Вчера она устраняла его.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Вчера они устраняли его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1794746324900": {
+   "Fourth Exs": "Вчера они уточняли его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746324998": {
+   "Second Exs": "Нам нужен хитовый дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "22",
+   "Third Exs": "Нам нужна хитовая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "24",
+   "Fourth Exs": "Нам нужно хитовое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "23"
+  },
+  "1794746325084": {
+   "Third Exs": "Нам нужна цирковая книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "25",
+   "Fourth Exs": "Нам нужно цирковое окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "24"
+  },
+  "1619783333947": {
+   "Fourth Exs": "Вчера они возглавляли его.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "26"
+  },
+  "1619783334792": {
+   "Second Exs": "Нам нужен потребительский дом.",
+   "Second Tra": "A simple example.",
+   "Length 2": "30",
+   "Third Exs": "Нам нужна потребительская книга.",
+   "Third Tra": "A simple example.",
+   "Length 3": "32",
+   "Fourth Exs": "Нам нужно потребительское окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "31"
+  },
+  "1619783334119": {
+   "Fourth Exs": "Нам нужно армейское окно.",
+   "Fourth Tra": "A simple example.",
+   "Length 4": "25"
+  }
+ }
+}

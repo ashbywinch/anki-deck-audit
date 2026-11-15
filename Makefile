@@ -16,7 +16,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 
-.PHONY: help setup deps uv-sync install-hooks run audit weak-words low-words low-words-dry low-words-apply dictionary mining-candidates mining-review mining-by-state mining-author mining-templates mining-fix mining-suspend mining-dedupe mining-dry mining-apply mining-verify anki-sync sentences-review sentences-dry sentences-apply test test-e2e check lint lint-check lint-github typecheck typecheck-update-baseline format coverage clean
+.PHONY: help setup deps uv-sync install-hooks run audit weak-words low-words low-words-dry low-words-apply dictionary tatoeba improve-sentences fix-adjectives mining-candidates mining-review mining-by-state mining-author mining-templates mining-fix mining-suspend mining-dedupe mining-dry mining-apply mining-verify anki-sync sentences-review sentences-dry sentences-apply test test-e2e check lint lint-check lint-github typecheck typecheck-update-baseline format coverage clean
 
 # CHANGE: tool paths. uv is the package manager (installs itself if missing).
 PYTHON := .venv/bin/python
@@ -38,6 +38,9 @@ help:
 	@echo "  ${GREEN}make weak-words${NC}    Rank the vocabulary notes the owner keeps failing"
 	@echo "  ${GREEN}make low-words${NC}     Author sentences for active low-stability word cards"
 	@echo "  ${GREEN}make low-words-apply DIR=...${NC}  Apply and suspend their listening word cards"
+	@echo "  ${GREEN}make tatoeba${NC}      Download the Tatoeba Russian–English examples"
+	@echo "  ${GREEN}make improve-sentences ARGS=...${NC}  Replace lazy examples with corpus sentences"
+	@echo "  ${GREEN}make fix-adjectives ARGS=...${NC}   Use the first example's noun collocation"
 	@echo "  ${GREEN}make dictionary${NC}    Download the OpenRussian stress/gloss tables"
 	@echo "  ${GREEN}make mining-candidates${NC}  Classify mined words against the vocabulary deck"
 	@echo "  ${GREEN}make mining-review FILE=...${NC}  Render the candidate list for review"
@@ -99,6 +102,15 @@ low-words-apply: deps
 # Stress/gloss tables for words the vocabulary deck has never seen.
 dictionary: deps
 	@$(PYTHON) scripts/fetch_dictionary.py $(or $(DIR),data/dictionary)
+
+tatoeba: deps
+	@$(PYTHON) scripts/fetch_tatoeba.py $(or $(DIR),data/tatoeba)
+
+improve-sentences: deps
+	@$(PYTHON) scripts/improve_sentences.py $(ARGS)
+
+fix-adjectives: deps
+	@$(PYTHON) scripts/fix_adjective_collocations.py $(SELECTION) $(OUT)
 
 mining-candidates: deps
 	@$(UV) run --env-file .env python -m anki_deck_audit mine-candidates $(ARGS)

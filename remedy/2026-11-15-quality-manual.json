@@ -1,0 +1,279 @@
+{
+ "sentences": {
+  "1619783332321": {
+   "Second Exs": "Директор награждал лучших учеников.",
+   "Second Tra": "The director awarded the best students.",
+   "Length 2": "35",
+   "Third Exs": "Он награждал победителей.",
+   "Third Tra": "He awarded the winners.",
+   "Length 3": "25",
+   "Fourth Exs": "Каждый год их награждают.",
+   "Fourth Tra": "Every year they are awarded.",
+   "Length 4": "25"
+  },
+  "1619783335172": {
+   "Second Exs": "У неё сценический голос.",
+   "Second Tra": "She has a stage voice.",
+   "Length 2": "24",
+   "Third Exs": "На нём был сценический костюм.",
+   "Third Tra": "He wore a stage costume.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы видели сценический вариант.",
+   "Fourth Tra": "We saw the stage version.",
+   "Length 4": "30"
+  },
+  "1619783334337": {
+   "Second Exs": "Отечественные фильмы популярны.",
+   "Second Tra": "Domestic films are popular.",
+   "Length 2": "31",
+   "Third Exs": "Он купил отечественный автомобиль.",
+   "Third Tra": "He bought a domestic car.",
+   "Length 3": "34",
+   "Fourth Exs": "Отечественная промышленность растёт.",
+   "Fourth Tra": "Domestic industry is growing.",
+   "Length 4": "36"
+  },
+  "1619783332843": {
+   "Second Exs": "Янтарный браслет красив.",
+   "Second Tra": "The amber bracelet is beautiful.",
+   "Length 2": "24",
+   "Third Exs": "Он нашёл янтарный камень.",
+   "Third Tra": "He found an amber stone.",
+   "Length 3": "25",
+   "Fourth Exs": "Янтарная комната известна.",
+   "Fourth Tra": "The Amber Room is famous.",
+   "Length 4": "26"
+  },
+  "1619783330968": {
+   "Second Exs": "Врач прописывает лекарство.",
+   "Second Tra": "The doctor prescribes medicine.",
+   "Length 2": "27",
+   "Third Exs": "Он прописывал мне таблетки.",
+   "Third Tra": "He prescribed me pills.",
+   "Length 3": "27",
+   "Fourth Exs": "Врачи прописывают постельный режим.",
+   "Fourth Tra": "Doctors prescribe bed rest.",
+   "Length 4": "35"
+  },
+  "1619783334672": {
+   "Second Exs": "Движущая сила — интерес.",
+   "Second Tra": "The driving force is interest.",
+   "Length 2": "24",
+   "Third Exs": "Движущий механизм сломан.",
+   "Third Tra": "The driving mechanism is broken.",
+   "Length 3": "25",
+   "Fourth Exs": "Движущие силы рынка изменились.",
+   "Fourth Tra": "The driving forces of the market changed.",
+   "Length 4": "31"
+  },
+  "1619783332918": {
+   "Second Exs": "Громадный дом стоит на холме.",
+   "Second Tra": "A huge house stands on a hill.",
+   "Length 2": "29",
+   "Third Exs": "Он увидел громадного медведя.",
+   "Third Tra": "He saw a huge bear.",
+   "Length 3": "29",
+   "Fourth Exs": "Громадная волна накрыла лодку.",
+   "Fourth Tra": "A huge wave covered the boat.",
+   "Length 4": "30"
+  },
+  "1619783334193": {
+   "Second Exs": "Она пересказывает текст.",
+   "Second Tra": "She retells the text.",
+   "Length 2": "24",
+   "Third Exs": "Он пересказывал мне фильм.",
+   "Third Tra": "He retold the film to me.",
+   "Length 3": "26",
+   "Fourth Exs": "Дети пересказывают сказку.",
+   "Fourth Tra": "The children retell the fairy tale.",
+   "Length 4": "26"
+  },
+  "1619783335030": {
+   "Second Exs": "Он захлёбывался от смеха.",
+   "Second Tra": "He was choking with laughter.",
+   "Length 2": "25",
+   "Third Exs": "Она захлёбывалась слезами.",
+   "Third Tra": "She was choking on tears.",
+   "Length 3": "26",
+   "Fourth Exs": "Мы захлёбывались от восторга.",
+   "Fourth Tra": "We were gasping with delight.",
+   "Length 4": "29"
+  },
+  "1619783334716": {
+   "Second Exs": "Он пыхтел от усталости.",
+   "Second Tra": "He was puffing from fatigue.",
+   "Length 2": "23",
+   "Third Exs": "Паровоз пыхтел.",
+   "Third Tra": "The locomotive puffed.",
+   "Length 3": "15",
+   "Fourth Exs": "Она пыхтела, поднимаясь по лестнице.",
+   "Fourth Tra": "She panted climbing the stairs.",
+   "Length 4": "36"
+  },
+  "1619783335069": {
+   "Second Exs": "Корабль рассекает волны.",
+   "Second Tra": "The ship cuts through the waves.",
+   "Length 2": "24",
+   "Third Exs": "Он рассекал воздух рукой.",
+   "Third Tra": "He cut the air with his hand.",
+   "Length 3": "25",
+   "Fourth Exs": "Луч рассекает тьму.",
+   "Fourth Tra": "The beam cuts through the darkness.",
+   "Length 4": "19"
+  },
+  "1619783331540": {
+   "Second Exs": "Дети умножают числа.",
+   "Second Tra": "The children multiply numbers.",
+   "Length 2": "20",
+   "Third Exs": "Он умножал два на три.",
+   "Third Tra": "He multiplied two by three.",
+   "Length 3": "22",
+   "Fourth Exs": "Мы умножаем результат на два.",
+   "Fourth Tra": "We multiply the result by two.",
+   "Length 4": "29"
+  },
+  "1619783334514": {
+   "Second Exs": "Она восклицала от радости.",
+   "Second Tra": "She exclaimed with joy.",
+   "Length 2": "26",
+   "Third Exs": "Он восклицал: «Как красиво!»",
+   "Third Tra": "He exclaimed: \"How beautiful!\"",
+   "Length 3": "28",
+   "Fourth Exs": "Дети восклицали от восторга.",
+   "Fourth Tra": "The children exclaimed with delight.",
+   "Length 4": "28"
+  },
+  "1619783331661": {
+   "Second Exs": "Они обменивают книги.",
+   "Second Tra": "They exchange books.",
+   "Length 2": "21",
+   "Third Exs": "Он обменивал деньги.",
+   "Third Tra": "He exchanged money.",
+   "Length 3": "20",
+   "Fourth Exs": "Мы обмениваем опыт.",
+   "Fourth Tra": "We exchange experience.",
+   "Length 4": "19"
+  },
+  "1619783330687": {
+   "Second Exs": "Огненный закат был красив.",
+   "Second Tra": "The fiery sunset was beautiful.",
+   "Length 2": "26",
+   "Third Exs": "Он увидел огненный шар.",
+   "Third Tra": "He saw a fiery ball.",
+   "Length 3": "23",
+   "Fourth Exs": "Огненная река текла по небу.",
+   "Fourth Tra": "A fiery river flowed across the sky.",
+   "Length 4": "28"
+  },
+  "1619783330486": {
+   "Second Exs": "Он выпрямлялся после работы.",
+   "Second Tra": "He straightened up after work.",
+   "Length 2": "28",
+   "Third Exs": "Она выпрямлялась, когда входил учитель.",
+   "Third Tra": "She straightened up when the teacher entered.",
+   "Length 3": "39",
+   "Fourth Exs": "Мы выпрямлялись на стуле.",
+   "Fourth Tra": "We straightened up in the chair.",
+   "Length 4": "25"
+  },
+  "1619783334213": {
+   "Second Exs": "Учитель подчёркивает важное.",
+   "Second Tra": "The teacher emphasizes what is important.",
+   "Length 2": "28",
+   "Third Exs": "Он подчёркивал каждое слово.",
+   "Third Tra": "He emphasized every word.",
+   "Length 3": "28",
+   "Fourth Exs": "Мы подчёркиваем роль семьи.",
+   "Fourth Tra": "We emphasize the role of the family.",
+   "Length 4": "27"
+  },
+  "1619783333449": {
+   "Second Exs": "Сетевой кабель лежит здесь.",
+   "Second Tra": "The network cable is here.",
+   "Length 2": "27",
+   "Third Exs": "Нам нужен сетевой администратор.",
+   "Third Tra": "We need a network administrator.",
+   "Length 3": "32",
+   "Fourth Exs": "Сетевое соединение пропало.",
+   "Fourth Tra": "The network connection dropped.",
+   "Length 4": "27"
+  },
+  "1619783334283": {
+   "Second Exs": "Партийный съезд начался.",
+   "Second Tra": "The party congress began.",
+   "Length 2": "24",
+   "Third Exs": "Он партийный работник.",
+   "Third Tra": "He is a party worker.",
+   "Length 3": "22",
+   "Fourth Exs": "Партийные лидеры собрались.",
+   "Fourth Tra": "Party leaders gathered.",
+   "Length 4": "27"
+  },
+  "1619783334166": {
+   "Second Exs": "Он поясняет правило.",
+   "Second Tra": "He explains the rule.",
+   "Length 2": "20",
+   "Third Exs": "Учитель пояснял задачу.",
+   "Third Tra": "The teacher explained the task.",
+   "Length 3": "23",
+   "Fourth Exs": "Я поясняю свою мысль.",
+   "Fourth Tra": "I clarify my idea.",
+   "Length 4": "21"
+  },
+  "1619783333135": {
+   "Second Exs": "Вследствие дождя дорога закрыта.",
+   "Second Tra": "Due to the rain the road is closed.",
+   "Length 2": "32",
+   "Third Exs": "Вследствие ошибки он опоздал.",
+   "Third Tra": "Because of a mistake he was late.",
+   "Length 3": "29",
+   "Fourth Exs": "Вследствие болезни она осталась дома.",
+   "Fourth Tra": "Because of illness she stayed home.",
+   "Length 4": "37"
+  },
+  "1619783332684": {
+   "Second Exs": "Целевая аудитория — студенты.",
+   "Second Tra": "The target audience is students.",
+   "Length 2": "29",
+   "Third Exs": "Деньги имеют целевое назначение.",
+   "Third Tra": "The money has a designated purpose.",
+   "Length 3": "32",
+   "Fourth Exs": "Банк выдал целевой кредит.",
+   "Fourth Tra": "The bank issued a targeted loan.",
+   "Length 4": "26"
+  },
+  "1619783334007": {
+   "Second Exs": "Правовая система меняется.",
+   "Second Tra": "The legal system is changing.",
+   "Length 2": "26",
+   "Third Exs": "Он изучает правовые нормы.",
+   "Third Tra": "He studies legal norms.",
+   "Length 3": "26",
+   "Fourth Exs": "Нам нужна правовая помощь.",
+   "Fourth Tra": "We need legal help.",
+   "Length 4": "26"
+  },
+  "1619783334546": {
+   "Second Exs": "Заморские товары дорогие.",
+   "Second Tra": "Imported goods are expensive.",
+   "Length 2": "25",
+   "Third Exs": "Он привёз заморский фрукт.",
+   "Third Tra": "He brought an overseas fruit.",
+   "Length 3": "26",
+   "Fourth Exs": "Заморская поездка утомила её.",
+   "Fourth Tra": "The overseas trip tired her.",
+   "Length 4": "29"
+  },
+  "1619783333368": {
+   "Second Exs": "Звуковой сигнал был громким.",
+   "Second Tra": "The sound signal was loud.",
+   "Length 2": "28",
+   "Third Exs": "Он проверил звуковое оборудование.",
+   "Third Tra": "He checked the sound equipment.",
+   "Length 3": "34",
+   "Fourth Exs": "Звуковая дорожка повреждена.",
+   "Fourth Tra": "The audio track is damaged.",
+   "Length 4": "28"
+  }
+ }
+}

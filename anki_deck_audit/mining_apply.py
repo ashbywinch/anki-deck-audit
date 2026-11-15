@@ -571,6 +571,13 @@ def apply_mining_fixes(
         if not dry_run:
             changes.update_fields(note_id, {"Word": str(new_word)})
         updated_words.append({"note_id": note_id, "word": str(new_word)})
+    updated_sentences: list[dict[str, Any]] = []
+    for raw_note_id, raw_fields in fixes.get("sentences", {}).items():
+        note_id = int(raw_note_id)
+        patch = {str(name): str(value) for name, value in raw_fields.items()}
+        if not dry_run:
+            changes.update_fields(note_id, patch)
+        updated_sentences.append({"note_id": note_id, "fields": patch})
     for word, gloss in fixes.get("meanings", {}).items():
         matches = by_word.get(normalize_token(word), [])
         if not matches:
@@ -596,6 +603,7 @@ def apply_mining_fixes(
         "fixes": str(fixes_path),
         "updated": updated,
         "updated_words": updated_words,
+        "updated_sentences": updated_sentences,
         "deleted": deleted,
         "missing": missing,
     }

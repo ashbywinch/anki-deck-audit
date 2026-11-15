@@ -39,6 +39,11 @@ make low-words                           # → remedy/<date>/
 make low-words-dry    DIR=remedy/<date>
 make low-words-apply  DIR=remedy/<date>
 
+# example quality: corpus sentences, no lazy "это", simple vocabulary
+make tatoeba                             # → data/tatoeba/
+make improve-sentences ARGS="--selection ... --out ..."
+make fix-adjectives SELECTION=... OUT=... # collocation from the first example
+
 # Sentence Mining → word cards: every content word not covered by the
 # vocabulary deck, classified against the 200-day known cutoff
 make dictionary                          # OpenRussian stress/gloss tables

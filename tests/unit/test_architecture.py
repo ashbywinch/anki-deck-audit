@@ -7,6 +7,7 @@ patterns match nothing and make the check pass vacuously
 Layers (one module each, bottom-up):
   proposal    anki_deck_audit/proposal.py    — stdlib only (model + JSON loader)
   dictionary  anki_deck_audit/dictionary.py  — stdlib only (CSV stress/gloss tables)
+  corpus      anki_deck_audit/corpus.py      — text (Tatoeba sentence selection)
   text        anki_deck_audit/morph.py       — stdlib + pymorphy3 only
   io          anki_deck_audit/ankiconnect.py — stdlib only
   data        anki_deck_audit/pull.py        — io
@@ -35,6 +36,7 @@ ROOT = str(Path(__file__).resolve().parents[2])
 
 PROPOSAL = f"{ROOT}/anki_deck_audit/proposal.py"
 DICTIONARY = f"{ROOT}/anki_deck_audit/dictionary.py"
+CORPUS = f"{ROOT}/anki_deck_audit/corpus.py"
 TEXT = f"{ROOT}/anki_deck_audit/morph.py"
 IO = f"{ROOT}/anki_deck_audit/ankiconnect.py"
 DATA = f"{ROOT}/anki_deck_audit/pull.py"
@@ -57,6 +59,7 @@ def test_architecture_layers() -> None:
     layers = project_layers()
     layers = layers.layer("proposal").defined_by(PROPOSAL)
     layers = layers.layer("dictionary").defined_by(DICTIONARY)
+    layers = layers.layer("corpus").defined_by(CORPUS)
     layers = layers.layer("text").defined_by(TEXT)
     layers = layers.layer("io").defined_by(IO)
     layers = layers.layer("data").defined_by(DATA)
@@ -76,6 +79,7 @@ def test_architecture_layers() -> None:
 
     layers = layers.where_layer("proposal").may_only_depend_on_layers()
     layers = layers.where_layer("dictionary").may_only_depend_on_layers()
+    layers = layers.where_layer("corpus").may_only_depend_on_layers("text")
     layers = layers.where_layer("text").may_only_depend_on_layers()
     layers = layers.where_layer("io").may_only_depend_on_layers()
     layers = layers.where_layer("data").may_only_depend_on_layers("io")

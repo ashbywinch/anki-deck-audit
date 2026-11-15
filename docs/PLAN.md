@@ -61,6 +61,18 @@ proved it. No later phase depends on a later one.
   canary — fields, ords 4–9 in the right decks, TTS placeholder, and
   suspension state all verified against the live collection.
 
+## Phase 9 — Example-quality pass
+
+- **Input**: the generated low-word and mining contrast sentences.
+- **Output**: Tatoeba corpus replacements (2,163 low-word slots, 3,740
+  mining slots), first-example collocations for 229 adjective notes, and
+  manual fixes for the last 25 low-word / 15 mining adjective and verb
+  cases.  Both batches now have **0 exact “это”** tokens; the low-word
+  example `рай` reads “Рай существует?”, “Её душа была в раю.”, “Гавайи
+  называют земным раем.” instead of “Это хороший рай.”
+- **Gate**: `tests/unit/test_corpus.py`; `make test` 100 passed; live
+  checks for exact “это” and sample collocations; normal sync.
+
 ## Phase 8 — Low-stability word sentences
 
 - **Input**: active reviewed listening word cards in

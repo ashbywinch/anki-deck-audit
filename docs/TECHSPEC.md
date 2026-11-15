@@ -232,6 +232,28 @@ reviewed at ≥200 days, 3,126 suspended, 10 buried, 0 new).  A duplicate
 scan against the preexisting Sentence Mining Fronts found no active
 duplicate sentence cards.
 
+## Example-quality pass
+
+The first generated batches used templates; “Это хороший рай” was the
+owner's example of why that fails.  The quality pass replaces them with
+human-written Tatoeba sentences (`corpus.py`):
+
+- short (≤48 chars/9 words), English translation present;
+- no exact ``это`` token;
+- no other content word outside the deck's top-3,000 frequency set;
+- proper names are penalised (used only when no name-free candidate exists).
+
+`improve-sentences` writes a `sentences` patch; `mine-fix` applies it in
+place.  It replaced 2,163 low-word slots and 3,740 mining slots.  For rare
+relational adjectives the corpus has nothing, so
+`fix_adjective_collocations.py` takes the noun from the existing first
+example and generates nominative/genitive/prepositional variants of that
+same collocation (антенный провод, белковый порошок, номерной знак,
+затяжной дождь, ракетный двигатель).  The last 232 exact-``это`` mining
+slots were rewritten to concrete objects or need-frames.  Final check:
+**0 exact ``это`` tokens in both batches**, and the low-word notes keep
+four examples with suspended listening word cards.
+
 ## Key decisions
 
 - **Reads are the default; writes have one door.** `ankiconnect.py` exposes

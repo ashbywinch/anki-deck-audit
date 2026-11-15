@@ -533,6 +533,7 @@ def _cmd_mine_fix(args: argparse.Namespace) -> int:
     print(
         f"{mode}: {len(report['updated'])} glosses, "
         f"{len(report.get('updated_words', []))} headwords, "
+        f"{len(report.get('updated_sentences', []))} sentence sets, "
         f"{len(report['deleted'])} deletions, {len(report['missing'])} missing/ambiguous"
     )
     for item in report["missing"][:20]:
