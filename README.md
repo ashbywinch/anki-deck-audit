@@ -33,6 +33,12 @@ make sentences-review DIR=sentences/<batch>
 make sentences-dry    DIR=sentences/<batch>
 make sentences-apply  DIR=sentences/<batch>
 
+# low-stability word cards: fill the example slots, then suspend the
+# listening word card so the sentences carry the learning load
+make low-words                           # → remedy/<date>/
+make low-words-dry    DIR=remedy/<date>
+make low-words-apply  DIR=remedy/<date>
+
 # Sentence Mining → word cards: every content word not covered by the
 # vocabulary deck, classified against the 200-day known cutoff
 make dictionary                          # OpenRussian stress/gloss tables

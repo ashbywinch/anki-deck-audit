@@ -297,6 +297,15 @@ def build_form_sheet(candidate: Candidate, dictionary: Dictionary) -> FormSheet:
         branch = "NOUN"
     elif tag == "v":
         branch = "VERB"
+    elif tag in {"adv", "part", "prep", "conj", "interj", "num"}:
+        branch = {
+            "adv": "ADVB",
+            "part": "PRCL",
+            "prep": "PREP",
+            "conj": "CONJ",
+            "interj": "INTJ",
+            "num": "NUMR",
+        }[tag]
     else:
         branch = candidate.pos
 
@@ -327,7 +336,9 @@ def build_form_sheet(candidate: Candidate, dictionary: Dictionary) -> FormSheet:
         gender=gender,
         forms=forms,
         branch=branch,
-        invariant=invariant or branch == "ADVB",
+        invariant=invariant
+        or (branch == "NOUN" and plural_only)
+        or branch in {"ADVB", "PRCL", "PREP", "CONJ", "INTJ", "NUMR", "NPRO"},
         predicative=_predicative(candidate.lemma) if branch == "ADVB" else False,
         plural_only=plural_only,
         transitive="tran" in _grammemes(candidate.lemma),
@@ -449,6 +460,36 @@ def generate_pool(candidate: Candidate, sheet: FormSheet) -> list[Draft]:
             form = sheet.get(role)
             if form:
                 _add(pool, template.format(form=form), english)
+        return pool
+    if sheet.branch == "PRCL":
+        _add(pool, f"Это {sheet.word} пример.", f"This is {gloss} an example.")
+        _add(pool, f"Он {sheet.word} пришёл.", f"He {gloss} came.")
+        _add(pool, f"Мы {sheet.word} устали.", f"We {gloss} got tired.")
+        return pool
+    if sheet.branch == "CONJ":
+        _add(pool, f"Он устал, {sheet.word} сильно.", f"He was tired, {gloss} very much.")
+        _add(pool, f"Он пришёл, {sheet.word} рано.", f"He came, {gloss} early.")
+        _add(pool, f"Она сказала это, {sheet.word} уверенно.", f"She said it, {gloss} confidently.")
+        return pool
+    if sheet.branch == "PREP":
+        _add(pool, f"Это было {sheet.word} меня.", f"It was {gloss} me.")
+        _add(pool, f"Он сказал это {sheet.word} меня.", f"He said it {gloss} me.")
+        _add(pool, f"Мы говорили {sheet.word} тебя.", f"We talked {gloss} you.")
+        return pool
+    if sheet.branch == "INTJ":
+        _add(pool, f"{sheet.word}, это больно.", f"{gloss}, it hurts.")
+        _add(pool, f"{sheet.word}, как красиво.", f"{gloss}, how beautiful.")
+        _add(pool, f"{sheet.word}, я устал.", f"{gloss}, I am tired.")
+        return pool
+    if sheet.branch == "NUMR":
+        _add(pool, f"Это {sheet.word}.", f"This is {gloss}.")
+        _add(pool, f"Он сказал: {sheet.word}.", f"He said: {gloss}.")
+        _add(pool, f"Число — {sheet.word}.", f"The number is {gloss}.")
+        return pool
+    if sheet.branch == "NPRO":
+        _add(pool, f"Это {sheet.word}.", f"This is {gloss}.")
+        _add(pool, f"Он сказал это {sheet.word}.", f"He said it {gloss}.")
+        _add(pool, f"Мы говорили {sheet.word}.", f"We talked {gloss}.")
         return pool
     # Adverbs and anything invariant: three contexts, no form contrast.
     if sheet.predicative:

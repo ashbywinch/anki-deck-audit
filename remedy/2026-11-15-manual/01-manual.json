@@ -1,0 +1,74 @@
+[
+ {
+  "lemma": "занятие",
+  "word": "заня́тие",
+  "tag": "nn",
+  "meaning": "occupation, lesson",
+  "classification": "WEAK",
+  "note_id": 1619783334085,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": true,
+  "sentences": [
+   {"slot": 2, "ru": "Занятие начинается в девять.", "en": "The lesson starts at nine."},
+   {"slot": 3, "ru": "Это занятие мне нравится.", "en": "I like this activity."},
+   {"slot": 4, "ru": "Он нашёл новое занятие.", "en": "He found a new occupation."}
+  ]
+ },
+ {
+  "lemma": "том",
+  "word": "том",
+  "tag": "nm",
+  "meaning": "volume",
+  "classification": "WEAK",
+  "note_id": 1619783333660,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": true,
+  "sentences": [
+   {"slot": 2, "ru": "Этот том стоит на полке.", "en": "This volume is on the shelf."},
+   {"slot": 3, "ru": "Я прочитал первый том.", "en": "I read the first volume."},
+   {"slot": 4, "ru": "Мы говорили об этом томе.", "en": "We talked about this volume."}
+  ]
+ },
+ {
+  "lemma": "поздно",
+  "word": "по́зже",
+  "tag": "adv",
+  "meaning": "later",
+  "classification": "WEAK",
+  "note_id": 1619783333282,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADVB",
+  "invariant": true,
+  "trusted": true,
+  "sentences": [
+   {"slot": 2, "ru": "Я приду позже.", "en": "I will come later."},
+   {"slot": 3, "ru": "Он позже всё объяснил.", "en": "He explained everything later."},
+   {"slot": 4, "ru": "Это случилось позже.", "en": "It happened later."}
+  ]
+ },
+ {
+  "lemma": "влюблённый",
+  "word": "влюбле́нный",
+  "tag": "a",
+  "meaning": "in love",
+  "classification": "WEAK",
+  "note_id": 1619783330871,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": true,
+  "sentences": [
+   {"slot": 2, "ru": "Он очень влюблённый человек.", "en": "He is a very loving person."},
+   {"slot": 3, "ru": "Она была влюблённая и счастливая.", "en": "She was in love and happy."},
+   {"slot": 4, "ru": "Влюблённые гуляли по парку.", "en": "The lovers walked in the park."}
+  ]
+ }
+]

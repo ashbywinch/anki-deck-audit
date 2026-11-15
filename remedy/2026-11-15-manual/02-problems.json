@@ -1,0 +1,92 @@
+[
+ {
+  "lemma": "занятой",
+  "word": "занято́й",
+  "tag": "a",
+  "meaning": "busy",
+  "classification": "WEAK",
+  "note_id": 1619783331060,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": true,
+  "sentences": [
+   {"slot": 2, "ru": "Он очень занятой человек.", "en": "He is a very busy person."},
+   {"slot": 3, "ru": "Сегодня я занят.", "en": "I am busy today."},
+   {"slot": 4, "ru": "Она была занята весь день.", "en": "She was busy all day."}
+  ]
+ },
+ {
+  "lemma": "захотеться",
+  "word": "захоте́ться",
+  "tag": "v",
+  "meaning": "feel like",
+  "classification": "WEAK",
+  "note_id": 1619783334359,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": true,
+  "sentences": [
+   {"slot": 2, "ru": "Мне захотелось есть.", "en": "I felt like eating."},
+   {"slot": 3, "ru": "Ей захотелось спать.", "en": "She felt sleepy."},
+   {"slot": 4, "ru": "Нам захотелось гулять.", "en": "We felt like walking."}
+  ]
+ },
+ {
+  "lemma": "ПК",
+  "word": "ПК",
+  "tag": "nm",
+  "meaning": "PC",
+  "classification": "WEAK",
+  "note_id": 1619783331190,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": true,
+  "trusted": true,
+  "sentences": [
+   {"slot": 2, "ru": "У меня новый ПК.", "en": "I have a new PC."},
+   {"slot": 3, "ru": "Этот ПК работает быстро.", "en": "This PC works fast."},
+   {"slot": 4, "ru": "Я купил ПК для работы.", "en": "I bought a PC for work."}
+  ]
+ },
+ {
+  "lemma": "любой",
+  "word": "любо́й",
+  "tag": "pron",
+  "meaning": "any",
+  "classification": "WEAK",
+  "note_id": 1619783334323,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": true,
+  "trusted": true,
+  "sentences": [
+   {"slot": 2, "ru": "Любой человек может это сделать.", "en": "Any person can do this."},
+   {"slot": 3, "ru": "В любой момент он готов помочь.", "en": "At any moment he is ready to help."},
+   {"slot": 4, "ru": "Он гордится любым успехом.", "en": "He is proud of any success."}
+  ]
+ },
+ {
+  "lemma": "КПРФ",
+  "word": "КПРФ",
+  "tag": "nf",
+  "meaning": "Communist Party of the Russian Federation",
+  "classification": "WEAK",
+  "note_id": 1619783332071,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": true,
+  "trusted": true,
+  "sentences": [
+   {"slot": 2, "ru": "КПРФ набрала 12,6% голосов.", "en": "The Communist Party won 12.6% of the vote."},
+   {"slot": 3, "ru": "КПРФ выступает против реформы.", "en": "The Communist Party opposes the reform."},
+   {"slot": 4, "ru": "На выборах КПРФ потеряла часть голосов.", "en": "In the election the Communist Party lost some votes."}
+  ]
+ }
+]

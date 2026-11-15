@@ -563,8 +563,14 @@ def apply_mining_fixes(
 
     changes = DeckChanges(client)
     updated: list[dict[str, Any]] = []
+    updated_words: list[dict[str, Any]] = []
     deleted: list[dict[str, Any]] = []
     missing: list[str] = []
+    for raw_note_id, new_word in fixes.get("words", {}).items():
+        note_id = int(raw_note_id)
+        if not dry_run:
+            changes.update_fields(note_id, {"Word": str(new_word)})
+        updated_words.append({"note_id": note_id, "word": str(new_word)})
     for word, gloss in fixes.get("meanings", {}).items():
         matches = by_word.get(normalize_token(word), [])
         if not matches:
@@ -589,6 +595,7 @@ def apply_mining_fixes(
         "applied": datetime.now(UTC).date().isoformat(),
         "fixes": str(fixes_path),
         "updated": updated,
+        "updated_words": updated_words,
         "deleted": deleted,
         "missing": missing,
     }

@@ -13,6 +13,7 @@ Layers (one module each, bottom-up):
   coverage    anki_deck_audit/coverage.py    — data, io, text, proposal
   performance anki_deck_audit/performance.py — coverage, data, io, text
   words       anki_deck_audit/words.py       — performance, data
+  low_words   anki_deck_audit/low_words.py   — data, dictionary, mining, sentences
   sentences   anki_deck_audit/sentences.py   — text (pure model + gate)
   mining      anki_deck_audit/mining.py      — data, dictionary, text (pure classification)
   mining_author anki_deck_audit/mining_author.py — dictionary, mining, sentences, text
@@ -40,6 +41,7 @@ DATA = f"{ROOT}/anki_deck_audit/pull.py"
 COVERAGE = f"{ROOT}/anki_deck_audit/coverage.py"
 PERFORMANCE = f"{ROOT}/anki_deck_audit/performance.py"
 WORDS = f"{ROOT}/anki_deck_audit/words.py"
+LOW_WORDS = f"{ROOT}/anki_deck_audit/low_words.py"
 SENTENCES = f"{ROOT}/anki_deck_audit/sentences.py"
 MINING = f"{ROOT}/anki_deck_audit/mining.py"
 MINING_AUTHOR = f"{ROOT}/anki_deck_audit/mining_author.py"
@@ -61,6 +63,7 @@ def test_architecture_layers() -> None:
     layers = layers.layer("coverage").defined_by(COVERAGE)
     layers = layers.layer("performance").defined_by(PERFORMANCE)
     layers = layers.layer("words").defined_by(WORDS)
+    layers = layers.layer("low_words").defined_by(LOW_WORDS)
     layers = layers.layer("sentences").defined_by(SENTENCES)
     layers = layers.layer("mining").defined_by(MINING)
     layers = layers.layer("mining_author").defined_by(MINING_AUTHOR)
@@ -79,6 +82,9 @@ def test_architecture_layers() -> None:
     layers = layers.where_layer("coverage").may_only_depend_on_layers("data", "io", "text", "proposal")
     layers = layers.where_layer("performance").may_only_depend_on_layers("coverage", "data", "io", "text")
     layers = layers.where_layer("words").may_only_depend_on_layers("performance", "data")
+    layers = layers.where_layer("low_words").may_only_depend_on_layers(
+        "data", "dictionary", "mining", "sentences"
+    )
     layers = layers.where_layer("sentences").may_only_depend_on_layers("text")
     layers = layers.where_layer("mining").may_only_depend_on_layers("data", "dictionary", "text")
     layers = layers.where_layer("mining_author").may_only_depend_on_layers(
@@ -93,7 +99,8 @@ def test_architecture_layers() -> None:
     layers = layers.where_layer("output").may_only_depend_on_layers("coverage", "performance", "data", "io", "text")
     layers = layers.where_layer("cli").may_only_depend_on_layers(
         "proposal", "dictionary", "importing", "output", "coverage", "performance", "words",
-        "sentences", "mining", "mining_author", "mining_apply", "writes", "remedy", "data", "io", "text",
+        "low_words", "sentences", "mining", "mining_author", "mining_apply", "writes", "remedy",
+        "data", "io", "text",
     )
 
     violations = layers.check()

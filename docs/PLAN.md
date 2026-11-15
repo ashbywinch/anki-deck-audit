@@ -61,6 +61,20 @@ proved it. No later phase depends on a later one.
   canary — fields, ords 4–9 in the right decks, TTS placeholder, and
   suspension state all verified against the live collection.
 
+## Phase 8 — Low-stability word sentences
+
+- **Input**: active reviewed listening word cards in
+  `_Русский Язык::Аудирование (Слова)` with interval < 200 days (927 notes).
+- **Output**: 922 generated sets plus 11 manual `trusted` sets; every one of
+  the 927 notes now has four examples.  The patch created 2,701 listening
+  and 2,701 speaking sentence cards (routed by length), and all 927
+  listening word cards were suspended.  The слова deck now has 0 new cards,
+  3,070 active reviewed (all ≥200 d), 3,126 suspended and 10 buried.
+- **Gate**: `make test` (99 passed); `low-words-dry` and `mine-dry` passed;
+  a live check confirmed 927/927 notes have four examples and 927/927 ord-0
+  cards are suspended; `mine-dedupe` found no active duplicate against the
+  Sentence Mining Fronts.  A normal AnkiWeb sync followed.
+
 ## Phase 7 — Sentence Mining word gaps
 
 - **Input**: `_Русский Язык::Аудирование::1.5 Sentence Mining` (2,289

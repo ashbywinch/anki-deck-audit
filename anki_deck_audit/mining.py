@@ -378,6 +378,39 @@ def content_reading(token: str) -> Reading | None:
     return None
 
 
+def headword_lemmas(word_field: str) -> tuple[str, ...]:
+    """Every lemma a ``Word`` field represents (comma-separated homographs)."""
+    from anki_deck_audit.morph import lemma as morph_lemma
+
+    lemmas: list[str] = []
+    for part in re.split(r"[,;/]", word_field):
+        for token in tokenize(part):
+            value = morph_lemma(token)
+            if value and value not in lemmas:
+                lemmas.append(value)
+    return tuple(lemmas)
+
+
+FUNCTION_TAGS = frozenset({"adv", "part", "prep", "conj", "interj", "num", "pron"})
+
+
+def headword_lemma(word_field: str, tag: str) -> str:
+    """The lemma of a ``Word`` field, using the deck tag to pick the lexeme.
+
+    ``влюблённый`` tagged ``a`` must resolve to the adjective, not the verb
+    ``влюбить``; a function-tagged word is its own lemma.
+    """
+    tag = tag.strip()
+    for part in re.split(r"[,;/]", word_field):
+        for token in tokenize(part):
+            if tag in FUNCTION_TAGS:
+                return normalize_token(token)
+            parse = _best_parse_for_tag(token, tag)
+            if parse is not None:
+                return parse.normal_form
+    return ""
+
+
 def _tag_positions(tag: str) -> frozenset[str]:
     """The pymorphy POS values that make a note's deck tag meaningful."""
     tag = tag.strip()

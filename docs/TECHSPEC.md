@@ -207,6 +207,31 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
   verification (`scripts/verify_mining.py`) and a normal AnkiWeb sync.  The
   sync is never forced into a full sync; a full-sync error stops and asks.
 
+## Low-stability word remedy
+
+This is the 514-word remedy's continuation and has nothing to do with the
+Sentence Mining deck.  Selection is a live word-deck query: listening word
+card (ord 0) active, `reps > 0`, `interval < 200` days.  On 2026-11-15 that
+was 927 notes: 851 had one example, 73 had two, 2 had three and 1 was full.
+
+`low_words.py` turns each selected note into the same `Candidate` shape the
+mining author uses, so the dictionary/pymorphy form sheet, the template
+pool and the sentence gate are shared.  Function-tagged words (adverbs,
+particles, prepositions, conjunctions, numerals, pronouns) use invariant
+templates; plural-only nouns are marked invariant so the gate does not ask
+for gender.  922 sets were generated; 5 manual `trusted` sets cover the
+words the generator could not gate (`занято́й`, `захоте́ться`, `ПК`,
+`любо́й`, `КПРФ`), and 4 more cover the form edge cases (`занятие`, `том`,
+`позже`, `влюблённый`).
+
+`low-words-apply` patches the fields, routes the new sentence cards by
+length, and suspends every selected listening word card.  Result: all 927
+notes have four examples, all 927 ord-0 cards are at `queue=-1`, and the
+слова deck has **0 active reviewed cards below 200 days** (3,070 active
+reviewed at ≥200 days, 3,126 suspended, 10 buried, 0 new).  A duplicate
+scan against the preexisting Sentence Mining Fronts found no active
+duplicate sentence cards.
+
 ## Key decisions
 
 - **Reads are the default; writes have one door.** `ankiconnect.py` exposes

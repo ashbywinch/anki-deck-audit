@@ -10,6 +10,8 @@ python -m anki_deck_audit pull   [--roots R...] [--url U] [--cache C]
 python -m anki_deck_audit audit  [--roots R...] [--url U] [--cache C]
                                  [--refresh] [--report P]
 python -m anki_deck_audit weak-words [--deck D] [--tag T] [--out P] [--top N]
+python -m anki_deck_audit low-words [--max-interval N] [--out DIR] [--limit N]
+python -m anki_deck_audit low-words-apply DIR [--dry-run] [--sync]
 python -m anki_deck_audit fill-sentences DIR [--dry-run] [--suspend-words]
                                  [--model M] [--listening-deck D]
                                  [--speaking-deck D] [--manifest P]
@@ -36,6 +38,13 @@ report `reports/audit-<date>.md`.
 `DIR.md`; `make sentences-dry DIR=…` validates it against the live
 collection; `make sentences-apply DIR=…` writes it and suspends the
 listening word cards.
+
+`make low-words` selects the active reviewed word cards with interval below
+200 days, authors the missing example slots, and writes a batch under
+`remedy/<date>/`; `make low-words-dry DIR=…` validates it and
+`make low-words-apply DIR=…` patches the notes, routes the new sentence
+cards, and suspends every selected listening word card. This is the
+514-word remedy's continuation, separate from Sentence Mining.
 
 `make dictionary` downloads the OpenRussian stress/gloss tables into
 `data/dictionary/`. `make mining-candidates` classifies the listening

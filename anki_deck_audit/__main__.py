@@ -16,6 +16,7 @@ from anki_deck_audit.importing import (
     missing_decks,
     plan_notes,
 )
+from anki_deck_audit.low_words import LOW_INTERVAL_DAYS, select_low_words, to_candidate
 from anki_deck_audit.mining import KNOWN_DAYS, analyze_mining
 from anki_deck_audit.mining_apply import (
     SPEAKING_WORDS_DECK,
@@ -315,6 +316,113 @@ def _write_json(path: Path, payload: Any) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def _cmd_low_words(args: argparse.Namespace) -> int:
+    client = _client(args.url)
+    try:
+        words = pull_deck_state(client, args.words_deck)
+    except AnkiConnectError as exc:
+        raise SystemExit(f"AnkiConnect error: {exc}") from exc
+    dictionary = Dictionary(load_dictionary(args.dictionary_dir)) if args.dictionary_dir else Dictionary()
+    low = select_low_words(words, dictionary, max_interval=args.max_interval)
+    if args.limit:
+        low = low[: args.limit]
+    fields = {note.id: dict(note.fields) for note in words.notes}
+    result = author_candidates([to_candidate(item) for item in low], dictionary, fields)
+    args.out.mkdir(parents=True, exist_ok=True)
+    for old in sorted(args.out.glob("*.json")):
+        old.unlink()
+    for index, start in enumerate(range(0, len(result.sets), args.chunk), start=1):
+        chunk = result.sets[start : start + args.chunk]
+        _write_json(args.out / f"{index:02d}-sets.json", [item.to_payload() for item in chunk])
+    selection = args.selection or Path(f"{args.out}-selection.json")
+    _write_json(
+        selection,
+        {
+            "applied": datetime.now(UTC).date().isoformat(),
+            "updated": [
+                {
+                    "note_id": item.note_id,
+                    "lemma": item.lemma,
+                    "word": item.word,
+                    "interval": item.interval,
+                    "reps": item.reps,
+                    "free_slots": item.free_slots,
+                }
+                for item in low
+            ],
+            "stats": result.stats,
+        },
+    )
+    _write_json(
+        args.out / "summary.json",
+        {
+            "stats": result.stats,
+            "findings": list(result.findings),
+            "skipped_full": list(result.skipped_full),
+            "skipped_nonword": list(result.skipped_nonword),
+            "selection": str(selection),
+        },
+    )
+    print(
+        f"{len(low)} low-stability words -> {args.out}; authored {result.stats['authored']} sets"
+    )
+    print(
+        f"  findings: {result.stats['findings']}, already full: {result.stats['skipped_full']}, "
+        f"non-words: {result.stats['skipped_nonword']}, selection: {selection}"
+    )
+    for finding in result.findings[: args.top]:
+        print(f"  FINDING {finding}")
+    return 0
+
+
+def _cmd_low_words_apply(args: argparse.Namespace) -> int:
+    sets = load_mining_sets(Path(args.dir))
+    if not sets:
+        raise SystemExit(f"no authored low-word sets under {args.dir}")
+    client = _client(args.url)
+    manifest = args.manifest or Path(f"data/applied/{Path(args.dir).name}-low-words.json")
+    selection = args.selection or Path(f"{args.dir}-selection.json")
+    try:
+        report = apply_mining_sets(
+            client,
+            sets,
+            dry_run=args.dry_run,
+            backup_dir=args.backup_dir,
+            manifest_path=manifest,
+            model=args.model,
+            words_deck=args.words_deck,
+            speaking_words_deck=args.speaking_words_deck,
+        )
+    except MiningBlockedError as exc:
+        for finding in exc.findings:
+            print(f"  FINDING {finding}")
+        raise SystemExit(str(exc)) from exc
+    except MiningVerificationError as exc:
+        raise SystemExit(str(exc)) from exc
+    for line in report.lines():
+        print(line)
+    if not args.dry_run:
+        suspend_report = suspend_amended_words(
+            client,
+            selection,
+            dry_run=False,
+            backup_dir=args.backup_dir,
+            out_manifest=Path(f"data/applied/{Path(args.dir).name}-suspensions.json"),
+            words_deck=args.words_deck,
+        )
+        print(
+            f"  {suspend_report['suspended']} listening word cards suspended "
+            f"({suspend_report['already_suspended']} already suspended)"
+        )
+        if args.sync:
+            try:
+                client.sync()
+                print("normal AnkiWeb sync requested")
+            except AnkiConnectError as exc:
+                raise SystemExit(f"sync failed (no full sync forced): {exc}") from exc
+    return 0
+
+
 def _cmd_mine_author(args: argparse.Namespace) -> int:
     candidates = load_candidates(args.candidates)
     if args.classification:
@@ -423,8 +531,9 @@ def _cmd_mine_fix(args: argparse.Namespace) -> int:
     )
     mode = "DRY RUN — nothing written" if args.dry_run else "applied"
     print(
-        f"{mode}: {len(report['updated'])} glosses, {len(report['deleted'])} deletions, "
-        f"{len(report['missing'])} missing/ambiguous"
+        f"{mode}: {len(report['updated'])} glosses, "
+        f"{len(report.get('updated_words', []))} headwords, "
+        f"{len(report['deleted'])} deletions, {len(report['missing'])} missing/ambiguous"
     )
     for item in report["missing"][:20]:
         print(f"  MISSING {item}")
@@ -575,6 +684,60 @@ def build_parser() -> argparse.ArgumentParser:
     mine.add_argument("--out", type=Path, default=Path("data/mining-candidates.json"), help="candidate JSON output")
     mine.add_argument("--top", type=int, default=20, help="rows to print (default 20)")
     mine.set_defaults(handler=_cmd_mine_candidates)
+
+    low = sub.add_parser(
+        "low-words",
+        help="Author sentences for active low-stability vocabulary word cards",
+    )
+    low.add_argument(
+        "--words-deck", default=DEFAULT_WORDS_DECK, help=f"vocabulary deck (default {DEFAULT_WORDS_DECK})"
+    )
+    low.add_argument("--dictionary-dir", type=Path, default=DEFAULT_DICTIONARY, help="OpenRussian CSV directory")
+    low.add_argument(
+        "--max-interval",
+        type=int,
+        default=LOW_INTERVAL_DAYS,
+        help=f"low cutoff in days (default {LOW_INTERVAL_DAYS})",
+    )
+    low.add_argument("--url", default=None, help="AnkiConnect base URL (default http://127.0.0.1:8765)")
+    low.add_argument("--out", type=Path, default=Path("remedy/2026-11-15"), help="authored-set output directory")
+    low.add_argument(
+        "--selection",
+        type=Path,
+        default=None,
+        help="selection manifest path (default <out>-selection.json)",
+    )
+    low.add_argument("--limit", type=int, default=0, help="author only the first N low words (0 = all)")
+    low.add_argument("--chunk", type=int, default=100, help="sets per JSON file (default 100)")
+    low.add_argument("--top", type=int, default=20, help="findings to print (default 20)")
+    low.set_defaults(handler=_cmd_low_words)
+
+    low_apply = sub.add_parser(
+        "low-words-apply",
+        help="Apply a low-stability batch and suspend its listening word cards",
+    )
+    low_apply.add_argument("dir", help="directory of authored low-word JSON files")
+    low_apply.add_argument("--url", default=None, help="AnkiConnect base URL (default http://127.0.0.1:8765)")
+    low_apply.add_argument("--dry-run", action="store_true", help="validate and print the plan, write nothing")
+    low_apply.add_argument("--selection", type=Path, default=None, help="selection manifest (all low notes)")
+    low_apply.add_argument("--model", default=MODEL, help=f"note type (default {MODEL})")
+    low_apply.add_argument(
+        "--words-deck", default=DEFAULT_WORDS_DECK, help=f"listening word deck (default {DEFAULT_WORDS_DECK})"
+    )
+    low_apply.add_argument(
+        "--speaking-words-deck",
+        default=SPEAKING_WORDS_DECK,
+        help=f"speaking word deck (default {SPEAKING_WORDS_DECK})",
+    )
+    low_apply.add_argument(
+        "--backup-dir",
+        type=Path,
+        default=Path(f"data/backups/{datetime.now(UTC).date().isoformat()}"),
+        help="where .apkg backups go (default data/backups/<date>)",
+    )
+    low_apply.add_argument("--manifest", type=Path, default=None, help="applied-state record")
+    low_apply.add_argument("--sync", action="store_true", help="request a normal AnkiWeb sync")
+    low_apply.set_defaults(handler=_cmd_low_words_apply)
 
     author = sub.add_parser("mine-author", help="Author contrast sentences for mining candidates")
     author.add_argument("--candidates", type=Path, default=Path("data/mining-candidates.json"))

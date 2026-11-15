@@ -86,6 +86,9 @@ that is not backed up, dry-run first, and verified afterwards.
       suspended once their sentences exist (matching the Phase 6 policy);
       the speaking word card stays.  The слова deck has no new listening
       word cards after the batch.
+- [ ] Every active reviewed listening word card below the 200-day cutoff
+      has four examples and is suspended; the слова deck has no active
+      reviewed card below 200 days.
 - [ ] Mining writes are backed up, dry-run first, verified, and recorded in
       an applied manifest; a normal sync follows, never a full sync without
       asking.
