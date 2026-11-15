@@ -445,6 +445,7 @@ def _cmd_mine_suspend(args: argparse.Namespace) -> int:
         backup_dir=args.backup_dir,
         out_manifest=out_manifest,
         words_deck=args.words_deck,
+        include_created=args.include_created,
     )
     mode = "DRY RUN — nothing written" if args.dry_run else "applied"
     print(
@@ -645,6 +646,11 @@ def build_parser() -> argparse.ArgumentParser:
     suspend.add_argument("--url", default=None, help="AnkiConnect base URL (default http://127.0.0.1:8765)")
     suspend.add_argument("--dry-run", action="store_true", help="print the plan, write nothing")
     suspend.add_argument("--sync", action="store_true", help="request a normal AnkiWeb sync")
+    suspend.add_argument(
+        "--include-created",
+        action="store_true",
+        help="also suspend the word cards of the batch's new GAP notes",
+    )
     suspend.add_argument("--words-deck", default=WORDS_DECK, help=f"vocabulary deck (default {WORDS_DECK})")
     suspend.add_argument(
         "--backup-dir",

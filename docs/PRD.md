@@ -82,8 +82,10 @@ that is not backed up, dry-run first, and verified afterwards.
 - [ ] Mined-sentence cards that duplicate an existing Basic card are
       suspended deliberately; audio is top-level TTS or stored audio, never
       nested TTS.
-- [ ] Amended weak notes' listening word cards are suspended (matching the
-      Phase 6 policy); a new GAP note keeps its word card active.
+- [ ] Amended weak notes' and new GAP notes' listening word cards are
+      suspended once their sentences exist (matching the Phase 6 policy);
+      the speaking word card stays.  The слова deck has no new listening
+      word cards after the batch.
 - [ ] Mining writes are backed up, dry-run first, verified, and recorded in
       an applied manifest; a normal sync follows, never a full sync without
       asking.

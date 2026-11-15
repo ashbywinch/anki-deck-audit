@@ -187,10 +187,14 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
   (typos, names, expressions) through `DeckChanges.delete_notes`.
 - **Suspension**: `mine-suspend` reads the apply manifest's `updated`
   notes and suspends their listening word cards (ord 0), matching the Phase
-  6 policy; the speaking word card stays.  New GAP notes are not touched —
-  their word card is the new thing to learn.  In the 2026-11-15 batch this
-  suspended 367 cards (one was already suspended); the original 514-word
-  remedy's 513 unique ord-0 cards were already all suspended.
+  6 policy; the speaking word card stays.  `--include-created` applies the
+  same rule to the new GAP notes, because their sentences are now the
+  learning vehicle too.  After the 2026-11-15 batch the слова deck has
+  **0 new listening word cards**, 3,997 active reviewed, 2,199 suspended and
+  10 buried; 927 of the active reviewed cards still have interval < 200
+  (old words outside the mining deck).  The original 514-word remedy's 513
+  unique ord-0 cards were already all suspended; 1,211 new GAP listening
+  word cards plus `о́стрый` were suspended in the follow-up pass.
 - **Sentence-history dedupe**: a new GAP note's `First Exs` is the mined
   sentence, so its ord 2/3 sentence cards duplicate the preexisting Basic
   card and are suspended.  `mine-dedupe` extends the same rule to the

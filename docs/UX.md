@@ -20,7 +20,7 @@ python -m anki_deck_audit mine-author [--candidates P] [--out DIR]
                                  [--classification weak|gap] [--limit N]
 python -m anki_deck_audit mine-templates [--dry-run]
 python -m anki_deck_audit mine-apply DIR [--dry-run] [--sync]
-python -m anki_deck_audit mine-suspend [--manifest P] [--dry-run] [--sync]
+python -m anki_deck_audit mine-suspend [--manifest P] [--include-created] [--dry-run] [--sync]
 python -m anki_deck_audit mine-dedupe [--manifest P] [--dry-run] [--sync]
 python -m anki_deck_audit mine-verify MANIFEST [FIXES]
 python -m anki_deck_audit mine-fix FIXES [--dry-run]
@@ -45,8 +45,9 @@ FILE=…` renders the scope review, and `make mining-by-state` orders it by
 word-card interval. `make mining-author` writes the contrast sets,
 `make mining-dry DIR=…` gates them against the live collection,
 `make mining-apply DIR=…` writes and syncs, `make mining-suspend` suspends
-the listening word cards of the notes the batch amended, `make
-mining-dedupe` suspends any new sentence card whose text duplicates a
+the listening word cards of the notes the batch amended (add
+`--include-created` to suspend the new GAP notes' listening word cards too),
+`make mining-dedupe` suspends any new sentence card whose text duplicates a
 preexisting mined card (keeping the card that carries the review history),
 and `make mining-verify` checks the live result. `make mining-fix FILE=…` fills
 missing glosses and deletes non-word notes (typos, names, expressions)

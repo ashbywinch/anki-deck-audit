@@ -43,7 +43,7 @@ help:
 	@echo "  ${GREEN}make mining-author ARGS=...${NC}  Author contrast sentences for candidates"
 	@echo "  ${GREEN}make mining-templates${NC}  Update sentence templates to top-level TTS"
 	@echo "  ${GREEN}make mining-fix FILE=...${NC}  Fill missing glosses / delete non-word notes"
-	@echo "  ${GREEN}make mining-suspend${NC}   Suspend listening word cards of amended notes"
+	@echo "  ${GREEN}make mining-suspend${NC}   Suspend listening word cards (ARGS=--include-created for new GAP)"
 	@echo "  ${GREEN}make mining-dedupe${NC}    Suspend new cards duplicating preexisting mined sentences"
 	@echo "  ${GREEN}make mining-dry DIR=...${NC}      Validate an authored batch against the live collection"
 	@echo "  ${GREEN}make mining-apply DIR=...${NC}    Write a batch and sync"

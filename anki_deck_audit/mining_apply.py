@@ -501,15 +501,19 @@ def suspend_amended_words(
     backup_dir: Path,
     out_manifest: Path,
     words_deck: str = WORDS_DECK,
+    include_created: bool = False,
 ) -> dict[str, Any]:
-    """Suspend the listening word cards of the notes a mining batch amended.
+    """Suspend the listening word cards of the notes a mining batch touched.
 
     The Phase 6 policy is that once a weak word has sentences, its listening
-    word card is suspended and the speaking word card stays.  New GAP notes
-    are not touched: their word card is the new thing to learn.
+    word card is suspended and the speaking word card stays.  ``include_created``
+    applies the same rule to the new GAP notes; without it only the notes in
+    the manifest's ``updated`` list are suspended.
     """
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     note_ids = [int(item["note_id"]) for item in manifest.get("updated", [])]
+    if include_created:
+        note_ids.extend(int(item["note_id"]) for item in manifest.get("created", []))
     cards_by_note = _cards_for_notes(client, note_ids)
     ord0 = [card for cards in cards_by_note.values() for card in cards if card.ord == 0]
     states = client.are_suspended([card.id for card in ord0]) if ord0 else []

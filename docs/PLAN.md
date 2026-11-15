@@ -80,8 +80,12 @@ proved it. No later phase depends on a later one.
   filled 77 missing glosses and deleted 13 non-word notes (typos, names,
   expressions) — 1,207 surviving new notes. `mine-suspend` then suspended
   the listening word cards of the 368 amended weak notes (367 were still
-  active); the original 514-word remedy's 513 unique ord-0 cards were
-  already all suspended. `mine-dedupe` then found two contrast sentences
+  active) and the 1,211 new GAP listening word cards (plus `о́стрый`); the
+  original 514-word remedy's 513 unique ord-0 cards were already all
+  suspended. The слова deck now has 0 new listening word cards, 3,997
+  active reviewed, 2,199 suspended and 10 buried; 927 active reviewed cards
+  still have interval < 200 — old words outside the mining deck, the next
+  remediation tranche. `mine-dedupe` then found two contrast sentences
   (`общеизвестно`, `очаровательно`) duplicating preexisting mined cards and
   suspended their four new sentence cards; the preexisting cards retain
   their history (941 d / 4 reps and 122 d / 40 reps).

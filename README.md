@@ -42,7 +42,7 @@ make mining-by-state                     # → mining/candidates-by-state.md
 make mining-author                       # → mining/<date>/*.json
 make mining-dry    DIR=mining/<date>     # gate against the live collection
 make mining-apply  DIR=mining/<date>     # write, route cards, sync
-make mining-suspend ARGS="--sync"        # suspend amended notes' listening word cards
+make mining-suspend ARGS="--include-created --sync"  # suspend listening word cards of amended + new GAP notes
 make mining-dedupe ARGS="--sync"         # suspend new cards duplicating preexisting mined sentences
 make mining-verify FILE=data/applied/<date>-mining.json
 
