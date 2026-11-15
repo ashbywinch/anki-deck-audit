@@ -47,6 +47,55 @@ class AnkiConnect:
     def find_cards(self, query: str) -> list[int]:
         return self.invoke("findCards", query=query)
 
+    def add_notes(self, notes: list[dict[str, Any]]) -> list[int | None]:
+        """``addNotes`` — one id per payload, ``None`` where Anki refused."""
+        return self.invoke("addNotes", notes=notes)
+
+    def can_add_notes(self, notes: list[dict[str, Any]]) -> list[bool]:
+        return self.invoke("canAddNotes", notes=notes)
+
+    def update_note_fields(self, note_id: int, fields: dict[str, str]) -> None:
+        self.invoke("updateNoteFields", note={"id": note_id, "fields": fields})
+
+    def delete_notes(self, notes: list[int]) -> None:
+        """Delete notes; used only to remove non-word cards created by mistake."""
+        self.invoke("deleteNotes", notes=list(notes))
+
+    def suspend(self, cards: list[int]) -> bool:
+        """Suspend cards; AnkiConnect mutates the list it receives, so copy it."""
+        return self.invoke("suspend", cards=list(cards))
+
+    def are_suspended(self, cards: list[int]) -> list[bool | None]:
+        return self.invoke("areSuspended", cards=list(cards))
+
+    def change_deck(self, cards: list[int], deck: str) -> None:
+        self.invoke("changeDeck", cards=list(cards), deck=deck)
+
+    def create_deck(self, name: str) -> int:
+        return self.invoke("createDeck", deck=name)
+
+    def model_templates(self, model: str) -> dict[str, dict[str, str]]:
+        return self.invoke("modelTemplates", modelName=model)
+
+    def add_model_template(self, model: str, name: str, front: str, back: str) -> None:
+        self.invoke(
+            "modelTemplateAdd",
+            modelName=model,
+            template={"Name": name, "Front": front, "Back": back},
+        )
+
+    def update_model_templates(self, model: str, templates: dict[str, dict[str, str]]) -> None:
+        """Update existing card templates; ``modelTemplateAdd`` only adds."""
+        self.invoke("updateModelTemplates", model={"name": model, "templates": templates})
+
+    def reviews_of_cards(self, cards: list[int]) -> dict[int, list[dict[str, Any]]]:
+        """Per-card review log, keyed by card id (AnkiConnect keys are strings)."""
+        raw: dict[str, list[dict[str, Any]]] = self.invoke("getReviewsOfCards", cards=list(cards))
+        return {int(card): rows for card, rows in raw.items()}
+
+    def export_package(self, deck: str, path: str, *, include_sched: bool = True) -> bool:
+        return self.invoke("exportPackage", deck=deck, path=path, includeSched=include_sched)
+
     def notes_info(self, notes: list[int]) -> list[dict[str, Any]]:
         return self.invoke("notesInfo", notes=notes)
 
@@ -55,6 +104,10 @@ class AnkiConnect:
 
     def latest_review_id(self, deck: str) -> int:
         return self.invoke("getLatestReviewID", deck=deck)
+
+    def sync(self) -> None:
+        """Normal AnkiWeb sync; a full sync is never forced."""
+        self.invoke("sync")
 
     def card_reviews(self, deck: str, start_id: int) -> list[list[Any]]:
         return self.invoke("cardReviews", deck=deck, startID=start_id)

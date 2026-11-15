@@ -1,0 +1,284 @@
+[
+  {
+    "note_id": 1619783330770,
+    "word": "душ",
+    "lemma": "душ",
+    "sentences": [
+      {"slot": 2, "ru": "Горячий душ согрел меня.", "en": "The hot shower warmed me."},
+      {"slot": 3, "ru": "Без душа утром тяжело.", "en": "It is hard in the morning without a shower."},
+      {"slot": 4, "ru": "Он стоял под душем.", "en": "He stood under the shower."}
+    ]
+  },
+  {
+    "note_id": 1619783332240,
+    "word": "всего́",
+    "lemma": "всего",
+    "pos": "ADVB",
+    "sentences": [
+      {"slot": 2, "ru": "У нас всего три дня.", "en": "We have only three days."},
+      {"slot": 3, "ru": "Он всего лишь ребёнок.", "en": "He is only a child."},
+      {"slot": 4, "ru": "Это всего минута.", "en": "It is only a minute."}
+    ]
+  },
+  {
+    "note_id": 1619783331525,
+    "word": "ве́ко",
+    "lemma": "веко",
+    "sentences": [
+      {"slot": 4, "ru": "Он прикрыл больное веко рукой.", "en": "He covered his sore eyelid with his hand."}
+    ]
+  },
+  {
+    "note_id": 1619783333790,
+    "word": "сни́мок",
+    "lemma": "снимок",
+    "sentences": [
+      {"slot": 2, "ru": "Новый снимок висит на стене.", "en": "A new picture hangs on the wall."},
+      {"slot": 3, "ru": "Без снимка трудно понять.", "en": "It is hard to understand without the picture."},
+      {"slot": 4, "ru": "Я берегу снимок.", "en": "I treasure the picture."}
+    ]
+  },
+  {
+    "note_id": 1619783331948,
+    "word": "жалюзи́",
+    "lemma": "жалюзи",
+    "invariant": true,
+    "sentences": [
+      {"slot": 2, "ru": "Новые жалюзи висели на окне.", "en": "New blinds hung on the window."},
+      {"slot": 3, "ru": "Без жалюзи окно светлее.", "en": "The window is brighter without blinds."},
+      {"slot": 4, "ru": "Он открыл жалюзи.", "en": "He opened the blinds."}
+    ]
+  },
+  {
+    "note_id": 1619783330994,
+    "word": "пора́",
+    "sentences": [
+      {"slot": 2, "ru": "Трудная пора настала.", "en": "A difficult time has come."},
+      {"slot": 3, "ru": "С ранней поры он работал.", "en": "He worked from an early time."},
+      {"slot": 4, "ru": "Он ждал пору дождей.", "en": "He waited for the rainy season."}
+    ]
+  },
+  {
+    "note_id": 1619783334613,
+    "word": "пораже́ние",
+    "sentences": [
+      {"slot": 3, "ru": "Крупное поражение удивило.", "en": "The heavy defeat surprised us."},
+      {"slot": 4, "ru": "Без поражения нет побед.", "en": "There are no victories without defeats."}
+    ]
+  },
+  {
+    "note_id": 1619783330975,
+    "word": "нару́жный",
+    "sentences": [
+      {"slot": 2, "ru": "Наружный слой краски стёрся.", "en": "The outer layer of paint wore off."},
+      {"slot": 3, "ru": "Наружная дверь была открыта.", "en": "The outer door was open."},
+      {"slot": 4, "ru": "Наружные стены промокли.", "en": "The outer walls got wet."}
+    ]
+  },
+  {
+    "note_id": 1619783331852,
+    "word": "говори́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Об этом говорится часто.", "en": "This is often said."},
+      {"slot": 3, "ru": "Раньше говорилось иначе.", "en": "Previously it was said differently."},
+      {"slot": 4, "ru": "О нём говорятся странные вещи.", "en": "Strange things are said about him."}
+    ]
+  },
+  {
+    "note_id": 1619783330224,
+    "word": "меня́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Я меняюсь к лучшему.", "en": "I am changing for the better."},
+      {"slot": 3, "ru": "Она менялась медленно.", "en": "She was changing slowly."},
+      {"slot": 4, "ru": "Времена меняются.", "en": "Times change."}
+    ]
+  },
+  {
+    "note_id": 1619783333207,
+    "word": "разуме́ется",
+    "sentences": [
+      {"slot": 2, "ru": "Разумеется, он придёт.", "en": "Of course he will come."},
+      {"slot": 3, "ru": "Она, разумеется, согласна.", "en": "She agrees, of course."},
+      {"slot": 4, "ru": "Разумеется, это не так.", "en": "Of course, that is not so."}
+    ]
+  },
+  {
+    "note_id": 1619783331684,
+    "word": "называ́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я называю вещи своими именами.", "en": "I call things by their names."},
+      {"slot": 3, "ru": "Она называла сына ласково.", "en": "She called her son affectionately."},
+      {"slot": 4, "ru": "Они называют это искусством.", "en": "They call it art."}
+    ]
+  },
+  {
+    "note_id": 1619783330269,
+    "word": "пес",
+    "sentences": [
+      {"slot": 2, "ru": "Рыжий пёс лаял.", "en": "The red dog barked."},
+      {"slot": 3, "ru": "Без пса дом пуст.", "en": "The house is empty without the dog."},
+      {"slot": 4, "ru": "О псе заботились дети.", "en": "The children cared for the dog."}
+    ]
+  },
+  {
+    "note_id": 1619783330282,
+    "word": "весна́",
+    "sentences": [
+      {"slot": 2, "ru": "Ранняя весна пришла.", "en": "Early spring has come."},
+      {"slot": 3, "ru": "До весны осталось мало.", "en": "Little remains until spring."},
+      {"slot": 4, "ru": "Мы ждали весну.", "en": "We waited for spring."}
+    ]
+  },
+  {
+    "note_id": 1619783331460,
+    "word": "отли́чный",
+    "sentences": [
+      {"slot": 2, "ru": "Отличный результат показал он.", "en": "He showed an excellent result."},
+      {"slot": 3, "ru": "Отличная погода стояла.", "en": "Excellent weather prevailed."},
+      {"slot": 4, "ru": "Отличные новости пришли.", "en": "Excellent news arrived."}
+    ]
+  },
+  {
+    "note_id": 1619783330938,
+    "word": "нигде́",
+    "sentences": [
+      {"slot": 2, "ru": "Я нигде не нашёл ключи.", "en": "I found the keys nowhere."},
+      {"slot": 3, "ru": "Он нигде не работает.", "en": "He works nowhere."},
+      {"slot": 4, "ru": "Нигде нет света.", "en": "There is no light anywhere."}
+    ]
+  },
+  {
+    "note_id": 1619783330261,
+    "word": "биле́т",
+    "sentences": [
+      {"slot": 2, "ru": "Новый билет лежал на столе.", "en": "The new ticket lay on the table."},
+      {"slot": 3, "ru": "Без билета не пустят.", "en": "They will not let you in without a ticket."},
+      {"slot": 4, "ru": "О билете он забыл.", "en": "He forgot about the ticket."}
+    ]
+  },
+  {
+    "note_id": 1619783330560,
+    "word": "вме́сте",
+    "sentences": [
+      {"slot": 2, "ru": "Мы пошли вместе.", "en": "We went together."},
+      {"slot": 3, "ru": "Они живут вместе.", "en": "They live together."},
+      {"slot": 4, "ru": "Давайте споём вместе.", "en": "Let us sing together."}
+    ]
+  },
+  {
+    "note_id": 1619783330278,
+    "word": "за́втра",
+    "sentences": [
+      {"slot": 2, "ru": "Завтра будет дождь.", "en": "Tomorrow it will rain."},
+      {"slot": 3, "ru": "Я приеду завтра.", "en": "I will come tomorrow."},
+      {"slot": 4, "ru": "Завтра мы уезжаем.", "en": "We leave tomorrow."}
+    ]
+  },
+  {
+    "note_id": 1619783330301,
+    "word": "на́до",
+    "sentences": [
+      {"slot": 2, "ru": "Мне надо работать.", "en": "I need to work."},
+      {"slot": 3, "ru": "Надо спешить.", "en": "We must hurry."},
+      {"slot": 4, "ru": "Ей надо отдохнуть.", "en": "She needs to rest."}
+    ]
+  },
+  {
+    "note_id": 1619783330220,
+    "word": "ник",
+    "sentences": [
+      {"slot": 2, "ru": "Забавный ник придумал он.", "en": "He came up with a funny nickname."},
+      {"slot": 3, "ru": "Без ника не войти.", "en": "You cannot log in without a nickname."},
+      {"slot": 4, "ru": "О нике спросили его.", "en": "They asked him about the nickname."}
+    ]
+  },
+  {
+    "note_id": 1619783330590,
+    "word": "никуда́",
+    "sentences": [
+      {"slot": 2, "ru": "Я никуда не пойду.", "en": "I am not going anywhere."},
+      {"slot": 3, "ru": "Он никуда не спешит.", "en": "He is not hurrying anywhere."},
+      {"slot": 4, "ru": "Никуда не денешься.", "en": "There is nowhere to escape."}
+    ]
+  },
+  {
+    "note_id": 1619783331305,
+    "word": "по́сле",
+    "sentences": [
+      {"slot": 2, "ru": "После обеда мы гуляли.", "en": "After lunch we walked."},
+      {"slot": 3, "ru": "После работы он устал.", "en": "After work he was tired."},
+      {"slot": 4, "ru": "После дождя стало свежо.", "en": "After the rain it became fresh."}
+    ]
+  },
+  {
+    "note_id": 1619783330332,
+    "word": "проси́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я прошу тишины.", "en": "I ask for silence."},
+      {"slot": 3, "ru": "Она просила прощения.", "en": "She asked for forgiveness."},
+      {"slot": 4, "ru": "Они просят помощи.", "en": "They ask for help."}
+    ]
+  },
+  {
+    "note_id": 1619783332097,
+    "word": "ра́зный",
+    "sentences": [
+      {"slot": 2, "ru": "Разный подход нужен.", "en": "A different approach is needed."},
+      {"slot": 3, "ru": "Разная погода стояла.", "en": "Different weather prevailed."},
+      {"slot": 4, "ru": "Разные люди пришли.", "en": "Different people came."}
+    ]
+  },
+  {
+    "note_id": 1619783330300,
+    "word": "рука́",
+    "sentences": [
+      {"slot": 2, "ru": "Сильная рука подняла тяжесть.", "en": "A strong hand lifted the weight."},
+      {"slot": 3, "ru": "Он не чувствовал руки.", "en": "He could not feel his hand."},
+      {"slot": 4, "ru": "Она протянула руку.", "en": "She extended her hand."}
+    ]
+  },
+  {
+    "note_id": 1619783330419,
+    "word": "сюда́",
+    "sentences": [
+      {"slot": 2, "ru": "Иди сюда.", "en": "Come here."},
+      {"slot": 3, "ru": "Он пришёл сюда утром.", "en": "He came here in the morning."},
+      {"slot": 4, "ru": "Сюда нельзя входить.", "en": "You cannot enter here."}
+    ]
+  },
+  {
+    "note_id": 1619783330549,
+    "word": "то",
+    "sentences": [
+      {"slot": 2, "ru": "Это не то, что нужно.", "en": "This is not what is needed."},
+      {"slot": 3, "ru": "То было давно.", "en": "That was long ago."},
+      {"slot": 4, "ru": "Он сказал то же самое.", "en": "He said the same thing."}
+    ]
+  },
+  {
+    "note_id": 1619783330895,
+    "word": "улыба́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Я улыбаюсь ему.", "en": "I smile at him."},
+      {"slot": 3, "ru": "Она улыбалась тихо.", "en": "She smiled quietly."},
+      {"slot": 4, "ru": "Дети улыбаются мне.", "en": "The children smile at me."}
+    ]
+  },
+  {
+    "note_id": 1619783330712,
+    "word": "че́рез",
+    "sentences": [
+      {"slot": 3, "ru": "Через час мы вышли.", "en": "An hour later we left."},
+      {"slot": 4, "ru": "Он перепрыгнул через лужу.", "en": "He jumped over the puddle."}
+    ]
+  },
+  {
+    "note_id": 1619783331206,
+    "word": "чуть",
+    "sentences": [
+      {"slot": 2, "ru": "Он чуть опоздал.", "en": "He was a little late."},
+      {"slot": 3, "ru": "Добавь чуть соли.", "en": "Add a little salt."},
+      {"slot": 4, "ru": "Я чуть не упал.", "en": "I almost fell."}
+    ]
+  }
+]

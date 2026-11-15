@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from anki_deck_audit.morph import Word, analyze, clean_text
+from anki_deck_audit.morph import Word, analyze, clean_text, lemma, paradigm, read_tokens, strip_stress
 
 
 def test_clean_text_strips_tags_and_entities() -> None:
@@ -28,6 +28,34 @@ def test_analyze_marks_unknown_tokens() -> None:
     words = analyze("ъъъ ой")
     unknown = [word for word in words if word.pos == "UNKN"]
     assert any(word.text == "ъъъ" for word in unknown)
+
+def test_stress_marks_are_stripped_before_parsing() -> None:
+    # pymorphy3 cannot parse the combining acute accent Anki stores.
+    assert strip_stress("вода́") == "вода"
+    assert lemma("вода́") == "вода"
+    assert lemma("судья́") == "судья"
+    assert lemma("светло́") == "светло"
+
+
+def test_lemma_ignores_surrounding_whitespace() -> None:
+    assert lemma("  прибыва́ть  ") == "прибывать"
+    assert paradigm("  прибыва́ть  ")
+
+
+def test_paradigm_keeps_finite_forms_and_distinct_signatures() -> None:
+    forms = paradigm("устава́ть")
+    texts = {form.text for form in forms}
+    assert {"устаю", "уставала", "устают"} <= texts
+    assert not any(form.pos in {"PRTF", "PRTS", "GRND"} for form in forms)
+    assert len({form.signature for form in forms}) == len(forms)
+
+
+def test_read_tokens_includes_adverbs_and_hyphenated_words() -> None:
+    words = read_tokens("Когда-то здесь было светло.")
+    by_text = {word.text: word for word in words}
+    assert by_text["когда-то"].pos == "ADVB"
+    assert by_text["светло"].pos in {"ADVB", "PRED"}
+
 
 def test_gender_number_property_plural() -> None:
     plur = Word(

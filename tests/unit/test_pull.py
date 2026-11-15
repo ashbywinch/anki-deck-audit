@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any, override
 
+from anki_deck_audit.ankiconnect import AnkiConnect
 from anki_deck_audit.pull import (
     BUTTON_AGAIN,
     Card,
@@ -13,6 +15,7 @@ from anki_deck_audit.pull import (
     expand_roots,
     leaf_decks,
     load_snapshots,
+    pull_note_family,
     save_snapshots,
 )
 
@@ -28,6 +31,75 @@ def test_expand_roots_matches_subtrees() -> None:
     assert expand_roots(names, ["A::B"]) == ["A::B::C"]
     assert expand_roots(names, ["D"]) == ["D::E"]
     assert expand_roots(names, ["Nope"]) == []
+
+
+class FamilyClient(AnkiConnect):
+    """One note whose cards live in different decks, as the vocabulary deck does."""
+
+    def __init__(self) -> None:
+        super().__init__("http://fake.invalid")
+
+    @override
+    def notes_info(self, notes: list[int]) -> list[dict[str, Any]]:
+        return [
+            {
+                "noteId": note,
+                "modelName": "Russian Vocabulary",
+                "tags": ["leech"],
+                "fields": {"Word": {"value": "вода́"}},
+            }
+            for note in notes
+        ]
+
+    @override
+    def find_cards(self, query: str) -> list[int]:
+        return [10, 11]
+
+    @override
+    def cards_info(self, cards: list[int]) -> list[dict[str, Any]]:
+        return [
+            {
+                "cardId": card,
+                "note": 1,
+                "modelName": "Russian Vocabulary",
+                "deckName": "A" if card == 10 else "B",
+                "queue": 2,
+                "type": 2,
+                "reps": 3,
+                "lapses": 1,
+                "interval": 4,
+                "due": 0,
+                "left": 0,
+                "ord": 0 if card == 10 else 2,
+            }
+            for card in cards
+        ]
+
+    @override
+    def reviews_of_cards(self, cards: list[int]) -> dict[int, list[dict[str, Any]]]:
+        return {
+            10: [
+                {
+                    "id": 99,
+                    "usn": 0,
+                    "ease": BUTTON_AGAIN,
+                    "ivl": 1,
+                    "lastIvl": 2,
+                    "factor": 2500,
+                    "time": 3000,
+                    "type": 1,
+                }
+            ]
+        }
+
+
+def test_pull_note_family_collects_cards_across_decks() -> None:
+    snapshot = pull_note_family(FamilyClient(), [1], "Words")
+    assert snapshot.deck_name == "Words"
+    assert snapshot.note_index[1].text("Word") == "вода́"
+    assert {card.deck_name for card in snapshot.cards} == {"A", "B"}
+    assert {card.ord for card in snapshot.cards} == {0, 2}
+    assert snapshot.reviews_for_card(10)[0].button == BUTTON_AGAIN
 
 
 def test_snapshot_cache_round_trip(tmp_path: Path) -> None:

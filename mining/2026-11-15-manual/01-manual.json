@@ -1,0 +1,36 @@
+[
+ {
+  "lemma": "напряг",
+  "word": "напряг",
+  "tag": "nm",
+  "meaning": "tension, stress (colloquial)",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "В моей жизни и так достаточно напрягов.",
+  "first_en": "I have enough pressure in my life as it is.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": true,
+  "sentences": [
+   {"slot": 2, "ru": "Этот напряг быстро прошёл.", "en": "That tension passed quickly."},
+   {"slot": 3, "ru": "Из-за напряга он не спал.", "en": "Because of the tension he didn't sleep."},
+   {"slot": 4, "ru": "Он говорил о напряге.", "en": "He talked about the tension."}
+  ]
+ },
+ {
+  "lemma": "острый",
+  "word": "о́стрый",
+  "tag": "a",
+  "meaning": "sharp, severe, spicy",
+  "classification": "WEAK",
+  "note_id": 1619783332770,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": true,
+  "sentences": [
+   {"slot": 4, "ru": "Это очень острый нож.", "en": "This is a very sharp knife."}
+  ]
+ }
+]

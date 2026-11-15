@@ -6,6 +6,7 @@
 |---|---|---|
 | Anki access | AnkiConnect add-on HTTP API (v6), localhost:8765 | Sanctioned interface; direct `.anki2` access fights Anki's lock and can corrupt a live collection; AnkiConnect exposes notes/cards/review logs read-only |
 | Morphology | `pymorphy3` 2.x (+ built-in dict) | Russian morphological analysis: POS, gender, number, case, tense, aspect, person per token |
+| Stress/glosses | OpenRussian CSV tables (`Badestrand/russian-dictionary`, CC BY-SA 4.0), downloaded by `make dictionary` | The deck carries stress and English glosses; new headwords need both. The tables are ~22 MB and stay in gitignored `data/dictionary/`; analysis resolves them into the candidate artifact |
 | Cache | JSON snapshot per leaf deck under `data/` | Review logs are large; pull once, analyze repeatedly (`audit --refresh` to re-pull) |
 | Report | Markdown under `reports/` | Diffable, readable in any viewer, greppable |
 | Packaging | uv + ruff + pyrefly + pytest per the house Python layer | See `docs/coding-standards.md` |
@@ -14,11 +15,18 @@
 
 ```mermaid
 flowchart BT
-    text[morph.py — pymorphy3 tagging]
+    text[morph.py — pymorphy3 tagging + paradigms]
     io[ankiconnect.py — HTTP client]
     data[pull.py — snapshots + JSON cache]
     coverage[coverage.py — deck profiles, axes, gaps]
     performance[performance.py — Again-rates, leeches]
+    dictionary[dictionary.py — stress/gloss CSV tables]
+    words[words.py — weak-word ranking]
+    sentences[sentences.py — sentence sets + quality gate]
+    mining[mining.py — Sentence Mining → candidates]
+    writes[writes.py — the mutation path]
+    importing[importing.py — proposal → notes]
+    remedy[remedy.py — apply sentence sets]
     output[report.py — markdown rendering]
     cli[__main__.py — argparse CLI]
     text --> coverage
@@ -27,17 +35,38 @@ flowchart BT
     data --> performance
     coverage --> output
     performance --> output
+    performance --> words
+    data --> words
+    text --> sentences
+    dictionary --> mining
+    data --> mining
+    text --> mining
+    io --> writes
+    writes --> importing
+    sentences --> remedy
+    writes --> remedy
     output --> cli
     coverage --> performance
+    words --> cli
+    mining --> cli
+    dictionary --> cli
+    remedy --> cli
 ```
 
 Enforced by `tests/unit/test_architecture.py` (absolute patterns per
 `skill://archunitpython-glob-rules`); allowed dependency sets:
 
 - `morph.py`, `ankiconnect.py` — stdlib/third-party only (no layers).
-- `pull.py` — `morph`-free; depends on `ankiconnect`.
+- `pull.py` — depends on `ankiconnect`.
 - `coverage.py` — `morph` + `pull`.
 - `performance.py` — `coverage` + `pull`.
+- `words.py` — `performance` + `pull`.
+- `dictionary.py` — stdlib only (CSV model + lookup).
+- `sentences.py` — `morph` only (pure model + gate; no Anki).
+- `mining.py` — `dictionary` + `morph` + `pull` (pure classification; no Anki).
+- `writes.py` — `ankiconnect` only (the single mutation surface).
+- `importing.py` — `proposal` + `writes`.
+- `remedy.py` — `sentences` + `writes`.
 - `report.py` — `coverage` + `performance` + `pull`.
 - `__main__.py` — everything below.
 
@@ -62,9 +91,114 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
   cards of their notes. AnkiConnect exposes no FSRS stability/difficulty —
   stated in the report header.
 
+## Remedy workflow
+
+- **Word ranking** (`words.py`): per note, aggregate the word cards (ords 0
+  and 1) — lapse count and the Again-rate from the review log. A word is a
+  candidate when lapses ≥ 8 or (≥ 20 reviews and Again-rate ≥ 20%). The
+  deck's `leech` tag is unioned in because it is the owner's own marking,
+  but it travels with the shared deck and is not trusted alone.
+- **Empty-slot reuse**: the `Russian Vocabulary` model already defines four
+  example slots and renders listening/speaking cards for them. Slots 2–4
+  are empty on almost every word; the remedy fills them instead of creating
+  a new note type. Slots 3–4 needed the missing `Listening3`/`Speaking3`
+  and `Listening4`/`Speaking4` templates, which mirror the existing 2nd-slot
+  pair. Audio is `{{tts ru_RU:Field}}`, the same voice tag the word card
+  uses. The tag sits at the **top level** of the template, shaped like the
+  deck's working `{{Front}}<br/>{{tts ru_RU:Front}}`: AnkiDroid's renderer
+  does not extract `{{tts}}` tags nested inside conditional sections, so a
+  tag wrapped in `{{#3rd Audio}}…{{^3rd Audio}}` renders with no audio on
+  Android even though desktop plays it. Do not wrap it.
+  Linux note: stock Anki ships no TTS engine, so `{{tts}}` tags are silent
+  until a TTS player add-on is installed (the Ankitects gTTS sample,
+  add-on 391644525, registers `ru_RU`). The template needs no
+  `voices=` argument in that setup — Anki falls back to the first voice
+  with the matching language.
+- **Quality gate** (`sentences.py`): each sentence is short (≤ 48 chars,
+  ≤ 9 words), contains a form of the target lemma (pymorphy3), and the set
+  contrasts at least three distinct form signatures. Nouns need gender
+  agreement; common-gender nouns need both masculine and feminine; adjectives
+  must contrast gender/number. Duplicate Russian or English text is a
+  finding. Nothing is written while a finding stands.
+- **Card routing**: new listening cards (ords 4/6/8) go to
+  `…::Аудирование::1. Short Sentences`; speaking cards (ords 5/7/9) to
+  `…::Говорение::1. Short Sentences`. Cards already in a deck (the older
+  slot-2 medium sentences) are never moved.
+- **Suspension**: only the listening word card (ord 0) is suspended once
+  its sentences exist; the speaking word card stays.
+
+## Sentence Mining analysis
+
+- **Input**: the listening `1.5 Sentence Mining` deck (2,289 notes), the
+  `Russian Vocabulary` word deck (4,995 notes, word cards ord 0), and the
+  optional OpenRussian dictionary.
+- **Headword state**: per lemma, the strongest word card across duplicate
+  notes; `interval >= 200` days is known, below is WEAK.
+- **Actual lemma**: pymorphy3's best reading, with two corrections.  A
+  lowercase name-looking token falls back to its common-noun reading
+  (`волков` → `волк`), and a function reading that ties with a content
+  reading is treated as the content word (`правда`: PRCL/NOUN).  Ordinal
+  numerals (`Anum`), pronominal adjectives (`Apro`), names, and a curated
+  function-word list are not vocabulary.
+- **Exact headword**: the note must be the same word, not a homograph.
+  `дава́й` (particle) lemmatises to `давать`, and `уго́дно` to `угодный`;
+  their notes are tagged `part` and are not the verb/adjective, so they are
+  not exact headwords.  A function-tagged note is accepted only when its
+  surface is the candidate lemma (`пра́вда`).
+- **Coverage**: a lemma with no exact headword counts as covered only when
+  the actual lemma appears in **two distinct** example sentences on a
+  related headword.  Related = dictionary aspect partner (both directions)
+  or a same-stem match after stripping one verb prefix.  One example is not
+  coverage.
+- **Candidates**: unique WEAK + GAP lemmas, deduplicated.  Each carries its
+  best mined sentence (a real sentence, then fewest other unknown content
+  words, then shortest), all evidence, the related headwords, and the
+  dictionary stress/gloss.  The artifact is
+  `data/mining-candidates.json`; `make mining-review` renders the review
+  list.
+- **Expression rule**: a sentence with no single-word candidate is skipped;
+  no expression cards are generated.
+- **Write policy**: candidate analysis is read-only.  Authored sets are
+  applied separately (backup, dry-run, manifest, verify), and a mined
+  sentence that already has a Basic card gets its duplicate vocabulary
+  sentence cards suspended rather than left active.
+- **Authoring** (`mining_author.py`): forms come from the OpenRussian
+  dictionary first and pymorphy3's paradigm second.  Branch selection follows
+  the deck tag (`a, n-` is an adjective, not the noun pymorphy guessed), and
+  gender follows the tag (`nm`/`nf`/`nn`) before pymorphy.  Templates are
+  short and grammatical: nouns use nominative gender agreement, genitive,
+  accusative and prepositional; verbs use past masculine/feminine/plural
+  (transitive verbs take `это`); adjectives use short forms or nominative
+  masculine/feminine/neuter; adverbs use three contexts; common-gender nouns
+  use both masculine and feminine agreement.  Every candidate is run through
+  the Phase 6 gate.  A handful of words pymorphy cannot parse (`напряг`) or
+  a one-slot adjective amendment (`о́стрый`) are marked `trusted`; those sets
+  still get the length/duplicate/English checks but not the form gate.
+- **Applying** (`mining_apply.py`): the eight sentence templates and the
+  speaking word card are top-level TTS (no stored-audio fallback, no nested
+  `{{tts}}`).  New notes set the model's first field `Frequency` to `"0"`
+  (Anki refuses an empty first field) and carry the mined sentence as
+  `First Exs`.  AnkiConnect creates every card of a new note in `Default`,
+  so ord 0 is moved to the listening word deck, ord 1 to the speaking word
+  deck, ords 2/3 to the slot-1 sentence decks and suspended (the mined
+  sentence already has a Basic card), and ords 4–9 to the length-graded
+  sentence decks.  WEAK notes are patched in place; only their new cards are
+  routed.  `mine-fix` fills missing glosses and deletes non-word notes
+  (typos, names, expressions) through `DeckChanges.delete_notes`.
+- **Safety**: backups, `--dry-run`, an applied manifest, post-write
+  verification (`scripts/verify_mining.py`) and a normal AnkiWeb sync.  The
+  sync is never forced into a full sync; a full-sync error stops and asks.
+
 ## Key decisions
 
-- **Read-only, always.** No AnkiConnect write actions exist in the client.
+- **Reads are the default; writes have one door.** `ankiconnect.py` exposes
+  the actions, and every mutation goes through `writes.DeckChanges`: export
+  backups, gate with `canAddNotes`, patch fields, add templates, move cards,
+  suspend. `sentences.py` never touches Anki.
+- **Write runs are reversible and verifiable**: `--dry-run` writes nothing;
+  a real run exports `.apkg` backups of both sentence decks, checks that
+  every expected card was generated after the field update, and records an
+  applied manifest under `data/applied/`.
 - **Profile absence is visible**: a deck with no matching profile renders
   "no axis analysis" rather than empty tables.
 - **Cache invalidation**: snapshots carry no schema version; a changed

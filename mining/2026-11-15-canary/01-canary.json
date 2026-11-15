@@ -1,0 +1,176 @@
+[
+ {
+  "lemma": "мочь",
+  "word": "мочь",
+  "tag": "v",
+  "meaning": "be able",
+  "classification": "WEAK",
+  "note_id": 1619783333502,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "VERB",
+  "invariant": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он мог.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она могла.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они могли.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "цена",
+  "word": "цена́",
+  "tag": "nf",
+  "meaning": "price",
+  "classification": "WEAK",
+  "note_id": 1619783334761,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая цена.",
+    "en": "This is a good price."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет цены.",
+    "en": "I don't have a price."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу цену.",
+    "en": "I see the price."
+   }
+  ]
+ },
+ {
+  "lemma": "думать",
+  "word": "ду́мать",
+  "tag": "v",
+  "meaning": "think",
+  "classification": "WEAK",
+  "note_id": 1619783332952,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "VERB",
+  "invariant": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он думал.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она думала.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они думали.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "дать",
+  "word": "дать",
+  "tag": "v",
+  "meaning": "give",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Я дала обещание.",
+  "first_en": "I made a commitment",
+  "pos": "VERB",
+  "invariant": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он дал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она дала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они дали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "прийтись",
+  "word": "прийти́сь",
+  "tag": "v",
+  "meaning": "have to, to come",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "мне пришлось уехать",
+  "first_en": "I had to leave",
+  "pos": "VERB",
+  "invariant": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он пришёлся.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она пришлась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они пришлись.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "найти",
+  "word": "найти́",
+  "tag": "v",
+  "meaning": "find",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Я нашёл это",
+  "first_en": "I found it",
+  "pos": "VERB",
+  "invariant": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он нашёл это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она нашла это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они нашли это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ }
+]

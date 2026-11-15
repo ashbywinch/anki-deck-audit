@@ -1,0 +1,2992 @@
+[
+ {
+  "lemma": "опровергнуть",
+  "word": "опрове́ргнуть",
+  "tag": "v",
+  "meaning": "refute, disprove",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Хотела дать тебе последний шанс опровергнуть это",
+  "first_en": "Wanted to give you a last chance to refute it",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он опроверг//опровергнул это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она опровергла это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они опровергли это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "опрокинуться",
+  "word": "опроки́нуться",
+  "tag": "v",
+  "meaning": "",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "мой мотоцикл опрокинулся",
+  "first_en": "My motorbike tipped over",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он опрокинулся.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она опрокинулась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они опрокинулись.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "опрыскивать",
+  "word": "опры́скивать",
+  "tag": "v",
+  "meaning": "sprinkle, spray",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Её необходимо опрыскивать водой каждый день",
+  "first_en": "He needs to be sprinkled with water every day",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он опрыскивал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она опрыскивала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они опрыскивали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "оптовый",
+  "word": "опто́вый",
+  "tag": "a",
+  "meaning": "wholesale",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Он был оптовым торговцем",
+  "first_en": "He was a wholesaler (bulk trader)",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он оптов.",
+    "en": "He is wholesale."
+   },
+   {
+    "slot": 3,
+    "ru": "Она оптова.",
+    "en": "She is wholesale."
+   },
+   {
+    "slot": 4,
+    "ru": "Они оптовы.",
+    "en": "They are wholesale."
+   }
+  ]
+ },
+ {
+  "lemma": "опухоль",
+  "word": "о́пухоль",
+  "tag": "nf",
+  "meaning": "swelling, tumour",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Она обнаружила опухоль",
+  "first_en": "She found a lump",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая опухоль.",
+    "en": "This is a good swelling, tumour."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет опухоли.",
+    "en": "I don't have a swelling, tumour."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу опухоль.",
+    "en": "I see the swelling, tumour."
+   }
+  ]
+ },
+ {
+  "lemma": "опцион",
+  "word": "опцион",
+  "tag": "nm",
+  "meaning": "",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Nebius потребовала от держателей опционов из России продать их",
+  "first_en": "Nebius required option holders from Russia to sell them",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший опцион.",
+    "en": "This is a good good."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет опциона.",
+    "en": "I don't have a good."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу опцион.",
+    "en": "I see the good."
+   }
+  ]
+ },
+ {
+  "lemma": "опьянение",
+  "word": "опьяне́ние",
+  "tag": "nn",
+  "meaning": "intoxication",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "люди почувствовали опьянение",
+  "first_en": "People felt drunk",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее опьянение.",
+    "en": "This is a good intoxication."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет опьянения.",
+    "en": "I don't have a intoxication."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу опьянение.",
+    "en": "I see the intoxication."
+   }
+  ]
+ },
+ {
+  "lemma": "органический",
+  "word": "органи́ческий",
+  "tag": "a",
+  "meaning": "organic",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Органическое земледелие",
+  "first_en": "Organic agriculture",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это органический дом.",
+    "en": "This is a organic house."
+   },
+   {
+    "slot": 3,
+    "ru": "Это органическая книга.",
+    "en": "This is a organic book."
+   },
+   {
+    "slot": 4,
+    "ru": "Это органическое окно.",
+    "en": "This is a organic window."
+   }
+  ]
+ },
+ {
+  "lemma": "ордер",
+  "word": "о́рдер",
+  "tag": "nm",
+  "meaning": "warrant, order, writ",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "У меня ордер на обыск",
+  "first_en": "I have a search warrant",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший ордер.",
+    "en": "This is a good warrant, order, writ."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет ордера.",
+    "en": "I don't have a warrant, order, writ."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу ордер.",
+    "en": "I see the warrant, order, writ."
+   }
+  ]
+ },
+ {
+  "lemma": "осадочный",
+  "word": "оса́дочный",
+  "tag": "a",
+  "meaning": "sedimentary, precipitation",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "осадочная порода",
+  "first_en": "Sedimentary rock",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он осадочен.",
+    "en": "He is sedimentary, precipitation."
+   },
+   {
+    "slot": 3,
+    "ru": "Она осадочна.",
+    "en": "She is sedimentary, precipitation."
+   },
+   {
+    "slot": 4,
+    "ru": "Они осадочны.",
+    "en": "They are sedimentary, precipitation."
+   }
+  ]
+ },
+ {
+  "lemma": "осаждение",
+  "word": "осаждение",
+  "tag": "nn",
+  "meaning": "",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "осаждение вулканического пепла",
+  "first_en": "Precipitation of volcanic ash",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее осаждение.",
+    "en": "This is a good good."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет осаждения.",
+    "en": "I don't have a good."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу осаждение.",
+    "en": "I see the good."
+   }
+  ]
+ },
+ {
+  "lemma": "ослабить",
+  "word": "осла́бить",
+  "tag": "v",
+  "meaning": "weaken, loosen, relax",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "чтобы ослабить напряженность",
+  "first_en": "In order to reduce tensions",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он ослабил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она ослабила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они ослабили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "особняк",
+  "word": "особня́к",
+  "tag": "nm",
+  "meaning": "private residence, detached house",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Я дал это особняку.",
+  "first_en": "I gave it to the private residence, detached house.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший особняк.",
+    "en": "This is a good private residence, detached house."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет особняка.",
+    "en": "I don't have a private residence, detached house."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу особняк.",
+    "en": "I see the private residence, detached house."
+   }
+  ]
+ },
+ {
+  "lemma": "останки",
+  "word": "оста́нки",
+  "tag": "n-",
+  "meaning": "remains",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "человеческие останки",
+  "first_en": "Human remains",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошие останки.",
+    "en": "These are good remains."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет останков.",
+    "en": "I don't have any remains."
+   }
+  ]
+ },
+ {
+  "lemma": "остановить",
+  "word": "останови́ть",
+  "tag": "v",
+  "meaning": "stop, bring to stop",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "остановили их продвижение",
+  "first_en": "Stopped their advance",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он остановил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она остановила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они остановили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "остерегаться",
+  "word": "остерега́ться",
+  "tag": "v",
+  "meaning": "beware, be careful",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Тираны мира сего должны остерегаться",
+  "first_en": "The tyrants of this world should beware",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он остерегался.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она остерегалась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они остерегались.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "осуждать",
+  "word": "осужда́ть",
+  "tag": "v",
+  "meaning": "condemn, blame, censure, convict",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Ты будешь меня осуждать",
+  "first_en": "You will denounce me",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он осуждал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она осуждала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они осуждали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "отбиваться",
+  "word": "отбива́ться",
+  "tag": "v",
+  "meaning": "defend oneself, beat off, repulse, drop fall behind, become separated, break off",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Ты думал, они не будут отбиваться?",
+  "first_en": "Did you think they wouldn't fight back?",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он отбивался.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она отбивалась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они отбивались.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "отбойный",
+  "word": "отбо́йный",
+  "tag": "a",
+  "meaning": "selection",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Используйте отбойный молоток, чтобы пробить",
+  "first_en": "Use a jackhammer to break the floor",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он отбоен.",
+    "en": "He is selection."
+   },
+   {
+    "slot": 3,
+    "ru": "Она отбойна.",
+    "en": "She is selection."
+   },
+   {
+    "slot": 4,
+    "ru": "Они отбойны.",
+    "en": "They are selection."
+   }
+  ]
+ },
+ {
+  "lemma": "ответный",
+  "word": "отве́тный",
+  "tag": "a",
+  "meaning": "reciprocal, in return, in answer",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Ответные пошлины",
+  "first_en": "Retaliatory tariffs",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он ответен.",
+    "en": "He is reciprocal, in return, in answer."
+   },
+   {
+    "slot": 3,
+    "ru": "Она ответна.",
+    "en": "She is reciprocal, in return, in answer."
+   },
+   {
+    "slot": 4,
+    "ru": "Они ответны.",
+    "en": "They are reciprocal, in return, in answer."
+   }
+  ]
+ },
+ {
+  "lemma": "отголосок",
+  "word": "отголо́сок",
+  "tag": "nm",
+  "meaning": "echo",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "вы можете услышать отголосок прошлых веков",
+  "first_en": "You can hear the echoes of centuries past",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший отголосок.",
+    "en": "This is a good echo."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет отголоска.",
+    "en": "I don't have a echo."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу отголосок.",
+    "en": "I see the echo."
+   }
+  ]
+ },
+ {
+  "lemma": "отдать",
+  "word": "отда́ть",
+  "tag": "v",
+  "meaning": "to give back, to return",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Отдать швартовы",
+  "first_en": "Release the mooring lines",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он отдал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она отдала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они отдали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "отделка",
+  "word": "отде́лка",
+  "tag": "nf",
+  "meaning": "finishing, trimming, finish, decoration, trimmings",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Внутренняя отделка",
+  "first_en": "The interior finish",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая отделка.",
+    "en": "This is a good finishing, trimming, finish, decoration, trimmings."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет отделки.",
+    "en": "I don't have a finishing, trimming, finish, decoration, trimmings."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу отделку.",
+    "en": "I see the finishing, trimming, finish, decoration, trimmings."
+   }
+  ]
+ },
+ {
+  "lemma": "отекать",
+  "word": "отека́ть",
+  "tag": "v",
+  "meaning": "swell, be swollen, become dropsical, drip",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Его мозг отекает",
+  "first_en": "His brain is swelling",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он отекал.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она отекала.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они отекали.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "откладывать",
+  "word": "откла́дывать",
+  "tag": "v",
+  "meaning": "delay",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Он откла́дывает де́ньги",
+  "first_en": "He's saving money",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он откладывал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она откладывала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они откладывали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "отключение",
+  "word": "отключе́ние",
+  "tag": "nn",
+  "meaning": "deviation",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Отключения света",
+  "first_en": "Blackout",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее отключение.",
+    "en": "This is a good deviation."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет отключения.",
+    "en": "I don't have a deviation."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу отключение.",
+    "en": "I see the deviation."
+   }
+  ]
+ },
+ {
+  "lemma": "отключить",
+  "word": "отключи́ть",
+  "tag": "v",
+  "meaning": "cut off, disconnect",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Мы отключили твоё вещание",
+  "first_en": "We shut down your broadcast",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он отключил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она отключила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они отключили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "открутить",
+  "word": "открути́ть",
+  "tag": "v",
+  "meaning": "turn off",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "нам нужно открутить его",
+  "first_en": "We have to unscrew it",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он открутил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она открутила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они открутили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "отменить",
+  "word": "отмени́ть",
+  "tag": "v",
+  "meaning": "cancel",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Пожалуйста, отмени это.",
+  "first_en": "Please do it.",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он отменил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она отменила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они отменили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "отнесение",
+  "word": "отнесе́ние",
+  "tag": "nn",
+  "meaning": "",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "установила критерии по отнесению участников",
+  "first_en": "Established criteria for classifying participants",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее отнесение.",
+    "en": "This is a good good."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет отнесения.",
+    "en": "I don't have a good."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу отнесение.",
+    "en": "I see the good."
+   }
+  ]
+ },
+ {
+  "lemma": "отнести",
+  "word": "отнести́",
+  "tag": "v",
+  "meaning": "carry",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "отнеси эти чемоданы в номер 21",
+  "first_en": "Carry these suitcases to room 21",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он отнёс это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она отнесла это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они отнесли это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "отобрать",
+  "word": "отобра́ть",
+  "tag": "v",
+  "meaning": "take away, choose, select, pick out",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Они с радостью отберут у вас ваших богатств",
+  "first_en": "They'd happily deprive you of your riches",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он отобрал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она отобрала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они отобрали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "оторваться",
+  "word": "оторва́ться",
+  "tag": "v",
+  "meaning": "come off, tear off, take off, tear oneself away, lose touch",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Постепенно отставая, они оторвались от группы",
+  "first_en": "Always falling behind, he got separated from the group",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он оторвался.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она оторвалась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они оторвались//оторвались.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "отравить",
+  "word": "отрави́ть",
+  "tag": "v",
+  "meaning": "poison, envenom",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "один из гостей отравил других",
+  "first_en": "One of the guests poisoned the others",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он отравил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она отравила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они отравили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "отставка",
+  "word": "отста́вка",
+  "tag": "nf",
+  "meaning": "dismissal, discharge, resignation, retirement",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Я бы хотела заявить о своей отставке",
+  "first_en": "I'd like to announce my resignation",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая отставка.",
+    "en": "This is a good dismissal, discharge, resignation, retirement."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет отставки.",
+    "en": "I don't have a dismissal, discharge, resignation, retirement."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу отставку.",
+    "en": "I see the dismissal, discharge, resignation, retirement."
+   }
+  ]
+ },
+ {
+  "lemma": "отсчёт",
+  "word": "отсчёт",
+  "tag": "nm",
+  "meaning": "counting, reading",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Обратный отсчет до вылета ракет",
+  "first_en": "Countdown to missile launch",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший отсчёт.",
+    "en": "This is a good counting, reading."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет отсчёта.",
+    "en": "I don't have a counting, reading."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу отсчёт.",
+    "en": "I see the counting, reading."
+   }
+  ]
+ },
+ {
+  "lemma": "отток",
+  "word": "отто́к",
+  "tag": "nm",
+  "meaning": "outflow",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "приток и отток",
+  "first_en": "Inflow and outflow (drain)",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший отток.",
+    "en": "This is a good outflow."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет оттока.",
+    "en": "I don't have a outflow."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу отток.",
+    "en": "I see the outflow."
+   }
+  ]
+ },
+ {
+  "lemma": "отчество",
+  "word": "о́тчество",
+  "tag": "nn",
+  "meaning": "patronymic",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "А как Вас по отчеству",
+  "first_en": "What's your patronymic?",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее отчество.",
+    "en": "This is a good patronymic."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет отчества.",
+    "en": "I don't have a patronymic."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу отчество.",
+    "en": "I see the patronymic."
+   }
+  ]
+ },
+ {
+  "lemma": "охлаждение",
+  "word": "охлажде́ние",
+  "tag": "nn",
+  "meaning": "cooling, coolness",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "охлаждение воздушное",
+  "first_en": "Air cooling",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее охлаждение.",
+    "en": "This is a good cooling, coolness."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет охлаждения.",
+    "en": "I don't have a cooling, coolness."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу охлаждение.",
+    "en": "I see the cooling, coolness."
+   }
+  ]
+ },
+ {
+  "lemma": "охренеть",
+  "word": "охренеть",
+  "tag": "v",
+  "meaning": "horseradish, dick (slang)",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Охренеть, иди сюда!",
+  "first_en": "Holy shit, come here!",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он охренел.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она охренела.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они охренели.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "оцеплять",
+  "word": "оцепля́ть",
+  "tag": "v",
+  "meaning": "surround, put cordons, cordon off",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Территорию работ оцепляли охраной",
+  "first_en": "The work area was cordoned off by the guards",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он оцеплял это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она оцепляла это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они оцепляли это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "очаровательно",
+  "word": "очаровательно",
+  "tag": "adv",
+  "meaning": "",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Это очаровательно",
+  "first_en": "This is fascinating",
+  "pos": "ADVB",
+  "invariant": true,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он сделал это очаровательно.",
+    "en": "He did it good."
+   },
+   {
+    "slot": 3,
+    "ru": "Это очаровательно.",
+    "en": "It is good."
+   },
+   {
+    "slot": 4,
+    "ru": "Они сделали это очаровательно.",
+    "en": "They did it good."
+   }
+  ]
+ },
+ {
+  "lemma": "очевидец",
+  "word": "очеви́дец",
+  "tag": "nm",
+  "meaning": "eyewitness",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Очевидцы рассказали",
+  "first_en": "Eyewitnesses said",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший очевидец.",
+    "en": "This is a good eyewitness."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет очевидца.",
+    "en": "I don't have a eyewitness."
+   },
+   {
+    "slot": 4,
+    "ru": "Мы говорим о очевидце.",
+    "en": "We talk about the eyewitness."
+   }
+  ]
+ },
+ {
+  "lemma": "очистить",
+  "word": "очи́стить",
+  "tag": "v",
+  "meaning": "clean, cleanse, clear, free, vacate, refine, purify, rectify, peel, rob, clean o",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "очистить помещение",
+  "first_en": "Clear the area",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он очистил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она очистила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они очистили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "очно",
+  "word": "очно",
+  "tag": "adv",
+  "meaning": "",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "очно или заочно",
+  "first_en": "In person or in absentia",
+  "pos": "ADVB",
+  "invariant": true,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он сделал это очно.",
+    "en": "He did it good."
+   },
+   {
+    "slot": 3,
+    "ru": "Это очно.",
+    "en": "It is good."
+   },
+   {
+    "slot": 4,
+    "ru": "Они сделали это очно.",
+    "en": "They did it good."
+   }
+  ]
+ },
+ {
+  "lemma": "очный",
+  "word": "о́чный",
+  "tag": "a",
+  "meaning": "",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Не верю в очную ставку",
+  "first_en": "I don't believe in confrontation",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он очен.",
+    "en": "He is good."
+   },
+   {
+    "slot": 3,
+    "ru": "Она очна.",
+    "en": "She is good."
+   },
+   {
+    "slot": 4,
+    "ru": "Они очны.",
+    "en": "They are good."
+   }
+  ]
+ },
+ {
+  "lemma": "ошибочный",
+  "word": "оши́бочный",
+  "tag": "a",
+  "meaning": "erroneous, mistaken",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "ошибочное опознание",
+  "first_en": "Mistaken identity",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он ошибочен.",
+    "en": "He is erroneous, mistaken."
+   },
+   {
+    "slot": 3,
+    "ru": "Она ошибочна.",
+    "en": "She is erroneous, mistaken."
+   },
+   {
+    "slot": 4,
+    "ru": "Они ошибочны.",
+    "en": "They are erroneous, mistaken."
+   }
+  ]
+ },
+ {
+  "lemma": "оштрафовать",
+  "word": "оштрафова́ть",
+  "tag": "v",
+  "meaning": "fine",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "вас оштрафуют за ловлю рыбы в неположенном месте",
+  "first_en": "You'll be fined for fishing in a restricted area",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он оштрафовал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она оштрафовала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они оштрафовали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "ощущаться",
+  "word": "ощуща́ться",
+  "tag": "v",
+  "meaning": "be observed, make itself felt",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "в воздухе уже ощущалась осень",
+  "first_en": "I could feel autumn in the air",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он ощущался.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она ощущалась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они ощущались.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "панкреатит",
+  "word": "панкреати́т",
+  "tag": "nm",
+  "meaning": "",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Отказ от питательных веществ - лекарство против панкреатита",
+  "first_en": "Withholding nutrients is the treatment for pancreatitis",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший панкреатит.",
+    "en": "This is a good good."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет панкреатита.",
+    "en": "I don't have a good."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу панкреатит.",
+    "en": "I see the good."
+   }
+  ]
+ },
+ {
+  "lemma": "парик",
+  "word": "пари́к",
+  "tag": "nm",
+  "meaning": "wig",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Фото собак в париках",
+  "first_en": "A photo of dogs in wigs",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший парик.",
+    "en": "This is a good wig."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет парика.",
+    "en": "I don't have a wig."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу парик.",
+    "en": "I see the wig."
+   }
+  ]
+ },
+ {
+  "lemma": "парусник",
+  "word": "па́русник",
+  "tag": "nm",
+  "meaning": "sailing vessel, sailer, sailmaker",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "он строил парусники",
+  "first_en": "He built sailing boats",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший парусник.",
+    "en": "This is a good sailing vessel, sailer, sailmaker."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет парусника.",
+    "en": "I don't have a sailing vessel, sailer, sailmaker."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу парусник.",
+    "en": "I see the sailing vessel, sailer, sailmaker."
+   }
+  ]
+ },
+ {
+  "lemma": "пасти",
+  "word": "пасти́",
+  "tag": "v",
+  "meaning": "graze, pasture, shepherd",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Кочевые народы пасут скот",
+  "first_en": "The nomadic peoples graze livestock",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он пас это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она пасла это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они пасли это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "пацан",
+  "word": "паца́н",
+  "tag": "nm",
+  "meaning": "boy, lad",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "А в этом году пацаны тебя прикрыли",
+  "first_en": "This year the guys had your back",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший пацан.",
+    "en": "This is a good boy, lad."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет пацана.",
+    "en": "I don't have a boy, lad."
+   },
+   {
+    "slot": 4,
+    "ru": "Мы говорим о пацане.",
+    "en": "We talk about the boy, lad."
+   }
+  ]
+ },
+ {
+  "lemma": "пекарня",
+  "word": "пека́рня",
+  "tag": "nf",
+  "meaning": "bakery, bakehouse",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Я дал это пекарне.",
+  "first_en": "I gave it to the bakery, bakehouse.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая пекарня.",
+    "en": "This is a good bakery, bakehouse."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет пекарни.",
+    "en": "I don't have a bakery, bakehouse."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу пекарню.",
+    "en": "I see the bakery, bakehouse."
+   }
+  ]
+ },
+ {
+  "lemma": "пендель",
+  "word": "пендель",
+  "tag": "nm",
+  "meaning": "",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "вот тебе волшебный пендель",
+  "first_en": "Here's a kick up the bum for you",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший пендель.",
+    "en": "This is a good good."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет пенделя.",
+    "en": "I don't have a good."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу пендель.",
+    "en": "I see the good."
+   }
+  ]
+ },
+ {
+  "lemma": "перебдеть",
+  "word": "перебдеть",
+  "tag": "v",
+  "meaning": "",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Лучше перебдеть чем недобдеть",
+  "first_en": "Better to overdo it than underdo it",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он перебдел.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она перебдела.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они перебдели.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "перебежать",
+  "word": "перебежа́ть",
+  "tag": "v",
+  "meaning": "run across, cross, desert, go over",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "я перебежала дорогу",
+  "first_en": "I ran across the road",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он перебежал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она перебежала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они перебежали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "перевал",
+  "word": "перева́л",
+  "tag": "nm",
+  "meaning": "crossing, passing, pass",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "впереди был последний горный перевал",
+  "first_en": "In front was the last mountain pass",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший перевал.",
+    "en": "This is a good crossing, passing, pass."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет перевала.",
+    "en": "I don't have a crossing, passing, pass."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу перевал.",
+    "en": "I see the crossing, passing, pass."
+   }
+  ]
+ },
+ {
+  "lemma": "переводить",
+  "word": "переводи́ть",
+  "tag": "v",
+  "meaning": "transfer, move, take, remit, send through the bank, convert, move up into the ne",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Перевожу денежные средства",
+  "first_en": "Transferring funds",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он переводил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она переводила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они переводили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "перегнать",
+  "word": "перегна́ть",
+  "tag": "v",
+  "meaning": "to overtake",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Догнать и перегнать",
+  "first_en": "To catch up and overtake",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он перегнал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она перегнала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они перегнали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "перегреться",
+  "word": "перегре́ться",
+  "tag": "v",
+  "meaning": "",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "пузырь перегрелся",
+  "first_en": "The bubble has overheated",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он перегрелся.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она перегрелась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они перегрелись.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "передаваться",
+  "word": "пере́даваться",
+  "tag": "v",
+  "meaning": "be inherited, go over",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "заболевания, передающиеся половым путем",
+  "first_en": "STDs",
+  "pos": "PRTF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он передавался.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она передавалась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они передавались.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "передвижение",
+  "word": "передвиже́ние",
+  "tag": "nn",
+  "meaning": "movement, travel",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "свобода передвижения",
+  "first_en": "Freedom of movement",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее передвижение.",
+    "en": "This is a good movement, travel."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет передвижения.",
+    "en": "I don't have a movement, travel."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу передвижение.",
+    "en": "I see the movement, travel."
+   }
+  ]
+ },
+ {
+  "lemma": "передел",
+  "word": "переде́л",
+  "tag": "nm",
+  "meaning": "redivision of the world",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Передел собственности",
+  "first_en": "Redistribution of property",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший передел.",
+    "en": "This is a good redivision of the world."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет передела.",
+    "en": "I don't have a redivision of the world."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу передел.",
+    "en": "I see the redivision of the world."
+   }
+  ]
+ },
+ {
+  "lemma": "передумать",
+  "word": "переду́мать",
+  "tag": "v",
+  "meaning": "change one's mind",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "заставила меня передумать",
+  "first_en": "Forced me to rethink",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он передумал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она передумала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они передумали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "перейти",
+  "word": "перейти́",
+  "tag": "v",
+  "meaning": "get across, get over, cross, get, pass on, pass, turn",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Перейдем в брод",
+  "first_en": "We'll cross at the ford",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он перешёл это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она перешла это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они перешли это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "перелезть",
+  "word": "переле́зть",
+  "tag": "v",
+  "meaning": "climb over, get over, climb, get",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "он перелез через развалины",
+  "first_en": "He climbed over the wreckage",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он перелез это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она перелезла это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они перелезли это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "переполненный",
+  "word": "перепо́лненный",
+  "tag": "a",
+  "meaning": "transfer, deployment",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "петляя по переполненным улицам",
+  "first_en": "Weaving through crowded streets",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он переполнен.",
+    "en": "He is transfer, deployment."
+   },
+   {
+    "slot": 3,
+    "ru": "Она переполненна.",
+    "en": "She is transfer, deployment."
+   },
+   {
+    "slot": 4,
+    "ru": "Они переполненны.",
+    "en": "They are transfer, deployment."
+   }
+  ]
+ },
+ {
+  "lemma": "перестановка",
+  "word": "перестано́вка",
+  "tag": "nf",
+  "meaning": "transposition, rearrangement, permutation",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Перестановки в правительстве",
+  "first_en": "Government reshuffle",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая перестановка.",
+    "en": "This is a good transposition, rearrangement, permutation."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет перестановки.",
+    "en": "I don't have a transposition, rearrangement, permutation."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу перестановку.",
+    "en": "I see the transposition, rearrangement, permutation."
+   }
+  ]
+ },
+ {
+  "lemma": "перестать",
+  "word": "переста́ть",
+  "tag": "v",
+  "meaning": "stop, cease",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "перестанет расти такими темпами",
+  "first_en": "To stop growing at such a tempo",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он перестал.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она перестала.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они перестали.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "перехитрить",
+  "word": "перехитри́ть",
+  "tag": "v",
+  "meaning": "outwit, overreach",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Не думаешь ли ты перехитрить меня",
+  "first_en": "You didn't think you would outsmart me",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он перехитрил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она перехитрила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они перехитрили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "перечень",
+  "word": "пе́речень",
+  "tag": "nm",
+  "meaning": "enumeration, list",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "окончательный перечень",
+  "first_en": "Final checklist",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший перечень.",
+    "en": "This is a good enumeration, list."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет перечня.",
+    "en": "I don't have a enumeration, list."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу перечень.",
+    "en": "I see the enumeration, list."
+   }
+  ]
+ },
+ {
+  "lemma": "пессимизм",
+  "word": "пессими́зм",
+  "tag": "nm",
+  "meaning": "pessimism",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "смесь оптимизма и пессимизма",
+  "first_en": "Mixture of optimism and pessimism",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший пессимизм.",
+    "en": "This is a good pessimism."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет пессимизма.",
+    "en": "I don't have a pessimism."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу пессимизм.",
+    "en": "I see the pessimism."
+   }
+  ]
+ },
+ {
+  "lemma": "петлять",
+  "word": "петля́ть",
+  "tag": "v",
+  "meaning": "dodge",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Мы же петляем туда-сюда",
+  "first_en": "We're zigzagging back and forth",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он петлял.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она петляла.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они петляли.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "печение",
+  "word": "пече́ние",
+  "tag": "nn",
+  "meaning": "baking",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "хрустящее печенье",
+  "first_en": "Crunchy cookies",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее печение.",
+    "en": "This is a good baking."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет печения.",
+    "en": "I don't have a baking."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу печение.",
+    "en": "I see the baking."
+   }
+  ]
+ },
+ {
+  "lemma": "печень",
+  "word": "пе́чень",
+  "tag": "nf",
+  "meaning": "liver",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "печень, богатая жирами",
+  "first_en": "Fat rich liver",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая печень.",
+    "en": "This is a good liver."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет печени.",
+    "en": "I don't have a liver."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу печень.",
+    "en": "I see the liver."
+   }
+  ]
+ },
+ {
+  "lemma": "пещерный",
+  "word": "пеще́рный",
+  "tag": "a",
+  "meaning": "cavernous",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "пещерный человек",
+  "first_en": "Cave man",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он пещерен.",
+    "en": "He is cavernous."
+   },
+   {
+    "slot": 3,
+    "ru": "Она пещерна.",
+    "en": "She is cavernous."
+   },
+   {
+    "slot": 4,
+    "ru": "Они пещерны.",
+    "en": "They are cavernous."
+   }
+  ]
+ },
+ {
+  "lemma": "пик",
+  "word": "пик",
+  "tag": "nm",
+  "meaning": "peak, pinnacle",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "В час пик",
+  "first_en": "In rush hour",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший пик.",
+    "en": "This is a good peak, pinnacle."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет пика.",
+    "en": "I don't have a peak, pinnacle."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу пик.",
+    "en": "I see the peak, pinnacle."
+   }
+  ]
+ },
+ {
+  "lemma": "питомец",
+  "word": "пито́мец",
+  "tag": "nm",
+  "meaning": "Pet",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Ваш любимый питомец будет чувствовать себя как дома",
+  "first_en": "Your beloved pet will feel at home",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший питомец.",
+    "en": "This is a good Pet."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет питомца.",
+    "en": "I don't have a Pet."
+   },
+   {
+    "slot": 4,
+    "ru": "Мы говорим о питомце.",
+    "en": "We talk about the Pet."
+   }
+  ]
+ },
+ {
+  "lemma": "плавиться",
+  "word": "пла́виться",
+  "tag": "v",
+  "meaning": "melt, fuse",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "это плавится при нагревании",
+  "first_en": "It melts on heating",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он плавился.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она плавилась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они плавились.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "пламенный",
+  "word": "пла́менный",
+  "tag": "a",
+  "meaning": "flaming, fiery, ardent",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "пламенный смерть",
+  "first_en": "Fiery death",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он пламенен.",
+    "en": "He is flaming, fiery, ardent."
+   },
+   {
+    "slot": 3,
+    "ru": "Она пламенна.",
+    "en": "She is flaming, fiery, ardent."
+   },
+   {
+    "slot": 4,
+    "ru": "Они пламенны.",
+    "en": "They are flaming, fiery, ardent."
+   }
+  ]
+ },
+ {
+  "lemma": "плодовитый",
+  "word": "плодови́тый",
+  "tag": "a",
+  "meaning": "fruitful, fertile, fecund",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "он плодовитый автор",
+  "first_en": "He's a prolific author",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он плодовит.",
+    "en": "He is fruitful, fertile, fecund."
+   },
+   {
+    "slot": 3,
+    "ru": "Она плодовита.",
+    "en": "She is fruitful, fertile, fecund."
+   },
+   {
+    "slot": 4,
+    "ru": "Они плодовиты.",
+    "en": "They are fruitful, fertile, fecund."
+   }
+  ]
+ },
+ {
+  "lemma": "плодородный",
+  "word": "плодоро́дный",
+  "tag": "a",
+  "meaning": "fertile, fecund",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Плодородные места остались позади",
+  "first_en": "The fertile ground was left behind us",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он плодороден.",
+    "en": "He is fertile, fecund."
+   },
+   {
+    "slot": 3,
+    "ru": "Она плодородна.",
+    "en": "She is fertile, fecund."
+   },
+   {
+    "slot": 4,
+    "ru": "Они плодородны.",
+    "en": "They are fertile, fecund."
+   }
+  ]
+ },
+ {
+  "lemma": "плотина",
+  "word": "плоти́на",
+  "tag": "nf",
+  "meaning": "weir, dam, dike, dyke",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "прорвалась плотина",
+  "first_en": "The embankment had broken",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая плотина.",
+    "en": "This is a good weir, dam, dike, dyke."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет плотины.",
+    "en": "I don't have a weir, dam, dike, dyke."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу плотину.",
+    "en": "I see the weir, dam, dike, dyke."
+   }
+  ]
+ },
+ {
+  "lemma": "побои",
+  "word": "побо́и",
+  "tag": "n-",
+  "meaning": "beating, blows",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Это оскорбление и нанесение побоев",
+  "first_en": "It's assault and battery",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошие побои.",
+    "en": "These are good beating, blows."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет побоев.",
+    "en": "I don't have any beating, blows."
+   }
+  ]
+ },
+ {
+  "lemma": "побочный",
+  "word": "побо́чный",
+  "tag": "a",
+  "meaning": "side, collateral, accessary, natural",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Побочный ущерб",
+  "first_en": "Collateral damage",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он побочен.",
+    "en": "He is side, collateral, accessary, natural."
+   },
+   {
+    "slot": 3,
+    "ru": "Она побочна.",
+    "en": "She is side, collateral, accessary, natural."
+   },
+   {
+    "slot": 4,
+    "ru": "Они побочны.",
+    "en": "They are side, collateral, accessary, natural."
+   }
+  ]
+ },
+ {
+  "lemma": "побывать",
+  "word": "побыва́ть",
+  "tag": "v",
+  "meaning": "be somewhere, make an official visit as an official, visit as a tourist",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Я всегда хотела побывать здесь",
+  "first_en": "I always wanted to visit here",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он побывал.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она побывала.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они побывали.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "поверить",
+  "word": "пове́рить",
+  "tag": "v",
+  "meaning": "to believe",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "ты даже не поверишь",
+  "first_en": "You won't even believe",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он поверил.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она поверила.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они поверили.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "повлечь",
+  "word": "повле́чь",
+  "tag": "v",
+  "meaning": "entail, bring about",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "ранение, повлекшее инвалидность",
+  "first_en": "Injuries leading to disability",
+  "pos": "PRTF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он повлёк это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она повлекла это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они повлекли это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "поворотный",
+  "word": "поворо́тный",
+  "tag": "a",
+  "meaning": "rotary, turning",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Этот день войдет в историю как поворотная точка",
+  "first_en": "This day will go down in history as a turning point",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он поворотен.",
+    "en": "He is rotary, turning."
+   },
+   {
+    "slot": 3,
+    "ru": "Она поворотна.",
+    "en": "She is rotary, turning."
+   },
+   {
+    "slot": 4,
+    "ru": "Они поворотны.",
+    "en": "They are rotary, turning."
+   }
+  ]
+ },
+ {
+  "lemma": "повстанческий",
+  "word": "повста́нческий",
+  "tag": "a",
+  "meaning": "rebel, insurgent",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "На этой территории куча повстанческих движений",
+  "first_en": "In this territory there are lots of rebel uprisings",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это повстанческий дом.",
+    "en": "This is a rebel, insurgent house."
+   },
+   {
+    "slot": 3,
+    "ru": "Это повстанческая книга.",
+    "en": "This is a rebel, insurgent book."
+   },
+   {
+    "slot": 4,
+    "ru": "Это повстанческое окно.",
+    "en": "This is a rebel, insurgent window."
+   }
+  ]
+ },
+ {
+  "lemma": "погашение",
+  "word": "погаше́ние",
+  "tag": "nn",
+  "meaning": "paying off, clearing off, cancellation",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "срок погашения",
+  "first_en": "Maturity date",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее погашение.",
+    "en": "This is a good paying off, clearing off, cancellation."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет погашения.",
+    "en": "I don't have a paying off, clearing off, cancellation."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу погашение.",
+    "en": "I see the paying off, clearing off, cancellation."
+   }
+  ]
+ },
+ {
+  "lemma": "погибший",
+  "word": "поги́бший",
+  "tag": "a",
+  "meaning": "lost",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Семья погибшего",
+  "first_en": "Family of the deceased",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он *погибш.",
+    "en": "He is lost."
+   },
+   {
+    "slot": 3,
+    "ru": "Она *погибша.",
+    "en": "She is lost."
+   },
+   {
+    "slot": 4,
+    "ru": "Это погибший дом.",
+    "en": "This is a lost house."
+   }
+  ]
+ },
+ {
+  "lemma": "поглощать",
+  "word": "поглоща́ть",
+  "tag": "v",
+  "meaning": "take up, absorb, devour",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "поглощать углекислый газ",
+  "first_en": "To absorb carbon dioxide",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он поглощал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она поглощала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они поглощали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "поглощение",
+  "word": "поглоще́ние",
+  "tag": "nn",
+  "meaning": "absorption",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "разница между слиянием и поглощением",
+  "first_en": "Difference between mergers and acquisitions",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее поглощение.",
+    "en": "This is a good absorption."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет поглощения.",
+    "en": "I don't have a absorption."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу поглощение.",
+    "en": "I see the absorption."
+   }
+  ]
+ },
+ {
+  "lemma": "погнать",
+  "word": "погна́ть",
+  "tag": "v",
+  "meaning": "chase, herd, drive, begin to drive",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Лады, погнали!",
+  "first_en": "Ok, let's go!",
+  "pos": "VERB",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он погнал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она погнала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они погнали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "поголовный",
+  "word": "поголо́вный",
+  "tag": "a",
+  "meaning": "reckoned by the head, capitation, general",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "поголовное бегство с планеты",
+  "first_en": "Complete exodus from the planet",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он поголовен.",
+    "en": "He is reckoned by the head, capitation, general."
+   },
+   {
+    "slot": 3,
+    "ru": "Она поголовна.",
+    "en": "She is reckoned by the head, capitation, general."
+   },
+   {
+    "slot": 4,
+    "ru": "Они поголовны.",
+    "en": "They are reckoned by the head, capitation, general."
+   }
+  ]
+ },
+ {
+  "lemma": "погреб",
+  "word": "по́греб",
+  "tag": "nm",
+  "meaning": "cellar, vault",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Грабить винный погреб",
+  "first_en": "Rob the wine cellar",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший погреб.",
+    "en": "This is a good cellar, vault."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет погреба.",
+    "en": "I don't have a cellar, vault."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу погреб.",
+    "en": "I see the cellar, vault."
+   }
+  ]
+ },
+ {
+  "lemma": "погребальный",
+  "word": "погреба́льный",
+  "tag": "a",
+  "meaning": "funeral, funereal, sepulchral, obsequial",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "погребальное шествие",
+  "first_en": "Funeral march",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он погребален.",
+    "en": "He is funeral, funereal, sepulchral, obsequial."
+   },
+   {
+    "slot": 3,
+    "ru": "Она погребальна.",
+    "en": "She is funeral, funereal, sepulchral, obsequial."
+   },
+   {
+    "slot": 4,
+    "ru": "Они погребальны.",
+    "en": "They are funeral, funereal, sepulchral, obsequial."
+   }
+  ]
+ }
+]

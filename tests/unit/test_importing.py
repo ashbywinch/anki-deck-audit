@@ -10,12 +10,12 @@ import pytest
 from anki_deck_audit.ankiconnect import AnkiConnect
 from anki_deck_audit.importing import (
     ImportResult,
-    backup_decks,
     import_planned,
     missing_decks,
     plan_notes,
 )
 from anki_deck_audit.proposal import Proposal, ProposalCard
+from anki_deck_audit.writes import DeckChanges, WriteBlockedError
 
 
 def proposal(deck: str, *cards: tuple[str, str]) -> Proposal:
@@ -68,7 +68,7 @@ def test_plan_notes_flattens_proposals() -> None:
         ("D1", "B", "Б"),
         ("D2", "C", "В"),
     ]
-    payload = planned[0].to_payload()
+    payload = planned[0].to_payload().to_dict()
     assert payload["deckName"] == "D1"
     assert payload["modelName"] == "Basic"
     assert payload["fields"] == {"Front": "A", "Back": "А"}
@@ -101,13 +101,13 @@ def test_import_planned_fails_when_blocked() -> None:
 
     client = BlockingClient(["D1"])
     planned = plan_notes([proposal("D1", ("A", "А"), ("B", "Б"))])
-    with pytest.raises(RuntimeError, match="blocked"):
+    with pytest.raises(WriteBlockedError, match="blocked"):
         import_planned(client, planned)
 
 
-def test_backup_decks_exports_apkg(tmp_path: Path) -> None:
+def test_backup_exports_apkg(tmp_path: Path) -> None:
     client = FakeClient(["A::B", "C"])
-    exported = backup_decks(client, ["A::B", "C"], tmp_path)
+    exported = DeckChanges(client).backup(["A::B", "C"], tmp_path)
     assert len(exported) == 2
     assert client.exported == [str(path) for path in exported]
     assert exported[0].name == "A__B.apkg"

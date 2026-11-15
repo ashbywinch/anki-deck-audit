@@ -43,3 +43,45 @@ proved it. No later phase depends on a later one.
 - **Output**: lint + typecheck + 26 tests green; coverage 81%; docs-links
   and architecture-layer self-checks; hooks installed.
 - **Gate**: `make setup && make lint && make test` — the CI recipe.
+
+## Phase 6 — Weak-word ranking and sentence remedy
+
+- **Input**: `_Русский Язык::Аудирование (Слова)` — 4,995 `Russian Vocabulary`
+  notes whose word cards (ord 0 listening, ord 1 speaking) and sentence
+  cards (ords 2–5) live in different decks.
+- **Output**: `weak-words` ranks 513 words by word-card lapses/Again-rate
+  unioned with the deck's `leech` tag and emits a pymorphy3 form sheet.
+  Authored sets fill the empty `Second/Third/Fourth Exs` slots; slots 3–4
+  gained the `Listening3/4` + `Speaking3/4` templates with `ru_RU` TTS.
+  New listening/speaking cards route to the `1. Short Sentences` decks;
+  the listening word card is suspended. Mutations live in `writes.py`;
+  `sentences.py` is the pure gate; `remedy.py` orchestrates.
+- **Gate**: `tests/unit/test_{writes,words,sentences,remedy}.py`; the first
+  live batch (40 worst words, 112 sentences) applied after a one-note
+  canary — fields, ords 4–9 in the right decks, TTS placeholder, and
+  suspension state all verified against the live collection.
+
+## Phase 7 — Sentence Mining word gaps
+
+- **Input**: `_Русский Язык::Аудирование::1.5 Sentence Mining` (2,289
+  listening notes) and the 4,995-note vocabulary deck; optional OpenRussian
+  stress/gloss CSVs.
+- **Output**: `data/mining-candidates.json` — every unique content lemma
+  that is WEAK (`interval < 200` on its exact word card) or GAP (no exact
+  headword; fewer than two distinct related-headword examples). At the
+  owner's 200-day cutoff: 1,726 candidates (501 WEAK / 1,225 GAP), 1,017
+  known, 11 covered. `make mining-review` renders the scope document;
+  `make mining-by-state` orders it by interval.
+- **Authored**: 1,592 sets (1,224 GAP, 368 WEAK) after the gate; 132 WEAK
+  notes were already full from Phase 6; 2 manual `trusted` exceptions
+  (`напряг`, `о́стрый`). Applied: 1,220 new notes, 368 amendments, 2,440
+  duplicate mined-sentence cards suspended, 1,220 word cards moved to the
+  listening word deck and 1,220 to the speaking word deck. `mine-fix` then
+  filled 77 missing glosses and deleted 13 non-word notes (typos, names,
+  expressions) — 1,207 surviving new notes.
+- **Gate**: `tests/unit/test_{dictionary,mining,mining_author,mining_apply}.py`;
+  live counts reproduced by `make mining-candidates`. The canary (3 GAP +
+  3 WEAK) and the full batch were applied after dry-runs; `make
+  mining-verify` checked every created note, every updated note, 2,440
+  suspended cards, and the TTS templates with 0 failures. A normal AnkiWeb
+  sync was requested after the canary, the full batch, and the manual sets.

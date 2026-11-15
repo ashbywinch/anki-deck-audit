@@ -1,0 +1,392 @@
+[
+ {
+  "lemma": "штуковина",
+  "word": "штуко́вина",
+  "tag": "nf",
+  "meaning": "thingumajig",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Здесь есть штуковина",
+  "first_en": "Here's a thingibob",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая штуковина.",
+    "en": "This is a good thingumajig."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет штуковины.",
+    "en": "I don't have a thingumajig."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу штуковину.",
+    "en": "I see the thingumajig."
+   }
+  ]
+ },
+ {
+  "lemma": "шуруп",
+  "word": "шуру́п",
+  "tag": "nm",
+  "meaning": "screw",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Титановый шуруп",
+  "first_en": "Titanium screw",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший шуруп.",
+    "en": "This is a good screw."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет шурупа.",
+    "en": "I don't have a screw."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу шуруп.",
+    "en": "I see the screw."
+   }
+  ]
+ },
+ {
+  "lemma": "щелкунчик",
+  "word": "щелку́нчик",
+  "tag": "nm",
+  "meaning": "nutcracker",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Я дал это щелкунчику.",
+  "first_en": "I gave it to the nutcracker.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший щелкунчик.",
+    "en": "This is a good nutcracker."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет щелкунчика.",
+    "en": "I don't have a nutcracker."
+   },
+   {
+    "slot": 4,
+    "ru": "Мы говорим о щелкунчике.",
+    "en": "We talk about the nutcracker."
+   }
+  ]
+ },
+ {
+  "lemma": "щука",
+  "word": "щу́ка",
+  "tag": "nf",
+  "meaning": "pike, ling",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "я поймал щуку",
+  "first_en": "I caught a pike",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая щука.",
+    "en": "This is a good pike, ling."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет щуки.",
+    "en": "I don't have a pike, ling."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу щуку.",
+    "en": "I see the pike, ling."
+   }
+  ]
+ },
+ {
+  "lemma": "экстренный",
+  "word": "э́кстренный",
+  "tag": "a",
+  "meaning": "special, extraordinary, urgent, emergency",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "экстренные службы",
+  "first_en": "Emergency services",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он экстрен.",
+    "en": "He is special, extraordinary, urgent, emergency."
+   },
+   {
+    "slot": 3,
+    "ru": "Она экстренна.",
+    "en": "She is special, extraordinary, urgent, emergency."
+   },
+   {
+    "slot": 4,
+    "ru": "Они экстренны.",
+    "en": "They are special, extraordinary, urgent, emergency."
+   }
+  ]
+ },
+ {
+  "lemma": "электровоз",
+  "word": "электрово́з",
+  "tag": "nm",
+  "meaning": "electric locomotive",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Тепловозы или электровозы?",
+  "first_en": "Diesel locomotives or electric locomotives?",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший электровоз.",
+    "en": "This is a good electric locomotive."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет электровоза.",
+    "en": "I don't have a electric locomotive."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу электровоз.",
+    "en": "I see the electric locomotive."
+   }
+  ]
+ },
+ {
+  "lemma": "электромобиль",
+  "word": "электромобиль",
+  "tag": "nm",
+  "meaning": "electric",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "электромобили обладают достаточным запасом хода",
+  "first_en": "Electric cars have enough range",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший электромобиль.",
+    "en": "This is a good electric."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет электромобиля.",
+    "en": "I don't have a electric."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу электромобиль.",
+    "en": "I see the electric."
+   }
+  ]
+ },
+ {
+  "lemma": "электростеклоподъёмник",
+  "word": "электростеклоподъёмник",
+  "tag": "nm",
+  "meaning": "electric",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Я дал это электростеклоподъёмнику.",
+  "first_en": "I gave it to the electric.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший электростеклоподъёмник.",
+    "en": "This is a good electric."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет электростеклоподъёмника.",
+    "en": "I don't have a electric."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу электростеклоподъёмник.",
+    "en": "I see the electric."
+   }
+  ]
+ },
+ {
+  "lemma": "элитный",
+  "word": "эли́тный",
+  "tag": "a",
+  "meaning": "elite, luxury",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Это элитное подразделение",
+  "first_en": "This is an elite unit",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он элитен.",
+    "en": "He is elite, luxury."
+   },
+   {
+    "slot": 3,
+    "ru": "Она элитна.",
+    "en": "She is elite, luxury."
+   },
+   {
+    "slot": 4,
+    "ru": "Они элитны.",
+    "en": "They are elite, luxury."
+   }
+  ]
+ },
+ {
+  "lemma": "эпидемия",
+  "word": "эпиде́мия",
+  "tag": "nf",
+  "meaning": "epidemic",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "ожирение – это эпидемия",
+  "first_en": "Obesity is an epidemic",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая эпидемия.",
+    "en": "This is a good epidemic."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет эпидемии.",
+    "en": "I don't have a epidemic."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу эпидемию.",
+    "en": "I see the epidemic."
+   }
+  ]
+ },
+ {
+  "lemma": "эффективно",
+  "word": "эффекти́вно",
+  "tag": "adv",
+  "meaning": "effect",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "столь же эффективно",
+  "first_en": "Just as effective",
+  "pos": "ADVB",
+  "invariant": true,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он сделал это эффективно.",
+    "en": "He did it effect."
+   },
+   {
+    "slot": 3,
+    "ru": "Это эффективно.",
+    "en": "It is effect."
+   },
+   {
+    "slot": 4,
+    "ru": "Они сделали это эффективно.",
+    "en": "They did it effect."
+   }
+  ]
+ },
+ {
+  "lemma": "якорный",
+  "word": "я́корный",
+  "tag": "a",
+  "meaning": "anchor",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Загрохотала якорная цепь",
+  "first_en": "The anchor chain rattled",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он якорен.",
+    "en": "He is anchor."
+   },
+   {
+    "slot": 3,
+    "ru": "Она якорна.",
+    "en": "She is anchor."
+   },
+   {
+    "slot": 4,
+    "ru": "Они якорны.",
+    "en": "They are anchor."
+   }
+  ]
+ },
+ {
+  "lemma": "яхта",
+  "word": "я́хта",
+  "tag": "nf",
+  "meaning": "yacht",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Отправится в кругосветку на яхте",
+  "first_en": "Set off around the world on a yacht",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая яхта.",
+    "en": "This is a good yacht."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет яхты.",
+    "en": "I don't have a yacht."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу яхту.",
+    "en": "I see the yacht."
+   }
+  ]
+ }
+]

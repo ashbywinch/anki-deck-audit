@@ -14,9 +14,16 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 import pymorphy3
+from pymorphy3.analyzer import Parse
 
 _TAG_RE = re.compile(r"<[^>]+>")
-_WORD_RE = re.compile(r"[а-яё]+")
+# Hyphenated words (когда-то, из-за) stay one token: pymorphy3 knows them,
+# and splitting them makes the lemma comparison fail.
+_WORD_RE = re.compile(r"[а-яё]+(?:-[а-яё]+)*")
+# Anki's stress marks are combining acute accents after the stressed vowel.
+# pymorphy3 treats them as part of the word and fails to parse (судья́,
+# вода́, светло́) — every lookup strips them first.
+_STRESS_RE = re.compile("\u0301")
 _CASE_FOLD = {
     "gen1": "gent",
     "gen2": "gent",
@@ -90,12 +97,41 @@ def clean_text(raw: str) -> str:
     return html.unescape(_TAG_RE.sub("", raw))
 
 
-def analyze(sentence: str) -> list[Word]:
-    """Parse a Russian sentence into words; unknown tokens carry POS ``UNKN``."""
+def strip_stress(text: str) -> str:
+    """Remove Anki's combining acute accents so pymorphy3 can parse the word."""
+    return _STRESS_RE.sub("", text)
+
+
+def _word_from_parse(token: str, best: Parse) -> Word:
+    tag = best.tag
+    case = tag.case
+    if case:
+        case = _CASE_FOLD.get(case, case)
+    return Word(
+        text=token,
+        normalized=best.normal_form,
+        pos=str(tag.POS),
+        gender=tag.gender,
+        number=tag.number,
+        case=case,
+        tense=tag.tense,
+        aspect=tag.aspect,
+        person=tag.person,
+    )
+
+
+def read_tokens(sentence: str) -> list[Word]:
+    """Every Cyrillic token with its best parse, all parts of speech included.
+
+    Unlike :func:`analyze`, nothing is filtered: sentence validation needs the
+    adverbs and particles that grammar-coverage analysis deliberately drops,
+    and it needs the token's own tags (gender/number/case) to check
+    agreement, not just the normalized lemma.
+    """
     out: list[Word] = []
-    for token in _WORD_RE.findall(sentence.lower()):
+    for token in _WORD_RE.findall(strip_stress(sentence.lower())):
         parsed = analyzer().parse(token)
-        if not parsed:
+        if not parsed or parsed[0].tag.POS is None:
             out.append(
                 Word(
                     text=token,
@@ -110,39 +146,88 @@ def analyze(sentence: str) -> list[Word]:
                 )
             )
             continue
-        best = parsed[0]
-        if best.tag.POS is None:
-            out.append(
-                Word(
-                    text=token,
-                    normalized=token,
-                    pos="UNKN",
-                    gender=None,
-                    number=None,
-                    case=None,
-                    tense=None,
-                    aspect=None,
-                    person=None,
-                )
-            )
+        out.append(_word_from_parse(token, parsed[0]))
+    return out
+
+
+def analyze(sentence: str) -> list[Word]:
+    """Parse a Russian sentence into grammar-relevant words.
+
+    Unknown tokens carry POS ``UNKN``; adverbs, particles and other
+    non-grammatical parts of speech are dropped.
+    """
+    return [word for word in read_tokens(sentence) if word.pos in _INTERESTING_POS or word.pos == "UNKN"]
+
+
+def readings(token: str) -> list[Word]:
+    """Every parse of one token, best first — for homographs like душ/душа."""
+    out: list[Word] = []
+    for parsed in analyzer().parse(strip_stress(token).strip().lower()):
+        if parsed.tag.POS is None:
             continue
-        pos = str(best.tag.POS)
-        if pos not in _INTERESTING_POS:
+        out.append(_word_from_parse(token, parsed))
+    return out
+
+
+def lemma(word: str) -> str:
+    """The dictionary form of one word, stress marks and padding removed."""
+    cleaned = strip_stress(word).strip().lower()
+    parsed = analyzer().parse(cleaned)
+    return parsed[0].normal_form if parsed else cleaned
+
+
+@dataclass(frozen=True)
+class WordForm:
+    """One inflected form in a word's paradigm."""
+
+    text: str
+    pos: str | None
+    gender: str | None
+    number: str | None
+    case: str | None
+    tense: str | None
+    person: str | None
+    aspect: str | None
+
+    @property
+    def signature(self) -> tuple[str | None, ...]:
+        """What makes this form distinct from its siblings, for authoring."""
+        return (self.pos, self.gender, self.number, self.case, self.tense, self.person)
+
+
+def paradigm(word: str) -> list[WordForm]:
+    """Every inflected form of ``word``, deduplicated and in dictionary order.
+
+    Participles and gerunds are excluded: sentence sets drill the finite
+    forms (conjugations, cases, genders), not the verbal adjectives.
+    """
+    parsed = analyzer().parse(strip_stress(word).strip().lower())
+    if not parsed:
+        return []
+    best = parsed[0]
+    if best.tag.POS is None:
+        return []
+    family = {str(best.tag.POS)}
+    if family & {"INFN", "VERB"}:
+        family |= {"INFN", "VERB"}
+    seen: set[tuple[str, tuple[str | None, ...]]] = set()
+    out: list[WordForm] = []
+    for form in best.lexeme:
+        if form.tag.POS is None or str(form.tag.POS) not in family:
             continue
-        case = best.tag.case
-        if case:
-            case = _CASE_FOLD.get(case, case)
-        out.append(
-            Word(
-                text=token,
-                normalized=best.normal_form,
-                pos=pos,
-                gender=best.tag.gender,
-                number=best.tag.number,
-                case=case,
-                tense=best.tag.tense,
-                aspect=best.tag.aspect,
-                person=best.tag.person,
-            )
+        word_form = WordForm(
+            text=form.word,
+            pos=str(form.tag.POS),
+            gender=form.tag.gender,
+            number=form.tag.number,
+            case=_CASE_FOLD.get(form.tag.case, form.tag.case) if form.tag.case else None,
+            tense=form.tag.tense,
+            person=form.tag.person,
+            aspect=form.tag.aspect,
         )
+        key = (word_form.text, word_form.signature)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(word_form)
     return out

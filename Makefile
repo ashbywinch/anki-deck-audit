@@ -16,7 +16,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 
-.PHONY: help setup deps uv-sync install-hooks run audit test test-e2e check lint lint-check lint-github typecheck typecheck-update-baseline format coverage clean
+.PHONY: help setup deps uv-sync install-hooks run audit weak-words dictionary mining-candidates mining-review mining-by-state mining-author mining-templates mining-fix mining-dry mining-apply mining-verify anki-sync sentences-review sentences-dry sentences-apply test test-e2e check lint lint-check lint-github typecheck typecheck-update-baseline format coverage clean
 
 # CHANGE: tool paths. uv is the package manager (installs itself if missing).
 PYTHON := .venv/bin/python
@@ -35,6 +35,21 @@ help:
 	@echo "  ${GREEN}make setup${NC}        Create venv, install deps + pre-commit hooks, ensure .env exists"
 	@echo "  ${GREEN}make check${NC}        Lint + typecheck — the gate CI and the pre-push hook run"
 	@echo "  ${GREEN}make test${NC}         Run tests (lint + typecheck gate)"
+	@echo "  ${GREEN}make weak-words${NC}    Rank the vocabulary notes the owner keeps failing"
+	@echo "  ${GREEN}make dictionary${NC}    Download the OpenRussian stress/gloss tables"
+	@echo "  ${GREEN}make mining-candidates${NC}  Classify mined words against the vocabulary deck"
+	@echo "  ${GREEN}make mining-review FILE=...${NC}  Render the candidate list for review"
+	@echo "  ${GREEN}make mining-by-state${NC}  Render candidates ordered by word-card interval"
+	@echo "  ${GREEN}make mining-author ARGS=...${NC}  Author contrast sentences for candidates"
+	@echo "  ${GREEN}make mining-templates${NC}  Update sentence templates to top-level TTS"
+	@echo "  ${GREEN}make mining-fix FILE=...${NC}  Fill missing glosses / delete non-word notes"
+	@echo "  ${GREEN}make mining-dry DIR=...${NC}      Validate an authored batch against the live collection"
+	@echo "  ${GREEN}make mining-apply DIR=...${NC}    Write a batch and sync"
+	@echo "  ${GREEN}make mining-verify FILE=...${NC}  Verify a manifest against the live collection"
+	@echo "  ${GREEN}make anki-sync${NC}         Normal AnkiWeb sync (never a full sync)"
+	@echo "  ${GREEN}make sentences-review DIR=...${NC}  Render a sentence batch for review"
+	@echo "  ${GREEN}make sentences-dry DIR=...${NC}     Validate a batch against the live collection"
+	@echo "  ${GREEN}make sentences-apply DIR=...${NC}   Write a batch and suspend the listening word cards"
 	@echo "  ${GREEN}make lint${NC}         Check code quality"
 	@echo "  ${GREEN}make format${NC}       Auto-fix formatting issues"
 	@echo "  ${GREEN}make coverage${NC}     Run tests with coverage report"
@@ -65,6 +80,55 @@ install-hooks:
 
 audit run: setup
 	@$(UV) run --env-file .env python -m anki_deck_audit audit
+weak-words: deps
+	@$(UV) run --env-file .env python -m anki_deck_audit weak-words $(ARGS)
+
+# Stress/gloss tables for words the vocabulary deck has never seen.
+dictionary: deps
+	@$(PYTHON) scripts/fetch_dictionary.py $(or $(DIR),data/dictionary)
+
+mining-candidates: deps
+	@$(UV) run --env-file .env python -m anki_deck_audit mine-candidates $(ARGS)
+
+# FILE is the candidate JSON; OUT is the markdown path.
+mining-review: deps
+	@$(PYTHON) scripts/render_mining.py $(or $(FILE),data/mining-candidates.json) $(or $(OUT),mining/candidates.md) $(or $(LIMIT),80)
+
+mining-by-state: deps
+	@$(PYTHON) scripts/render_mining_by_state.py $(or $(FILE),data/mining-candidates.json) $(or $(OUT),mining/candidates-by-state.md)
+
+mining-author: deps
+	@$(UV) run --env-file .env python -m anki_deck_audit mine-author $(ARGS)
+
+mining-templates: deps
+	@$(UV) run --env-file .env python -m anki_deck_audit mine-templates $(ARGS)
+
+mining-fix: deps
+	@$(UV) run --env-file .env python -m anki_deck_audit mine-fix $(or $(FILE),mining/2026-11-15-fixes.json) $(ARGS)
+
+mining-dry: deps
+	@$(UV) run --env-file .env python -m anki_deck_audit mine-apply $(DIR) --dry-run $(ARGS)
+
+mining-apply: deps
+	@$(UV) run --env-file .env python -m anki_deck_audit mine-apply $(DIR) --sync $(ARGS)
+
+mining-verify: deps
+	@$(PYTHON) scripts/verify_mining.py $(or $(FILE),data/applied/2026-11-15-mining.json) $(if $(FIXES),$(FIXES))
+
+# Normal AnkiWeb sync only; a full sync is never forced.
+anki-sync: deps
+	@$(UV) run --env-file .env python -c "from anki_deck_audit.ankiconnect import AnkiConnect; AnkiConnect().sync(); print('normal AnkiWeb sync requested')"
+
+# DIR is the batch directory, e.g. sentences/2026-11-15
+sentences-review: deps
+	@$(PYTHON) scripts/render_sentences.py $(DIR)
+
+sentences-dry: deps
+	@$(UV) run --env-file .env python -m anki_deck_audit fill-sentences $(DIR) --dry-run --suspend-words $(ARGS)
+
+sentences-apply: deps
+	@$(UV) run --env-file .env python -m anki_deck_audit fill-sentences $(DIR) --suspend-words $(ARGS)
+
 proposal: deps
 	@$(PYTHON) scripts/render_proposal.py proposals
 import-proposals: deps

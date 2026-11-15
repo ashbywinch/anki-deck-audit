@@ -1,0 +1,154 @@
+"""Mining apply model: fields, gate, templates, loader, dry-run."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any, override
+
+from anki_deck_audit.ankiconnect import AnkiConnect
+from anki_deck_audit.mining_apply import (
+    MINING_TEMPLATES,
+    apply_mining_sets,
+    load_mining_sets,
+    new_note_fields,
+    patch_fields,
+    validate_sets,
+)
+from anki_deck_audit.mining_author import MiningSet
+from anki_deck_audit.sentences import Sentence
+
+
+def gap_set() -> MiningSet:
+    return MiningSet(
+        lemma="дать",
+        word="дать",
+        tag="v",
+        meaning="give",
+        classification="GAP",
+        note_id=None,
+        first_ru="Я дала обещание.",
+        first_en="I made a commitment.",
+        pos="INFN",
+        sentences=(
+            Sentence(slot=2, ru="Вчера он дал это.", en="Yesterday he did it."),
+            Sentence(slot=3, ru="Вчера она дала это.", en="Yesterday she did it."),
+            Sentence(slot=4, ru="Вчера они дали это.", en="Yesterday they did it."),
+        ),
+    )
+
+
+def test_new_note_fields_include_frequency_and_lengths() -> None:
+    fields = new_note_fields(gap_set())
+    assert fields["Frequency"] == "0"
+    assert fields["Word"] == "дать"
+    assert fields["First Exs"] == "Я дала обещание."
+    assert fields["Length 2"] == str(len("Вчера он дал это."))
+    assert fields["Second Exs"] == "Вчера он дал это."
+
+
+def test_patch_fields_only_touches_the_authored_slots() -> None:
+    patch = patch_fields(gap_set())
+    assert set(patch) == {
+        "Second Exs", "Second Tra", "Length 2",
+        "Third Exs", "Third Tra", "Length 3",
+        "Fourth Exs", "Fourth Tra", "Length 4",
+    }
+    assert "First Exs" not in patch
+
+
+def test_validate_sets_accepts_a_well_formed_gap() -> None:
+    assert validate_sets([gap_set()], {}) == []
+
+
+def test_validate_sets_rejects_an_empty_first_example() -> None:
+    bad = MiningSet(
+        lemma="дать",
+        word="дать",
+        tag="v",
+        meaning="give",
+        classification="GAP",
+        note_id=None,
+        first_ru="",
+        first_en="",
+        pos="INFN",
+        sentences=gap_set().sentences,
+    )
+    assert validate_sets([bad], {})
+
+
+def test_trusted_set_skips_the_pymorphy_form_gate() -> None:
+    trusted = MiningSet(
+        lemma="напряг",
+        word="напряг",
+        tag="nm",
+        meaning="tension",
+        classification="GAP",
+        note_id=None,
+        first_ru="В моей жизни и так достаточно напрягов.",
+        first_en="I have enough pressure in my life as it is.",
+        pos="NOUN",
+        trusted=True,
+        sentences=(Sentence(slot=2, ru="Этот напряг быстро прошёл.", en="That tension passed quickly."),),
+    )
+    assert validate_sets([trusted], {}) == []
+
+
+def test_templates_use_top_level_tts_not_conditionals() -> None:
+    by_name = {template.name: template for template in MINING_TEMPLATES}
+    assert set(by_name) == {
+        "Listening", "Speaking", "Listening2", "Speaking2",
+        "Listening3", "Speaking3", "Listening4", "Speaking4",
+    }
+    for template in by_name.values():
+        assert "{{tts ru_RU:" in template.front + template.back
+        assert "{{#" not in template.front + template.back
+
+
+def test_load_mining_sets_reads_lists_and_skips_summary(tmp_path: Path) -> None:
+    payload = gap_set().to_payload()
+    (tmp_path / "a.json").write_text(json.dumps([payload]), encoding="utf-8")
+    (tmp_path / "b.json").write_text(json.dumps(payload), encoding="utf-8")
+    (tmp_path / "summary.json").write_text(json.dumps({"stats": {}}), encoding="utf-8")
+    sets = load_mining_sets(tmp_path)
+    assert len(sets) == 2
+    assert sets[0].lemma == "дать"
+
+
+class DryRunClient(AnkiConnect):
+    def __init__(self) -> None:
+        super().__init__("http://fake.invalid")
+        self.calls: list[str] = []
+
+    @override
+    def invoke(self, action: str, **params: Any) -> Any:
+        self.calls.append(action)
+        if action == "findNotes":
+            return []
+        if action == "notesInfo":
+            return []
+        if action == "findCards":
+            return []
+        if action == "cardsInfo":
+            return []
+        if action == "modelTemplates":
+            return {"Speak Word": {"Front": "", "Back": "<span>{{Audio}}</span>"}}
+        if action == "deckNames":
+            return []
+        raise AssertionError(f"unexpected action {action}")
+
+
+def test_dry_run_writes_nothing(tmp_path: Path) -> None:
+    client = DryRunClient()
+    report = apply_mining_sets(
+        client,
+        [gap_set()],
+        dry_run=True,
+        backup_dir=tmp_path / "backups",
+        manifest_path=tmp_path / "manifest.json",
+    )
+    assert report.created == 1
+    assert report.cards_suspended == 2
+    assert "addNotes" not in client.calls
+    assert "updateNoteFields" not in client.calls
+    assert not (tmp_path / "manifest.json").exists()
