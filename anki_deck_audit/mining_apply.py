@@ -383,6 +383,47 @@ def _write_manifest(path: Path, payload: dict[str, Any]) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def suspend_amended_words(
+    client: AnkiConnect,
+    manifest_path: Path,
+    *,
+    dry_run: bool,
+    backup_dir: Path,
+    out_manifest: Path,
+    words_deck: str = WORDS_DECK,
+) -> dict[str, Any]:
+    """Suspend the listening word cards of the notes a mining batch amended.
+
+    The Phase 6 policy is that once a weak word has sentences, its listening
+    word card is suspended and the speaking word card stays.  New GAP notes
+    are not touched: their word card is the new thing to learn.
+    """
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    note_ids = [int(item["note_id"]) for item in manifest.get("updated", [])]
+    cards_by_note = _cards_for_notes(client, note_ids)
+    ord0 = [card for cards in cards_by_note.values() for card in cards if card.ord == 0]
+    states = client.are_suspended([card.id for card in ord0]) if ord0 else []
+    active = [card.id for card, state in zip(ord0, states, strict=True) if state is False]
+    changes = DeckChanges(client)
+    backups: list[Path] = []
+    suspended = 0
+    if not dry_run and active:
+        backups = changes.backup([words_deck], backup_dir)
+        suspended = changes.suspend_cards(active)
+    payload = {
+        "applied": datetime.now(UTC).date().isoformat(),
+        "source_manifest": str(manifest_path),
+        "notes": len(note_ids),
+        "ord0_cards": len(ord0),
+        "already_suspended": len(ord0) - len(active),
+        "suspended": suspended if not dry_run else len(active),
+        "backups": [str(path) for path in backups],
+    }
+    if not dry_run:
+        _write_manifest(out_manifest, payload)
+    return payload
+
+
 def apply_mining_fixes(
     client: AnkiConnect,
     fixes_path: Path,

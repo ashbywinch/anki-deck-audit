@@ -13,6 +13,7 @@ from anki_deck_audit.mining_apply import (
     load_mining_sets,
     new_note_fields,
     patch_fields,
+    suspend_amended_words,
     validate_sets,
 )
 from anki_deck_audit.mining_author import MiningSet
@@ -152,3 +153,58 @@ def test_dry_run_writes_nothing(tmp_path: Path) -> None:
     assert "addNotes" not in client.calls
     assert "updateNoteFields" not in client.calls
     assert not (tmp_path / "manifest.json").exists()
+
+
+class SuspendClient(AnkiConnect):
+    def __init__(self) -> None:
+        super().__init__("http://fake.invalid")
+        self.calls: list[str] = []
+        self.suspended: set[int] = set()
+
+    @override
+    def invoke(self, action: str, **params: Any) -> Any:
+        self.calls.append(action)
+        if action == "findCards":
+            return [10]
+        if action == "cardsInfo":
+            return [
+                {
+                    "cardId": 10,
+                    "note": 1,
+                    "modelName": "Russian Vocabulary",
+                    "deckName": "_Русский Язык::Аудирование (Слова)",
+                    "queue": 2,
+                    "type": 2,
+                    "reps": 5,
+                    "lapses": 1,
+                    "interval": 40,
+                    "due": 0,
+                    "left": 0,
+                    "ord": 0,
+                }
+            ]
+        if action == "areSuspended":
+            return [card in self.suspended for card in params["cards"]]
+        if action == "suspend":
+            self.suspended.update(params["cards"])
+            return True
+        if action == "exportPackage":
+            return True
+        raise AssertionError(f"unexpected action {action}")
+
+
+def test_suspend_amended_words_is_targeted_and_backed_up(tmp_path: Path) -> None:
+    manifest = tmp_path / "mining.json"
+    manifest.write_text(json.dumps({"updated": [{"note_id": 1, "lemma": "мочь"}]}), encoding="utf-8")
+    client = SuspendClient()
+    report = suspend_amended_words(
+        client,
+        manifest,
+        dry_run=False,
+        backup_dir=tmp_path / "backups",
+        out_manifest=tmp_path / "suspensions.json",
+    )
+    assert report["suspended"] == 1
+    assert client.suspended == {10}
+    assert "exportPackage" in client.calls
+    assert (tmp_path / "suspensions.json").exists()

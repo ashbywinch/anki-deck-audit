@@ -11,6 +11,7 @@ batch was applied on 2026-11-15; the applied records are the manifests under
 | `2026-11-15-mining-manual.json` | the two `trusted` exceptions (`напряг`, `о́стрый`) |
 | `2026-11-15-mining-fixes.json` | 77 glosses filled, 13 non-word notes deleted |
 | `2026-11-15-mining-templates.json` | top-level TTS templates |
+| `2026-11-15-mining-word-suspensions.json` | 367 amended weak notes' listening word cards suspended (one was already suspended) |
 
 The live state is verified with:
 

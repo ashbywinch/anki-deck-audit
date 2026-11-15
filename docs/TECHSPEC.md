@@ -185,6 +185,12 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
   sentence decks.  WEAK notes are patched in place; only their new cards are
   routed.  `mine-fix` fills missing glosses and deletes non-word notes
   (typos, names, expressions) through `DeckChanges.delete_notes`.
+- **Suspension**: `mine-suspend` reads the apply manifest's `updated`
+  notes and suspends their listening word cards (ord 0), matching the Phase
+  6 policy; the speaking word card stays.  New GAP notes are not touched —
+  their word card is the new thing to learn.  In the 2026-11-15 batch this
+  suspended 367 cards (one was already suspended); the original 514-word
+  remedy's 513 unique ord-0 cards were already all suspended.
 - **Safety**: backups, `--dry-run`, an applied manifest, post-write
   verification (`scripts/verify_mining.py`) and a normal AnkiWeb sync.  The
   sync is never forced into a full sync; a full-sync error stops and asks.

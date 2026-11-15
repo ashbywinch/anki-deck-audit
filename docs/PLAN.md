@@ -78,7 +78,10 @@ proved it. No later phase depends on a later one.
   duplicate mined-sentence cards suspended, 1,220 word cards moved to the
   listening word deck and 1,220 to the speaking word deck. `mine-fix` then
   filled 77 missing glosses and deleted 13 non-word notes (typos, names,
-  expressions) — 1,207 surviving new notes.
+  expressions) — 1,207 surviving new notes. `mine-suspend` then suspended
+  the listening word cards of the 368 amended weak notes (367 were still
+  active); the original 514-word remedy's 513 unique ord-0 cards were
+  already all suspended.
 - **Gate**: `tests/unit/test_{dictionary,mining,mining_author,mining_apply}.py`;
   live counts reproduced by `make mining-candidates`. The canary (3 GAP +
   3 WEAK) and the full batch were applied after dry-runs; `make

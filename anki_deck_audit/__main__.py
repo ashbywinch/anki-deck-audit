@@ -26,6 +26,7 @@ from anki_deck_audit.mining_apply import (
     apply_mining_sets,
     apply_mining_templates,
     load_mining_sets,
+    suspend_amended_words,
 )
 from anki_deck_audit.mining_author import author_candidates, load_candidates
 from anki_deck_audit.morph import paradigm
@@ -431,6 +432,35 @@ def _cmd_mine_fix(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_mine_suspend(args: argparse.Namespace) -> int:
+    client = _client(args.url)
+    out_manifest = args.out or Path(
+        f"data/applied/{datetime.now(UTC).date().isoformat()}-mining-word-suspensions.json"
+    )
+    report = suspend_amended_words(
+        client,
+        Path(args.manifest),
+        dry_run=args.dry_run,
+        backup_dir=args.backup_dir,
+        out_manifest=out_manifest,
+        words_deck=args.words_deck,
+    )
+    mode = "DRY RUN — nothing written" if args.dry_run else "applied"
+    print(
+        f"{mode}: {report['suspended']} word cards suspended "
+        f"({report['already_suspended']} already suspended, {report['ord0_cards']} ord 0 cards)"
+    )
+    if not args.dry_run:
+        print(f"  manifest: {out_manifest}")
+        if args.sync:
+            try:
+                client.sync()
+                print("normal AnkiWeb sync requested")
+            except AnkiConnectError as exc:
+                raise SystemExit(f"sync failed (no full sync forced): {exc}") from exc
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="anki_deck_audit",
@@ -572,6 +602,29 @@ def build_parser() -> argparse.ArgumentParser:
     fix.add_argument("--words-deck", default=WORDS_DECK, help=f"vocabulary deck (default {WORDS_DECK})")
     fix.add_argument("--manifest", type=Path, default=None, help="applied-state record")
     fix.set_defaults(handler=_cmd_mine_fix)
+
+    suspend = sub.add_parser(
+        "mine-suspend",
+        help="Suspend the listening word cards of the notes a mining batch amended",
+    )
+    suspend.add_argument(
+        "--manifest",
+        type=Path,
+        default=Path("data/applied/2026-11-15-mining.json"),
+        help="mining apply manifest whose updated notes get suspended",
+    )
+    suspend.add_argument("--url", default=None, help="AnkiConnect base URL (default http://127.0.0.1:8765)")
+    suspend.add_argument("--dry-run", action="store_true", help="print the plan, write nothing")
+    suspend.add_argument("--sync", action="store_true", help="request a normal AnkiWeb sync")
+    suspend.add_argument("--words-deck", default=WORDS_DECK, help=f"vocabulary deck (default {WORDS_DECK})")
+    suspend.add_argument(
+        "--backup-dir",
+        type=Path,
+        default=Path(f"data/backups/{datetime.now(UTC).date().isoformat()}"),
+        help="where .apkg backups go (default data/backups/<date>)",
+    )
+    suspend.add_argument("--out", type=Path, default=None, help="suspension manifest path")
+    suspend.set_defaults(handler=_cmd_mine_suspend)
     return parser
 
 
