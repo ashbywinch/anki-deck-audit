@@ -12,6 +12,7 @@ from anki_deck_audit.mining_apply import (
     apply_mining_sets,
     load_mining_sets,
     new_note_fields,
+    normalize_sentence,
     patch_fields,
     suspend_amended_words,
     validate_sets,
@@ -37,6 +38,11 @@ def gap_set() -> MiningSet:
             Sentence(slot=4, ru="Вчера они дали это.", en="Yesterday they did it."),
         ),
     )
+
+
+def test_sentence_normalization_ignores_stress_case_and_punctuation() -> None:
+    assert normalize_sentence("Это общеизве́стно.") == "это общеизвестно"
+    assert normalize_sentence("Это   общеизвестно!") == "это общеизвестно"
 
 
 def test_new_note_fields_include_frequency_and_lengths() -> None:

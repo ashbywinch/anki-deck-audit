@@ -191,6 +191,14 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
   their word card is the new thing to learn.  In the 2026-11-15 batch this
   suspended 367 cards (one was already suspended); the original 514-word
   remedy's 513 unique ord-0 cards were already all suspended.
+- **Sentence-history dedupe**: a new GAP note's `First Exs` is the mined
+  sentence, so its ord 2/3 sentence cards duplicate the preexisting Basic
+  card and are suspended.  `mine-dedupe` extends the same rule to the
+  contrast slots (ords 4–9): any new sentence whose normalized text matches
+  a preexisting `1.5 Sentence Mining` Front is suspended, leaving the
+  original card (and its review history) as the single active card.  The
+  first pass found two such contrast sentences (`общеизвестно`,
+  `очаровательно`) and suspended their four cards.
 - **Safety**: backups, `--dry-run`, an applied manifest, post-write
   verification (`scripts/verify_mining.py`) and a normal AnkiWeb sync.  The
   sync is never forced into a full sync; a full-sync error stops and asks.

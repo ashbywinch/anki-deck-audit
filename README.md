@@ -43,6 +43,7 @@ make mining-author                       # → mining/<date>/*.json
 make mining-dry    DIR=mining/<date>     # gate against the live collection
 make mining-apply  DIR=mining/<date>     # write, route cards, sync
 make mining-suspend ARGS="--sync"        # suspend amended notes' listening word cards
+make mining-dedupe ARGS="--sync"         # suspend new cards duplicating preexisting mined sentences
 make mining-verify FILE=data/applied/<date>-mining.json
 
 python -m anki_deck_audit import-proposal proposals/<date>  # add proposed cards

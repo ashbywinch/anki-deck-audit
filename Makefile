@@ -16,7 +16,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 
-.PHONY: help setup deps uv-sync install-hooks run audit weak-words dictionary mining-candidates mining-review mining-by-state mining-author mining-templates mining-fix mining-suspend mining-dry mining-apply mining-verify anki-sync sentences-review sentences-dry sentences-apply test test-e2e check lint lint-check lint-github typecheck typecheck-update-baseline format coverage clean
+.PHONY: help setup deps uv-sync install-hooks run audit weak-words dictionary mining-candidates mining-review mining-by-state mining-author mining-templates mining-fix mining-suspend mining-dedupe mining-dry mining-apply mining-verify anki-sync sentences-review sentences-dry sentences-apply test test-e2e check lint lint-check lint-github typecheck typecheck-update-baseline format coverage clean
 
 # CHANGE: tool paths. uv is the package manager (installs itself if missing).
 PYTHON := .venv/bin/python
@@ -44,6 +44,7 @@ help:
 	@echo "  ${GREEN}make mining-templates${NC}  Update sentence templates to top-level TTS"
 	@echo "  ${GREEN}make mining-fix FILE=...${NC}  Fill missing glosses / delete non-word notes"
 	@echo "  ${GREEN}make mining-suspend${NC}   Suspend listening word cards of amended notes"
+	@echo "  ${GREEN}make mining-dedupe${NC}    Suspend new cards duplicating preexisting mined sentences"
 	@echo "  ${GREEN}make mining-dry DIR=...${NC}      Validate an authored batch against the live collection"
 	@echo "  ${GREEN}make mining-apply DIR=...${NC}    Write a batch and sync"
 	@echo "  ${GREEN}make mining-verify FILE=...${NC}  Verify a manifest against the live collection"
@@ -109,6 +110,9 @@ mining-fix: deps
 
 mining-suspend: deps
 	@$(UV) run --env-file .env python -m anki_deck_audit mine-suspend $(ARGS)
+
+mining-dedupe: deps
+	@$(UV) run --env-file .env python -m anki_deck_audit mine-dedupe $(ARGS)
 
 mining-dry: deps
 	@$(UV) run --env-file .env python -m anki_deck_audit mine-apply $(DIR) --dry-run $(ARGS)

@@ -27,6 +27,7 @@ from anki_deck_audit.mining_apply import (
     apply_mining_templates,
     load_mining_sets,
     suspend_amended_words,
+    suspend_duplicate_sentences,
 )
 from anki_deck_audit.mining_author import author_candidates, load_candidates
 from anki_deck_audit.morph import paradigm
@@ -461,6 +462,34 @@ def _cmd_mine_suspend(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_mine_dedupe(args: argparse.Namespace) -> int:
+    client = _client(args.url)
+    out_manifest = args.out or Path(
+        f"data/applied/{datetime.now(UTC).date().isoformat()}-mining-dedupe.json"
+    )
+    report = suspend_duplicate_sentences(
+        client,
+        Path(args.manifest),
+        dry_run=args.dry_run,
+        backup_dir=args.backup_dir,
+        out_manifest=out_manifest,
+        words_deck=args.words_deck,
+    )
+    mode = "DRY RUN — nothing written" if args.dry_run else "applied"
+    print(f"{mode}: {report['suspended']} duplicate sentence cards suspended")
+    for item in report["duplicates"][:20]:
+        print(f"  {item['word']}: slot {item['slot']} {item['sentence']}")
+    if not args.dry_run:
+        print(f"  manifest: {out_manifest}")
+        if args.sync:
+            try:
+                client.sync()
+                print("normal AnkiWeb sync requested")
+            except AnkiConnectError as exc:
+                raise SystemExit(f"sync failed (no full sync forced): {exc}") from exc
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="anki_deck_audit",
@@ -625,6 +654,29 @@ def build_parser() -> argparse.ArgumentParser:
     )
     suspend.add_argument("--out", type=Path, default=None, help="suspension manifest path")
     suspend.set_defaults(handler=_cmd_mine_suspend)
+
+    dedupe = sub.add_parser(
+        "mine-dedupe",
+        help="Suspend new sentence cards whose text duplicates a preexisting mined card",
+    )
+    dedupe.add_argument(
+        "--manifest",
+        type=Path,
+        default=Path("data/applied/2026-11-15-mining.json"),
+        help="mining apply manifest to scan",
+    )
+    dedupe.add_argument("--url", default=None, help="AnkiConnect base URL (default http://127.0.0.1:8765)")
+    dedupe.add_argument("--dry-run", action="store_true", help="print the plan, write nothing")
+    dedupe.add_argument("--sync", action="store_true", help="request a normal AnkiWeb sync")
+    dedupe.add_argument("--words-deck", default=WORDS_DECK, help=f"vocabulary deck (default {WORDS_DECK})")
+    dedupe.add_argument(
+        "--backup-dir",
+        type=Path,
+        default=Path(f"data/backups/{datetime.now(UTC).date().isoformat()}"),
+        help="where .apkg backups go (default data/backups/<date>)",
+    )
+    dedupe.add_argument("--out", type=Path, default=None, help="dedupe manifest path")
+    dedupe.set_defaults(handler=_cmd_mine_dedupe)
     return parser
 
 

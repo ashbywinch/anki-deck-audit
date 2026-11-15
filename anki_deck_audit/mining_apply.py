@@ -14,6 +14,7 @@ finding stands.
 
 from __future__ import annotations
 
+import html
 import json
 import re
 from dataclasses import dataclass
@@ -36,6 +37,8 @@ from anki_deck_audit.writes import CardTemplate, DeckChanges, NotePayload
 
 MODEL = "Russian Vocabulary"
 WORDS_DECK = "_Русский Язык::Аудирование (Слова)"
+MINING_DECK = "_Русский Язык::Аудирование::1.5 Sentence Mining"
+SLOT_ORDS = {1: (2, 3), 2: (4, 5), 3: (6, 7), 4: (8, 9)}
 SPEAKING_WORDS_DECK = "_Русский Язык::Говорение::0. Words"
 LISTENING_ROOT = "_Русский Язык::Аудирование"
 SPEAKING_ROOT = "_Русский Язык::Говорение"
@@ -381,6 +384,113 @@ def mining_set_length(mining_set: MiningSet, slot: int) -> int:
 def _write_manifest(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+_TAG_RE = re.compile(r"<[^>]+>")
+_SPACE_RE = re.compile(r"\s+")
+
+
+def normalize_sentence(text: str) -> str:
+    """Spelling-only key for comparing an authored sentence with a mined one."""
+    text = html.unescape(_TAG_RE.sub("", text or ""))
+    text = text.lower().replace("ё", "е").replace("\u0301", "")
+    return _SPACE_RE.sub(" ", text).strip(" .,!?;:")
+
+
+def _mining_fronts(client: AnkiConnect, deck: str) -> set[str]:
+    note_ids = client.find_notes(f'deck:"{deck}"')
+    fronts: set[str] = set()
+    for chunk in _chunks(note_ids, 100):
+        for info in client.notes_info(chunk):
+            if not info:
+                continue
+            fronts.add(normalize_sentence(info["fields"].get("Front", {}).get("value", "")))
+    return fronts
+
+
+def suspend_duplicate_sentences(
+    client: AnkiConnect,
+    manifest_path: Path,
+    *,
+    dry_run: bool,
+    backup_dir: Path,
+    out_manifest: Path,
+    words_deck: str = WORDS_DECK,
+    mining_deck: str = MINING_DECK,
+) -> dict[str, Any]:
+    """Suspend new sentence cards whose text duplicates a preexisting mine card.
+
+    The preexisting Basic card carries the review history; the new
+    ``Russian Vocabulary`` sentence card is the duplicate and is the one that
+    goes.  First-example duplicates (ords 2/3) were already suspended by the
+    apply pass; this catches the contrast slots (ords 4–9) too.
+    """
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    note_ids = [
+        int(item["note_id"])
+        for key in ("created", "updated")
+        for item in manifest.get(key, [])
+        if item.get("note_id") is not None
+    ]
+    note_ids = list(dict.fromkeys(note_ids))
+    fields_by_note: dict[int, dict[str, str]] = {}
+    for chunk in _chunks(note_ids, 100):
+        for info in client.notes_info(chunk):
+            if info:
+                fields_by_note[int(info["noteId"])] = {
+                    name: value["value"] for name, value in info["fields"].items()
+                }
+    cards_by_note = _cards_for_notes(client, note_ids)
+    fronts = _mining_fronts(client, mining_deck)
+    collisions: list[dict[str, Any]] = []
+    to_suspend: list[int] = []
+    for note_id, fields in fields_by_note.items():
+        for slot, ords in SLOT_ORDS.items():
+            text = fields.get(f"{SLOT_NAMES[slot - 1]} Exs", "")
+            if not text.strip() or normalize_sentence(text) not in fronts:
+                continue
+            for card in cards_by_note.get(note_id, []):
+                if card.ord not in ords:
+                    continue
+                state = client.are_suspended([card.id])[0]
+                if state is False:
+                    to_suspend.append(card.id)
+                    collisions.append(
+                        {
+                            "note_id": note_id,
+                            "word": fields.get("Word", ""),
+                            "slot": slot,
+                            "sentence": text,
+                            "card": card.id,
+                        }
+                    )
+    changes = DeckChanges(client)
+    backups: list[Path] = []
+    suspended = 0
+    if not dry_run and to_suspend:
+        backups = changes.backup(
+            [
+                words_deck,
+                f"{LISTENING_ROOT}::1. Short Sentences",
+                f"{LISTENING_ROOT}::2. Medium Sentences",
+                f"{LISTENING_ROOT}::3. Long Sentences",
+                f"{SPEAKING_ROOT}::1. Short Sentences",
+                f"{SPEAKING_ROOT}::2. Medium Sentences",
+                f"{SPEAKING_ROOT}::3. Long Sentences",
+            ],
+            backup_dir,
+        )
+        suspended = changes.suspend_cards(to_suspend)
+    payload = {
+        "applied": datetime.now(UTC).date().isoformat(),
+        "source_manifest": str(manifest_path),
+        "duplicates": collisions,
+        "suspended": suspended if not dry_run else len(to_suspend),
+        "backups": [str(path) for path in backups],
+    }
+    if not dry_run:
+        _write_manifest(out_manifest, payload)
+    return payload
 
 
 def suspend_amended_words(

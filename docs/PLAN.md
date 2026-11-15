@@ -81,7 +81,10 @@ proved it. No later phase depends on a later one.
   expressions) — 1,207 surviving new notes. `mine-suspend` then suspended
   the listening word cards of the 368 amended weak notes (367 were still
   active); the original 514-word remedy's 513 unique ord-0 cards were
-  already all suspended.
+  already all suspended. `mine-dedupe` then found two contrast sentences
+  (`общеизвестно`, `очаровательно`) duplicating preexisting mined cards and
+  suspended their four new sentence cards; the preexisting cards retain
+  their history (941 d / 4 reps and 122 d / 40 reps).
 - **Gate**: `tests/unit/test_{dictionary,mining,mining_author,mining_apply}.py`;
   live counts reproduced by `make mining-candidates`. The canary (3 GAP +
   3 WEAK) and the full batch were applied after dry-runs; `make
