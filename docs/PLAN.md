@@ -65,8 +65,9 @@ proved it. No later phase depends on a later one.
 
 - **Input**: active reviewed listening word cards in
   `_Русский Язык::Аудирование (Слова)` with interval < 200 days (927 notes).
-- **Output**: 922 generated sets plus 11 manual `trusted` sets; every one of
-  the 927 notes now has four examples.  The patch created 2,701 listening
+- **Output**: 922 generated sets (5 later replaced by manual problem sets),
+  4 manual form-edge sets, and 1 already-full note — 927 unique notes; every
+  one now has four examples.  The patch created 2,701 listening
   and 2,701 speaking sentence cards (routed by length), and all 927
   listening word cards were suspended.  The слова deck now has 0 new cards,
   3,070 active reviewed (all ≥200 d), 3,126 suspended and 10 buried.

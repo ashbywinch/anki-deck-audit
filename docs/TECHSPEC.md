@@ -219,10 +219,10 @@ mining author uses, so the dictionary/pymorphy form sheet, the template
 pool and the sentence gate are shared.  Function-tagged words (adverbs,
 particles, prepositions, conjunctions, numerals, pronouns) use invariant
 templates; plural-only nouns are marked invariant so the gate does not ask
-for gender.  922 sets were generated; 5 manual `trusted` sets cover the
-words the generator could not gate (`занято́й`, `захоте́ться`, `ПК`,
-`любо́й`, `КПРФ`), and 4 more cover the form edge cases (`занятие`, `том`,
-`позже`, `влюблённый`).
+for gender.  922 sets were generated; 5 manual `trusted` sets then replaced the
+generated sets for the words whose slots were ungrammatical (`занято́й`,
+`захоте́ться`, `ПК`, `любо́й`, `КПРФ`), and 4 more cover the form edge
+cases (`занятие`, `том`, `позже`, `влюблённый`); 1 note was already full.
 
 `low-words-apply` patches the fields, routes the new sentence cards by
 length, and suspends every selected listening word card.  Result: all 927

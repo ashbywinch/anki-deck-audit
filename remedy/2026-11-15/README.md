@@ -7,8 +7,9 @@ from the Sentence Mining batch.
 ## Result
 
 - 927 low-stability notes selected.
-- 922 generated sets, plus 4 manual sets in `../2026-11-15-manual/` and 5
-  manual problem sets; every note now has four examples.
+- 922 generated sets; 9 manual sets in `../2026-11-15-manual/` (5 replace
+  generated problem slots, 4 cover form edge cases); 1 note was already
+  full. Every one of the 927 notes now has four examples.
 - 927 listening word cards suspended (`queue=-1`).
 - 2,701 listening and 2,701 speaking sentence cards created and routed by
   length.
