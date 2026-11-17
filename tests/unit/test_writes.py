@@ -70,6 +70,14 @@ class FakeAnki(AnkiConnect):
         if action == "suspend":
             self.suspended_cards.update(params["cards"])
             return True
+        if action == "unsuspend":
+            self.suspended_cards.difference_update(params["cards"])
+            return True
+        if action == "setSpecificValueOfCard":
+            card = int(params["card"])
+            if params["keys"] == ["queue"] and int(params["newValues"][0]) == 0:
+                self.suspended_cards.discard(card)
+            return [True]
         if action == "changeDeck":
             self.moved.append((list(params["cards"]), str(params["deck"])))
             return None
@@ -130,6 +138,25 @@ def test_suspend_only_changes_active_cards() -> None:
     assert count == 2
     assert client.suspended_cards == {1, 2, 3}
     assert client.calls.count("suspend") == 1
+
+
+def test_unsuspend_only_changes_suspended_cards() -> None:
+    client = FakeAnki()
+    client.suspended_cards.update({1, 2})
+    count = DeckChanges(client).unsuspend_cards([1, 2, 3])
+    assert count == 2
+    assert client.suspended_cards == set()
+    assert client.calls.count("unsuspend") == 1
+
+
+def test_release_new_cards_sets_the_queue_without_an_unsuspend_reset() -> None:
+    client = FakeAnki()
+    client.suspended_cards.update({1, 2})
+    released = DeckChanges(client).release_new_cards([1, 2])
+    assert released == 2
+    assert client.suspended_cards == set()
+    assert client.calls.count("setSpecificValueOfCard") == 2
+    assert "unsuspend" not in client.calls
 
 
 def test_move_cards_is_a_no_op_for_an_empty_list() -> None:

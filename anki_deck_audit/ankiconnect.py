@@ -65,6 +65,25 @@ class AnkiConnect:
         """Suspend cards; AnkiConnect mutates the list it receives, so copy it."""
         return self.invoke("suspend", cards=list(cards))
 
+    def unsuspend(self, cards: list[int]) -> bool:
+        return self.invoke("unsuspend", cards=list(cards))
+
+    def set_card_queue(self, card_id: int, queue: int) -> bool:
+        """Set one card's queue directly (0 = new, -1 = suspended).
+
+        Anki 26.09's AnkiConnect ``unsuspend`` calls the obsolete
+        ``requireReset()`` and can leave the collection locked; the specific
+        queue update avoids that UI reset.
+        """
+        result = self.invoke(
+            "setSpecificValueOfCard",
+            card=card_id,
+            keys=["queue"],
+            newValues=[queue],
+            warning_check=True,
+        )
+        return bool(result and result[0] is True)
+
     def are_suspended(self, cards: list[int]) -> list[bool | None]:
         return self.invoke("areSuspended", cards=list(cards))
 

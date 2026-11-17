@@ -203,6 +203,13 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
   original card (and its review history) as the single active card.  The
   first pass found two such contrast sentences (`общеизвестно`,
   `очаровательно`) and suspended their four cards.
+- **New-word release**: suspended word cards with `reps=0` are new cards the
+  owner has never seen; `unsuspend-new-words` releases exactly those
+  (`queue=0`) and leaves suspended cards with review history alone.  Anki
+  26.09's AnkiConnect `unsuspend` calls the obsolete `requireReset()` and can
+  leave the collection locked, so the release uses
+  `setSpecificValueOfCard(queue=0)`.  On 2026-11-17 this released 1,211 new
+  GAP word cards; 1,915 seen cards stayed suspended.
 - **Safety**: backups, `--dry-run`, an applied manifest, post-write
   verification (`scripts/verify_mining.py`) and a normal AnkiWeb sync.  The
   sync is never forced into a full sync; a full-sync error stops and asks.

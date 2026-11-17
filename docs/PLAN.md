@@ -61,6 +61,17 @@ proved it. No later phase depends on a later one.
   canary — fields, ords 4–9 in the right decks, TTS placeholder, and
   suspension state all verified against the live collection.
 
+## Phase 10 — Release never-seen word cards
+
+- **Input**: the vocabulary deck's suspended ord-0 cards.
+- **Output**: 1,211 new GAP word cards released to the new queue
+  (`reps=0`, `queue=0`); 1,915 suspended cards with review history stayed
+  suspended.  `unsuspend-new-words` backs up the deck and records a
+  manifest; Anki 26.09's AnkiConnect `unsuspend` was unsafe, so the release
+  sets the queue directly.
+- **Gate**: live check 0 never-seen suspended; `make test` 103 passed;
+  normal sync.
+
 ## Phase 9 — Example-quality pass
 
 - **Input**: the generated low-word and mining contrast sentences.

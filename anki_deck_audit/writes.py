@@ -134,6 +134,28 @@ class DeckChanges:
             self.client.suspend(active)
         return len(active)
 
+    def unsuspend_cards(self, cards: list[int]) -> int:
+        """Unsuspend the currently suspended cards; return how many changed."""
+        if not cards:
+            return 0
+        suspended = self.client.are_suspended(cards)
+        blocked = [card for card, state in zip(cards, suspended, strict=True) if state]
+        if blocked:
+            self.client.unsuspend(blocked)
+        return len(blocked)
+
+    def release_new_cards(self, cards: list[int]) -> int:
+        """Return never-seen cards to the new queue without a UI reset.
+
+        ``unsuspend`` is unsafe on Anki 26.09; setting ``queue=0`` directly
+        is the equivalent operation for a card whose type is already new.
+        """
+        released = 0
+        for card in cards:
+            if self.client.set_card_queue(card, 0):
+                released += 1
+        return released
+
     def suspended(self, cards: list[int]) -> dict[int, bool]:
         """Suspension state per card; a missing card reports ``False``."""
         states = self.client.are_suspended(cards)

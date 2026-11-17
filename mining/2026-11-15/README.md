@@ -18,6 +18,7 @@ batch was applied on 2026-11-15; the applied records are the manifests under
 | `2026-11-15-mining-dedupe.json` | 4 new contrast sentence cards suspended because their text duplicates a preexisting mined card |
 | `2026-11-15-mining-quality.json` / `-eto.json` / `-collocations*.json` | Tatoeba + collocation quality pass; no exact “это” remains |
 | `2026-11-15-word-deck-routing.json` | 24 sentence cards that field updates left in the word deck moved to sentence decks |
+| `2026-11-17-new-word-unsuspensions.json` | 1,211 never-seen GAP word cards released; 1,915 seen cards left suspended |
 
 The live state is verified with:
 
