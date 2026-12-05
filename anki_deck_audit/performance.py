@@ -14,7 +14,7 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import TypedDict
 
-from anki_deck_audit.coverage import DeckCoverage
+from anki_deck_audit.coverage import Coverage
 from anki_deck_audit.morphology import Morphology
 from anki_deck_audit.pull import Pull
 
@@ -137,7 +137,7 @@ class Performance:
             weak_card_share=self._weak_card_share(perfs),
         )
 
-    def combos(self, perfs: CardPerfs, coverage: DeckCoverage) -> Combos:
+    def combos(self, perfs: CardPerfs, coverage: Coverage.DeckCoverage) -> Combos:
         """Aggregate review outcomes per (axis, combination)."""
         out = Performance.Combos()
         for axis, by_combo in coverage.combo_notes.items():

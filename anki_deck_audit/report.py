@@ -7,7 +7,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
 
-from anki_deck_audit.coverage import DeckCoverage
+from anki_deck_audit.coverage import Coverage
 from anki_deck_audit.performance import Performance
 from anki_deck_audit.pull import Pull
 
@@ -26,7 +26,7 @@ class Report:
         """Everything the rendering needs for one deck."""
 
         snapshot: Pull.DeckSnapshot
-        coverage: DeckCoverage
+        coverage: Coverage.DeckCoverage
         perf: Performance.DeckPerf
         card_perfs: Performance.CardPerfs
         metrics: Performance.Metrics
@@ -46,7 +46,7 @@ class Report:
         return text.replace("|", "\\|").replace("→", "->")
 
     @classmethod
-    def _coverage_rows(cls, coverage: DeckCoverage) -> Iterable[str]:
+    def _coverage_rows(cls, coverage: Coverage.DeckCoverage) -> Iterable[str]:
         for axis in sorted(coverage.axes):
             counter: Counter[str] = coverage.axes[axis]
             rows = "\n".join(f"| {cls._md_escape(combo)} | {count} |" for combo, count in counter.most_common())

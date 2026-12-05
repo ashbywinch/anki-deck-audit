@@ -22,7 +22,7 @@ from anki_deck_audit.mining import headword_lemma
 from anki_deck_audit.mining_apply import note_fields
 from anki_deck_audit.morphology import Morphology
 from anki_deck_audit.pull import Pull
-from anki_deck_audit.sentences import tag_pos_family
+from anki_deck_audit.sentences import Sentences
 
 UNRANKED = 10**9
 SENTENCES_PER_NOTE = 3
@@ -35,7 +35,7 @@ ETO_FORMS = {"это"}
 
 def forms_for(lemma: str, word: str, tag: str = "") -> list[str]:
     forms = {Morphology.strip_stress(word).lower(), Morphology.strip_stress(lemma).lower()}
-    for form in Morphology.paradigm(lemma, tag_pos_family(tag)):
+    for form in Morphology.paradigm(lemma, Sentences.tag_pos_family(tag)):
         if form.text:
             forms.add(Morphology.strip_stress(form.text).lower())
     return sorted(forms)

@@ -23,14 +23,7 @@ from typing import Any
 from anki_deck_audit.dictionary import Dictionary
 from anki_deck_audit.mining import Candidate, contains_lemma
 from anki_deck_audit.morphology import Morphology
-from anki_deck_audit.sentences import (
-    MAX_CHARS,
-    MAX_WORDS,
-    Sentence,
-    SentenceSet,
-    free_slots,
-    validate,
-)
+from anki_deck_audit.sentences import Sentences
 
 SLOT_NAMES = ("First", "Second", "Third", "Fourth")
 
@@ -71,7 +64,7 @@ class MiningSet:
     note_id: int | None
     first_ru: str
     first_en: str
-    sentences: tuple[Sentence, ...]
+    sentences: tuple[Sentences.Sentence, ...]
     pos: str = ""
     invariant: bool = False
     trusted: bool = False
@@ -87,7 +80,7 @@ class MiningSet:
             note_id=int(payload["note_id"]) if payload.get("note_id") is not None else None,
             first_ru=str(payload.get("first_ru", "")),
             first_en=str(payload.get("first_en", "")),
-            sentences=tuple(Sentence.from_mapping(item) for item in payload.get("sentences", [])),
+            sentences=tuple(Sentences.Sentence.from_mapping(item) for item in payload.get("sentences", [])),
             pos=str(payload.get("pos", "")),
             invariant=bool(payload.get("invariant", False)),
             trusted=bool(payload.get("trusted", False)),
@@ -372,7 +365,7 @@ def _add(pool: list[Draft], ru: str, en: str) -> None:
     en = en.strip()
     if not ru or not en:
         return
-    if len(ru) > MAX_CHARS or len(ru.split()) > MAX_WORDS:
+    if len(ru) > Sentences.MAX_CHARS or len(ru.split()) > Sentences.MAX_WORDS:
         return
     if any(item.ru == ru or item.en == en for item in pool):
         return
@@ -593,7 +586,7 @@ def _select(
     sheet: FormSheet,
     pool: list[Draft],
     context: SelectionContext,
-) -> tuple[tuple[Sentence, ...] | None, list[str]]:
+) -> tuple[tuple[Sentences.Sentence, ...] | None, list[str]]:
     findings: list[str] = []
     if not context.slots:
         return (), findings
@@ -606,9 +599,10 @@ def _select(
         combos.sort(key=lambda combo: pool[0] not in combo)
     for combo in combos:
         sentences = tuple(
-            Sentence(slot=slot, ru=draft.ru, en=draft.en) for slot, draft in zip(context.slots, combo, strict=True)
+            Sentences.Sentence(slot=slot, ru=draft.ru, en=draft.en)
+            for slot, draft in zip(context.slots, combo, strict=True)
         )
-        sentence_set = SentenceSet(
+        sentence_set = Sentences.SentenceSet(
             note_id=(candidate.target_note_id or 0) if candidate.classification == "WEAK" else 0,
             word=candidate.word,
             sentences=sentences,
@@ -616,7 +610,7 @@ def _select(
             pos=candidate.pos,
             invariant=sheet.invariant,
         )
-        combo_findings = validate(sentence_set, context.fields)
+        combo_findings = sentence_set.validate(context.fields)
         if not combo_findings:
             return sentences, findings
         findings = [str(finding) for finding in combo_findings[:3]]
@@ -649,7 +643,7 @@ def author_candidates(
             if fields is None:
                 findings.append(f"{candidate.lemma}: target note {note_id} not found")
                 continue
-            slots = free_slots(fields)
+            slots = Sentences.free_slots(fields)
             if not slots:
                 skipped_full.append(candidate.lemma)
                 continue

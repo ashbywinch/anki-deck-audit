@@ -28,7 +28,7 @@ from anki_deck_audit.commands.render_sentences import render_dir as render_sente
 from anki_deck_audit.commands.route_word_deck import route_word_deck as run_route_word_deck
 from anki_deck_audit.commands.unsuspend_new_words import unsuspend_new_words as run_unsuspend_new_words
 from anki_deck_audit.commands.verify_mining import verify as verify_mining
-from anki_deck_audit.coverage import analyze_deck
+from anki_deck_audit.coverage import Coverage
 from anki_deck_audit.deck_changes import DeckChanges
 from anki_deck_audit.dictionary import Dictionary
 from anki_deck_audit.importing import Importing
@@ -64,7 +64,7 @@ from anki_deck_audit.remedy import (
     apply_sentence_sets,
 )
 from anki_deck_audit.report import Report
-from anki_deck_audit.sentences import free_slots, load_sentence_sets
+from anki_deck_audit.sentences import Sentences
 from anki_deck_audit.words import Words
 
 DEFAULT_ROOTS = [
@@ -141,7 +141,7 @@ def _cmd_audit(args: argparse.Namespace) -> int:
         perfs = Performance(snapshot).cards()
         by_deck[deck] = Report.DeckReport(
             snapshot=snapshot,
-            coverage=analyze_deck(deck, snapshot.notes),
+            coverage=Coverage.analyze_deck(deck, snapshot.notes),
             perf=Performance(snapshot).deck(perfs),
             card_perfs=perfs,
             metrics=Performance(snapshot).metrics(perfs),
@@ -227,7 +227,7 @@ def _cmd_weak_words(args: argparse.Namespace) -> int:
                 "agains": entry.word_agains,
                 "again_rate": round(entry.again_rate, Defaults.RATE_DIGITS),
                 "lapses": entry.word_lapses,
-                "free_slots": free_slots(fields),
+                "free_slots": Sentences.free_slots(fields),
                 "first_example": fields.get("First Exs", ""),
                 "forms": [
                     {
@@ -259,7 +259,7 @@ def _cmd_weak_words(args: argparse.Namespace) -> int:
 
 
 def _cmd_fill_sentences(args: argparse.Namespace) -> int:
-    sets = load_sentence_sets(Path(args.dir))
+    sets = Sentences.load(Path(args.dir))
     if not sets:
         raise SystemExit(f"no sentence-set JSON under {args.dir}")
     client = _client(args.url)

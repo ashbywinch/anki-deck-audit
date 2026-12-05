@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from anki_deck_audit.coverage import analyze_deck
+from anki_deck_audit.coverage import Coverage
 from anki_deck_audit.performance import Performance
 from anki_deck_audit.pull import Pull
 
@@ -96,7 +96,7 @@ def test_combo_performance_aggregates_across_notes() -> None:
         cards=[card(10, 1), card(11, 2), card(12, 3)],
         reviews=[review(10, Pull.BUTTON_AGAIN), review(11, 3), review(12, 3)],
     )
-    coverage = analyze_deck(DECK, notes)
+    coverage = Coverage.analyze_deck(DECK, notes)
     combos = Performance(snapshot).combos(Performance(snapshot).cards(), coverage)
     masc = next(entry for entry in combos if entry.axis == "adj" and entry.combo == "masc/sing")
     assert masc.notes == 2

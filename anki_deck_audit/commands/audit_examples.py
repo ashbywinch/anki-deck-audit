@@ -17,7 +17,7 @@ from typing import Any, cast
 from anki_deck_audit.mining import headword_lemma
 from anki_deck_audit.morphology import Morphology
 from anki_deck_audit.remedy import sentence_deck
-from anki_deck_audit.sentences import tag_pos_family
+from anki_deck_audit.sentences import Sentences
 
 WORDS_DECK = "_Русский Язык::Аудирование (Слова)"
 SLOTS = ("First", "Second", "Third", "Fourth")
@@ -117,7 +117,7 @@ def _audit_slots(
 
 def _audit_paradigm(note: dict[str, str], tally: _Tally) -> None:
     lemma = headword_lemma(note["word"], note["tag"])
-    family = tag_pos_family(note["tag"])
+    family = Sentences.tag_pos_family(note["tag"])
     if not lemma or not family:
         return
     forms = Morphology.paradigm(lemma)

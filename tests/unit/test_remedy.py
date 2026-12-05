@@ -17,7 +17,7 @@ from anki_deck_audit.remedy import (
     RemedyBlockedError,
     apply_sentence_sets,
 )
-from anki_deck_audit.sentences import Sentence, SentenceSet
+from anki_deck_audit.sentences import Sentences
 
 WORD_DECK = "_Русский Язык::Аудирование (Слова)"
 SLOT_ORDS = {"Second Exs": (4, 5), "Third Exs": (6, 7), "Fourth Exs": (8, 9)}
@@ -42,14 +42,14 @@ def note_fields() -> dict[str, str]:
     }
 
 
-def water_set() -> SentenceSet:
-    return SentenceSet(
+def water_set() -> Sentences.SentenceSet:
+    return Sentences.SentenceSet(
         note_id=1,
         word="вода́",
         sentences=(
-            Sentence(slot=2, ru="Холодная вода стоит в кувшине.", en="Cold water stands in the jug."),
-            Sentence(slot=3, ru="Я выпил стакан воды.", en="I drank a glass of water."),
-            Sentence(slot=4, ru="В воде плавают рыбы.", en="Fish swim in the water."),
+            Sentences.Sentence(slot=2, ru="Холодная вода стоит в кувшине.", en="Cold water stands in the jug."),
+            Sentences.Sentence(slot=3, ru="Я выпил стакан воды.", en="I drank a glass of water."),
+            Sentences.Sentence(slot=4, ru="В воде плавают рыбы.", en="Fish swim in the water."),
         ),
     )
 
@@ -211,10 +211,10 @@ def test_gate_stops_the_batch_before_any_write(fs: FakeFilesystem) -> None:
     fs.create_dir(tmp_path)
     allow_morphology(fs)
     client = FakeCollection()
-    bad = SentenceSet(
+    bad = Sentences.SentenceSet(
         note_id=1,
         word="вода́",
-        sentences=(Sentence(slot=2, ru="Холодная жидкость стоит здесь.", en="Cold liquid stands here."),),
+        sentences=(Sentences.Sentence(slot=2, ru="Холодная жидкость стоит здесь.", en="Cold liquid stands here."),),
     )
     with pytest.raises(RemedyBlockedError):
         apply_sentence_sets(

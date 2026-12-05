@@ -23,7 +23,7 @@ from anki_deck_audit.mining_apply import (
     validate_sets,
 )
 from anki_deck_audit.mining_author import MiningSet
-from anki_deck_audit.sentences import Sentence
+from anki_deck_audit.sentences import Sentences
 
 
 def gap_set() -> MiningSet:
@@ -38,9 +38,9 @@ def gap_set() -> MiningSet:
         first_en="I made a commitment.",
         pos="INFN",
         sentences=(
-            Sentence(slot=2, ru="Вчера он дал это.", en="Yesterday he did it."),
-            Sentence(slot=3, ru="Вчера она дала это.", en="Yesterday she did it."),
-            Sentence(slot=4, ru="Вчера они дали это.", en="Yesterday they did it."),
+            Sentences.Sentence(slot=2, ru="Вчера он дал это.", en="Yesterday he did it."),
+            Sentences.Sentence(slot=3, ru="Вчера она дала это.", en="Yesterday she did it."),
+            Sentences.Sentence(slot=4, ru="Вчера они дали это.", en="Yesterday they did it."),
         ),
     )
 
@@ -107,7 +107,7 @@ def test_trusted_set_skips_the_pymorphy_form_gate() -> None:
         first_en="I have enough pressure in my life as it is.",
         pos="NOUN",
         trusted=True,
-        sentences=(Sentence(slot=2, ru="Этот напряг быстро прошёл.", en="That tension passed quickly."),),
+        sentences=(Sentences.Sentence(slot=2, ru="Этот напряг быстро прошёл.", en="That tension passed quickly."),),
     )
     assert validate_sets([trusted], {}) == []
 

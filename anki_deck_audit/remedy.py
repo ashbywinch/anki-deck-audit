@@ -17,12 +17,7 @@ from typing import Any
 from anki_deck_audit.ankiconnect import AnkiConnect
 from anki_deck_audit.batch import Batch
 from anki_deck_audit.deck_changes import DeckChanges
-from anki_deck_audit.sentences import (
-    Finding,
-    SentenceSet,
-    field_updates,
-    validate_all,
-)
+from anki_deck_audit.sentences import Sentences
 
 MODEL = "Russian Vocabulary"
 LISTENING_ROOT = "_Русский Язык::Аудирование"
@@ -112,8 +107,8 @@ REMEDY_TEMPLATES = _templates()
 class RemedyBlockedError(RuntimeError):
     """The authored sets failed the quality gate; nothing was written."""
 
-    def __init__(self, findings: list[Finding]) -> None:
-        self.findings: list[Finding] = findings
+    def __init__(self, findings: list[Sentences.Finding]) -> None:
+        self.findings: list[Sentences.Finding] = findings
         preview = "; ".join(str(finding) for finding in findings[:5])
         super().__init__(f"{len(findings)} findings, nothing written: {preview}")
 
@@ -193,7 +188,7 @@ class RemedyApplyOptions:
 
 def _dry_run_report(
     client: AnkiConnect,
-    sets: list[SentenceSet],
+    sets: list[Sentences.SentenceSet],
     options: RemedyApplyOptions,
     pending: dict[int, dict[str, str]],
     expected_cards: int,
@@ -239,7 +234,7 @@ class WrittenSets:
 def _write_sets(
     client: AnkiConnect,
     changes: DeckChanges,
-    sets: list[SentenceSet],
+    sets: list[Sentences.SentenceSet],
     pending: dict[int, dict[str, str]],
     options: RemedyApplyOptions,
 ) -> WrittenSets:
@@ -278,18 +273,18 @@ def _write_sets(
 
 def apply_sentence_sets(
     client: AnkiConnect,
-    sets: list[SentenceSet],
+    sets: list[Sentences.SentenceSet],
     options: RemedyApplyOptions,
 ) -> RemedyReport:
     """Validate the batch, then write it (or describe exactly what would change)."""
     fields_by_note = note_fields(client, [sentence_set.note_id for sentence_set in sets])
-    findings = validate_all(sets, fields_by_note)
+    findings = Sentences.validate_all(sets, fields_by_note)
     if findings:
         raise RemedyBlockedError(findings)
 
     changes = DeckChanges(client)
     updates = {
-        sentence_set.note_id: field_updates(sentence_set, fields_by_note[sentence_set.note_id]) for sentence_set in sets
+        sentence_set.note_id: sentence_set.field_updates(fields_by_note[sentence_set.note_id]) for sentence_set in sets
     }
     pending = {note_id: patch for note_id, patch in updates.items() if patch}
     expected_cards = 2 * sum(

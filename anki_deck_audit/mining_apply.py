@@ -29,12 +29,7 @@ from anki_deck_audit.mining import contains_lemma, normalize_token
 from anki_deck_audit.mining_author import MiningSet
 from anki_deck_audit.pull import Pull
 from anki_deck_audit.remedy import sentence_deck, sentence_templates
-from anki_deck_audit.sentences import (
-    MAX_CHARS,
-    MAX_WORDS,
-    SentenceSet,
-    validate,
-)
+from anki_deck_audit.sentences import Sentences
 
 MODEL = "Russian Vocabulary"
 WORDS_DECK = "_Русский Язык::Аудирование (Слова)"
@@ -223,7 +218,7 @@ def _trusted_findings(mining_set: MiningSet) -> list[str]:
         if not sentence.ru.strip() or not sentence.en.strip():
             findings.append(f"{mining_set.word}: empty trusted sentence")
             continue
-        if len(sentence.ru) > MAX_CHARS or len(sentence.ru.split()) > MAX_WORDS:
+        if len(sentence.ru) > Sentences.MAX_CHARS or len(sentence.ru.split()) > Sentences.MAX_WORDS:
             findings.append(f"{mining_set.word}: trusted sentence too long")
         if _CYRILLIC_RE.search(sentence.en):
             findings.append(f"{mining_set.word}: trusted English side has Cyrillic")
@@ -256,7 +251,7 @@ def validate_sets(sets: list[MiningSet], fields_by_note: dict[int, dict[str, str
                 findings.append(f"{mining_set.word}: note {mining_set.note_id} not found")
                 continue
             note_id = mining_set.note_id
-        sentence_set = SentenceSet(
+        sentence_set = Sentences.SentenceSet(
             note_id=note_id,
             word=mining_set.word,
             sentences=mining_set.sentences,
@@ -264,7 +259,7 @@ def validate_sets(sets: list[MiningSet], fields_by_note: dict[int, dict[str, str
             pos=mining_set.pos or None,
             invariant=mining_set.invariant,
         )
-        findings.extend(str(finding) for finding in validate(sentence_set, fields))
+        findings.extend(str(finding) for finding in sentence_set.validate(fields))
     return findings
 
 

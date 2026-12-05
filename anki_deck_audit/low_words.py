@@ -22,7 +22,7 @@ from anki_deck_audit.mining import (
     tokenize,
 )
 from anki_deck_audit.pull import Pull
-from anki_deck_audit.sentences import free_slots
+from anki_deck_audit.sentences import Sentences
 
 
 class LowWords:
@@ -151,7 +151,7 @@ class LowWords:
                     reps=card.reps,
                     lapses=card.lapses,
                     queue=card.queue,
-                    free_slots=len(free_slots(note.fields)),
+                    free_slots=len(Sentences.free_slots(note.fields)),
                     existing_examples=examples,
                 )
             )
