@@ -6,19 +6,26 @@ from pathlib import Path
 from typing import Any, override
 
 import pytest
+from pyfakefs.fake_filesystem import FakeFilesystem
 
 from anki_deck_audit.ankiconnect import AnkiConnect
-from anki_deck_audit.writes import (
-    CardTemplate,
-    DeckChanges,
-    NotePayload,
-    WriteBlockedError,
-)
+from anki_deck_audit.deck_changes import DeckChanges
+
+
+class _FakeTransport(AnkiConnect.Transport):
+    def __init__(self, owner: FakeAnki) -> None:
+        super().__init__("http://fake.invalid")
+        self.owner = owner
+
+    @override
+    def send(self, request: AnkiConnect.Request) -> Any:
+        return self.owner.handle(request["action"], **request["params"])
 
 
 class FakeAnki(AnkiConnect):
     def __init__(self, decks: list[str] | None = None) -> None:
         super().__init__("http://fake.invalid")
+        self.transport = _FakeTransport(self)
         self.decks = list(decks or [])
         self.templates: dict[str, dict[str, str]] = {}
         self.suspended_cards: set[int] = set()
@@ -30,8 +37,7 @@ class FakeAnki(AnkiConnect):
         self.blocked = False
         self.null_ids = False
 
-    @override
-    def invoke(self, action: str, **params: Any) -> Any:
+    def handle(self, action: str, **params: Any) -> Any:
         self.calls.append(action)
         if action == "canAddNotes":
             notes = params["notes"]
@@ -86,9 +92,13 @@ class FakeAnki(AnkiConnect):
             return None
         raise AssertionError(f"unexpected action {action}")
 
+    @override
+    def invoke(self, action: str, **params: Any) -> Any:
+        return self.handle(action, **params)
 
-def payload(front: str) -> NotePayload:
-    return NotePayload(deck="D", model="Basic", fields={"Front": front, "Back": "B"})
+
+def payload(front: str) -> DeckChanges.NotePayload:
+    return DeckChanges.NotePayload(deck="D", model="Basic", fields={"Front": front, "Back": "B"})
 
 
 def test_add_notes_gates_then_adds() -> None:
@@ -101,7 +111,7 @@ def test_add_notes_gates_then_adds() -> None:
 def test_add_notes_stops_before_writing_when_blocked() -> None:
     client = FakeAnki()
     client.blocked = True
-    with pytest.raises(WriteBlockedError, match="blocked"):
+    with pytest.raises(DeckChanges.Error, match="blocked"):
         DeckChanges(client).add_notes([payload("A")])
     assert "addNotes" not in client.calls
 
@@ -109,14 +119,14 @@ def test_add_notes_stops_before_writing_when_blocked() -> None:
 def test_add_notes_rejects_null_ids() -> None:
     client = FakeAnki()
     client.null_ids = True
-    with pytest.raises(WriteBlockedError, match="no id"):
+    with pytest.raises(DeckChanges.Error, match="no id"):
         DeckChanges(client).add_notes([payload("A")])
 
 
 def test_add_template_is_idempotent() -> None:
     client = FakeAnki()
     changes = DeckChanges(client)
-    template = CardTemplate(name="Listening3", front="F", back="B")
+    template = DeckChanges.CardTemplate(name="Listening3", front="F", back="B")
     assert changes.add_template("Russian Vocabulary", template)
     assert not changes.add_template("Russian Vocabulary", template)
     assert client.calls.count("modelTemplateAdd") == 1
@@ -126,7 +136,7 @@ def test_add_template_updates_when_content_differs() -> None:
     client = FakeAnki()
     client.templates["Listening3"] = {"Front": "old", "Back": "old"}
     changes = DeckChanges(client)
-    assert changes.add_template("Russian Vocabulary", CardTemplate(name="Listening3", front="F", back="B"))
+    assert changes.add_template("Russian Vocabulary", DeckChanges.CardTemplate(name="Listening3", front="F", back="B"))
     assert client.templates["Listening3"] == {"Front": "F", "Back": "B"}
     assert client.calls[-1] == "updateModelTemplates"
 
@@ -178,7 +188,9 @@ def test_delete_notes_goes_through_the_mutation_path() -> None:
     assert client.deleted == [1, 2]
 
 
-def test_backup_exports_absolute_paths(tmp_path: Path) -> None:
+def test_backup_exports_absolute_paths(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
     client = FakeAnki()
     exported = DeckChanges(client).backup(["A::B"], tmp_path)
     assert exported == [(tmp_path / "A__B.apkg").resolve()]

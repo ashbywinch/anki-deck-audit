@@ -13,18 +13,20 @@ from __future__ import annotations
 from collections.abc import Iterable
 from pathlib import Path
 
-from anki_deck_audit.morph import analyze
-from anki_deck_audit.proposal import Proposal, load_proposals
+from anki_deck_audit.morphology import Morphology
+from anki_deck_audit.shared.proposal import Proposal
 
 PROPOSALS = Path(__file__).resolve().parents[2] / "proposals"
 FORBIDDEN_MARKERS = ("(", ")", "[", "]")
+
+
 def _proposal_files() -> Iterable[tuple[Path, Proposal]]:
     dirs = sorted({path.parent for path in PROPOSALS.glob("*/**/*.json")})
     assert dirs, "no proposal JSON files found"
     for dir_path in dirs:
         yield from zip(
             sorted(dir_path.glob("*.json")),
-            load_proposals(dir_path),
+            Proposal.load(dir_path),
             strict=True,
         )
 
@@ -50,18 +52,16 @@ def test_no_annotations_or_tags() -> None:
         for index, card in enumerate(proposal.cards):
             for marker in FORBIDDEN_MARKERS:
                 assert marker not in card.front and marker not in card.back, (
-                    f"{path.name} card {index}: annotation marker {marker!r} in "
-                    f"{card.front!r} / {card.back!r}"
+                    f"{path.name} card {index}: annotation marker {marker!r} in {card.front!r} / {card.back!r}"
                 )
 
 
 def test_no_feminine_past_tense_forms() -> None:
     for path, proposal in _proposal_files():
         for index, card in enumerate(proposal.cards):
-            for word in analyze(card.back):
+            for word in Morphology.analyze(card.back):
                 assert not (word.is_past and word.gender == "femn"), (
-                    f"{path.name} card {index}: feminine past form {word.text!r} "
-                    f"({word.normalized}) in {card.back!r}"
+                    f"{path.name} card {index}: feminine past form {word.text!r} ({word.normalized}) in {card.back!r}"
                 )
 
 
@@ -69,7 +69,7 @@ def test_noun_lemmas_are_unique_across_the_batch() -> None:
     seen: dict[str, list[str]] = {}
     for path, proposal in _proposal_files():
         for index, card in enumerate(proposal.cards):
-            for word in analyze(card.back):
+            for word in Morphology.analyze(card.back):
                 if word.pos == "NOUN" and word.normalized:
                     seen.setdefault(word.normalized, []).append(f"{path.name}:{index}")
     repeats = {lemma: where for lemma, where in seen.items() if len(where) > 1}

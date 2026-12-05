@@ -7,9 +7,10 @@ links to.
 
 ## Quick start
 
-- `make setup` — install toolchain + deps, install git hooks.
-- `make test` — the gate: lint + typecheck + tests.
-- NEVER run ad-hoc commands for these — everything goes through `make`.
+- `make setup` — install toolchain + deps, install git hooks, provision lucidlint.
+- `make test` — the gate: lint + typecheck + lucidlint + tests.
+- `uv run anki-deck-audit --help` — the operational command index.
+- NEVER run ad-hoc build/test commands — use `make`.
 
 ## Where things live — decision tree
 
@@ -24,7 +25,8 @@ links to.
 | UX spec | `docs/UX.md` |
 | Documentation standard (what good documentation is) | `docs/writing-documentation.md` |
 | Doc folder structure | `docs/documentation-structure.md` |
-| Run the deck audit | `make audit` → `reports/audit-<date>.md` (see `docs/UX.md`) |
+| What commands the tool has / how to run an operation | `uv run anki-deck-audit --help` — the CLI is the command index; not the Makefile or README |
+| Run the deck audit | `uv run anki-deck-audit audit` → `reports/audit-<date>.md` (see `docs/UX.md`) |
 
 Read the relevant doc before changing behavior.
 

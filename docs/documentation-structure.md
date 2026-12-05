@@ -111,12 +111,27 @@ The intended phases:
 - **Phases are ordered for earliest user value** — each phase is the
   minimum possible addition that drives real value.
 
+## Where a concern lives
+
+Each concern gets one file. A rule, a procedure or a fact that does not belong
+in the file holding it moves to the file that owns it. When no file owns it, it
+gets one, linked from wherever a reader will look for it.
+
+Never fold a concern into another file's sections. Scattered across the
+neighbouring file's parts, it has no single place to read and no single place to
+change.
+
 ## Discoverability
 
 **Every doc must be discoverable from AGENTS.md** — directly or by
 following links (one level deep is the norm). A doc that AGENTS.md cannot
 lead to is undiscoverable, and undiscoverable documentation is a finding:
 it does not exist for the reader who starts where all readers start.
+
+`README.md` is the human entry point; `AGENTS.md` is the agent entry point.
+An agent-facing doc must be reachable from AGENTS.md; human onboarding is
+reachable from README. The audience rule lives in
+[docs/writing-documentation.md](writing-documentation.md).
 
 **Skills are exempt from the AGENTS.md reachability rule.** A harness
 loads skills and tools through its own built-in discovery mechanism — a

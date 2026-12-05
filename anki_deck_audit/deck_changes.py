@@ -16,42 +16,45 @@ from typing import Any
 from anki_deck_audit.ankiconnect import AnkiConnect
 
 
-class WriteBlockedError(RuntimeError):
-    """Anki refused a planned write, so nothing else was applied."""
-
-
-@dataclass(frozen=True)
-class NotePayload:
-    """One note to add: target deck, note type, and field values."""
-
-    deck: str
-    model: str
-    fields: dict[str, str]
-    allow_duplicate: bool = True
-
-    def to_dict(self) -> dict[str, Any]:
-        return {
-            "deckName": self.deck,
-            "modelName": self.model,
-            "fields": dict(self.fields),
-            "options": {"allowDuplicate": self.allow_duplicate},
-        }
-
-
-@dataclass(frozen=True)
-class CardTemplate:
-    """One card template to add to an existing note type."""
-
-    name: str
-    front: str
-    back: str
-
-
 @dataclass(frozen=True)
 class DeckChanges:
     """Mutation operations over one AnkiConnect client."""
 
     client: AnkiConnect
+
+    class Error(RuntimeError):
+        """Anki refused a planned write, so nothing else was applied."""
+
+    @dataclass(frozen=True)
+    class NotePayload:
+        """One note to add: target deck, note type, and field values."""
+
+        deck: str
+        model: str
+        fields: Any
+        allow_duplicate: bool = True
+
+        def to_dict(self) -> AnkiConnect.NotePayload:
+            return AnkiConnect.NotePayload(
+                deckName=self.deck,
+                modelName=self.model,
+                fields=dict(self.fields),
+                options=AnkiConnect.NoteOptions(allowDuplicate=self.allow_duplicate),
+            )
+
+    @dataclass(frozen=True)
+    class CardTemplate:
+        """One card template to add to an existing note type."""
+
+        name: str
+        front: str
+        back: str
+
+    @staticmethod
+    def template_differs(client: AnkiConnect, model: str, template: CardTemplate) -> bool:
+        """True when ``template`` is absent or its live Front/Back differs."""
+        existing = client.model_templates(model).get(template.name)
+        return existing != AnkiConnect.Template(Front=template.front, Back=template.back)
 
     def backup(self, decks: list[str], out_dir: Path) -> list[Path]:
         """Export each deck as .apkg (scheduling included) before mutating.
@@ -64,7 +67,7 @@ class DeckChanges:
         exported: list[Path] = []
         for deck in decks:
             path = (out_dir / f"{deck.replace('::', '__')}.apkg").resolve()
-            self.client.export_package(deck, str(path))
+            self.client.invoke("exportPackage", deck=deck, path=str(path), includeSched=True)
             exported.append(path)
         return exported
 
@@ -85,11 +88,11 @@ class DeckChanges:
         allowed = self.client.can_add_notes(payloads)
         blocked = [notes[i].fields for i, ok in enumerate(allowed) if not ok]
         if blocked:
-            raise WriteBlockedError(f"canAddNotes blocked {len(blocked)} notes, e.g. {blocked[:3]}")
+            raise self.Error(f"canAddNotes blocked {len(blocked)} notes, e.g. {blocked[:3]}")
         created = self.client.add_notes(payloads)
         missing = [i for i, note_id in enumerate(created) if note_id is None]
         if missing:
-            raise WriteBlockedError(f"addNotes returned no id for {len(missing)} notes, e.g. {missing[:3]}")
+            raise self.Error(f"addNotes returned no id for {len(missing)} notes, e.g. {missing[:3]}")
         return [int(note_id) for note_id in created if note_id is not None]
 
     def update_fields(self, note_id: int, fields: dict[str, str]) -> None:
@@ -114,35 +117,42 @@ class DeckChanges:
             if existing.get("Front") == template.front and existing.get("Back") == template.back:
                 return False
             self.client.update_model_templates(
-                model, {template.name: {"Front": template.front, "Back": template.back}}
+                AnkiConnect.ModelTemplates(
+                    name=model,
+                    templates={template.name: AnkiConnect.Template(Front=template.front, Back=template.back)},
+                )
             )
             return True
-        self.client.add_model_template(model, template.name, template.front, template.back)
+        self.client.add_model_template(
+            model,
+            AnkiConnect.TemplateSpec(Name=template.name, Front=template.front, Back=template.back),
+        )
         return True
 
     def move_cards(self, cards: list[int], deck: str) -> None:
         if cards:
             self.client.change_deck(cards, deck)
 
-    def suspend_cards(self, cards: list[int]) -> int:
-        """Suspend the still-active cards; return how many changed state."""
+    def _change_suspension(self, cards: list[int], *, suspend: bool) -> int:
+        """Flip the cards whose current state is not the target; return the count."""
         if not cards:
             return 0
-        suspended = self.client.are_suspended(cards)
-        active = [card for card, state in zip(cards, suspended, strict=True) if not state]
-        if active:
-            self.client.suspend(active)
-        return len(active)
+        states = self.client.are_suspended(cards)
+        selected = [card for card, state in zip(cards, states, strict=True) if ((not state) if suspend else state)]
+        if selected:
+            if suspend:
+                self.client.suspend(selected)
+            else:
+                self.client.unsuspend(selected)
+        return len(selected)
+
+    def suspend_cards(self, cards: list[int]) -> int:
+        """Suspend the still-active cards; return how many changed state."""
+        return self._change_suspension(cards, suspend=True)
 
     def unsuspend_cards(self, cards: list[int]) -> int:
         """Unsuspend the currently suspended cards; return how many changed."""
-        if not cards:
-            return 0
-        suspended = self.client.are_suspended(cards)
-        blocked = [card for card, state in zip(cards, suspended, strict=True) if state]
-        if blocked:
-            self.client.unsuspend(blocked)
-        return len(blocked)
+        return self._change_suspension(cards, suspend=False)
 
     def release_new_cards(self, cards: list[int]) -> int:
         """Return never-seen cards to the new queue without a UI reset.
@@ -152,7 +162,7 @@ class DeckChanges:
         """
         released = 0
         for card in cards:
-            if self.client.set_card_queue(card, 0):
+            if self.client.queue_card(card, 0):
                 released += 1
         return released
 

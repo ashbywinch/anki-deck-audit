@@ -6,7 +6,7 @@
 |---|---|---|
 | Anki access | AnkiConnect add-on HTTP API (v6), localhost:8765 | Sanctioned interface; direct `.anki2` access fights Anki's lock and can corrupt a live collection; AnkiConnect exposes notes/cards/review logs read-only |
 | Morphology | `pymorphy3` 2.x (+ built-in dict) | Russian morphological analysis: POS, gender, number, case, tense, aspect, person per token |
-| Stress/glosses | OpenRussian CSV tables (`Badestrand/russian-dictionary`, CC BY-SA 4.0), downloaded by `make dictionary` | The deck carries stress and English glosses; new headwords need both. The tables are ~22 MB and stay in gitignored `data/dictionary/`; analysis resolves them into the candidate artifact |
+| Stress/glosses | OpenRussian CSV tables (`Badestrand/russian-dictionary`, CC BY-SA 4.0), downloaded by `uv run anki-deck-audit dictionary` | The deck carries stress and English glosses; new headwords need both. The tables are ~22 MB and stay in gitignored `data/dictionary/`; analysis resolves them into the candidate artifact |
 | Cache | JSON snapshot per leaf deck under `data/` | Review logs are large; pull once, analyze repeatedly (`audit --refresh` to re-pull) |
 | Report | Markdown under `reports/` | Diffable, readable in any viewer, greppable |
 | Packaging | uv + ruff + pyrefly + pytest per the house Python layer | See `docs/coding-standards.md` |
@@ -15,7 +15,7 @@
 
 ```mermaid
 flowchart BT
-    text[morph.py — pymorphy3 tagging + paradigms]
+    text[morphology.py — pymorphy3 tagging + paradigms]
     io[ankiconnect.py — HTTP client]
     data[pull.py — snapshots + JSON cache]
     coverage[coverage.py — deck profiles, axes, gaps]
@@ -28,7 +28,8 @@ flowchart BT
     importing[importing.py — proposal → notes]
     remedy[remedy.py — apply sentence sets]
     output[report.py — markdown rendering]
-    cli[__main__.py — argparse CLI]
+    commands[commands/*.py — operational commands]
+    cli[cli.py — Typer app]
     text --> coverage
     io --> data
     data --> coverage
@@ -45,18 +46,19 @@ flowchart BT
     writes --> importing
     sentences --> remedy
     writes --> remedy
-    output --> cli
+    output --> commands
     coverage --> performance
-    words --> cli
-    mining --> cli
-    dictionary --> cli
-    remedy --> cli
+    words --> commands
+    mining --> commands
+    dictionary --> commands
+    remedy --> commands
+    commands --> cli
 ```
 
 Enforced by `tests/unit/test_architecture.py` (absolute patterns per
 `skill://archunitpython-glob-rules`); allowed dependency sets:
 
-- `morph.py`, `ankiconnect.py` — stdlib/third-party only (no layers).
+- `morphology.py`, `ankiconnect.py` — stdlib/third-party only (no layers).
 - `pull.py` — depends on `ankiconnect`.
 - `coverage.py` — `morph` + `pull`.
 - `performance.py` — `coverage` + `pull`.
@@ -68,7 +70,8 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
 - `importing.py` — `proposal` + `writes`.
 - `remedy.py` — `sentences` + `writes`.
 - `report.py` — `coverage` + `performance` + `pull`.
-- `__main__.py` — everything below.
+- `commands/*.py` — operational commands; everything below.
+- `cli.py` — the Typer app; `commands` + everything below.
 
 ## Analysis design
 
@@ -119,7 +122,10 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
   contrasts at least three distinct form signatures. Nouns need gender
   agreement; common-gender nouns need both masculine and feminine; adjectives
   must contrast gender/number. Duplicate Russian or English text is a
-  finding. Nothing is written while a finding stands.
+  finding. Nothing is written while a finding stands. The deck tag selects
+  the lexeme of a homograph lemma (`мочь` verb vs noun, `том` volume vs
+  `тот`, `мести` sweep vs `месть`) for both the form sheet and this gate;
+  the target token is never counted as its own agreement marker.
 - **Card routing**: new listening cards (ords 4/6/8) go to
   `…::Аудирование::1. Short Sentences`; speaking cards (ords 5/7/9) to
   `…::Говорение::1. Short Sentences`. Cards already in a deck (the older
@@ -154,7 +160,7 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
   best mined sentence (a real sentence, then fewest other unknown content
   words, then shortest), all evidence, the related headwords, and the
   dictionary stress/gloss.  The artifact is
-  `data/mining-candidates.json`; `make mining-review` renders the review
+  `data/mining-candidates.json`; `uv run anki-deck-audit mine-review` renders the review
   list.
 - **Expression rule**: a sentence with no single-word candidate is skipped;
   no expression cards are generated.
@@ -211,7 +217,7 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
   `setSpecificValueOfCard(queue=0)`.  On 2026-11-17 this released 1,211 new
   GAP word cards; 1,915 seen cards stayed suspended.
 - **Safety**: backups, `--dry-run`, an applied manifest, post-write
-  verification (`scripts/verify_mining.py`) and a normal AnkiWeb sync.  The
+  verification (`anki-deck-audit mine-verify`) and a normal AnkiWeb sync.  The
   sync is never forced into a full sync; a full-sync error stops and asks.
 
 ## Low-stability word remedy
@@ -248,7 +254,14 @@ human-written Tatoeba sentences (`corpus.py`):
 - short (≤48 chars/9 words), English translation present;
 - no exact ``это`` token;
 - no other content word outside the deck's top-3,000 frequency set;
-- proper names are penalised (used only when no name-free candidate exists).
+- proper names are penalised (used only when no name-free candidate exists);
+- a homograph-only match ranks last: ``жаль`` is the predicative (“a
+  pity”), not the imperative of ``жа́лить``, so the corpus prefers a real
+  sting sentence even when it carries one harder word.
+- the tag-selected paradigm supplies the candidate forms, so a verb note
+  never pulls a noun homograph (``мочь``/``моча``, ``мести``/``месть``,
+  ``том``/``тот``).  Nominalised participles (``желающий``, ``учащийся``,
+  ``отдыхающий``) lemmatise to their verb and are authored manually.
 
 `improve-sentences` writes a `sentences` patch; `mine-fix` applies it in
 place.  A field update that fills a formerly empty slot creates a card in
@@ -259,9 +272,19 @@ relational adjectives the corpus has nothing, so
 example and generates nominative/genitive/prepositional variants of that
 same collocation (антенный провод, белковый порошок, номерной знак,
 затяжной дождь, ракетный двигатель).  The last 232 exact-``это`` mining
-slots were rewritten to concrete objects or need-frames.  Final check:
-**0 exact ``это`` tokens in both batches**, and the low-word notes keep
-four examples with suspended listening word cards.
+slots were rewritten to concrete objects or need-frames.  The last
+fallback frames had embedded the stressed ``Word`` field
+(``Мне нравится струя́``): the fallback now strips the stress, the 154
+marked slots are clean, and the 122 rare words with no corpus candidate
+were re-authored by hand; clear gloss/typo defects in that batch and the
+nominalised duplicates ``пожилое``/``старое`` were corrected.  The last
+584 auto-generated filler slots (318 notes) were then replaced with
+hand-written sentences — no note keeps ``У меня нет X`` / ``Я вижу X``
+filler; the two typo headwords ``карабль``/``мусорк`` became
+``кора́бль``/``мусо́рка`` and their wrong glosses were fixed.  Final check:
+**0 exact ``это`` tokens in both batches**, **0 generated filler slots**,
+and the low-word notes keep four examples with suspended listening word
+cards.
 
 ## Key decisions
 

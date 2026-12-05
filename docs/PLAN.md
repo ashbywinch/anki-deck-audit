@@ -34,7 +34,7 @@ proved it. No later phase depends on a later one.
 - **Input**: coverages + performance per deck.
 - **Output**: `reports/audit-<date>.md`; `pull`/`audit` subcommands with
   fail-fast errors (Anki down, unknown roots, stale cache).
-- **Gate**: full `make audit` on the live collection; report reviewed
+- **Gate**: full `uv run anki-deck-audit audit` on the live collection; report reviewed
   end-to-end.
 
 ## Phase 5 — Repo gates
@@ -108,8 +108,8 @@ proved it. No later phase depends on a later one.
   that is WEAK (`interval < 200` on its exact word card) or GAP (no exact
   headword; fewer than two distinct related-headword examples). At the
   owner's 200-day cutoff: 1,726 candidates (501 WEAK / 1,225 GAP), 1,017
-  known, 11 covered. `make mining-review` renders the scope document;
-  `make mining-by-state` orders it by interval.
+  known, 11 covered. `uv run anki-deck-audit mine-review` renders the scope document;
+  `uv run anki-deck-audit mine-by-state` orders it by interval.
 - **Authored**: 1,592 sets (1,224 GAP, 368 WEAK) after the gate; 132 WEAK
   notes were already full from Phase 6; 2 manual `trusted` exceptions
   (`напряг`, `о́стрый`). Applied: 1,220 new notes, 368 amendments, 2,440
@@ -128,8 +128,105 @@ proved it. No later phase depends on a later one.
   suspended their four new sentence cards; the preexisting cards retain
   their history (941 d / 4 reps and 122 d / 40 reps).
 - **Gate**: `tests/unit/test_{dictionary,mining,mining_author,mining_apply}.py`;
-  live counts reproduced by `make mining-candidates`. The canary (3 GAP +
+  live counts reproduced by `uv run anki-deck-audit mine-candidates`. The canary (3 GAP +
   3 WEAK) and the full batch were applied after dry-runs; `make
   mining-verify` checked every created note, every updated note, 2,440
   suspended cards, and the TTS templates with 0 failures. A normal AnkiWeb
   sync was requested after the canary, the full batch, and the manual sets.
+## Phase 11 — Homograph example sweep
+
+- **Input**: vocabulary notes whose examples matched a homograph surface
+  instead of the deck word (`жаль`/`жа́лить`, `забрал`/`забра́ло`,
+  `примет`/`приме́та`, `тест`/`те́сто`, `виски`/`висо́к`, `мочи`/`мочь`,
+  `мести`/`месть`, `том`/`тот`), plus notes whose examples used the wrong
+  lexeme of a homograph lemma (`род`, `течь`, `на́сыпь`, `пропа́сть`,
+  `влюблённый`, `желающий`, `учащийся`, `отдыхающий`).
+- **Output**: 34 notes corrected — `жа́лить` plus 33 swept notes — with
+  translations and `Length` fields updated. Every replaced slot was
+  unreviewed; all replacements are ≤39 characters, so the cards stay in
+  their short-sentence decks (two pre-existing medium-band mismatches
+  became consistent).
+- **Code**: the deck tag now selects the homograph lexeme for both the
+  candidate form sheet and the sentence gate; a homograph-only corpus match
+  ranks last; the target token no longer counts as its own agreement marker.
+- **Gate**: `make test` 106 passed (new corpus/morph/sentence regressions);
+  live fields match both fix files; normal AnkiWeb sync.
+
+## Phase 12 — Fallback hygiene
+
+- **Input**: 154 examples carrying Tatoeba/fallback stress marks across
+  142 notes — mostly ``Мне нравится X`` / ``Он говорил X`` fallbacks that
+  embedded the stressed ``Word`` field, plus a few real sentences.
+- **Output**: every example is stress-free; 122 rare words with no corpus
+  candidate got a hand-written sentence (access, gender and meaning checked
+  against the note); the adverb frames and the ``рог`` slot (which held the
+  unrelated ``дорог``) were re-authored; duplicate translations were
+  separated.  The nominalised adjective duplicates ``пожилое``/``старое``
+  were deleted (their ``пожилой``/``старый`` notes remain), ``настроика``
+  became ``настро́йка``, and clear gloss defects (``запугивание``,
+  ``невыезд``, ``подпитка``, ``отключение``, ``уточнение``,
+  ``незначительно``) were corrected; a follow-up re-authored the
+  auto-generated slots that still used an old gloss or the typo word.
+- **Code**: ``fallback()`` strips the stress it used to copy from ``Word``.
+- **Gate**: ``make test`` 106 passed; live re-read shows 0 stress marks,
+  142/142 patches applied, both duplicates gone; normal AnkiWeb sync.
+
+## Phase 13 — Generated-filler sweep
+
+- **Input**: 584 auto-generated example slots across 318 notes
+  (``У меня нет X``, ``Я вижу X``, ``Мне нравится X``, ``Мы говорим о X``,
+  ``Он гордится X``, ``Он говорил X``, ``Я дал это X``).  The corpus has
+  no alternative for 519 of them; 281 notes already had 2–3 real examples.
+- **Output**: all 584 slots replaced with hand-written sentences, so every
+  note keeps four examples.  589 slots were written across 317 notes
+  (583 filler slots plus six slots on the two typo notes that needed the
+  wrong-word example replaced).  No slot was cleared or suspended.
+- **Data fixes**: ``карабль`` → ``кора́бль`` (ship), ``мусорк`` →
+  ``мусо́рка`` (bin), and the wrong glosses those notes carried
+  (``герметичность``, ``прихватизация``, ``срочник``, ``суперяхта``,
+  ``тренд``, ``постоянность``, ``облом``, ``кругосветка``, ``мурашки``,
+  ``правду-матка``, ``электростеклоподъёмник``, ``присяжный``).
+- **Gate**: ``make test`` 108 passed; live re-read shows 317/317 patches
+  applied, 0 generated filler slots, 0 stress marks, no duplicate
+  Russian/English in a note, and no card in a length band that disagrees
+  with its ``Length N``; normal AnkiWeb sync.
+
+## Phase 14 — CLI is the operational surface
+
+- **Input**: tool operations spread across Makefile targets and standalone
+  scripts, so an agent needed the spec to find the sequence.
+- **Output**: a Typer CLI (`anki-deck-audit`) with every operational command
+  and generated `--help`; command modules under `anki_deck_audit/commands/`;
+  the Makefile reduced to build/release/gates; README is the human entry
+  point and AGENTS routes agents to `--help`.
+- **New commands**: ``mine-new --since`` filters mining candidates to notes
+  added after a cutoff; ``audit-examples`` reports stress, generated filler,
+  tag-vs-paradigm, band and duplicate defects read-only.
+- **Gate**: ``make test`` 120 passed, coverage 80%; ``uv run anki-deck-audit --help``
+  lists the commands; live ``mine-new --since 2026-11-16`` returns the 4
+  remaining GAPs; ``mine-verify`` reproduces the 18-note batch with 0
+  failures.
+
+## Phase 15 — lucidlint gate, no baseline
+
+- **Input**: the repo had no lucidlint install, target, or baseline, so the
+  three-LSP standard's gate-findings linter was absent; `make test` was green
+  without it. The scaffold also mis-described lucidlint as a pip dev dep.
+- **Output**: a pinned release bundle provisioned into gitignored
+  `.tools/lucidlint/` by `make install-lucidlint` (version + SHA256 marker);
+  `make lucidlint` runs it and is part of `make check`/`make test`. No
+  `lucidlint.json` baseline: every finding was fixed, and the remaining
+  architecture/record/named-constant policies are documented in
+  `.lucidlint.toml` with checkable reasons. The Python conventions section
+  (three-LSP, Typer B008 exemption, flat layout, no-baseline gate) is in
+  ``docs/coding-standards.md``.
+- **Code**: records are named (`EvidenceScore`, `CardState`, `NoteForms`,
+  `CorpusScore`, `SurfaceInfo`, `SlotFields`, `WrittenSets`, `MiningPlan`,
+  `BatchManifestInput`); the parameter tails became option objects
+  (`MineNewRequest`, `ImproveRequest`, `MiningApplyOptions`,
+  `RemedyApplyOptions`); feature extractors read one `FeatureInput`; shared
+  batching/JSON loading lives in `batch.py`; the mining/remedy passes split
+  into named steps.
+- **Gate**: ``make test`` 120 passed, coverage 82%, ``make lucidlint`` clean
+  (0 fail, 0 warn), pyrefly lock clean.
+
