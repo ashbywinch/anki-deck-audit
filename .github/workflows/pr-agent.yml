@@ -51,6 +51,17 @@ jobs:
       pull-requests: write
       issues: write
     steps:
+      # Fail with the fix instead of an opaque 401 from the gateway: an unset
+      # secret and an invalid key produce the same API error inside the action.
+      - name: Check the gateway secret is set
+        env:
+          REVIEW_KEY: ${{ secrets.CLOUDFLARE_AIGATEWAY_TOKEN }}
+        run: |
+          if [ -z "$REVIEW_KEY" ]; then
+            echo "::error::CLOUDFLARE_AIGATEWAY_TOKEN is not set on this repository — run: gh secret set CLOUDFLARE_AIGATEWAY_TOKEN"
+            exit 1
+          fi
+
       - uses: the-pr-agent/pr-agent@b249e568e0c0fb6c674ace55fe95d02f62f8f3b3   # pin a real release SHA — @latest does not resolve
         id: pr-agent
         env:
