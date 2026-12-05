@@ -1,0 +1,7430 @@
+{
+ "applied": "2026-11-15",
+ "updated": [
+  {
+   "note_id": 1619783335158,
+   "lemma": "определение",
+   "word": "определе́ние",
+   "interval": 2,
+   "reps": 28,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783332901,
+   "lemma": "куст",
+   "word": "куст",
+   "interval": 3,
+   "reps": 45,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330799,
+   "lemma": "название",
+   "word": "назва́ние",
+   "interval": 3,
+   "reps": 45,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334053,
+   "lemma": "справочник",
+   "word": "спра́вочник",
+   "interval": 3,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330769,
+   "lemma": "ругать",
+   "word": "руга́ть",
+   "interval": 4,
+   "reps": 23,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334210,
+   "lemma": "собственно",
+   "word": "со́бственно",
+   "interval": 4,
+   "reps": 12,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334226,
+   "lemma": "сценарий",
+   "word": "сцена́рии́",
+   "interval": 4,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334994,
+   "lemma": "вкладывать",
+   "word": "вкла́дывать",
+   "interval": 5,
+   "reps": 54,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335123,
+   "lemma": "пожарный",
+   "word": "пожа́рный",
+   "interval": 5,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330564,
+   "lemma": "член",
+   "word": "член",
+   "interval": 5,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333387,
+   "lemma": "сушить",
+   "word": "суши́ть",
+   "interval": 7,
+   "reps": 45,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334367,
+   "lemma": "написание",
+   "word": "написа́ние",
+   "interval": 8,
+   "reps": 26,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330535,
+   "lemma": "некуда",
+   "word": "не́куда",
+   "interval": 8,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334523,
+   "lemma": "справка",
+   "word": "спра́вка",
+   "interval": 8,
+   "reps": 40,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331666,
+   "lemma": "наём",
+   "word": "наём",
+   "interval": 9,
+   "reps": 40,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334711,
+   "lemma": "перенос",
+   "word": "перено́с",
+   "interval": 9,
+   "reps": 44,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783332793,
+   "lemma": "стенка",
+   "word": "сте́нка",
+   "interval": 9,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335143,
+   "lemma": "учёт",
+   "word": "учёт",
+   "interval": 9,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332341,
+   "lemma": "курение",
+   "word": "куре́ние",
+   "interval": 10,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332321,
+   "lemma": "награждать",
+   "word": "награжда́ть",
+   "interval": 10,
+   "reps": 37,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335064,
+   "lemma": "настроик",
+   "word": "настро́и́ка",
+   "interval": 10,
+   "reps": 52,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333659,
+   "lemma": "особо",
+   "word": "осо́бо",
+   "interval": 10,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334319,
+   "lemma": "перекрытие",
+   "word": "перекры́тие",
+   "interval": 10,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332833,
+   "lemma": "печка",
+   "word": "пе́чка",
+   "interval": 10,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332804,
+   "lemma": "поправка",
+   "word": "попра́вка",
+   "interval": 10,
+   "reps": 62,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334008,
+   "lemma": "приятель",
+   "word": "прия́тель",
+   "interval": 10,
+   "reps": 52,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334304,
+   "lemma": "сырьё",
+   "word": "сырьё",
+   "interval": 10,
+   "reps": 32,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334907,
+   "lemma": "уксус",
+   "word": "у́ксус",
+   "interval": 10,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332504,
+   "lemma": "ценный",
+   "word": "це́нный",
+   "interval": 10,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330706,
+   "lemma": "временами",
+   "word": "времена́ми",
+   "interval": 11,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332700,
+   "lemma": "выполняться",
+   "word": "выполня́ться",
+   "interval": 11,
+   "reps": 29,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332024,
+   "lemma": "двойной",
+   "word": "двойно́й",
+   "interval": 11,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333489,
+   "lemma": "жидкий",
+   "word": "жи́дкий",
+   "interval": 11,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333048,
+   "lemma": "звон",
+   "word": "звон",
+   "interval": 11,
+   "reps": 40,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331667,
+   "lemma": "отвесный",
+   "word": "отве́сный",
+   "interval": 11,
+   "reps": 50,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334742,
+   "lemma": "производительность",
+   "word": "производи́тельность",
+   "interval": 11,
+   "reps": 64,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330678,
+   "lemma": "роды",
+   "word": "ро́ды",
+   "interval": 11,
+   "reps": 52,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334238,
+   "lemma": "соблюдение",
+   "word": "соблюде́ние",
+   "interval": 11,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332766,
+   "lemma": "лишний",
+   "word": "ли́шний",
+   "interval": 12,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332126,
+   "lemma": "присутствовать",
+   "word": "прису́тствовать",
+   "interval": 12,
+   "reps": 32,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332797,
+   "lemma": "студия",
+   "word": "сту́дия",
+   "interval": 12,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330865,
+   "lemma": "тротуар",
+   "word": "тротуа́р",
+   "interval": 12,
+   "reps": 20,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332088,
+   "lemma": "кавычка",
+   "word": "кавы́чка",
+   "interval": 13,
+   "reps": 20,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332564,
+   "lemma": "кисть",
+   "word": "кисть",
+   "interval": 13,
+   "reps": 37,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783333067,
+   "lemma": "конспект",
+   "word": "конспе́кт",
+   "interval": 13,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331579,
+   "lemma": "перевести",
+   "word": "перевести́",
+   "interval": 13,
+   "reps": 30,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330729,
+   "lemma": "петь",
+   "word": "петь",
+   "interval": 13,
+   "reps": 42,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334909,
+   "lemma": "различный",
+   "word": "разли́чный",
+   "interval": 13,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335107,
+   "lemma": "соответствие",
+   "word": "соотве́тствие",
+   "interval": 13,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334131,
+   "lemma": "весить",
+   "word": "ве́сить",
+   "interval": 14,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334824,
+   "lemma": "вступление",
+   "word": "вступле́ние",
+   "interval": 14,
+   "reps": 51,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783332057,
+   "lemma": "пожелание",
+   "word": "пожела́ние",
+   "interval": 14,
+   "reps": 6,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332649,
+   "lemma": "предприниматель",
+   "word": "предпринима́тель",
+   "interval": 14,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333544,
+   "lemma": "серый",
+   "word": "се́рый",
+   "interval": 14,
+   "reps": 58,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332587,
+   "lemma": "шибко",
+   "word": "ши́бко",
+   "interval": 14,
+   "reps": 55,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332838,
+   "lemma": "шить",
+   "word": "шить",
+   "interval": 14,
+   "reps": 52,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335070,
+   "lemma": "вязкий",
+   "word": "вя́зкий",
+   "interval": 15,
+   "reps": 13,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334477,
+   "lemma": "зрелище",
+   "word": "зре́лище",
+   "interval": 15,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333600,
+   "lemma": "ласковый",
+   "word": "ла́сковый",
+   "interval": 15,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333388,
+   "lemma": "подвижность",
+   "word": "подви́жность",
+   "interval": 15,
+   "reps": 13,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334601,
+   "lemma": "примерно",
+   "word": "приме́рно",
+   "interval": 15,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332272,
+   "lemma": "единица",
+   "word": "едини́ца",
+   "interval": 16,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331356,
+   "lemma": "масштаб",
+   "word": "масшта́б",
+   "interval": 16,
+   "reps": 13,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334394,
+   "lemma": "объявлять",
+   "word": "объявля́ть",
+   "interval": 16,
+   "reps": 58,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334969,
+   "lemma": "отрасль",
+   "word": "о́трасль",
+   "interval": 16,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334925,
+   "lemma": "работодатель",
+   "word": "работода́тель",
+   "interval": 16,
+   "reps": 40,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333620,
+   "lemma": "распятие",
+   "word": "распя́тие",
+   "interval": 16,
+   "reps": 29,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783335172,
+   "lemma": "сценический",
+   "word": "сцени́ческий",
+   "interval": 16,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333655,
+   "lemma": "темнота",
+   "word": "темнота́",
+   "interval": 16,
+   "reps": 52,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334427,
+   "lemma": "всюду",
+   "word": "всю́ду",
+   "interval": 17,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332265,
+   "lemma": "действительность",
+   "word": "действи́тельность",
+   "interval": 17,
+   "reps": 40,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333436,
+   "lemma": "деревянный",
+   "word": "деревя́нный",
+   "interval": 17,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334116,
+   "lemma": "плохой",
+   "word": "ху́дший",
+   "interval": 17,
+   "reps": 50,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333677,
+   "lemma": "подходящий",
+   "word": "подходя́щий",
+   "interval": 17,
+   "reps": 44,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334436,
+   "lemma": "правильность",
+   "word": "пра́вильность",
+   "interval": 17,
+   "reps": 20,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334591,
+   "lemma": "воодушевление",
+   "word": "воодушевле́ние",
+   "interval": 18,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334180,
+   "lemma": "магический",
+   "word": "маги́ческий",
+   "interval": 18,
+   "reps": 14,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334987,
+   "lemma": "напоминать",
+   "word": "напомина́ть",
+   "interval": 18,
+   "reps": 48,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332822,
+   "lemma": "принадлежность",
+   "word": "принадле́жность",
+   "interval": 18,
+   "reps": 40,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334682,
+   "lemma": "стремиться",
+   "word": "стреми́ться",
+   "interval": 18,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334490,
+   "lemma": "всеобъемлющий",
+   "word": "всеобъе́млющий",
+   "interval": 19,
+   "reps": 20,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330351,
+   "lemma": "двенадцать",
+   "word": "двена́дцать",
+   "interval": 19,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331909,
+   "lemma": "дура",
+   "word": "ду́ра",
+   "interval": 19,
+   "reps": 29,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334061,
+   "lemma": "закуска",
+   "word": "заку́ска",
+   "interval": 19,
+   "reps": 14,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333443,
+   "lemma": "запрос",
+   "word": "запро́с",
+   "interval": 19,
+   "reps": 55,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331789,
+   "lemma": "обслуживать",
+   "word": "обслу́живать",
+   "interval": 19,
+   "reps": 55,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334218,
+   "lemma": "палата",
+   "word": "пала́та",
+   "interval": 19,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334358,
+   "lemma": "пребывание",
+   "word": "пребыва́ние",
+   "interval": 19,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331071,
+   "lemma": "уголь",
+   "word": "у́голь",
+   "interval": 19,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334125,
+   "lemma": "владыка",
+   "word": "влады́ка",
+   "interval": 20,
+   "reps": 54,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334685,
+   "lemma": "вступать",
+   "word": "вступа́ть",
+   "interval": 20,
+   "reps": 7,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332152,
+   "lemma": "доверять",
+   "word": "доверя́ть",
+   "interval": 20,
+   "reps": 47,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334528,
+   "lemma": "придерживаться",
+   "word": "приде́рживаться",
+   "interval": 20,
+   "reps": 53,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331932,
+   "lemma": "тёща",
+   "word": "тёща",
+   "interval": 20,
+   "reps": 14,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333151,
+   "lemma": "щит",
+   "word": "щит",
+   "interval": 20,
+   "reps": 14,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331487,
+   "lemma": "класть",
+   "word": "класть",
+   "interval": 21,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330592,
+   "lemma": "наполнять",
+   "word": "наполня́ть",
+   "interval": 21,
+   "reps": 63,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332432,
+   "lemma": "отвернуться",
+   "word": "отверну́ться",
+   "interval": 21,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331185,
+   "lemma": "пена",
+   "word": "пе́на",
+   "interval": 21,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331542,
+   "lemma": "переспрашивать",
+   "word": "переспра́шивать",
+   "interval": 21,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332073,
+   "lemma": "белок",
+   "word": "бело́к",
+   "interval": 22,
+   "reps": 15,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333928,
+   "lemma": "взаимодействие",
+   "word": "взаимоде́йствие",
+   "interval": 22,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330430,
+   "lemma": "понятно",
+   "word": "поня́тно",
+   "interval": 22,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333880,
+   "lemma": "потомок",
+   "word": "пото́мок",
+   "interval": 22,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333889,
+   "lemma": "проводник",
+   "word": "проводни́к",
+   "interval": 22,
+   "reps": 29,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333888,
+   "lemma": "трезвый",
+   "word": "тре́звый",
+   "interval": 22,
+   "reps": 46,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331280,
+   "lemma": "украшение",
+   "word": "украше́ние",
+   "interval": 22,
+   "reps": 43,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783333314,
+   "lemma": "вздыхать",
+   "word": "вздыха́ть",
+   "interval": 23,
+   "reps": 48,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333886,
+   "lemma": "гвоздь",
+   "word": "гвоздь",
+   "interval": 23,
+   "reps": 37,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330977,
+   "lemma": "град",
+   "word": "град",
+   "interval": 23,
+   "reps": 29,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331768,
+   "lemma": "дух",
+   "word": "духи́",
+   "interval": 23,
+   "reps": 62,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333134,
+   "lemma": "срочный",
+   "word": "сро́чный",
+   "interval": 23,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331732,
+   "lemma": "строка",
+   "word": "строка́",
+   "interval": 23,
+   "reps": 61,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331128,
+   "lemma": "заходить",
+   "word": "заходи́ть",
+   "interval": 24,
+   "reps": 30,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783334249,
+   "lemma": "неизменный",
+   "word": "неизме́нный",
+   "interval": 24,
+   "reps": 37,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334337,
+   "lemma": "отечественный",
+   "word": "оте́чественный",
+   "interval": 24,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334995,
+   "lemma": "преодолевать",
+   "word": "преодолева́ть",
+   "interval": 24,
+   "reps": 52,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330790,
+   "lemma": "принимать",
+   "word": "принима́ть",
+   "interval": 24,
+   "reps": 58,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330496,
+   "lemma": "равный",
+   "word": "ра́вный",
+   "interval": 24,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334947,
+   "lemma": "совокупность",
+   "word": "совоку́пность",
+   "interval": 24,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330830,
+   "lemma": "удивление",
+   "word": "удивле́ние",
+   "interval": 24,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331411,
+   "lemma": "умеренный",
+   "word": "уме́ренный",
+   "interval": 24,
+   "reps": 37,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330961,
+   "lemma": "хороший",
+   "word": "наилу́чший",
+   "interval": 24,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332684,
+   "lemma": "целевой",
+   "word": "целево́й",
+   "interval": 24,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331086,
+   "lemma": "булавка",
+   "word": "була́вка",
+   "interval": 25,
+   "reps": 15,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334587,
+   "lemma": "выдача",
+   "word": "вы́дача",
+   "interval": 25,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335163,
+   "lemma": "некий",
+   "word": "не́кий",
+   "interval": 25,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334472,
+   "lemma": "общественность",
+   "word": "обще́ственность",
+   "interval": 25,
+   "reps": 13,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334254,
+   "lemma": "плеть",
+   "word": "плеть",
+   "interval": 25,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334377,
+   "lemma": "повинность",
+   "word": "пови́нность",
+   "interval": 25,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332143,
+   "lemma": "терпеть",
+   "word": "терпе́ть",
+   "interval": 25,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335115,
+   "lemma": "бегемот",
+   "word": "бегемо́т",
+   "interval": 26,
+   "reps": 15,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332259,
+   "lemma": "воспоминание",
+   "word": "воспомина́ние",
+   "interval": 26,
+   "reps": 32,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333970,
+   "lemma": "отдыхать",
+   "word": "отдыха́ющий",
+   "interval": 26,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332209,
+   "lemma": "ревность",
+   "word": "ре́вность",
+   "interval": 26,
+   "reps": 56,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333561,
+   "lemma": "стадия",
+   "word": "ста́дия",
+   "interval": 26,
+   "reps": 51,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331614,
+   "lemma": "замена",
+   "word": "заме́на",
+   "interval": 27,
+   "reps": 42,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334298,
+   "lemma": "приблизительно",
+   "word": "приблизи́тельно",
+   "interval": 27,
+   "reps": 48,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332410,
+   "lemma": "пустыня",
+   "word": "пусты́ня",
+   "interval": 27,
+   "reps": 15,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334838,
+   "lemma": "сдерживание",
+   "word": "сде́рживание",
+   "interval": 27,
+   "reps": 53,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331668,
+   "lemma": "сотый",
+   "word": "со́тый",
+   "interval": 27,
+   "reps": 51,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334148,
+   "lemma": "южный",
+   "word": "ю́жный",
+   "interval": 27,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334636,
+   "lemma": "описание",
+   "word": "описа́ние",
+   "interval": 28,
+   "reps": 32,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333875,
+   "lemma": "побережье",
+   "word": "побере́жье",
+   "interval": 28,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333452,
+   "lemma": "прозрачный",
+   "word": "прозра́чный",
+   "interval": 28,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331995,
+   "lemma": "смех",
+   "word": "смех",
+   "interval": 28,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331393,
+   "lemma": "сотовый",
+   "word": "со́товый",
+   "interval": 28,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331558,
+   "lemma": "способный",
+   "word": "спосо́бный",
+   "interval": 28,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330919,
+   "lemma": "чисто",
+   "word": "чи́сто",
+   "interval": 28,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332586,
+   "lemma": "швейцар",
+   "word": "швейца́р",
+   "interval": 28,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331624,
+   "lemma": "исполнитель",
+   "word": "исполни́тель",
+   "interval": 29,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331915,
+   "lemma": "лужа",
+   "word": "лу́жа",
+   "interval": 29,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334047,
+   "lemma": "очерк",
+   "word": "о́черк",
+   "interval": 29,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333463,
+   "lemma": "поставщик",
+   "word": "поставщи́к",
+   "interval": 29,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334861,
+   "lemma": "превосходить",
+   "word": "превосходи́ть",
+   "interval": 29,
+   "reps": 47,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331713,
+   "lemma": "столько",
+   "word": "сто́лько",
+   "interval": 29,
+   "reps": 54,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332718,
+   "lemma": "измерять",
+   "word": "измеря́ть",
+   "interval": 30,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334165,
+   "lemma": "могила",
+   "word": "моги́ла",
+   "interval": 30,
+   "reps": 55,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335044,
+   "lemma": "созидание",
+   "word": "созида́ние",
+   "interval": 30,
+   "reps": 30,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334620,
+   "lemma": "соотношение",
+   "word": "соотноше́ние",
+   "interval": 30,
+   "reps": 32,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334834,
+   "lemma": "сочувствие",
+   "word": "сочу́вствие",
+   "interval": 30,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332404,
+   "lemma": "тоска",
+   "word": "тоска́",
+   "interval": 30,
+   "reps": 49,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783333709,
+   "lemma": "вздох",
+   "word": "вздох",
+   "interval": 31,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335119,
+   "lemma": "выдающийся",
+   "word": "выдаю́щийся",
+   "interval": 31,
+   "reps": 43,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331388,
+   "lemma": "гриб",
+   "word": "гриб",
+   "interval": 31,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332186,
+   "lemma": "ругаться",
+   "word": "руга́ться",
+   "interval": 31,
+   "reps": 30,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783334478,
+   "lemma": "служащий",
+   "word": "слу́жащий",
+   "interval": 31,
+   "reps": 46,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334822,
+   "lemma": "трасса",
+   "word": "тра́сса",
+   "interval": 31,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332394,
+   "lemma": "труп",
+   "word": "труп",
+   "interval": 31,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332841,
+   "lemma": "вычёркивать",
+   "word": "вычёркивать",
+   "interval": 32,
+   "reps": 57,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334903,
+   "lemma": "догонять",
+   "word": "догоня́ть",
+   "interval": 32,
+   "reps": 64,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331378,
+   "lemma": "ножка",
+   "word": "но́жка",
+   "interval": 32,
+   "reps": 48,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333205,
+   "lemma": "нынешний",
+   "word": "ны́нешний",
+   "interval": 32,
+   "reps": 43,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334926,
+   "lemma": "отведать",
+   "word": "отве́дать",
+   "interval": 32,
+   "reps": 45,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332271,
+   "lemma": "поворачивать",
+   "word": "повора́чивать",
+   "interval": 32,
+   "reps": 55,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332369,
+   "lemma": "подтверждать",
+   "word": "подтвержда́ть",
+   "interval": 32,
+   "reps": 23,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331512,
+   "lemma": "ручей",
+   "word": "руче́й",
+   "interval": 32,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331830,
+   "lemma": "сознание",
+   "word": "созна́ние",
+   "interval": 32,
+   "reps": 15,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333612,
+   "lemma": "сытый",
+   "word": "сы́тый",
+   "interval": 32,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331634,
+   "lemma": "тропа",
+   "word": "тропа́",
+   "interval": 32,
+   "reps": 57,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331481,
+   "lemma": "узел",
+   "word": "у́зел",
+   "interval": 32,
+   "reps": 59,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330459,
+   "lemma": "запирать",
+   "word": "запира́ть",
+   "interval": 33,
+   "reps": 42,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330263,
+   "lemma": "игрок",
+   "word": "игро́к",
+   "interval": 33,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330936,
+   "lemma": "одинокий",
+   "word": "одино́кий",
+   "interval": 33,
+   "reps": 42,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333596,
+   "lemma": "ось",
+   "word": "ось",
+   "interval": 33,
+   "reps": 57,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334007,
+   "lemma": "правовой",
+   "word": "правово́й",
+   "interval": 33,
+   "reps": 23,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334224,
+   "lemma": "премия",
+   "word": "пре́мия",
+   "interval": 33,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334922,
+   "lemma": "указанный",
+   "word": "ука́занный",
+   "interval": 33,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330487,
+   "lemma": "хмель",
+   "word": "хмель",
+   "interval": 33,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331770,
+   "lemma": "ведро",
+   "word": "ведро́",
+   "interval": 34,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334568,
+   "lemma": "надпись",
+   "word": "на́дпись",
+   "interval": 34,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330958,
+   "lemma": "поменять",
+   "word": "поменя́ть",
+   "interval": 34,
+   "reps": 58,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332172,
+   "lemma": "равновесие",
+   "word": "равнове́сие",
+   "interval": 34,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335019,
+   "lemma": "считаться",
+   "word": "счита́ться",
+   "interval": 34,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334059,
+   "lemma": "венера",
+   "word": "Вене́ра",
+   "interval": 35,
+   "reps": 14,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334306,
+   "lemma": "верность",
+   "word": "ве́рность",
+   "interval": 35,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333358,
+   "lemma": "давить",
+   "word": "дави́ть",
+   "interval": 35,
+   "reps": 50,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330819,
+   "lemma": "мол",
+   "word": "мол",
+   "interval": 35,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330229,
+   "lemma": "мочить",
+   "word": "мочи́ть",
+   "interval": 35,
+   "reps": 46,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332242,
+   "lemma": "показываться",
+   "word": "пока́зываться",
+   "interval": 35,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333562,
+   "lemma": "совесть",
+   "word": "со́весть",
+   "interval": 35,
+   "reps": 43,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335183,
+   "lemma": "требование",
+   "word": "тре́бование",
+   "interval": 35,
+   "reps": 45,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334655,
+   "lemma": "голосование",
+   "word": "голосова́ние",
+   "interval": 36,
+   "reps": 40,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333664,
+   "lemma": "голый",
+   "word": "го́лый",
+   "interval": 36,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334064,
+   "lemma": "недостижимый",
+   "word": "недостижи́мый",
+   "interval": 36,
+   "reps": 45,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331417,
+   "lemma": "понос",
+   "word": "поно́с",
+   "interval": 36,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332650,
+   "lemma": "потолок",
+   "word": "потоло́к",
+   "interval": 36,
+   "reps": 47,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334251,
+   "lemma": "сгибать",
+   "word": "сгиба́ть",
+   "interval": 36,
+   "reps": 50,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334833,
+   "lemma": "добровольный",
+   "word": "доброво́льный",
+   "interval": 37,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331132,
+   "lemma": "запрещать",
+   "word": "запреща́ть",
+   "interval": 37,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331075,
+   "lemma": "мыло",
+   "word": "мы́ло",
+   "interval": 37,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330942,
+   "lemma": "руль",
+   "word": "руль",
+   "interval": 37,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330353,
+   "lemma": "снижать",
+   "word": "снижа́ть",
+   "interval": 37,
+   "reps": 40,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330501,
+   "lemma": "снимать",
+   "word": "снима́ть",
+   "interval": 37,
+   "reps": 54,
+   "free_slots": 0
+  },
+  {
+   "note_id": 1619783333810,
+   "lemma": "толщина",
+   "word": "толщина́",
+   "interval": 37,
+   "reps": 57,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334237,
+   "lemma": "учиться",
+   "word": "уча́щийся",
+   "interval": 37,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333643,
+   "lemma": "целое",
+   "word": "це́лое",
+   "interval": 37,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332843,
+   "lemma": "янтарный",
+   "word": "янта́рный",
+   "interval": 37,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335111,
+   "lemma": "благо",
+   "word": "бла́го",
+   "interval": 38,
+   "reps": 37,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331398,
+   "lemma": "выкидывать",
+   "word": "выки́дывать",
+   "interval": 38,
+   "reps": 59,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330517,
+   "lemma": "пыль",
+   "word": "пыль",
+   "interval": 38,
+   "reps": 59,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331657,
+   "lemma": "пятка",
+   "word": "пя́тка",
+   "interval": 38,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334771,
+   "lemma": "рассматривать",
+   "word": "рассма́тривать",
+   "interval": 38,
+   "reps": 50,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331509,
+   "lemma": "упорно",
+   "word": "упо́рно",
+   "interval": 38,
+   "reps": 57,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334043,
+   "lemma": "бочка",
+   "word": "бо́чка",
+   "interval": 39,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334182,
+   "lemma": "переписка",
+   "word": "перепи́ска",
+   "interval": 39,
+   "reps": 39,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330313,
+   "lemma": "пуля",
+   "word": "пу́ля",
+   "interval": 39,
+   "reps": 56,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334375,
+   "lemma": "расплывчатый",
+   "word": "расплы́вчатый",
+   "interval": 39,
+   "reps": 29,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334633,
+   "lemma": "стоимость",
+   "word": "сто́имость",
+   "interval": 39,
+   "reps": 37,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331519,
+   "lemma": "яд",
+   "word": "яд",
+   "interval": 39,
+   "reps": 62,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330908,
+   "lemma": "доказывать",
+   "word": "дока́зывать",
+   "interval": 40,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333289,
+   "lemma": "именно",
+   "word": "и́менно",
+   "interval": 40,
+   "reps": 22,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330931,
+   "lemma": "наверно",
+   "word": "наве́рно",
+   "interval": 40,
+   "reps": 30,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334345,
+   "lemma": "округ",
+   "word": "о́круг",
+   "interval": 40,
+   "reps": 37,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330609,
+   "lemma": "опора",
+   "word": "опо́ра",
+   "interval": 40,
+   "reps": 57,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334255,
+   "lemma": "осадка",
+   "word": "оса́дки",
+   "interval": 40,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333614,
+   "lemma": "почерк",
+   "word": "по́черк",
+   "interval": 40,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334693,
+   "lemma": "разумный",
+   "word": "разу́мный",
+   "interval": 40,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334772,
+   "lemma": "слава",
+   "word": "сла́ва",
+   "interval": 40,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330775,
+   "lemma": "тряпка",
+   "word": "тря́пка",
+   "interval": 40,
+   "reps": 58,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331877,
+   "lemma": "грязь",
+   "word": "грязь",
+   "interval": 41,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334905,
+   "lemma": "зависть",
+   "word": "за́висть",
+   "interval": 41,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331643,
+   "lemma": "кружок",
+   "word": "кружо́к",
+   "interval": 41,
+   "reps": 41,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783333121,
+   "lemma": "поворот",
+   "word": "поворо́т",
+   "interval": 41,
+   "reps": 23,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332565,
+   "lemma": "полнота",
+   "word": "полнота́",
+   "interval": 41,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332256,
+   "lemma": "получение",
+   "word": "получе́ние",
+   "interval": 41,
+   "reps": 47,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333568,
+   "lemma": "препарат",
+   "word": "препара́т",
+   "interval": 41,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334184,
+   "lemma": "роскошный",
+   "word": "роско́шный",
+   "interval": 41,
+   "reps": 32,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334310,
+   "lemma": "содержимое",
+   "word": "содержи́мое",
+   "interval": 41,
+   "reps": 58,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330270,
+   "lemma": "ус",
+   "word": "ус",
+   "interval": 41,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330971,
+   "lemma": "вдова",
+   "word": "вдова́",
+   "interval": 42,
+   "reps": 71,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332644,
+   "lemma": "вынуждать",
+   "word": "вынужда́ть",
+   "interval": 42,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334663,
+   "lemma": "зафиксировать",
+   "word": "зафикси́ровать",
+   "interval": 42,
+   "reps": 48,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330460,
+   "lemma": "мудрый",
+   "word": "му́дрый",
+   "interval": 42,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335116,
+   "lemma": "обоюдный",
+   "word": "обою́дный",
+   "interval": 42,
+   "reps": 29,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332284,
+   "lemma": "падение",
+   "word": "паде́ние",
+   "interval": 42,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332500,
+   "lemma": "печать",
+   "word": "печа́ть",
+   "interval": 42,
+   "reps": 30,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335053,
+   "lemma": "платок",
+   "word": "плато́к",
+   "interval": 42,
+   "reps": 52,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332305,
+   "lemma": "руководить",
+   "word": "руководи́ть",
+   "interval": 42,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333581,
+   "lemma": "врать",
+   "word": "врать",
+   "interval": 43,
+   "reps": 52,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334669,
+   "lemma": "гранат",
+   "word": "грана́та",
+   "interval": 43,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333839,
+   "lemma": "захватывать",
+   "word": "захва́тывать",
+   "interval": 43,
+   "reps": 33,
+   "free_slots": 1
+  },
+  {
+   "note_id": 1619783333454,
+   "lemma": "издательство",
+   "word": "изда́тельство",
+   "interval": 43,
+   "reps": 50,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334837,
+   "lemma": "поныне",
+   "word": "поны́не",
+   "interval": 43,
+   "reps": 47,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334944,
+   "lemma": "посадка",
+   "word": "поса́дка",
+   "interval": 43,
+   "reps": 42,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783333344,
+   "lemma": "посол",
+   "word": "посо́л",
+   "interval": 43,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334088,
+   "lemma": "председатель",
+   "word": "председа́тель",
+   "interval": 43,
+   "reps": 65,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334151,
+   "lemma": "предусматривать",
+   "word": "предусма́тривать",
+   "interval": 43,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333910,
+   "lemma": "причём",
+   "word": "причём",
+   "interval": 43,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330310,
+   "lemma": "ранний",
+   "word": "ра́нний",
+   "interval": 43,
+   "reps": 32,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334076,
+   "lemma": "сей",
+   "word": "сей",
+   "interval": 43,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334714,
+   "lemma": "транслироваться",
+   "word": "трансли́роваться",
+   "interval": 43,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333954,
+   "lemma": "обследование",
+   "word": "обсле́дование",
+   "interval": 44,
+   "reps": 59,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333629,
+   "lemma": "относиться",
+   "word": "относи́ться",
+   "interval": 44,
+   "reps": 45,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332825,
+   "lemma": "раздражение",
+   "word": "раздраже́ние",
+   "interval": 44,
+   "reps": 50,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333837,
+   "lemma": "толпа",
+   "word": "толпа́",
+   "interval": 44,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331653,
+   "lemma": "бульвар",
+   "word": "бульва́р",
+   "interval": 45,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330968,
+   "lemma": "прописывать",
+   "word": "пропи́сывать",
+   "interval": 45,
+   "reps": 49,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334830,
+   "lemma": "рубрика",
+   "word": "ру́брика",
+   "interval": 45,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334437,
+   "lemma": "суша",
+   "word": "су́ша",
+   "interval": 45,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333634,
+   "lemma": "вместо",
+   "word": "вме́сто",
+   "interval": 46,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335184,
+   "lemma": "переброска",
+   "word": "перебро́ска",
+   "interval": 46,
+   "reps": 48,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334243,
+   "lemma": "плёнка",
+   "word": "плёнка",
+   "interval": 46,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331814,
+   "lemma": "про",
+   "word": "про",
+   "interval": 46,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330930,
+   "lemma": "складывать",
+   "word": "скла́дывать",
+   "interval": 46,
+   "reps": 51,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783334307,
+   "lemma": "влажный",
+   "word": "вла́жный",
+   "interval": 47,
+   "reps": 55,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335136,
+   "lemma": "забота",
+   "word": "забо́та",
+   "interval": 47,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333754,
+   "lemma": "заместитель",
+   "word": "замести́тель",
+   "interval": 47,
+   "reps": 44,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331060,
+   "lemma": "занятие",
+   "word": "за́нятии́",
+   "interval": 47,
+   "reps": 8,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334316,
+   "lemma": "пословица",
+   "word": "посло́вица",
+   "interval": 47,
+   "reps": 32,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333490,
+   "lemma": "постучать",
+   "word": "постуча́ть",
+   "interval": 47,
+   "reps": 48,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333236,
+   "lemma": "самостоятельный",
+   "word": "самостоя́тельный",
+   "interval": 47,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331645,
+   "lemma": "толчок",
+   "word": "толчо́к",
+   "interval": 47,
+   "reps": 32,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332669,
+   "lemma": "ядро",
+   "word": "ядро́",
+   "interval": 47,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334672,
+   "lemma": "движущий",
+   "word": "дви́жущий",
+   "interval": 48,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332719,
+   "lemma": "лень",
+   "word": "лень",
+   "interval": 48,
+   "reps": 32,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331851,
+   "lemma": "мелкий",
+   "word": "ме́лкий",
+   "interval": 48,
+   "reps": 24,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783333229,
+   "lemma": "нажимать",
+   "word": "нажима́ть",
+   "interval": 48,
+   "reps": 42,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331817,
+   "lemma": "начинаться",
+   "word": "начина́ться",
+   "interval": 48,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333069,
+   "lemma": "точить",
+   "word": "точи́ть",
+   "interval": 48,
+   "reps": 37,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334287,
+   "lemma": "чудесный",
+   "word": "чуде́сный",
+   "interval": 48,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331916,
+   "lemma": "психика",
+   "word": "пси́хика",
+   "interval": 49,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334516,
+   "lemma": "умение",
+   "word": "уме́ние",
+   "interval": 49,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332218,
+   "lemma": "умываться",
+   "word": "умыва́ться",
+   "interval": 49,
+   "reps": 47,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333585,
+   "lemma": "внешность",
+   "word": "вне́шность",
+   "interval": 50,
+   "reps": 55,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332482,
+   "lemma": "задавать",
+   "word": "задава́ть",
+   "interval": 50,
+   "reps": 22,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783334359,
+   "lemma": "захотеться",
+   "word": "захоте́ться",
+   "interval": 50,
+   "reps": 29,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334571,
+   "lemma": "промышленный",
+   "word": "промы́шленный",
+   "interval": 50,
+   "reps": 42,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330538,
+   "lemma": "тупик",
+   "word": "тупи́к",
+   "interval": 50,
+   "reps": 30,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331502,
+   "lemma": "тётка",
+   "word": "тётка",
+   "interval": 50,
+   "reps": 10,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783333808,
+   "lemma": "бешеный",
+   "word": "бе́шеный",
+   "interval": 51,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332456,
+   "lemma": "общительный",
+   "word": "общи́тельный",
+   "interval": 51,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334513,
+   "lemma": "приложение",
+   "word": "приложе́ние",
+   "interval": 51,
+   "reps": 35,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330899,
+   "lemma": "волос",
+   "word": "во́лос",
+   "interval": 52,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332521,
+   "lemma": "ощущать",
+   "word": "ощуща́ть",
+   "interval": 52,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332588,
+   "lemma": "пресечение",
+   "word": "пресече́ние",
+   "interval": 52,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331522,
+   "lemma": "простыня",
+   "word": "простыня́",
+   "interval": 52,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331254,
+   "lemma": "пьеса",
+   "word": "пье́са",
+   "interval": 52,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331158,
+   "lemma": "известие",
+   "word": "изве́стие",
+   "interval": 53,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334297,
+   "lemma": "ломать",
+   "word": "лома́ть",
+   "interval": 53,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333459,
+   "lemma": "морда",
+   "word": "мо́рда",
+   "interval": 53,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333669,
+   "lemma": "оборот",
+   "word": "оборо́т",
+   "interval": 53,
+   "reps": 16,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783332431,
+   "lemma": "соперник",
+   "word": "сопе́рник",
+   "interval": 53,
+   "reps": 55,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333580,
+   "lemma": "укрепление",
+   "word": "укрепле́ние",
+   "interval": 53,
+   "reps": 57,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331088,
+   "lemma": "колыхаться",
+   "word": "колыха́ться",
+   "interval": 54,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334457,
+   "lemma": "обстановка",
+   "word": "обстано́вка",
+   "interval": 54,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332017,
+   "lemma": "освещать",
+   "word": "освеща́ть",
+   "interval": 54,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333871,
+   "lemma": "откровенный",
+   "word": "открове́нный",
+   "interval": 54,
+   "reps": 8,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331085,
+   "lemma": "пешка",
+   "word": "пе́шка",
+   "interval": 54,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334098,
+   "lemma": "спорить",
+   "word": "спо́рить",
+   "interval": 54,
+   "reps": 37,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333584,
+   "lemma": "строчка",
+   "word": "стро́чка",
+   "interval": 54,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332818,
+   "lemma": "частица",
+   "word": "части́ца",
+   "interval": 54,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331745,
+   "lemma": "выбрасывать",
+   "word": "выбра́сывать",
+   "interval": 55,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330727,
+   "lemma": "губа",
+   "word": "губа́",
+   "interval": 55,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332720,
+   "lemma": "комод",
+   "word": "комо́д",
+   "interval": 55,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330679,
+   "lemma": "пачка",
+   "word": "па́чка",
+   "interval": 55,
+   "reps": 18,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331533,
+   "lemma": "развязывать",
+   "word": "развя́зывать",
+   "interval": 55,
+   "reps": 50,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332691,
+   "lemma": "сеанс",
+   "word": "сеа́нс",
+   "interval": 55,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333980,
+   "lemma": "сообщать",
+   "word": "сообща́ть",
+   "interval": 55,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331191,
+   "lemma": "сухо",
+   "word": "су́хо",
+   "interval": 55,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334876,
+   "lemma": "выпускник",
+   "word": "выпускни́к",
+   "interval": 56,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332348,
+   "lemma": "дешеветь",
+   "word": "дешеве́ть",
+   "interval": 56,
+   "reps": 8,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330747,
+   "lemma": "оглядываться",
+   "word": "огля́дываться",
+   "interval": 56,
+   "reps": 42,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331943,
+   "lemma": "порядочность",
+   "word": "поря́дочность",
+   "interval": 56,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334718,
+   "lemma": "прикреплять",
+   "word": "прикрепля́ть",
+   "interval": 56,
+   "reps": 56,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334181,
+   "lemma": "разряд",
+   "word": "разря́д",
+   "interval": 56,
+   "reps": 42,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783333712,
+   "lemma": "скачивать",
+   "word": "ска́чивать",
+   "interval": 56,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331015,
+   "lemma": "бросаться",
+   "word": "броса́ться",
+   "interval": 57,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334281,
+   "lemma": "длительный",
+   "word": "дли́тельный",
+   "interval": 57,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334219,
+   "lemma": "доска",
+   "word": "доска́",
+   "interval": 57,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335023,
+   "lemma": "достоинство",
+   "word": "досто́инство",
+   "interval": 57,
+   "reps": 41,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783332257,
+   "lemma": "зарабатывать",
+   "word": "зараба́тывать",
+   "interval": 57,
+   "reps": 43,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330606,
+   "lemma": "казнь",
+   "word": "казнь",
+   "interval": 57,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332610,
+   "lemma": "поведение",
+   "word": "поведе́ние",
+   "interval": 57,
+   "reps": 68,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331563,
+   "lemma": "прежде",
+   "word": "пре́жде",
+   "interval": 57,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330934,
+   "lemma": "дрожать",
+   "word": "дрожа́ть",
+   "interval": 58,
+   "reps": 44,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332510,
+   "lemma": "заглядывать",
+   "word": "загля́дывать",
+   "interval": 58,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335078,
+   "lemma": "закрытие",
+   "word": "закры́тие",
+   "interval": 58,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334748,
+   "lemma": "защитный",
+   "word": "защи́тный",
+   "interval": 58,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330432,
+   "lemma": "извинять",
+   "word": "извиня́ть",
+   "interval": 58,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332395,
+   "lemma": "меч",
+   "word": "меч",
+   "interval": 58,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333231,
+   "lemma": "перемена",
+   "word": "переме́на",
+   "interval": 58,
+   "reps": 52,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783334285,
+   "lemma": "построение",
+   "word": "построе́ние",
+   "interval": 58,
+   "reps": 48,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334832,
+   "lemma": "украшать",
+   "word": "украша́ть",
+   "interval": 58,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332887,
+   "lemma": "дожидаться",
+   "word": "дожида́ться",
+   "interval": 59,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330781,
+   "lemma": "каток",
+   "word": "като́к",
+   "interval": 59,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333455,
+   "lemma": "приговор",
+   "word": "пригово́р",
+   "interval": 59,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330861,
+   "lemma": "сверкать",
+   "word": "сверка́ть",
+   "interval": 59,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334183,
+   "lemma": "стройный",
+   "word": "стро́йный",
+   "interval": 59,
+   "reps": 29,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335052,
+   "lemma": "таскать",
+   "word": "таска́ть",
+   "interval": 59,
+   "reps": 51,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333352,
+   "lemma": "жених",
+   "word": "жени́х",
+   "interval": 60,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332153,
+   "lemma": "лента",
+   "word": "ле́нта",
+   "interval": 60,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332688,
+   "lemma": "вена",
+   "word": "ве́на",
+   "interval": 61,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332454,
+   "lemma": "весы",
+   "word": "весы́",
+   "interval": 61,
+   "reps": 30,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332672,
+   "lemma": "внук",
+   "word": "внук",
+   "interval": 61,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332577,
+   "lemma": "горько",
+   "word": "го́рько",
+   "interval": 61,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334630,
+   "lemma": "местоимение",
+   "word": "местоиме́ние",
+   "interval": 61,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333132,
+   "lemma": "опрос",
+   "word": "опро́с",
+   "interval": 61,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334754,
+   "lemma": "перелом",
+   "word": "перело́м",
+   "interval": 61,
+   "reps": 26,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783334530,
+   "lemma": "платёж",
+   "word": "платёж",
+   "interval": 61,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334526,
+   "lemma": "посольство",
+   "word": "посо́льство",
+   "interval": 61,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332045,
+   "lemma": "могучий",
+   "word": "могу́чий",
+   "interval": 62,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334000,
+   "lemma": "наблюдение",
+   "word": "наблюде́ние",
+   "interval": 62,
+   "reps": 59,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335164,
+   "lemma": "обзор",
+   "word": "обзо́р",
+   "interval": 62,
+   "reps": 41,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331940,
+   "lemma": "отправитель",
+   "word": "отправи́тель",
+   "interval": 62,
+   "reps": 65,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332177,
+   "lemma": "ружьё",
+   "word": "ружьё",
+   "interval": 62,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332158,
+   "lemma": "сопровождать",
+   "word": "сопровожда́ть",
+   "interval": 62,
+   "reps": 77,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334470,
+   "lemma": "благородный",
+   "word": "благоро́дный",
+   "interval": 63,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334052,
+   "lemma": "витрина",
+   "word": "витри́на",
+   "interval": 63,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332414,
+   "lemma": "гордиться",
+   "word": "горди́ться",
+   "interval": 63,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330242,
+   "lemma": "гроб",
+   "word": "гроб",
+   "interval": 63,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332918,
+   "lemma": "громадный",
+   "word": "грома́дный",
+   "interval": 63,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330946,
+   "lemma": "лечить",
+   "word": "лечи́ть",
+   "interval": 63,
+   "reps": 37,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331180,
+   "lemma": "ловушка",
+   "word": "лову́шка",
+   "interval": 63,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332301,
+   "lemma": "награда",
+   "word": "награ́да",
+   "interval": 63,
+   "reps": 39,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332560,
+   "lemma": "печь",
+   "word": "печь",
+   "interval": 63,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334518,
+   "lemma": "плод",
+   "word": "плод",
+   "interval": 63,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333168,
+   "lemma": "представительство",
+   "word": "представи́тельство",
+   "interval": 63,
+   "reps": 8,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333361,
+   "lemma": "реплика",
+   "word": "ре́плика",
+   "interval": 63,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330669,
+   "lemma": "свадьба",
+   "word": "сва́дьба",
+   "interval": 63,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332331,
+   "lemma": "спинка",
+   "word": "спи́нка",
+   "interval": 63,
+   "reps": 20,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331286,
+   "lemma": "убыток",
+   "word": "убы́ток",
+   "interval": 63,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333046,
+   "lemma": "завидовать",
+   "word": "зави́довать",
+   "interval": 64,
+   "reps": 54,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330852,
+   "lemma": "кругом",
+   "word": "круго́м",
+   "interval": 64,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334593,
+   "lemma": "разоблачить",
+   "word": "разоблачи́ть",
+   "interval": 64,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330991,
+   "lemma": "считать",
+   "word": "счита́ть",
+   "interval": 64,
+   "reps": 20,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331656,
+   "lemma": "часовой",
+   "word": "часово́й",
+   "interval": 64,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330327,
+   "lemma": "выключатель",
+   "word": "выключа́тель",
+   "interval": 65,
+   "reps": 29,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333998,
+   "lemma": "догадываться",
+   "word": "дога́дываться",
+   "interval": 65,
+   "reps": 37,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330928,
+   "lemma": "какой-нибудь",
+   "word": "како́й-нибудь",
+   "interval": 65,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330754,
+   "lemma": "невеста",
+   "word": "неве́ста",
+   "interval": 65,
+   "reps": 10,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783332659,
+   "lemma": "ненависть",
+   "word": "не́нависть",
+   "interval": 65,
+   "reps": 42,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330736,
+   "lemma": "останавливать",
+   "word": "остана́вливать",
+   "interval": 65,
+   "reps": 45,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331669,
+   "lemma": "потеть",
+   "word": "поте́ть",
+   "interval": 65,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330905,
+   "lemma": "приводить",
+   "word": "приводи́ть",
+   "interval": 65,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331728,
+   "lemma": "приказывать",
+   "word": "прика́зывать",
+   "interval": 65,
+   "reps": 23,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332722,
+   "lemma": "пятнадцатый",
+   "word": "пятна́дцатый",
+   "interval": 65,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335159,
+   "lemma": "разработчик",
+   "word": "разрабо́тчик",
+   "interval": 65,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333277,
+   "lemma": "распродажа",
+   "word": "распрода́жа",
+   "interval": 65,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332221,
+   "lemma": "страховать",
+   "word": "страхова́ть",
+   "interval": 65,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333870,
+   "lemma": "быт",
+   "word": "быт",
+   "interval": 66,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333167,
+   "lemma": "висок",
+   "word": "висо́к",
+   "interval": 66,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330974,
+   "lemma": "дежурный",
+   "word": "дежу́рный",
+   "interval": 66,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330529,
+   "lemma": "кровавый",
+   "word": "крова́вый",
+   "interval": 66,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332197,
+   "lemma": "огород",
+   "word": "огоро́д",
+   "interval": 66,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334414,
+   "lemma": "освобождение",
+   "word": "освобожде́ние",
+   "interval": 66,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334860,
+   "lemma": "рог",
+   "word": "рог",
+   "interval": 66,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330692,
+   "lemma": "струя",
+   "word": "струя́",
+   "interval": 66,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330980,
+   "lemma": "вращать",
+   "word": "враща́ть",
+   "interval": 67,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334894,
+   "lemma": "высказывание",
+   "word": "выска́зывание",
+   "interval": 67,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333697,
+   "lemma": "отверстие",
+   "word": "отве́рстие",
+   "interval": 67,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331581,
+   "lemma": "предстоять",
+   "word": "предстоя́ть",
+   "interval": 67,
+   "reps": 43,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332569,
+   "lemma": "толкать",
+   "word": "толка́ть",
+   "interval": 67,
+   "reps": 46,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335126,
+   "lemma": "штурвал",
+   "word": "штурва́л",
+   "interval": 67,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331670,
+   "lemma": "бодрствовать",
+   "word": "бо́дрствовать",
+   "interval": 68,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330943,
+   "lemma": "гнев",
+   "word": "гнев",
+   "interval": 68,
+   "reps": 40,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333736,
+   "lemma": "добавлять",
+   "word": "добавля́ть",
+   "interval": 68,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331588,
+   "lemma": "доводить",
+   "word": "доводи́ть",
+   "interval": 68,
+   "reps": 46,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331503,
+   "lemma": "драка",
+   "word": "дра́ка",
+   "interval": 68,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332519,
+   "lemma": "имущество",
+   "word": "иму́щество",
+   "interval": 68,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333896,
+   "lemma": "линейка",
+   "word": "лине́йка",
+   "interval": 68,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331379,
+   "lemma": "ложка",
+   "word": "ло́жка",
+   "interval": 68,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334173,
+   "lemma": "обширный",
+   "word": "обши́рный",
+   "interval": 68,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335153,
+   "lemma": "покончить",
+   "word": "поко́нчить",
+   "interval": 68,
+   "reps": 39,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332805,
+   "lemma": "послание",
+   "word": "посла́ние",
+   "interval": 68,
+   "reps": 48,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330733,
+   "lemma": "удивляться",
+   "word": "удивля́ться",
+   "interval": 68,
+   "reps": 45,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334244,
+   "lemma": "комплект",
+   "word": "компле́кт",
+   "interval": 69,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333488,
+   "lemma": "наименование",
+   "word": "наименова́ние",
+   "interval": 69,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334010,
+   "lemma": "ненавидеть",
+   "word": "ненави́деть",
+   "interval": 69,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332060,
+   "lemma": "обожать",
+   "word": "обожа́ть",
+   "interval": 69,
+   "reps": 61,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331246,
+   "lemma": "обозначать",
+   "word": "обознача́ть",
+   "interval": 69,
+   "reps": 68,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331190,
+   "lemma": "пк",
+   "word": "ПК",
+   "interval": 69,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332018,
+   "lemma": "почва",
+   "word": "по́чва",
+   "interval": 69,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331266,
+   "lemma": "продаваться",
+   "word": "продава́ться",
+   "interval": 69,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334717,
+   "lemma": "рукопожатие",
+   "word": "рукопожа́тие",
+   "interval": 69,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333280,
+   "lemma": "столбец",
+   "word": "столбе́ц",
+   "interval": 69,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334073,
+   "lemma": "всякий",
+   "word": "вся́кий",
+   "interval": 70,
+   "reps": 44,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331501,
+   "lemma": "драться",
+   "word": "дра́ться",
+   "interval": 70,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330705,
+   "lemma": "загорать",
+   "word": "загора́ть",
+   "interval": 70,
+   "reps": 43,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334357,
+   "lemma": "командование",
+   "word": "кома́ндование",
+   "interval": 70,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330697,
+   "lemma": "лить",
+   "word": "лить",
+   "interval": 70,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333369,
+   "lemma": "плакат",
+   "word": "плака́т",
+   "interval": 70,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332775,
+   "lemma": "по-прежнему",
+   "word": "по-пре́жнему",
+   "interval": 70,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335034,
+   "lemma": "поступать",
+   "word": "поступа́ть",
+   "interval": 70,
+   "reps": 49,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331235,
+   "lemma": "страсть",
+   "word": "страсть",
+   "interval": 70,
+   "reps": 44,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332736,
+   "lemma": "течение",
+   "word": "тече́ние",
+   "interval": 70,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333758,
+   "lemma": "ударять",
+   "word": "ударя́ть",
+   "interval": 70,
+   "reps": 37,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331524,
+   "lemma": "капуста",
+   "word": "капу́ста",
+   "interval": 71,
+   "reps": 23,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333887,
+   "lemma": "корзина",
+   "word": "корзи́на",
+   "interval": 71,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332299,
+   "lemma": "пожилой",
+   "word": "пожило́й",
+   "interval": 71,
+   "reps": 44,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331931,
+   "lemma": "пуговица",
+   "word": "пу́говица",
+   "interval": 71,
+   "reps": 44,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330982,
+   "lemma": "сторожить",
+   "word": "сторожи́ть",
+   "interval": 71,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334417,
+   "lemma": "уголок",
+   "word": "уголо́к",
+   "interval": 71,
+   "reps": 40,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331284,
+   "lemma": "щель",
+   "word": "щель",
+   "interval": 71,
+   "reps": 52,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334370,
+   "lemma": "абонент",
+   "word": "абоне́нт",
+   "interval": 72,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335057,
+   "lemma": "аккумулятор",
+   "word": "аккумуля́тор",
+   "interval": 72,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334484,
+   "lemma": "включение",
+   "word": "включе́ние",
+   "interval": 72,
+   "reps": 10,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783333273,
+   "lemma": "начинающий",
+   "word": "начина́ющий",
+   "interval": 72,
+   "reps": 55,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331767,
+   "lemma": "папка",
+   "word": "па́пка",
+   "interval": 72,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332711,
+   "lemma": "расписание",
+   "word": "расписа́ние",
+   "interval": 72,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332826,
+   "lemma": "условный",
+   "word": "усло́вный",
+   "interval": 72,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334776,
+   "lemma": "выступление",
+   "word": "выступле́ние",
+   "interval": 73,
+   "reps": 25,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331543,
+   "lemma": "гласный",
+   "word": "гла́сный",
+   "interval": 73,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333945,
+   "lemma": "младенец",
+   "word": "младе́нец",
+   "interval": 73,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331796,
+   "lemma": "низко",
+   "word": "ни́зко",
+   "interval": 73,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333805,
+   "lemma": "пение",
+   "word": "пе́ние",
+   "interval": 73,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332554,
+   "lemma": "развод",
+   "word": "разво́д",
+   "interval": 73,
+   "reps": 56,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333160,
+   "lemma": "самоуправление",
+   "word": "самоуправле́ние",
+   "interval": 73,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333320,
+   "lemma": "часы",
+   "word": "часы́",
+   "interval": 73,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331299,
+   "lemma": "шляться",
+   "word": "шля́ться",
+   "interval": 73,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333528,
+   "lemma": "левый",
+   "word": "ле́вый",
+   "interval": 74,
+   "reps": 10,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783334668,
+   "lemma": "последовательный",
+   "word": "после́довательный",
+   "interval": 74,
+   "reps": 44,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330456,
+   "lemma": "пугать",
+   "word": "пуга́ть",
+   "interval": 74,
+   "reps": 62,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330657,
+   "lemma": "садиться",
+   "word": "сади́ться",
+   "interval": 74,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332562,
+   "lemma": "скучать",
+   "word": "скуча́ть",
+   "interval": 74,
+   "reps": 21,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331472,
+   "lemma": "таблица",
+   "word": "табли́ца",
+   "interval": 74,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333940,
+   "lemma": "удовлетворение",
+   "word": "удовлетворе́ние",
+   "interval": 74,
+   "reps": 51,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332594,
+   "lemma": "узнавать",
+   "word": "узнава́ть",
+   "interval": 74,
+   "reps": 25,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330766,
+   "lemma": "бедро",
+   "word": "бедро́",
+   "interval": 75,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333375,
+   "lemma": "вложение",
+   "word": "вложе́ние",
+   "interval": 75,
+   "reps": 60,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333363,
+   "lemma": "обучать",
+   "word": "обуча́ть",
+   "interval": 75,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331047,
+   "lemma": "оплачивать",
+   "word": "опла́чивать",
+   "interval": 75,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334193,
+   "lemma": "пересказывать",
+   "word": "переска́зывать",
+   "interval": 75,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331468,
+   "lemma": "взяться",
+   "word": "взя́ться",
+   "interval": 76,
+   "reps": 23,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330690,
+   "lemma": "бедность",
+   "word": "бе́дность",
+   "interval": 77,
+   "reps": 51,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334063,
+   "lemma": "ворох",
+   "word": "во́рох",
+   "interval": 77,
+   "reps": 51,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334248,
+   "lemma": "годовой",
+   "word": "годово́й",
+   "interval": 77,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335061,
+   "lemma": "достижение",
+   "word": "достиже́ние",
+   "interval": 77,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331295,
+   "lemma": "каблук",
+   "word": "каблу́к",
+   "interval": 77,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333414,
+   "lemma": "гораздо",
+   "word": "гора́здо",
+   "interval": 78,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335030,
+   "lemma": "захлёбываться",
+   "word": "захлёбываться",
+   "interval": 78,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333616,
+   "lemma": "зять",
+   "word": "зять",
+   "interval": 78,
+   "reps": 63,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332937,
+   "lemma": "окрестность",
+   "word": "окре́стность",
+   "interval": 78,
+   "reps": 46,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332080,
+   "lemma": "продлевать",
+   "word": "продлева́ть",
+   "interval": 78,
+   "reps": 56,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333658,
+   "lemma": "промышленность",
+   "word": "промы́шленность",
+   "interval": 78,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333558,
+   "lemma": "проявление",
+   "word": "проявле́ние",
+   "interval": 78,
+   "reps": 30,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332195,
+   "lemma": "рождество",
+   "word": "рождество́",
+   "interval": 78,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334567,
+   "lemma": "свидетельствовать",
+   "word": "свиде́тельствовать",
+   "interval": 78,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332947,
+   "lemma": "блюдце",
+   "word": "блю́дце",
+   "interval": 79,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333934,
+   "lemma": "бормотать",
+   "word": "бормота́ть",
+   "interval": 79,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331236,
+   "lemma": "засыпать",
+   "word": "засыпа́ть, засы́пать",
+   "interval": 79,
+   "reps": 46,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331784,
+   "lemma": "затылок",
+   "word": "заты́лок",
+   "interval": 79,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332817,
+   "lemma": "искренний",
+   "word": "и́скренний",
+   "interval": 79,
+   "reps": 50,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334923,
+   "lemma": "ровный",
+   "word": "ро́вный",
+   "interval": 79,
+   "reps": 17,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783332667,
+   "lemma": "ступень",
+   "word": "ступе́нь",
+   "interval": 79,
+   "reps": 34,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331758,
+   "lemma": "училище",
+   "word": "учи́лище",
+   "interval": 79,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335081,
+   "lemma": "характеристика",
+   "word": "характери́стика",
+   "interval": 79,
+   "reps": 17,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783332816,
+   "lemma": "цепочка",
+   "word": "цепо́чка",
+   "interval": 79,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331884,
+   "lemma": "кулак",
+   "word": "кула́к",
+   "interval": 80,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332312,
+   "lemma": "развлечение",
+   "word": "развлече́ние",
+   "interval": 80,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332328,
+   "lemma": "сновидение",
+   "word": "сновиде́ние",
+   "interval": 80,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331595,
+   "lemma": "страдание",
+   "word": "страда́ние",
+   "interval": 80,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334882,
+   "lemma": "усик",
+   "word": "у́сики",
+   "interval": 80,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333698,
+   "lemma": "экспертиза",
+   "word": "эксперти́за",
+   "interval": 80,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333968,
+   "lemma": "взлёт",
+   "word": "взлёт",
+   "interval": 81,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333656,
+   "lemma": "крепкий",
+   "word": "кре́пкий",
+   "interval": 81,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331496,
+   "lemma": "локоть",
+   "word": "ло́коть",
+   "interval": 81,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331140,
+   "lemma": "покрывать",
+   "word": "покрыва́ть",
+   "interval": 81,
+   "reps": 44,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333441,
+   "lemma": "посетитель",
+   "word": "посети́тель",
+   "interval": 81,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335039,
+   "lemma": "производитель",
+   "word": "производи́тель",
+   "interval": 81,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330623,
+   "lemma": "радуга",
+   "word": "ра́дуга",
+   "interval": 81,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331072,
+   "lemma": "ремень",
+   "word": "реме́нь",
+   "interval": 81,
+   "reps": 39,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331633,
+   "lemma": "столичный",
+   "word": "столи́чный",
+   "interval": 81,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331752,
+   "lemma": "тесный",
+   "word": "те́сный",
+   "interval": 81,
+   "reps": 10,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331589,
+   "lemma": "успокаиваться",
+   "word": "успока́иваться",
+   "interval": 81,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333445,
+   "lemma": "дар",
+   "word": "дар",
+   "interval": 82,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333482,
+   "lemma": "вдвое",
+   "word": "вдво́е",
+   "interval": 83,
+   "reps": 43,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332526,
+   "lemma": "завершать",
+   "word": "заверша́ть",
+   "interval": 83,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333844,
+   "lemma": "мышление",
+   "word": "мы́шле́ние",
+   "interval": 83,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332006,
+   "lemma": "противоположный",
+   "word": "противополо́жный",
+   "interval": 83,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333768,
+   "lemma": "протяжение",
+   "word": "протяже́ние",
+   "interval": 83,
+   "reps": 73,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334716,
+   "lemma": "пыхтеть",
+   "word": "пыхте́ть",
+   "interval": 83,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334299,
+   "lemma": "седой",
+   "word": "седо́й",
+   "interval": 83,
+   "reps": 40,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330591,
+   "lemma": "склад",
+   "word": "склад",
+   "interval": 83,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331523,
+   "lemma": "смелость",
+   "word": "сме́лость",
+   "interval": 83,
+   "reps": 71,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332955,
+   "lemma": "статья",
+   "word": "статья́",
+   "interval": 83,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335090,
+   "lemma": "исходить",
+   "word": "исходи́ть",
+   "interval": 84,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335069,
+   "lemma": "рассекать",
+   "word": "рассека́ть",
+   "interval": 84,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333967,
+   "lemma": "воспитатель",
+   "word": "воспита́тель",
+   "interval": 85,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330398,
+   "lemma": "носка",
+   "word": "носо́к",
+   "interval": 85,
+   "reps": 63,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331609,
+   "lemma": "орать",
+   "word": "ора́ть",
+   "interval": 85,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330856,
+   "lemma": "прекращаться",
+   "word": "прекраща́ться",
+   "interval": 85,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333371,
+   "lemma": "проектирование",
+   "word": "проекти́рование",
+   "interval": 85,
+   "reps": 39,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330603,
+   "lemma": "рай",
+   "word": "рай",
+   "interval": 85,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333061,
+   "lemma": "сбоку",
+   "word": "сбо́ку",
+   "interval": 85,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331528,
+   "lemma": "укол",
+   "word": "уко́л",
+   "interval": 85,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331540,
+   "lemma": "умножать",
+   "word": "умножа́ть",
+   "interval": 85,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330408,
+   "lemma": "щекотать",
+   "word": "щекота́ть",
+   "interval": 85,
+   "reps": 46,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333283,
+   "lemma": "восклицательный",
+   "word": "восклица́тельный",
+   "interval": 86,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331584,
+   "lemma": "остальной",
+   "word": "остально́е",
+   "interval": 86,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331042,
+   "lemma": "пояс",
+   "word": "по́яс",
+   "interval": 86,
+   "reps": 24,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331526,
+   "lemma": "прихожая",
+   "word": "прихо́жая",
+   "interval": 86,
+   "reps": 32,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332862,
+   "lemma": "проживать",
+   "word": "прожива́ть",
+   "interval": 86,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334362,
+   "lemma": "разделение",
+   "word": "разделе́ние",
+   "interval": 86,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330999,
+   "lemma": "сон",
+   "word": "сон",
+   "interval": 86,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333381,
+   "lemma": "целоваться",
+   "word": "целова́ться",
+   "interval": 86,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334898,
+   "lemma": "божественный",
+   "word": "боже́ственный",
+   "interval": 87,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330646,
+   "lemma": "воля",
+   "word": "во́ля",
+   "interval": 87,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335124,
+   "lemma": "встречный",
+   "word": "встре́чный",
+   "interval": 87,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334018,
+   "lemma": "мука",
+   "word": "мука́, му́ка",
+   "interval": 87,
+   "reps": 19,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783334998,
+   "lemma": "напечатать",
+   "word": "напеча́тать",
+   "interval": 87,
+   "reps": 41,
+   "free_slots": 1
+  },
+  {
+   "note_id": 1619783330318,
+   "lemma": "пот",
+   "word": "пот",
+   "interval": 87,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332220,
+   "lemma": "дорожать",
+   "word": "дорожа́ть",
+   "interval": 88,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333054,
+   "lemma": "обложка",
+   "word": "обло́жка",
+   "interval": 88,
+   "reps": 23,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333825,
+   "lemma": "помнить",
+   "word": "по́мнить",
+   "interval": 88,
+   "reps": 46,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332763,
+   "lemma": "признаваться",
+   "word": "признава́ться",
+   "interval": 88,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331617,
+   "lemma": "сплошной",
+   "word": "сплошно́й",
+   "interval": 88,
+   "reps": 57,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334794,
+   "lemma": "уличный",
+   "word": "у́личный",
+   "interval": 88,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331253,
+   "lemma": "звание",
+   "word": "зва́ние",
+   "interval": 89,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333622,
+   "lemma": "качели",
+   "word": "каче́ли",
+   "interval": 89,
+   "reps": 37,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333335,
+   "lemma": "ровно",
+   "word": "ро́вно",
+   "interval": 89,
+   "reps": 39,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333156,
+   "lemma": "незначительный",
+   "word": "незначи́тельный",
+   "interval": 90,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333475,
+   "lemma": "прелесть",
+   "word": "пре́лесть",
+   "interval": 90,
+   "reps": 42,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330873,
+   "lemma": "прилавок",
+   "word": "прила́вок",
+   "interval": 90,
+   "reps": 54,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331471,
+   "lemma": "вуз",
+   "word": "вуз",
+   "interval": 91,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335058,
+   "lemma": "непристойный",
+   "word": "непристо́йный",
+   "interval": 91,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334741,
+   "lemma": "носитель",
+   "word": "носи́тель",
+   "interval": 91,
+   "reps": 17,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330314,
+   "lemma": "отчаяние",
+   "word": "отча́яние",
+   "interval": 91,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334667,
+   "lemma": "подключение",
+   "word": "подключе́ние",
+   "interval": 91,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331627,
+   "lemma": "проспект",
+   "word": "проспе́кт",
+   "interval": 91,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333469,
+   "lemma": "прыжок",
+   "word": "прыжо́к",
+   "interval": 91,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332949,
+   "lemma": "штукатурка",
+   "word": "штукату́рка",
+   "interval": 91,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332055,
+   "lemma": "конверт",
+   "word": "конве́рт",
+   "interval": 92,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330955,
+   "lemma": "крышка",
+   "word": "кры́шка",
+   "interval": 92,
+   "reps": 20,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333434,
+   "lemma": "заслуживать",
+   "word": "заслу́живать",
+   "interval": 93,
+   "reps": 43,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332165,
+   "lemma": "кидать",
+   "word": "кида́ть",
+   "interval": 93,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332306,
+   "lemma": "приключение",
+   "word": "приключе́ние",
+   "interval": 93,
+   "reps": 39,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334546,
+   "lemma": "заморский",
+   "word": "замо́рский",
+   "interval": 94,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331737,
+   "lemma": "превращать",
+   "word": "превраща́ть",
+   "interval": 94,
+   "reps": 49,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332426,
+   "lemma": "стрелка",
+   "word": "стре́лка",
+   "interval": 94,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331301,
+   "lemma": "неуклюжий",
+   "word": "неуклю́жий",
+   "interval": 95,
+   "reps": 23,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334632,
+   "lemma": "поздний",
+   "word": "по́здний",
+   "interval": 95,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333962,
+   "lemma": "сосна",
+   "word": "сосна́",
+   "interval": 95,
+   "reps": 46,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333063,
+   "lemma": "парта",
+   "word": "па́рта",
+   "interval": 96,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332581,
+   "lemma": "перец",
+   "word": "пе́рец",
+   "interval": 96,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333523,
+   "lemma": "посылать",
+   "word": "посыла́ть",
+   "interval": 96,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331724,
+   "lemma": "пускать",
+   "word": "пуска́ть",
+   "interval": 96,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332651,
+   "lemma": "введение",
+   "word": "введе́ние",
+   "interval": 97,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333210,
+   "lemma": "присылать",
+   "word": "присыла́ть",
+   "interval": 97,
+   "reps": 43,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332439,
+   "lemma": "разочарование",
+   "word": "разочарова́ние",
+   "interval": 97,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331353,
+   "lemma": "село",
+   "word": "село́",
+   "interval": 97,
+   "reps": 12,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332908,
+   "lemma": "ствол",
+   "word": "ствол",
+   "interval": 97,
+   "reps": 37,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334514,
+   "lemma": "восклицать",
+   "word": "восклица́ть",
+   "interval": 98,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332339,
+   "lemma": "лысый",
+   "word": "лы́сый",
+   "interval": 98,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331298,
+   "lemma": "персик",
+   "word": "пе́рсик",
+   "interval": 98,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333311,
+   "lemma": "явление",
+   "word": "явле́ние",
+   "interval": 98,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331396,
+   "lemma": "призрак",
+   "word": "при́зрак",
+   "interval": 99,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333605,
+   "lemma": "разновидность",
+   "word": "разнови́дность",
+   "interval": 99,
+   "reps": 51,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330227,
+   "lemma": "слон",
+   "word": "слон",
+   "interval": 99,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333265,
+   "lemma": "возврат",
+   "word": "возвра́т",
+   "interval": 100,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331861,
+   "lemma": "привозить",
+   "word": "привози́ть",
+   "interval": 100,
+   "reps": 52,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331223,
+   "lemma": "нечто",
+   "word": "не́что",
+   "interval": 101,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335191,
+   "lemma": "противоречие",
+   "word": "противоре́чие",
+   "interval": 101,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332984,
+   "lemma": "тёмный",
+   "word": "тёмный",
+   "interval": 101,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335026,
+   "lemma": "избранный",
+   "word": "и́збранный",
+   "interval": 102,
+   "reps": 34,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330876,
+   "lemma": "ресница",
+   "word": "ресни́ца",
+   "interval": 102,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333284,
+   "lemma": "застёжка",
+   "word": "застёжка",
+   "interval": 103,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332645,
+   "lemma": "летний",
+   "word": "ле́тний",
+   "interval": 103,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330354,
+   "lemma": "наливать",
+   "word": "налива́ть",
+   "interval": 103,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333042,
+   "lemma": "командировка",
+   "word": "командиро́вка",
+   "interval": 104,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334212,
+   "lemma": "обсуждение",
+   "word": "обсужде́ние",
+   "interval": 104,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331783,
+   "lemma": "ознакомиться",
+   "word": "ознако́миться",
+   "interval": 104,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330321,
+   "lemma": "гордый",
+   "word": "го́рдый",
+   "interval": 105,
+   "reps": 55,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333038,
+   "lemma": "желать",
+   "word": "жела́ющий",
+   "interval": 105,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330880,
+   "lemma": "вратарь",
+   "word": "врата́рь",
+   "interval": 106,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332809,
+   "lemma": "жуткий",
+   "word": "жу́ткий",
+   "interval": 106,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331729,
+   "lemma": "основываться",
+   "word": "осно́вываться",
+   "interval": 106,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333869,
+   "lemma": "подвал",
+   "word": "подва́л",
+   "interval": 107,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332002,
+   "lemma": "воспользоваться",
+   "word": "воспо́льзоваться",
+   "interval": 108,
+   "reps": 24,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783334572,
+   "lemma": "груз",
+   "word": "груз",
+   "interval": 108,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333099,
+   "lemma": "задание",
+   "word": "зада́ние",
+   "interval": 108,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333951,
+   "lemma": "ноготь",
+   "word": "но́готь",
+   "interval": 108,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331788,
+   "lemma": "качать",
+   "word": "кача́ть",
+   "interval": 109,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331772,
+   "lemma": "снежный",
+   "word": "сне́жный",
+   "interval": 109,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330776,
+   "lemma": "спичка",
+   "word": "спи́чка",
+   "interval": 109,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331808,
+   "lemma": "чаевые",
+   "word": "чаевы́е",
+   "interval": 109,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331753,
+   "lemma": "аккуратно",
+   "word": "аккура́тно",
+   "interval": 110,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330699,
+   "lemma": "жевать",
+   "word": "жева́ть",
+   "interval": 111,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331031,
+   "lemma": "предпочитать",
+   "word": "предпочита́ть",
+   "interval": 111,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330788,
+   "lemma": "только",
+   "word": "то́лько",
+   "interval": 111,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333135,
+   "lemma": "вследствие",
+   "word": "всле́дствие",
+   "interval": 112,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334517,
+   "lemma": "оплата",
+   "word": "опла́та",
+   "interval": 112,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331661,
+   "lemma": "обменивать",
+   "word": "обме́нивать",
+   "interval": 113,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331170,
+   "lemma": "полно",
+   "word": "полно́",
+   "interval": 113,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334330,
+   "lemma": "превращаться",
+   "word": "превраща́ться",
+   "interval": 113,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331186,
+   "lemma": "вероятно",
+   "word": "вероя́тно",
+   "interval": 114,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332349,
+   "lemma": "за",
+   "word": "за",
+   "interval": 114,
+   "reps": 18,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783332019,
+   "lemma": "осматривать",
+   "word": "осма́тривать",
+   "interval": 114,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331169,
+   "lemma": "мыслить",
+   "word": "мы́слить",
+   "interval": 115,
+   "reps": 14,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333059,
+   "lemma": "несправедливый",
+   "word": "несправедли́вый",
+   "interval": 115,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335170,
+   "lemma": "печатный",
+   "word": "печа́тный",
+   "interval": 115,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334666,
+   "lemma": "удобство",
+   "word": "удо́бство",
+   "interval": 115,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332946,
+   "lemma": "купальник",
+   "word": "купа́льник",
+   "interval": 116,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330768,
+   "lemma": "скамейка",
+   "word": "скаме́йка",
+   "interval": 116,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333660,
+   "lemma": "том",
+   "word": "том",
+   "interval": 116,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331508,
+   "lemma": "торжество",
+   "word": "торжество́",
+   "interval": 116,
+   "reps": 33,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783334713,
+   "lemma": "запрещаться",
+   "word": "запреща́ться",
+   "interval": 117,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330777,
+   "lemma": "подоконник",
+   "word": "подоко́нник",
+   "interval": 117,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331082,
+   "lemma": "выздоравливать",
+   "word": "выздора́вливать",
+   "interval": 118,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334971,
+   "lemma": "рубеж",
+   "word": "рубе́ж",
+   "interval": 118,
+   "reps": 19,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783334208,
+   "lemma": "сотня",
+   "word": "со́тня",
+   "interval": 119,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331395,
+   "lemma": "буря",
+   "word": "бу́ря",
+   "interval": 120,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332508,
+   "lemma": "ладонь",
+   "word": "ладо́нь",
+   "interval": 120,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333327,
+   "lemma": "сохранение",
+   "word": "сохране́ние",
+   "interval": 120,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331608,
+   "lemma": "почтовый",
+   "word": "почто́вый",
+   "interval": 121,
+   "reps": 15,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334929,
+   "lemma": "руководитель",
+   "word": "руководи́тель",
+   "interval": 121,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331790,
+   "lemma": "случайность",
+   "word": "случа́йность",
+   "interval": 121,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332078,
+   "lemma": "уборка",
+   "word": "убо́рка",
+   "interval": 121,
+   "reps": 27,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330265,
+   "lemma": "дневник",
+   "word": "дневни́к",
+   "interval": 122,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334767,
+   "lemma": "договор",
+   "word": "догово́р",
+   "interval": 122,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332628,
+   "lemma": "крайне",
+   "word": "кра́йне",
+   "interval": 122,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332900,
+   "lemma": "миг",
+   "word": "миг",
+   "interval": 122,
+   "reps": 12,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330687,
+   "lemma": "огненный",
+   "word": "о́гненный",
+   "interval": 122,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334171,
+   "lemma": "численность",
+   "word": "чи́сленность",
+   "interval": 122,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330402,
+   "lemma": "взятка",
+   "word": "взя́тка",
+   "interval": 123,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330586,
+   "lemma": "почта",
+   "word": "по́чта",
+   "interval": 123,
+   "reps": 11,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330364,
+   "lemma": "промолчать",
+   "word": "промолча́ть",
+   "interval": 123,
+   "reps": 53,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334512,
+   "lemma": "резкий",
+   "word": "ре́зкий",
+   "interval": 123,
+   "reps": 31,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330869,
+   "lemma": "челюсть",
+   "word": "че́люсть",
+   "interval": 123,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334323,
+   "lemma": "любой",
+   "word": "любо́й",
+   "interval": 124,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330979,
+   "lemma": "свёкла",
+   "word": "свёкла",
+   "interval": 124,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331769,
+   "lemma": "желудок",
+   "word": "желу́док",
+   "interval": 125,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331436,
+   "lemma": "иметься",
+   "word": "име́ться",
+   "interval": 125,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335108,
+   "lemma": "покупатель",
+   "word": "покупа́тель",
+   "interval": 125,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331941,
+   "lemma": "павлин",
+   "word": "павли́н",
+   "interval": 126,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330519,
+   "lemma": "победитель",
+   "word": "победи́тель",
+   "interval": 126,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332399,
+   "lemma": "повторяться",
+   "word": "повторя́ться",
+   "interval": 126,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332086,
+   "lemma": "творог",
+   "word": "творо́г",
+   "interval": 126,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330875,
+   "lemma": "абзац",
+   "word": "абза́ц",
+   "interval": 127,
+   "reps": 23,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330272,
+   "lemma": "дыня",
+   "word": "ды́ня",
+   "interval": 127,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331933,
+   "lemma": "причёска",
+   "word": "причёска",
+   "interval": 127,
+   "reps": 47,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333728,
+   "lemma": "вопросительный",
+   "word": "вопроси́тельный",
+   "interval": 128,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330486,
+   "lemma": "выпрямляться",
+   "word": "выпрямля́ться",
+   "interval": 128,
+   "reps": 46,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330617,
+   "lemma": "неприятно",
+   "word": "неприя́тно",
+   "interval": 128,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333977,
+   "lemma": "общий",
+   "word": "о́бщий",
+   "interval": 128,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332093,
+   "lemma": "при",
+   "word": "при",
+   "interval": 128,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330920,
+   "lemma": "везде",
+   "word": "везде́",
+   "interval": 129,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331296,
+   "lemma": "догадка",
+   "word": "дога́дка",
+   "interval": 129,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330963,
+   "lemma": "залив",
+   "word": "зали́в",
+   "interval": 129,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330477,
+   "lemma": "обедать",
+   "word": "обе́дать",
+   "interval": 129,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333702,
+   "lemma": "подружка",
+   "word": "подру́жка",
+   "interval": 129,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332689,
+   "lemma": "умственный",
+   "word": "у́мственный",
+   "interval": 129,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333884,
+   "lemma": "новый",
+   "word": "нове́йший",
+   "interval": 130,
+   "reps": 15,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331786,
+   "lemma": "отвозить",
+   "word": "отвози́ть",
+   "interval": 130,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331048,
+   "lemma": "отрывать",
+   "word": "отрыва́ть",
+   "interval": 130,
+   "reps": 15,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331415,
+   "lemma": "перекусывать",
+   "word": "переку́сывать",
+   "interval": 130,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332029,
+   "lemma": "шестой",
+   "word": "шесто́й",
+   "interval": 130,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330902,
+   "lemma": "вперёд",
+   "word": "вперёд",
+   "interval": 131,
+   "reps": 30,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331637,
+   "lemma": "огонёк",
+   "word": "огонёк",
+   "interval": 131,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330978,
+   "lemma": "чудесно",
+   "word": "чуде́сно",
+   "interval": 131,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331929,
+   "lemma": "открытка",
+   "word": "откры́тка",
+   "interval": 132,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334213,
+   "lemma": "подчёркивать",
+   "word": "подчёркивать",
+   "interval": 132,
+   "reps": 18,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783333753,
+   "lemma": "тон",
+   "word": "тон",
+   "interval": 132,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330530,
+   "lemma": "халат",
+   "word": "хала́т",
+   "interval": 132,
+   "reps": 46,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331462,
+   "lemma": "достойный",
+   "word": "досто́йный",
+   "interval": 133,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331917,
+   "lemma": "кирпич",
+   "word": "кирпи́ч",
+   "interval": 133,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330457,
+   "lemma": "обыкновенный",
+   "word": "обыкнове́нный",
+   "interval": 133,
+   "reps": 46,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330821,
+   "lemma": "постель",
+   "word": "посте́ль",
+   "interval": 133,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331722,
+   "lemma": "предыдущий",
+   "word": "предыду́щий",
+   "interval": 133,
+   "reps": 29,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330741,
+   "lemma": "трава",
+   "word": "трава́",
+   "interval": 133,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330290,
+   "lemma": "яма",
+   "word": "я́ма",
+   "interval": 133,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333397,
+   "lemma": "ничто",
+   "word": "ничто́",
+   "interval": 134,
+   "reps": 40,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332860,
+   "lemma": "ради",
+   "word": "ра́ди",
+   "interval": 134,
+   "reps": 43,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330758,
+   "lemma": "пещера",
+   "word": "пеще́ра",
+   "interval": 135,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331946,
+   "lemma": "позапрошлый",
+   "word": "позапро́шлый",
+   "interval": 135,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330984,
+   "lemma": "сковорода",
+   "word": "сковорода́",
+   "interval": 135,
+   "reps": 20,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331781,
+   "lemma": "четверо",
+   "word": "че́тверо",
+   "interval": 135,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332309,
+   "lemma": "бровь",
+   "word": "бровь",
+   "interval": 136,
+   "reps": 20,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332823,
+   "lemma": "рецепт",
+   "word": "реце́пт",
+   "interval": 136,
+   "reps": 19,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783334720,
+   "lemma": "также",
+   "word": "та́кже",
+   "interval": 136,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330870,
+   "lemma": "певец",
+   "word": "певе́ц",
+   "interval": 137,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330567,
+   "lemma": "служить",
+   "word": "служи́ть",
+   "interval": 137,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334002,
+   "lemma": "сомневаться",
+   "word": "сомнева́ться",
+   "interval": 137,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331846,
+   "lemma": "участвовать",
+   "word": "уча́ствовать",
+   "interval": 137,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330601,
+   "lemma": "одеяло",
+   "word": "одея́ло",
+   "interval": 138,
+   "reps": 30,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334725,
+   "lemma": "подготовка",
+   "word": "подгото́вка",
+   "interval": 138,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333769,
+   "lemma": "привычный",
+   "word": "привы́чный",
+   "interval": 138,
+   "reps": 64,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783335055,
+   "lemma": "советник",
+   "word": "сове́тник",
+   "interval": 138,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332425,
+   "lemma": "терпение",
+   "word": "терпе́ние",
+   "interval": 138,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332654,
+   "lemma": "гора",
+   "word": "го́ре",
+   "interval": 139,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331347,
+   "lemma": "дыхание",
+   "word": "дыха́ние",
+   "interval": 139,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331486,
+   "lemma": "мрачный",
+   "word": "мра́чный",
+   "interval": 139,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331106,
+   "lemma": "попадать",
+   "word": "попада́ть",
+   "interval": 139,
+   "reps": 42,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783332066,
+   "lemma": "приближение",
+   "word": "приближе́ние",
+   "interval": 139,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334704,
+   "lemma": "привлекательный",
+   "word": "привлека́тельный",
+   "interval": 139,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331166,
+   "lemma": "засмеяться",
+   "word": "засмея́ться",
+   "interval": 140,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330480,
+   "lemma": "нищий",
+   "word": "ни́щий",
+   "interval": 140,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332574,
+   "lemma": "полюс",
+   "word": "по́люс",
+   "interval": 140,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333115,
+   "lemma": "распространение",
+   "word": "распростране́ние",
+   "interval": 140,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334012,
+   "lemma": "слышаться",
+   "word": "слы́шаться",
+   "interval": 140,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335157,
+   "lemma": "трус",
+   "word": "трусы́",
+   "interval": 140,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330271,
+   "lemma": "гладить",
+   "word": "гла́дить",
+   "interval": 141,
+   "reps": 20,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330621,
+   "lemma": "греметь",
+   "word": "греме́ть",
+   "interval": 141,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330211,
+   "lemma": "скорее",
+   "word": "скоре́е",
+   "interval": 141,
+   "reps": 19,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331036,
+   "lemma": "капля",
+   "word": "ка́пля",
+   "interval": 142,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330675,
+   "lemma": "тянуться",
+   "word": "тяну́ться",
+   "interval": 142,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333374,
+   "lemma": "условно",
+   "word": "усло́вно",
+   "interval": 142,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330361,
+   "lemma": "вдали",
+   "word": "вдали́",
+   "interval": 143,
+   "reps": 39,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331749,
+   "lemma": "вред",
+   "word": "вред",
+   "interval": 143,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333082,
+   "lemma": "живой",
+   "word": "живо́й",
+   "interval": 143,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330703,
+   "lemma": "занавеска",
+   "word": "занаве́ска",
+   "interval": 143,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334580,
+   "lemma": "наблюдатель",
+   "word": "наблюда́тель",
+   "interval": 143,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334051,
+   "lemma": "соотечественник",
+   "word": "сооте́чественник",
+   "interval": 143,
+   "reps": 12,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330359,
+   "lemma": "моряк",
+   "word": "моря́к",
+   "interval": 144,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330347,
+   "lemma": "одевать",
+   "word": "одева́ть",
+   "interval": 144,
+   "reps": 20,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330877,
+   "lemma": "поперёк",
+   "word": "поперёк",
+   "interval": 144,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333384,
+   "lemma": "тесто",
+   "word": "те́сто",
+   "interval": 144,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331153,
+   "lemma": "несомненно",
+   "word": "несомне́нно",
+   "interval": 145,
+   "reps": 43,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332199,
+   "lemma": "похороны",
+   "word": "по́хороны",
+   "interval": 145,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335140,
+   "lemma": "предлог",
+   "word": "предло́г",
+   "interval": 145,
+   "reps": 9,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330371,
+   "lemma": "решать",
+   "word": "реша́ть",
+   "interval": 145,
+   "reps": 19,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330536,
+   "lemma": "госпожа",
+   "word": "госпожа́",
+   "interval": 146,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334164,
+   "lemma": "карточка",
+   "word": "ка́рточка",
+   "interval": 146,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332842,
+   "lemma": "семеро",
+   "word": "се́меро",
+   "interval": 146,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333183,
+   "lemma": "часто",
+   "word": "ча́сто",
+   "interval": 146,
+   "reps": 50,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334236,
+   "lemma": "валюта",
+   "word": "валю́та",
+   "interval": 147,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332173,
+   "lemma": "ветвь",
+   "word": "ветвь",
+   "interval": 147,
+   "reps": 16,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332556,
+   "lemma": "обрадоваться",
+   "word": "обра́доваться",
+   "interval": 147,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334997,
+   "lemma": "просмотр",
+   "word": "просмо́тр",
+   "interval": 147,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330947,
+   "lemma": "улучшать",
+   "word": "улучша́ть",
+   "interval": 147,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334503,
+   "lemma": "дальнейший",
+   "word": "дальне́йший",
+   "interval": 148,
+   "reps": 47,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334429,
+   "lemma": "напрямую",
+   "word": "напряму́ю",
+   "interval": 148,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331302,
+   "lemma": "невесть",
+   "word": "неве́сть",
+   "interval": 148,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330426,
+   "lemma": "родиться",
+   "word": "роди́ться",
+   "interval": 148,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333171,
+   "lemma": "ёлка",
+   "word": "ёлка",
+   "interval": 148,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335089,
+   "lemma": "выпуск",
+   "word": "вы́пуск",
+   "interval": 149,
+   "reps": 18,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331875,
+   "lemma": "заговаривать",
+   "word": "загова́ривать",
+   "interval": 149,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332459,
+   "lemma": "плесень",
+   "word": "пле́сень",
+   "interval": 149,
+   "reps": 22,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330783,
+   "lemma": "блиндаж",
+   "word": "блинда́ж",
+   "interval": 150,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330945,
+   "lemma": "дорожка",
+   "word": "доро́жка",
+   "interval": 150,
+   "reps": 9,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783333494,
+   "lemma": "майк",
+   "word": "ма́йка",
+   "interval": 150,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334701,
+   "lemma": "экземпляр",
+   "word": "экземпля́р",
+   "interval": 150,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332642,
+   "lemma": "верно",
+   "word": "ве́рно",
+   "interval": 151,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333807,
+   "lemma": "колонка",
+   "word": "коло́нка",
+   "interval": 151,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334818,
+   "lemma": "палатка",
+   "word": "пала́тка",
+   "interval": 151,
+   "reps": 11,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330532,
+   "lemma": "ток",
+   "word": "ток",
+   "interval": 151,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332557,
+   "lemma": "восьмой",
+   "word": "восьмо́й",
+   "interval": 152,
+   "reps": 18,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330753,
+   "lemma": "единство",
+   "word": "еди́нство",
+   "interval": 152,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333773,
+   "lemma": "священный",
+   "word": "свяще́нный",
+   "interval": 152,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332481,
+   "lemma": "чужой",
+   "word": "чужой",
+   "interval": 152,
+   "reps": 38,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332743,
+   "lemma": "возраст",
+   "word": "во́зраст",
+   "interval": 153,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333282,
+   "lemma": "позже",
+   "word": "по́зже",
+   "interval": 153,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332880,
+   "lemma": "внезапный",
+   "word": "внеза́пный",
+   "interval": 154,
+   "reps": 53,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331381,
+   "lemma": "забавный",
+   "word": "заба́вный",
+   "interval": 154,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330280,
+   "lemma": "мешать",
+   "word": "меша́ть",
+   "interval": 154,
+   "reps": 14,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331207,
+   "lemma": "довольно",
+   "word": "дово́льно",
+   "interval": 155,
+   "reps": 55,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331836,
+   "lemma": "описывать",
+   "word": "опи́сывать",
+   "interval": 155,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333391,
+   "lemma": "самоуверенный",
+   "word": "самоуве́ренный",
+   "interval": 155,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334194,
+   "lemma": "шестнадцатый",
+   "word": "шестна́дцатый",
+   "interval": 155,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330362,
+   "lemma": "клавиша",
+   "word": "кла́виша",
+   "interval": 156,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331743,
+   "lemma": "навстречу",
+   "word": "навстре́чу",
+   "interval": 156,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334521,
+   "lemma": "начальный",
+   "word": "нача́льный",
+   "interval": 156,
+   "reps": 12,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330288,
+   "lemma": "махать",
+   "word": "маха́ть",
+   "interval": 157,
+   "reps": 39,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331034,
+   "lemma": "мешок",
+   "word": "мешо́к",
+   "interval": 157,
+   "reps": 35,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330266,
+   "lemma": "пахнуть",
+   "word": "па́хнуть",
+   "interval": 157,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334553,
+   "lemma": "род",
+   "word": "род",
+   "interval": 157,
+   "reps": 21,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330745,
+   "lemma": "увы",
+   "word": "увы́",
+   "interval": 157,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332347,
+   "lemma": "хлопец",
+   "word": "хло́пец",
+   "interval": 157,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332910,
+   "lemma": "взаимный",
+   "word": "взаи́мный",
+   "interval": 158,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335049,
+   "lemma": "восточный",
+   "word": "восто́чный",
+   "interval": 158,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333357,
+   "lemma": "временный",
+   "word": "вре́менный",
+   "interval": 158,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334327,
+   "lemma": "иной",
+   "word": "ино́й",
+   "interval": 158,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330466,
+   "lemma": "снаружи",
+   "word": "снару́жи",
+   "interval": 158,
+   "reps": 50,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333007,
+   "lemma": "существующий",
+   "word": "существу́ющий",
+   "interval": 158,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330387,
+   "lemma": "труба",
+   "word": "труба́",
+   "interval": 158,
+   "reps": 17,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783332690,
+   "lemma": "коньяк",
+   "word": "конья́к",
+   "interval": 159,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330453,
+   "lemma": "напиток",
+   "word": "напи́ток",
+   "interval": 159,
+   "reps": 17,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331591,
+   "lemma": "песок",
+   "word": "песо́к",
+   "interval": 159,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332211,
+   "lemma": "приземляться",
+   "word": "приземля́ться",
+   "interval": 159,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334041,
+   "lemma": "аренда",
+   "word": "аре́нда",
+   "interval": 160,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331057,
+   "lemma": "двести",
+   "word": "две́сти",
+   "interval": 160,
+   "reps": 13,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330434,
+   "lemma": "объединять",
+   "word": "объединя́ть",
+   "interval": 160,
+   "reps": 27,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334144,
+   "lemma": "разработка",
+   "word": "разрабо́тка",
+   "interval": 160,
+   "reps": 54,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333440,
+   "lemma": "мгновение",
+   "word": "мгнове́ние",
+   "interval": 161,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330826,
+   "lemma": "молча",
+   "word": "мо́лча",
+   "interval": 161,
+   "reps": 25,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331392,
+   "lemma": "речка",
+   "word": "ре́чка",
+   "interval": 161,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333497,
+   "lemma": "мерить",
+   "word": "ме́рить",
+   "interval": 162,
+   "reps": 20,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783333086,
+   "lemma": "научный",
+   "word": "нау́чный",
+   "interval": 163,
+   "reps": 24,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330763,
+   "lemma": "полдень",
+   "word": "по́лдень",
+   "interval": 163,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333641,
+   "lemma": "видимо",
+   "word": "ви́димо",
+   "interval": 164,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330264,
+   "lemma": "осторожно",
+   "word": "осторо́жно",
+   "interval": 164,
+   "reps": 39,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333430,
+   "lemma": "голубой",
+   "word": "голубо́й",
+   "interval": 165,
+   "reps": 11,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783332037,
+   "lemma": "дёшево",
+   "word": "дёшево",
+   "interval": 165,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333729,
+   "lemma": "лишь",
+   "word": "лишь",
+   "interval": 165,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333610,
+   "lemma": "раковина",
+   "word": "ра́ковина",
+   "interval": 165,
+   "reps": 10,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783331918,
+   "lemma": "пожаловаться",
+   "word": "пожа́ловаться",
+   "interval": 166,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334731,
+   "lemma": "разум",
+   "word": "ра́зум",
+   "interval": 166,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335166,
+   "lemma": "сороковой",
+   "word": "сороково́й",
+   "interval": 166,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333130,
+   "lemma": "съезд",
+   "word": "съезд",
+   "interval": 166,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332030,
+   "lemma": "целиком",
+   "word": "целико́м",
+   "interval": 166,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333204,
+   "lemma": "выполнять",
+   "word": "выполня́ть",
+   "interval": 167,
+   "reps": 19,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333623,
+   "lemma": "стоять",
+   "word": "стоя́ть",
+   "interval": 167,
+   "reps": 33,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334662,
+   "lemma": "хрен",
+   "word": "хрен",
+   "interval": 167,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331937,
+   "lemma": "бинт",
+   "word": "бинт",
+   "interval": 168,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332317,
+   "lemma": "прошедший",
+   "word": "проше́дший",
+   "interval": 168,
+   "reps": 51,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330322,
+   "lemma": "рваться",
+   "word": "рва́ться",
+   "interval": 168,
+   "reps": 27,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783333230,
+   "lemma": "отводить",
+   "word": "отводи́ть",
+   "interval": 169,
+   "reps": 36,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331138,
+   "lemma": "увеличение",
+   "word": "увеличе́ние",
+   "interval": 169,
+   "reps": 50,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330504,
+   "lemma": "видно",
+   "word": "ви́дно",
+   "interval": 170,
+   "reps": 32,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330662,
+   "lemma": "подписывать",
+   "word": "подпи́сывать",
+   "interval": 170,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333449,
+   "lemma": "сетевой",
+   "word": "сетево́й",
+   "interval": 170,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330810,
+   "lemma": "близкий",
+   "word": "ближа́йший",
+   "interval": 171,
+   "reps": 12,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330356,
+   "lemma": "рассвет",
+   "word": "рассве́т",
+   "interval": 171,
+   "reps": 20,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335103,
+   "lemma": "четвёрка",
+   "word": "четвёрка",
+   "interval": 171,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334812,
+   "lemma": "включая",
+   "word": "включа́я",
+   "interval": 172,
+   "reps": 34,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334189,
+   "lemma": "скидка",
+   "word": "ски́дка",
+   "interval": 172,
+   "reps": 37,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330448,
+   "lemma": "скромный",
+   "word": "скро́мный",
+   "interval": 172,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334519,
+   "lemma": "жест",
+   "word": "жест",
+   "interval": 173,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332217,
+   "lemma": "пресный",
+   "word": "пре́сный",
+   "interval": 173,
+   "reps": 12,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330283,
+   "lemma": "слегка",
+   "word": "слегка́",
+   "interval": 173,
+   "reps": 26,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333310,
+   "lemma": "впечатление",
+   "word": "впечатле́ние",
+   "interval": 174,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332940,
+   "lemma": "любоваться",
+   "word": "любова́ться",
+   "interval": 174,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783335087,
+   "lemma": "остальной",
+   "word": "остально́й",
+   "interval": 174,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334283,
+   "lemma": "партийный",
+   "word": "парти́йный",
+   "interval": 174,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331357,
+   "lemma": "пятнадцать",
+   "word": "пятна́дцать",
+   "interval": 174,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330358,
+   "lemma": "еле",
+   "word": "е́ле",
+   "interval": 175,
+   "reps": 28,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334426,
+   "lemma": "топор",
+   "word": "топо́р",
+   "interval": 175,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331175,
+   "lemma": "овощ",
+   "word": "о́вощ",
+   "interval": 176,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332931,
+   "lemma": "винтовка",
+   "word": "винто́вка",
+   "interval": 177,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333368,
+   "lemma": "звуковой",
+   "word": "звуково́й",
+   "interval": 177,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331934,
+   "lemma": "кухонный",
+   "word": "ку́хонный",
+   "interval": 177,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333366,
+   "lemma": "болтать",
+   "word": "болта́ть",
+   "interval": 179,
+   "reps": 11,
+   "free_slots": 2
+  },
+  {
+   "note_id": 1619783330446,
+   "lemma": "весело",
+   "word": "ве́село",
+   "interval": 179,
+   "reps": 32,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333065,
+   "lemma": "гид",
+   "word": "гид",
+   "interval": 179,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331513,
+   "lemma": "грек",
+   "word": "грек",
+   "interval": 179,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333899,
+   "lemma": "лифчик",
+   "word": "ли́фчик",
+   "interval": 179,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331797,
+   "lemma": "хвалить",
+   "word": "хвали́ть",
+   "interval": 179,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333177,
+   "lemma": "поднос",
+   "word": "подно́с",
+   "interval": 182,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783333473,
+   "lemma": "ранг",
+   "word": "ранг",
+   "interval": 182,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331110,
+   "lemma": "слушать",
+   "word": "слу́шать",
+   "interval": 182,
+   "reps": 41,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331413,
+   "lemma": "блокнот",
+   "word": "блокно́т",
+   "interval": 183,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334758,
+   "lemma": "глубинка",
+   "word": "глуби́нка",
+   "interval": 184,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332071,
+   "lemma": "кпрф",
+   "word": "КПРФ",
+   "interval": 184,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331151,
+   "lemma": "нежный",
+   "word": "не́жный",
+   "interval": 184,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332558,
+   "lemma": "балл",
+   "word": "балл",
+   "interval": 185,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332161,
+   "lemma": "ветка",
+   "word": "ве́тка",
+   "interval": 185,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330597,
+   "lemma": "головной",
+   "word": "головно́й",
+   "interval": 186,
+   "reps": 12,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331885,
+   "lemma": "ответственный",
+   "word": "отве́тственный",
+   "interval": 187,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330528,
+   "lemma": "мыть",
+   "word": "мыть",
+   "interval": 191,
+   "reps": 10,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332364,
+   "lemma": "недавно",
+   "word": "неда́вно",
+   "interval": 191,
+   "reps": 12,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330871,
+   "lemma": "влюбить",
+   "word": "влюбле́нный",
+   "interval": 194,
+   "reps": 12,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783332972,
+   "lemma": "отдельный",
+   "word": "отде́льный",
+   "interval": 195,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334166,
+   "lemma": "пояснять",
+   "word": "поясня́ть",
+   "interval": 195,
+   "reps": 9,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330447,
+   "lemma": "полка",
+   "word": "по́лка",
+   "interval": 196,
+   "reps": 13,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783334661,
+   "lemma": "здравоохранение",
+   "word": "здравоохране́ние",
+   "interval": 197,
+   "reps": 11,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783331233,
+   "lemma": "договариваться",
+   "word": "догова́риваться",
+   "interval": 199,
+   "reps": 13,
+   "free_slots": 3
+  },
+  {
+   "note_id": 1619783330521,
+   "lemma": "церковный",
+   "word": "церко́вный",
+   "interval": 199,
+   "reps": 12,
+   "free_slots": 3
+  }
+ ],
+ "stats": {
+  "candidates": 927,
+  "authored": 922,
+  "findings": 4,
+  "skipped_full": 1,
+  "skipped_nonword": 0,
+  "gap": 0,
+  "weak": 922
+ }
+}

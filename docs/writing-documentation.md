@@ -16,15 +16,14 @@ loaded in full when used, so the 150–200 line / 32 KiB targets apply to it
 directly). The review bot checks skill changes against this standard like
 any other doc.
 
-## Standards pair with their enforcement
+## Skills and standards come in pairs
 
-A standard states the rule; something must operationalize it — a skill that
-walks the procedure, an architecture test, a lint gate, or the review bot
-reading these files. Writing a standard commits you to naming its enforcement
-mechanism in the same change: a standard nothing enforces is a wish. A skill
-that restates rules from a canonical document is a duplication finding — link
-the canonical section instead; a standard with no skill or check behind it is
-a finding at review.
+A skill that produces an artefact — a document, a task, an epic — has a standards
+document saying what that artefact must be. The skill walks the procedure; the
+standard states the result, so a reader can check it without asking the author.
+
+A standard never says how it is checked. That is the reviewer's job, and it
+changes without the standard changing.
 
 ## Context efficiency
 
@@ -33,10 +32,21 @@ and audience. Each doc has a single topic and a single audience. Content
 that belongs to a different audience or topic goes in that doc, linked —
 never copied in.
 
-All documentation must be usable by humans or by AI agents; both navigate
-from the entry point of AGENTS.md. Skills are exempt from the reachability
+All documentation must be usable by humans or by AI agents; humans navigate
+from README.md, agents from AGENTS.md. Skills are exempt from the reachability
 rule — a harness discovers them through its own mechanism (rationale and
 scope in docs/documentation-structure.md).
+
+## Project-specific content lives in the project
+
+The conventions repo's `skills/` hold **reusable procedures** — a task an
+agent performs in any repository. Content that applies to one project only
+(that repo's endpoints, batch IDs, layout details, app-specific commands)
+belongs in that project's own docs, linked from there — never in a
+conventions-repo skill. A skill written for one app is a project-specific
+skill: split the generic procedure (which stays in the conventions repo,
+as its own skill) from the project specifics (which move to the project's
+repo).
 
 ## AGENTS.md is a bootloader, not an operating system
 
@@ -46,6 +56,33 @@ rules that apply to **every** agent in the repo — nothing more. Content that
 only some agents need belongs in the doc the tree links to, never in
 AGENTS.md itself. Test: is this genuinely relevant to 100% of agents
 working in this repo? If not, it does not belong in the bootloader.
+
+## README is the human entry point; AGENTS.md is the agent entry point
+
+README.md is for people: one-line purpose, install and quick start, usage
+examples, and the docs table. AGENTS.md is for agents: quick start, the
+decision tree, and the rules every agent needs. Agent-facing operational
+instructions live in AGENTS.md or a doc it links to — never in README;
+human onboarding lives in README — never in AGENTS.md. Command reference is
+the CLI's own `--help`: a hand-kept command list in either file drifts from
+the tool and makes the reader re-derive what the tool already says.
+
+## Rules are expensive context — put knowledge in skills
+
+Every repo loads a rule (`rules/*.md`) into every agent's context, every
+session, whether or not the task touches it. A rule therefore taxes every
+prompt. Put knowledge in a **skill** (`skills/<name>/SKILL.md`). The agent loads
+a skill only when a task matches its description, so the agent that needs it
+gets it and every other agent pays nothing.
+
+Write a rule only when it applies to **every** session regardless of task:
+universal discipline (test-first, fail-fast) and session invariants. Put
+task-shaped content in a skill, keyed by a description that routes the right
+task to it — "when deploying", "when touching the scraper", "when reviewing a
+user interface change".
+
+**A task-shaped rule is a finding.** Ask of any new rule: would an agent doing
+unrelated work pay for this content? If yes, move it to a skill and link it.
 
 ## Single source of truth — never duplicate
 
@@ -57,6 +94,13 @@ a finding: the copies drift, and the reader cannot tell which is current.
 a default value, or a class structure is waste — the code is the source of
 truth for those. Reference the code instead ("call `compute()`; see the
 function docstring for the `Attempt` contract").
+
+**A summary of behaviour is the same duplication.** A sentence describing what
+a check verifies, what a command does or what a script writes is a second copy
+of that code — and it is the copy that goes stale, because prose is not edited
+when the code changes. State what to run and link to it. A description of
+*purpose* — the one stable reason a thing exists — is not a summary and does
+not rot.
 
 When tempted to copy content into a second doc, link instead — the link is
 the duplication-free way to reuse.
@@ -115,6 +159,52 @@ well-named function with a clear signature and a readable implementation
 is often its own best documentation. If the code is easy to read and the
 interface helps users get it right, a separate doc may be redundant.
 
+## A docstring says what the code cannot
+
+**Never repeat in a docstring what the code already says.** The name says what
+the function is, the types say what goes in and comes out, and the body says
+what it does. A docstring carries only what none of those can.
+
+Write three things, and only these:
+
+- **Write why the interface has the shape it has.**
+- **Write an invariant the types cannot express.**
+- **Write a fact from outside the program that a reader could not otherwise
+  know.**
+
+Never write these:
+
+- **Never the return value.** A signature with a return type has already said
+  it.
+- **Never the parameters.** The names and types have already said it.
+- **Never the steps.** The body says them, and says them better, because it
+  cannot drift from itself.
+
+A docstring that does any of the three is a finding: it is a second copy of the
+code, and the copy is the one that goes stale.
+
+```python
+def charges(statement: Statement) -> list[Charge]:
+    """Returns a list of Charge objects, one per row of the statement."""
+```
+✗ Says what `-> list[Charge]` and the name already say.
+
+```python
+def charges(statement: Statement) -> list[Charge]:
+    """Loops the rows, skips the first, converts each amount to Decimal, then
+    sorts by date."""
+```
+✗ Says what the body says, and will disagree with it the first time the body
+changes.
+
+```python
+def charges(statement: Statement) -> list[Charge]:
+    """In the bank's own order. The export's first row is a header, not a
+    charge, and a refund carries a negative amount rather than a flag."""
+```
+✓ None of it is in the name, the signature or a line of the body: it is the
+format's behaviour and the guarantee callers rely on.
+
 ## Prefer automated tests and readable code over documentation
 
 Where possible, write an automated test that proves the behaviour instead
@@ -123,18 +213,19 @@ of a doc that describes it. Prefer interfaces that make it easy to get right
 use them. The test is a living doc that fails when it lies; a written doc
 stays green when it goes stale.
 
-## No history lessons
+## Reasons, not history
 
-Documentation never explains how the current state came to be. Do not
-write what changed, who decided, what failed before, or when the shift
-happened: that is history, and history is noise. Write the state and the
-reason instead.
+Write what is true now, and give the reason when the reader could not work it out
+themselves: "Set the timeout to 30s, because a cold start can take 20s."
 
-✗ "We renamed this line in 2026 after readers kept taking it the wrong
-way."
+Never write how it came to be — what changed, who decided, what failed before,
+when it happened. And never justify a rule whose reason is plain: "Do not copy a
+value into an unrelated field" needs no because-clause.
 
-✓ "The line above the findings names the code whose change would cost the
-most."
+✗ "The timeout was raised from 5s to 30s after the March outage."
+
+✓ "Set the timeout to 30s, because a cold start can take 20s and the shorter
+wait reports a failure that has not happened."
 
 ## API keys never go in docs
 
@@ -152,6 +243,22 @@ fact and decision.
   *act on* — a skill, a rule, a task prompt — see `skill://prompt-craft`.)
 - **Commands over prose.** `make test` beats "run the test suite to verify
   everything works".
+- **Write each rule so a reader can act on it**: an imperative ("search the
+  record before creating a row") or a normative statement ("a row must always
+  name exactly one file"). A sentence that only reports what happens — "two rows
+  for one file split the record" — leaves the reader to infer the rule, so give
+  it as the reason if it earns a reason. A metaphor cannot be acted on.
+- **Write the instruction, not an aphorism about it.** "When a task's date has
+  passed, ask whether the work is still owed" is the rule. "A passed date is a
+  question" is a sentence about the rule, and the reader cannot act on it.
+- **Name the actor and the action.** Do not open a sentence with an article for
+  something the reader has not met — "a passed date", "the urgent set". Say who
+  does what, or name the concrete object. A dangling article makes the reader
+  work out what the sentence is about before they can obey it.
+- **Tell the reader what to do, and only what they need.** A doc earns its place
+  by the action it enables: run this, set that, answer this question. Cut the
+  rest, including the sentence that explains why the rule exists when the reason
+  is plain.
 - **Tables over prose.** A rule per row beats a paragraph per rule, when a
   fact has consistent fields.
 - **Canonical ✗/✓ examples over exhaustive enumeration.** One right/wrong
@@ -164,7 +271,11 @@ fact and decision.
 - **Size ceilings.** Always-loaded files (AGENTS.md, CLAUDE.md, skill
   bodies) target ~150–200 lines / <32 KiB — loaded in full every session,
   so bloat is paid every session. Referenced docs can be longer, but
-  densify prose first.
+  densify prose first. **Over a ceiling means the file is carrying a second
+  concern: split it into one file per concern and link them — never delete
+  rules, examples or why-lines to fit.** Trimming to a number is how a
+  standard loses the lesson it exists for; the size test is the signal to
+  refactor.
 - **Link, don't paste.** A fact lives in exactly one place; other docs link
   to it. References one level deep — a doc points to another doc, not
   through a chain.
@@ -202,14 +313,12 @@ costs time and can cause the wrong action.
 Give each kind its own sentence. Write "`cache.py` reads `cache.toml`
 at startup" as the fact. Write "edit that file, then run `cache gc`" as
 the command.
-- **Write instructions with the same rules as facts.** Use the active
-  voice, write one idea per sentence, make every noun knowable, use simple
-  words.
 
 Write each section by these rules:
 
-- **Write each rule as a command.** Write "put X", "name X", "write X",
-  "do not X".
+- **State the rule, not the steps.** Write "every block carries its task ID",
+  not "add the task ID when you create the block" — the steps belong in the
+  skill.
 - **Put the main point first.** Write the fact or the instruction in the
   first sentence. Write the reasons after it.
 - **Name the heading after what the section gives the reader.** Do not use
@@ -219,11 +328,13 @@ Write each section by these rules:
   not "`data.db` is written by `backup.py`".
 - **Make every noun knowable.** Write each noun so the reader can tell,
   with the context they already have, which thing it refers to. Name the
-  thing when the reader knows it. Define or describe it when they do not.
-  Link to the document that defines it when such a document exists. A name
-  alone is not enough when the reader cannot know what the name refers to.
+  thing when the reader knows it. When they cannot know it, define or
+  describe it, or link to where it is defined.
 - **Define terms at first use.** Explain each term in plain words where it
-  first appears. Use one name for one thing throughout.
+  first appears, house jargon included, or link to the external documentation
+  that defines it — a product page, an API reference, a standard. A reader who
+  has not met the word must be able to act on it. Use one name for one thing
+  throughout.
 - **Use concrete words.** Write "the `data.db` lock blocks the write",
   not "write protection is enabled".
 - **Use the simplest word.** Write "start" not "initiate"; write "end" not
@@ -233,15 +344,13 @@ Write each section by these rules:
 - Keep sentences under 30 words.
 - Do not start a sentence with "There is" or "There are".
 - Do not use weasel words: enable, leverage, robust, seamless, transparent.
-- Define project-specific jargon in plain words at first use — house
-  terms such as finding, seam, stamp, directive, baseline, action, and
-  family included.
 
 Write each section so it gives the reader one of:
 - a command to run, or a file to edit or open
 - a rule ("Never X")
 - a value to set, or a name to use
 - an acceptance check
+- a fact about the code that reading it would not tell you
 - a link to a document that answers the question
 
 Canonical pairs:
@@ -276,9 +385,11 @@ Canonical pairs:
 - [ ] The section's first sentence states the answer
 - [ ] The heading names what the section gives the reader
 - [ ] Each sentence says one thing, in the active voice
-- [ ] Every term is defined in plain words at first use
+- [ ] Every term is defined in plain words at first use, or links to the external documentation that defines it
 - [ ] No sentence over 30 words
 - [ ] No sentence starts with "There is" or "There are"
 - [ ] No weasel words (enable, leverage, robust, seamless, transparent)
 - [ ] No history lessons: no account of what changed, who decided, or what failed before
+- [ ] No aphorisms: each rule says what to do, not what it means
+- [ ] No dangling articles: every sentence names its actor or its concrete object
 - [ ] Always-loaded files within the ~150–200 line ceiling

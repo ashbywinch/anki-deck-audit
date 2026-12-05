@@ -1,0 +1,31 @@
+{
+  "deck": "_Русский Язык::Грамматика::Совершенный и несовершенный вид",
+  "gap": "84 single-sentence pair/aspect combos; most pairs have one sentence per aspect. Adding a matched perf+impf pair for 12 everyday verbs (same situation, both aspects), no annotations.",
+  "direction": "eng→rus",
+  "cards": [
+    {"front": "I cook food every day.", "back": "Я готовлю еду каждый день."},
+    {"front": "I have already cooked lunch.", "back": "Я уже приготовил обед."},
+    {"front": "I clean the room on Saturdays.", "back": "Я убираю комнату по субботам."},
+    {"front": "I put the dishes away after breakfast.", "back": "Я убрал посуду после завтрака."},
+    {"front": "She often buys fruit at the market.", "back": "Она часто покупает фрукты на рынке."},
+    {"front": "I bought new shoes yesterday.", "back": "Я купил новые туфли вчера."},
+    {"front": "I open the curtains when I get up.", "back": "Я открываю шторы, когда встаю."},
+    {"front": "He opened the door wide.", "back": "Он открыл дверь настежь."},
+    {"front": "The cashier closes the till at eight.", "back": "Кассир закрывает кассу в восемь."},
+    {"front": "We closed the dacha for the winter.", "back": "Мы закрыли дачу на зиму."},
+    {"front": "The lecturer starts the lecture on time.", "back": "Лектор начинает лекцию вовремя."},
+    {"front": "We started the renovation in the spring.", "back": "Мы начали ремонт весной."},
+    {"front": "I finish my studies in June.", "back": "Я заканчиваю учёбу в июне."},
+    {"front": "He finished the course on time.", "back": "Он закончил курсы вовремя."},
+    {"front": "We pay the rent every month.", "back": "Мы платим за квартиру каждый месяц."},
+    {"front": "He paid for the parking.", "back": "Он заплатил за парковку."},
+    {"front": "He calls clients daily.", "back": "Он звонит клиентам ежедневно."},
+    {"front": "I will call you after work.", "back": "Я позвоню тебе после работы."},
+    {"front": "We wait for the trolleybus at the stop.", "back": "Мы ждём троллейбус на остановке."},
+    {"front": "Wait for me by the lift!", "back": "Подожди меня у лифта!"},
+    {"front": "We look for cheap tickets online.", "back": "Мы ищем дешёвые билеты в интернете."},
+    {"front": "I finally found my keys.", "back": "Я наконец нашёл свои ключи."},
+    {"front": "He always forgets his password.", "back": "Он всегда забывает свой пароль."},
+    {"front": "We left the umbrella in the theatre.", "back": "Мы забыли зонт в театре."}
+  ]
+}

@@ -5,13 +5,16 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from pyfakefs.fake_filesystem import FakeFilesystem
+
 ROOT = Path(__file__).resolve().parents[2]
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 
 DOC_FILES = [ROOT / "AGENTS.md", *(ROOT / "docs").glob("*.md")]
 
 
-def test_relative_doc_links_resolve() -> None:
+def test_relative_doc_links_resolve(fs: FakeFilesystem) -> None:
+    fs.add_real_directory(ROOT)
     broken: list[str] = []
     for source in DOC_FILES:
         for target in LINK_RE.findall(source.read_text(encoding="utf-8")):

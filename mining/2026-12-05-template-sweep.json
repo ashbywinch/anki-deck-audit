@@ -1,0 +1,2436 @@
+{
+ "_why": "Replace every auto-generated filler slot (У меня нет X / Я вижу X / Мне нравится X / Мы говорим о X / Он гордится X / Он говорил X / Я дал это X) with a hand-written sentence. 318 notes / 584 generated slots; the corpus has no alternative for 519 of them. Also fixes the typo headwords карабль→кора́бль and мусорк→мусо́рка, and the wrong glosses those notes carried (plus a few adjacent ones).",
+ "sentences": {
+  "1619783330487": {
+   "Fourth Exs": "Хмель придаёт пиву горечь.",
+   "Fourth Tra": "Hops give beer its bitterness.",
+   "Length 4": "26",
+   "Third Tra": "Hops are found in beer."
+  },
+  "1619783330536": {
+   "Third Exs": "Госпожа, ваш заказ готов.",
+   "Third Tra": "Madam, your order is ready.",
+   "Length 3": "25"
+  },
+  "1619783330692": {
+   "Third Exs": "Струя воды ударила в лицо.",
+   "Third Tra": "A jet of water hit his face.",
+   "Length 3": "26",
+   "Fourth Exs": "Он направил струю на огонь.",
+   "Fourth Tra": "He directed the jet at the fire.",
+   "Length 4": "27"
+  },
+  "1619783330783": {
+   "Third Exs": "Блиндаж был глубоко в земле.",
+   "Third Tra": "The bunker was deep in the ground.",
+   "Length 3": "28",
+   "Fourth Exs": "Он вышел из блиндажа.",
+   "Fourth Tra": "He came out of the bunker.",
+   "Length 4": "21"
+  },
+  "1619783330819": {
+   "Third Exs": "Он, мол, уже уехал.",
+   "Third Tra": "He has supposedly already left.",
+   "Length 3": "19",
+   "Fourth Exs": "Она, мол, ничего не знает.",
+   "Fourth Tra": "She supposedly knows nothing.",
+   "Length 4": "26"
+  },
+  "1619783331138": {
+   "Fourth Exs": "Увеличение налогов вызвало протест.",
+   "Fourth Tra": "The tax increase caused a protest.",
+   "Length 4": "35"
+  },
+  "1619783331284": {
+   "Fourth Exs": "Он заделал щель в стене.",
+   "Fourth Tra": "He filled the crack in the wall.",
+   "Length 4": "24"
+  },
+  "1619783331653": {
+   "Third Exs": "На бульваре играли дети.",
+   "Third Tra": "Children played on the boulevard.",
+   "Length 3": "24",
+   "Fourth Exs": "Мы свернули на бульвар.",
+   "Fourth Tra": "We turned onto the boulevard.",
+   "Length 4": "23"
+  },
+  "1619783331758": {
+   "Third Exs": "Училище закрылось прошлым летом.",
+   "Third Tra": "The school closed last summer.",
+   "Length 3": "32",
+   "Fourth Exs": "Он преподаёт в училище.",
+   "Fourth Tra": "He teaches at the school.",
+   "Length 4": "23"
+  },
+  "1619783331937": {
+   "Third Exs": "Бинт пропитался кровью.",
+   "Third Tra": "The bandage was soaked with blood.",
+   "Length 3": "23",
+   "Fourth Exs": "Он наложил бинт на рану.",
+   "Fourth Tra": "He applied a bandage to the wound.",
+   "Length 4": "24"
+  },
+  "1619783331940": {
+   "Fourth Exs": "Отправитель указал обратный адрес.",
+   "Fourth Tra": "The sender gave a return address.",
+   "Length 4": "34",
+   "Third Tra": "Please write the sender's address on the back."
+  },
+  "1619783331943": {
+   "Third Exs": "Он известен своей порядочностью.",
+   "Third Tra": "He is known for his decency.",
+   "Length 3": "32",
+   "Fourth Exs": "Порядочность важнее выгоды.",
+   "Fourth Tra": "Decency is more important than profit.",
+   "Length 4": "27"
+  },
+  "1619783332347": {
+   "Third Exs": "Хлопец принёс воды.",
+   "Third Tra": "The boy brought water.",
+   "Length 3": "19",
+   "Fourth Exs": "Она позвала хлопца.",
+   "Fourth Tra": "She called the boy.",
+   "Length 4": "19"
+  },
+  "1619783332414": {
+   "Third Exs": "Он гордится своей работой.",
+   "Third Tra": "He is proud of his work.",
+   "Length 3": "26",
+   "Fourth Tra": "Be proud of yourselves."
+  },
+  "1619783332586": {
+   "Fourth Exs": "Швейцар открыл дверь.",
+   "Fourth Tra": "The porter opened the door.",
+   "Length 4": "21"
+  },
+  "1619783332588": {
+   "Third Exs": "Пресечение слухов — задача полиции.",
+   "Third Tra": "Stopping rumours is the police's job.",
+   "Length 3": "35",
+   "Fourth Exs": "Он требовал пресечения беспорядков.",
+   "Fourth Tra": "He demanded the suppression of the unrest.",
+   "Length 4": "35"
+  },
+  "1619783332691": {
+   "Third Exs": "Сеанс длился два часа.",
+   "Third Tra": "The show lasted two hours.",
+   "Length 3": "22",
+   "Fourth Exs": "Мы опоздали на сеанс.",
+   "Fourth Tra": "We were late for the show.",
+   "Length 4": "21"
+  },
+  "1619783332797": {
+   "Third Exs": "Студия находится на первом этаже.",
+   "Third Tra": "The studio is on the ground floor.",
+   "Length 3": "33",
+   "Fourth Exs": "Она работает в студии.",
+   "Fourth Tra": "She works in the studio.",
+   "Length 4": "22"
+  },
+  "1619783332818": {
+   "Fourth Exs": "Частица пыли попала в глаз.",
+   "Fourth Tra": "A particle of dust got into his eye.",
+   "Length 4": "27"
+  },
+  "1619783332822": {
+   "Fourth Exs": "Шпагат — принадлежность фехтовальщика.",
+   "Fourth Tra": "The sword is a fencer's accessory.",
+   "Length 4": "38"
+  },
+  "1619783332949": {
+   "Third Exs": "Штукатурка на стене потрескалась.",
+   "Third Tra": "The plaster on the wall cracked.",
+   "Length 3": "33",
+   "Fourth Exs": "Он сбил старую штукатурку.",
+   "Fourth Tra": "He knocked off the old plaster.",
+   "Length 4": "26"
+  },
+  "1619783333032": {
+   "Third Exs": "Отбор прошли только лучшие.",
+   "Third Tra": "Only the best passed the selection.",
+   "Length 3": "27",
+   "Fourth Exs": "Он готовился к отбору.",
+   "Fourth Tra": "He prepared for the selection.",
+   "Length 4": "22"
+  },
+  "1619783333067": {
+   "Fourth Exs": "Я переписал конспект в тетрадь.",
+   "Fourth Tra": "I copied the notes into a notebook.",
+   "Length 4": "31"
+  },
+  "1619783333115": {
+   "Fourth Exs": "Распространение болезни остановили.",
+   "Fourth Tra": "The spread of the disease was stopped.",
+   "Length 4": "35"
+  },
+  "1619783333160": {
+   "Third Exs": "Самоуправление даёт городу свободу.",
+   "Third Tra": "Self-government gives the city freedom.",
+   "Length 3": "35",
+   "Fourth Exs": "Они требуют самоуправления.",
+   "Fourth Tra": "They demand self-government.",
+   "Length 4": "27"
+  },
+  "1619783333168": {
+   "Third Exs": "Представительство работает до пяти.",
+   "Third Tra": "The office is open until five.",
+   "Length 3": "35",
+   "Fourth Exs": "Он посетил представительство фирмы.",
+   "Fourth Tra": "He visited the company's office.",
+   "Length 4": "35"
+  },
+  "1619783333280": {
+   "Third Exs": "В последнем столбце ошибка.",
+   "Third Tra": "There is an error in the last column.",
+   "Length 3": "27",
+   "Fourth Exs": "Проверь каждый столбец таблицы.",
+   "Fourth Tra": "Check every column of the table.",
+   "Length 4": "31"
+  },
+  "1619783333340": {
+   "Third Exs": "Возникновение пожара быстро объяснили.",
+   "Third Tra": "The cause of the fire was quickly explained.",
+   "Length 3": "38",
+   "Fourth Exs": "Он изучал возникновение языка.",
+   "Fourth Tra": "He studied the origin of language.",
+   "Length 4": "30"
+  },
+  "1619783333360": {
+   "Third Exs": "Диапазон цен оказался широким.",
+   "Third Tra": "The price range turned out to be wide.",
+   "Length 3": "30",
+   "Fourth Exs": "Он расширил диапазон услуг.",
+   "Fourth Tra": "He expanded the range of services.",
+   "Length 4": "27"
+  },
+  "1619783333361": {
+   "Third Exs": "Его реплика вызвала смех.",
+   "Third Tra": "His remark caused laughter.",
+   "Length 3": "25",
+   "Fourth Exs": "Она не ответила на реплику.",
+   "Fourth Tra": "She didn't respond to the remark.",
+   "Length 4": "27"
+  },
+  "1619783333371": {
+   "Third Exs": "Проектирование моста идёт полгода.",
+   "Third Tra": "The bridge design has been going on for six months.",
+   "Length 3": "34",
+   "Fourth Exs": "Он занялся проектированием здания.",
+   "Fourth Tra": "He took up designing the building.",
+   "Length 4": "34"
+  },
+  "1619783333375": {
+   "Fourth Exs": "Вложение окупилось через год.",
+   "Fourth Tra": "The investment paid off in a year.",
+   "Length 4": "29"
+  },
+  "1619783333388": {
+   "Third Exs": "Подвижность суставов улучшилась.",
+   "Third Tra": "Joint mobility improved.",
+   "Length 3": "32",
+   "Fourth Exs": "Он потерял подвижность руки.",
+   "Fourth Tra": "He lost the mobility of his hand.",
+   "Length 4": "28"
+  },
+  "1619783333459": {
+   "Third Exs": "Морда собаки была мокрой.",
+   "Third Tra": "The dog's snout was wet.",
+   "Length 3": "25",
+   "Fourth Exs": "Он погладил морду лошади.",
+   "Fourth Tra": "He stroked the horse's muzzle.",
+   "Length 4": "25"
+  },
+  "1619783333463": {
+   "Third Exs": "Поставщик задержал доставку.",
+   "Third Tra": "The supplier delayed the delivery.",
+   "Length 3": "28",
+   "Fourth Exs": "Мы сменили поставщика.",
+   "Fourth Tra": "We changed supplier.",
+   "Length 4": "22"
+  },
+  "1619783333473": {
+   "Third Exs": "Он получил высокий ранг.",
+   "Third Tra": "He received a high rank.",
+   "Length 3": "24",
+   "Fourth Exs": "Ранг зависит от заслуг.",
+   "Fourth Tra": "Rank depends on merit.",
+   "Length 4": "23"
+  },
+  "1619783333485": {
+   "Fourth Exs": "Переворот изменил страну.",
+   "Fourth Tra": "The coup changed the country.",
+   "Length 4": "25"
+  },
+  "1619783333488": {
+   "Third Exs": "Наименование фирмы изменилось.",
+   "Third Tra": "The company name changed.",
+   "Length 3": "30",
+   "Fourth Exs": "Он забыл наименование детали.",
+   "Fourth Tra": "He forgot the name of the part.",
+   "Length 4": "29"
+  },
+  "1619783333558": {
+   "Third Exs": "Проявление агрессии недопустимо.",
+   "Third Tra": "Showing aggression is unacceptable.",
+   "Length 3": "32",
+   "Fourth Exs": "Он счёл поступок проявлением слабости.",
+   "Fourth Tra": "He considered the act a sign of weakness.",
+   "Length 4": "38"
+  },
+  "1619783333563": {
+   "Third Exs": "Обработка данных заняла ночь.",
+   "Third Tra": "Data processing took the night.",
+   "Length 3": "29",
+   "Fourth Exs": "Он занялся обработкой фотографий.",
+   "Fourth Tra": "He took up processing the photos.",
+   "Length 4": "33"
+  },
+  "1619783333580": {
+   "Third Exs": "Укрепление рубля продолжилось.",
+   "Third Tra": "The strengthening of the rouble continued.",
+   "Length 3": "30",
+   "Fourth Exs": "Они работают над укреплением связей.",
+   "Fourth Tra": "They work on strengthening ties.",
+   "Length 4": "36"
+  },
+  "1619783333605": {
+   "Third Exs": "Эта разновидность встречается редко.",
+   "Third Tra": "This variety is rare.",
+   "Length 3": "36",
+   "Fourth Exs": "Он вывел новую разновидность.",
+   "Fourth Tra": "He developed a new variety.",
+   "Length 4": "29"
+  },
+  "1619783333620": {
+   "Fourth Exs": "Распятие украшало алтарь.",
+   "Fourth Tra": "The crucifix adorned the altar.",
+   "Length 4": "25"
+  },
+  "1619783333859": {
+   "Fourth Exs": "Восстановление шло медленно.",
+   "Fourth Tra": "The recovery was slow.",
+   "Length 4": "28"
+  },
+  "1619783333870": {
+   "Second Exs": "Быт на селе тяжёлый.",
+   "Second Tra": "Daily life in the countryside is hard.",
+   "Length 2": "20",
+   "Third Exs": "Он наладил свой быт.",
+   "Third Tra": "He arranged his daily life.",
+   "Length 3": "20",
+   "Fourth Exs": "Она занимается бытом семьи.",
+   "Fourth Tra": "She manages the family's daily life.",
+   "Length 4": "27"
+  },
+  "1619783333928": {
+   "Third Exs": "Взаимодействие команд налажено.",
+   "Third Tra": "Interaction between the teams is established.",
+   "Length 3": "31",
+   "Fourth Exs": "Он изучает взаимодействие частиц.",
+   "Fourth Tra": "He studies the interaction of particles.",
+   "Length 4": "33"
+  },
+  "1619783334063": {
+   "Third Exs": "Ворох листьев лежал у двери.",
+   "Third Tra": "A pile of leaves lay by the door.",
+   "Length 3": "28",
+   "Fourth Exs": "Он разобрал ворох писем.",
+   "Fourth Tra": "He sorted through a pile of letters.",
+   "Length 4": "24"
+  },
+  "1619783334102": {
+   "First Exs": "Свидетельство о браке потерялось.",
+   "First Tra": "The marriage certificate was lost.",
+   "Length 1": "33"
+  },
+  "1619783334125": {
+   "Third Exs": "Владыка восседал на троне.",
+   "Third Tra": "The ruler sat on the throne.",
+   "Length 3": "26",
+   "Fourth Exs": "Подданные боялись владыку.",
+   "Fourth Tra": "The subjects feared the ruler.",
+   "Length 4": "26"
+  },
+  "1619783334181": {
+   "Fourth Exs": "Разряд молнии осветил небо.",
+   "Fourth Tra": "A lightning discharge lit the sky.",
+   "Length 4": "27"
+  },
+  "1619783334218": {
+   "Third Exs": "Палата была рассчитана на двоих.",
+   "Third Tra": "The ward was for two patients.",
+   "Length 3": "32",
+   "Fourth Exs": "Он лежал в палате один.",
+   "Fourth Tra": "He lay alone in the ward.",
+   "Length 4": "23"
+  },
+  "1619783334229": {
+   "Third Exs": "Частота сигнала изменилась.",
+   "Third Tra": "The signal frequency changed.",
+   "Length 3": "27",
+   "Fourth Exs": "Он измерил частоту колебаний.",
+   "Fourth Tra": "He measured the oscillation frequency.",
+   "Length 4": "29"
+  },
+  "1619783334238": {
+   "Fourth Exs": "Соблюдение правил обязательно.",
+   "Fourth Tra": "Following the rules is mandatory.",
+   "Length 4": "30",
+   "Third Tra": "The police expect people to obey the law."
+  },
+  "1619783334254": {
+   "Fourth Exs": "Плеть висела на стене.",
+   "Fourth Tra": "The whip hung on the wall.",
+   "Length 4": "22",
+   "Third Tra": "As a punishment, you'll get fifty lashes."
+  },
+  "1619783334255": {
+   "Third Exs": "Осадки шли всю ночь.",
+   "Third Tra": "Precipitation fell all night.",
+   "Length 3": "20",
+   "Fourth Exs": "Осадки прекратились к утру.",
+   "Fourth Tra": "Precipitation stopped by morning.",
+   "Length 4": "27"
+  },
+  "1619783334285": {
+   "Third Exs": "Построение социализма провалилось.",
+   "Third Tra": "The building of socialism failed.",
+   "Length 3": "34",
+   "Fourth Exs": "Он руководил построением команды.",
+   "Fourth Tra": "He led the building of the team.",
+   "Length 4": "33"
+  },
+  "1619783334319": {
+   "Third Exs": "Перекрытие выдержало вес.",
+   "Third Tra": "The ceiling withstood the weight.",
+   "Length 3": "25",
+   "Fourth Exs": "Он осмотрел перекрытие дома.",
+   "Fourth Tra": "He inspected the house's ceiling.",
+   "Length 4": "28"
+  },
+  "1619783334362": {
+   "Third Exs": "Разделение имущества затянулось.",
+   "Third Tra": "The division of property dragged on.",
+   "Length 3": "32",
+   "Fourth Exs": "Они договорились о разделении.",
+   "Fourth Tra": "They agreed on the division.",
+   "Length 4": "30"
+  },
+  "1619783334370": {
+   "Third Exs": "Абонент забыл пароль.",
+   "Third Tra": "The subscriber forgot the password.",
+   "Length 3": "21",
+   "Fourth Exs": "Он позвонил абоненту.",
+   "Fourth Tra": "He called the subscriber.",
+   "Length 4": "21"
+  },
+  "1619783334377": {
+   "Third Exs": "Повинность отменили давно.",
+   "Third Tra": "The duty was abolished long ago.",
+   "Length 3": "26",
+   "Fourth Exs": "Он избежал повинности.",
+   "Fourth Tra": "He avoided the duty.",
+   "Length 4": "22"
+  },
+  "1619783334436": {
+   "Third Exs": "Правильность расчёта подтвердили.",
+   "Third Tra": "The correctness of the calculation was confirmed.",
+   "Length 3": "33",
+   "Fourth Exs": "Он сомневался в правильности.",
+   "Fourth Tra": "He doubted the correctness.",
+   "Length 4": "29"
+  },
+  "1619783334484": {
+   "Fourth Exs": "Включение кондиционера не помогло.",
+   "Fourth Tra": "Turning on the air conditioner didn't help.",
+   "Length 4": "34"
+  },
+  "1619783334580": {
+   "Fourth Exs": "Наблюдатель записал результат.",
+   "Fourth Tra": "The observer recorded the result.",
+   "Length 4": "30"
+  },
+  "1619783334620": {
+   "Third Exs": "Соотношение сил изменилось.",
+   "Third Tra": "The balance of forces changed.",
+   "Length 3": "27",
+   "Fourth Exs": "Он вычислил соотношение сторон.",
+   "Fourth Tra": "He calculated the aspect ratio.",
+   "Length 4": "31"
+  },
+  "1619783334659": {
+   "Third Exs": "Изготовление мебели заняло месяц.",
+   "Third Tra": "Making the furniture took a month.",
+   "Length 3": "33",
+   "Fourth Exs": "Он занялся изготовлением рамок.",
+   "Fourth Tra": "He took up making frames.",
+   "Length 4": "31"
+  },
+  "1619783334666": {
+   "Fourth Exs": "Удобство кресла оценили все.",
+   "Fourth Tra": "Everyone appreciated the chair's comfort.",
+   "Length 4": "28"
+  },
+  "1619783334667": {
+   "Fourth Exs": "Подключение заняло пару минут.",
+   "Fourth Tra": "The connection took a couple of minutes.",
+   "Length 4": "30",
+   "Third Tra": "Your server connection was terminated."
+  },
+  "1619783334711": {
+   "Fourth Exs": "Перенос слова делают по слогам.",
+   "Fourth Tra": "Words are hyphenated by syllables.",
+   "Length 4": "31"
+  },
+  "1619783334742": {
+   "Fourth Exs": "Производительность завода выросла.",
+   "Fourth Tra": "The factory's productivity grew.",
+   "Length 4": "34"
+  },
+  "1619783334759": {
+   "Fourth Exs": "Черновик письма лежал на столе.",
+   "Fourth Tra": "The draft letter lay on the table.",
+   "Length 4": "31"
+  },
+  "1619783334824": {
+   "Fourth Exs": "Вступление к книге короткое.",
+   "Fourth Tra": "The book's introduction is short.",
+   "Length 4": "28"
+  },
+  "1619783334830": {
+   "Third Exs": "Новая рубрика понравилась читателям.",
+   "Third Tra": "The new section pleased the readers.",
+   "Length 3": "36",
+   "Fourth Exs": "Он ведёт рубрику о кино.",
+   "Fourth Tra": "He runs the cinema section.",
+   "Length 4": "24"
+  },
+  "1619783334838": {
+   "Third Exs": "Сдерживание цен продолжается.",
+   "Third Tra": "Price containment continues.",
+   "Length 3": "29",
+   "Fourth Exs": "Он говорил о сдерживании роста.",
+   "Fourth Tra": "He spoke about containing growth.",
+   "Length 4": "31"
+  },
+  "1619783334882": {
+   "Fourth Exs": "Усики жука были длинными.",
+   "Fourth Tra": "The beetle's antennae were long.",
+   "Length 4": "25"
+  },
+  "1619783334940": {
+   "Third Exs": "Подразделение прибыло на место.",
+   "Third Tra": "The unit arrived at the scene.",
+   "Length 3": "31",
+   "Fourth Exs": "Он служит в подразделении.",
+   "Fourth Tra": "He serves in the unit.",
+   "Length 4": "26"
+  },
+  "1619783334947": {
+   "Third Exs": "Совокупность данных огромна.",
+   "Third Tra": "The body of data is huge.",
+   "Length 3": "28",
+   "Fourth Exs": "Он изучил совокупность признаков.",
+   "Fourth Tra": "He studied the set of features.",
+   "Length 4": "33"
+  },
+  "1619783334969": {
+   "Fourth Exs": "Отрасль нуждается в инвестициях.",
+   "Fourth Tra": "The industry needs investment.",
+   "Length 4": "32"
+  },
+  "1619783335039": {
+   "Third Exs": "Производитель дал гарантию.",
+   "Third Tra": "The manufacturer gave a guarantee.",
+   "Length 3": "27",
+   "Fourth Exs": "Магазин сменил производителя.",
+   "Fourth Tra": "The shop changed supplier.",
+   "Length 4": "29"
+  },
+  "1619783335044": {
+   "Third Exs": "Созидание нового мира началось.",
+   "Third Tra": "The creation of a new world began.",
+   "Length 3": "31",
+   "Fourth Exs": "Он жил ради созидания.",
+   "Fourth Tra": "He lived for creation.",
+   "Length 4": "22"
+  },
+  "1619783335126": {
+   "Third Exs": "Штурвал повернулся влево.",
+   "Third Tra": "The wheel turned left.",
+   "Length 3": "25",
+   "Fourth Exs": "Он крепко держал штурвал.",
+   "Fourth Tra": "He held the wheel firmly.",
+   "Length 4": "25"
+  },
+  "1619783335143": {
+   "Third Exs": "Учёт товаров ведётся вручную.",
+   "Third Tra": "Goods are recorded by hand.",
+   "Length 3": "29",
+   "Fourth Exs": "Он навёл порядок в учёте.",
+   "Fourth Tra": "He put the accounts in order.",
+   "Length 4": "25"
+  },
+  "1619783335164": {
+   "Fourth Exs": "Обзор рынка публикуют еженедельно.",
+   "Fourth Tra": "The market review is published weekly.",
+   "Length 4": "34",
+   "Third Tra": "You're obstructing the view."
+  },
+  "1619783335184": {
+   "Third Exs": "Переброска техники затянулась.",
+   "Third Tra": "The transfer of equipment dragged on.",
+   "Length 3": "30",
+   "Fourth Exs": "Он руководил переброской войск.",
+   "Fourth Tra": "He supervised the troop transfer.",
+   "Length 4": "31"
+  },
+  "1619783335190": {
+   "Third Exs": "Он останавливался на частностях.",
+   "Third Tra": "He dwelt on details.",
+   "Length 3": "32",
+   "Fourth Exs": "Частность важнее общего тона.",
+   "Fourth Tra": "A detail matters more than the general tone.",
+   "Length 4": "29"
+  },
+  "1794746312728": {
+   "Fourth Exs": "Наследие предков нужно беречь.",
+   "Fourth Tra": "The ancestors' legacy must be protected.",
+   "Length 4": "30"
+  },
+  "1794746312771": {
+   "Third Exs": "Переживание осталось в памяти.",
+   "Third Tra": "The experience stayed in memory.",
+   "Length 3": "30",
+   "Fourth Exs": "Он не скрывал своих переживаний.",
+   "Fourth Tra": "He didn't hide his feelings.",
+   "Length 4": "32"
+  },
+  "1794746312990": {
+   "Third Exs": "Прорыв трубы затопил подвал.",
+   "Third Tra": "A pipe burst flooded the basement.",
+   "Length 3": "28",
+   "Fourth Exs": "Он совершил научный прорыв.",
+   "Fourth Tra": "He made a scientific breakthrough.",
+   "Length 4": "27"
+  },
+  "1794746313044": {
+   "Third Exs": "Устойчивость моста проверили.",
+   "Third Tra": "The bridge's stability was tested.",
+   "Length 3": "29",
+   "Fourth Exs": "Он потерял устойчивость.",
+   "Fourth Tra": "He lost his balance.",
+   "Length 4": "24"
+  },
+  "1794746313049": {
+   "Third Exs": "Брожение вина длится неделю.",
+   "Third Tra": "Wine fermentation lasts a week.",
+   "Length 3": "28",
+   "Fourth Exs": "Он наблюдал брожение теста.",
+   "Fourth Tra": "He watched the dough ferment.",
+   "Length 4": "27"
+  },
+  "1794746313084": {
+   "Fourth Exs": "Вторжение началось на рассвете.",
+   "Fourth Tra": "The invasion began at dawn.",
+   "Length 4": "31"
+  },
+  "1794746313088": {
+   "Third Exs": "Выброс вредных веществ запрещён.",
+   "Third Tra": "The release of harmful substances is banned.",
+   "Length 3": "32",
+   "Fourth Exs": "Он измерил выброс углекислого газа.",
+   "Fourth Tra": "He measured the carbon dioxide emission.",
+   "Length 4": "35"
+  },
+  "1794746313116": {
+   "Third Exs": "Выработка завода выросла вдвое.",
+   "Third Tra": "The plant's output doubled.",
+   "Length 3": "31",
+   "Fourth Exs": "Он следил за выработкой энергии.",
+   "Fourth Tra": "He monitored energy generation.",
+   "Length 4": "32"
+  },
+  "1794746313120": {
+   "Third Exs": "Гамма звучала чисто.",
+   "Third Tra": "The scale sounded clean.",
+   "Length 3": "20",
+   "Fourth Exs": "Он играет гаммы каждое утро.",
+   "Fourth Tra": "He plays scales every morning.",
+   "Length 4": "28"
+  },
+  "1794746313134": {
+   "Third Exs": "Дамба защищает город от воды.",
+   "Third Tra": "The dam protects the city from water.",
+   "Length 3": "29",
+   "Fourth Exs": "Они укрепили дамбу.",
+   "Fourth Tra": "They reinforced the dam.",
+   "Length 4": "19"
+  },
+  "1794746313185": {
+   "Third Exs": "Занятость молодёжи выросла.",
+   "Third Tra": "Youth employment grew.",
+   "Length 3": "27",
+   "Fourth Exs": "Он изучает занятость населения.",
+   "Fourth Tra": "He studies employment.",
+   "Length 4": "31"
+  },
+  "1794746313464": {
+   "Third Exs": "Злоупотребление властью наказуемо.",
+   "Third Tra": "Abuse of power is punishable.",
+   "Length 3": "34",
+   "Fourth Exs": "Он не знал о злоупотреблениях.",
+   "Fourth Tra": "He didn't know about the abuses.",
+   "Length 4": "30"
+  },
+  "1794746313480": {
+   "Third Exs": "Искажение истории опасно.",
+   "Third Tra": "Distorting history is dangerous.",
+   "Length 3": "25",
+   "Fourth Exs": "Он заметил искажение звука.",
+   "Fourth Tra": "He noticed the sound distortion.",
+   "Length 4": "27"
+  },
+  "1794746313554": {
+   "Third Exs": "Натиск толпы сдержали.",
+   "Third Tra": "The crowd's onslaught was held back.",
+   "Length 3": "22",
+   "Fourth Exs": "Дверь не выдержала натиска.",
+   "Fourth Tra": "The door couldn't withstand the pressure.",
+   "Length 4": "27"
+  },
+  "1794746313626": {
+   "Fourth Exs": "Обозреватель написал статью.",
+   "Fourth Tra": "The columnist wrote an article.",
+   "Length 4": "28"
+  },
+  "1794746313665": {
+   "Fourth Exs": "Окаменелость нашли в песке.",
+   "Fourth Tra": "A fossil was found in the sand.",
+   "Length 4": "27"
+  },
+  "1794746313740": {
+   "Third Exs": "Откат оружия был сильным.",
+   "Third Tra": "The weapon's recoil was strong.",
+   "Length 3": "25",
+   "Fourth Exs": "Он почувствовал откат.",
+   "Fourth Tra": "He felt the recoil.",
+   "Length 4": "22"
+  },
+  "1794746313745": {
+   "Fourth Exs": "Отлив обнажил камни.",
+   "Fourth Tra": "The ebb exposed the stones.",
+   "Length 4": "20"
+  },
+  "1794746313933": {
+   "Third Exs": "Перемещение войск заметили.",
+   "Third Tra": "The troop movement was noticed.",
+   "Length 3": "27",
+   "Fourth Exs": "Он отслеживал перемещение судна.",
+   "Fourth Tra": "He tracked the vessel's movement.",
+   "Length 4": "32"
+  },
+  "1794746313952": {
+   "Fourth Exs": "Повестка пришла по почте.",
+   "Fourth Tra": "The summons came by mail.",
+   "Length 4": "25"
+  },
+  "1794746314051": {
+   "Fourth Exs": "Он просил позволения войти.",
+   "Fourth Tra": "He asked permission to enter.",
+   "Length 4": "27",
+   "Third Tra": "If you don't mind."
+  },
+  "1794746314092": {
+   "Fourth Exs": "Старое предание ожило.",
+   "Fourth Tra": "The old legend came to life.",
+   "Length 4": "22"
+  },
+  "1794746314387": {
+   "Fourth Exs": "Слияние рек видно с холма.",
+   "Fourth Tra": "The confluence of the rivers is visible from the hill.",
+   "Length 4": "26"
+  },
+  "1794746314543": {
+   "Third Exs": "Тяжба разорила семью.",
+   "Third Tra": "The lawsuit ruined the family.",
+   "Length 3": "21",
+   "Fourth Exs": "Он устал от тяжбы.",
+   "Fourth Tra": "He was tired of the lawsuit.",
+   "Length 4": "18"
+  },
+  "1794746314662": {
+   "Fourth Exs": "Зал заполнил верхний ярус.",
+   "Fourth Tra": "The upper tier filled the hall.",
+   "Length 4": "26"
+  },
+  "1794746314691": {
+   "Third Exs": "Алименты удерживают из зарплаты.",
+   "Third Tra": "Alimony is deducted from the salary.",
+   "Length 3": "32"
+  },
+  "1794746314712": {
+   "Third Exs": "Амортизатор смягчает удары.",
+   "Third Tra": "The shock absorber softens impacts.",
+   "Length 3": "27",
+   "Fourth Exs": "Он заменил амортизатор.",
+   "Fourth Tra": "He replaced the shock absorber.",
+   "Length 4": "23"
+  },
+  "1794746314719": {
+   "Second Exs": "Амфетамин запрещён законом.",
+   "Second Tra": "Amphetamine is banned by law.",
+   "Length 2": "27",
+   "Third Exs": "Его поймали с амфетамином.",
+   "Third Tra": "He was caught with amphetamine.",
+   "Length 3": "26",
+   "Fourth Exs": "Амфетамин вызывает зависимость.",
+   "Fourth Tra": "Amphetamine is addictive.",
+   "Length 4": "31"
+  },
+  "1794746314731": {
+   "Third Exs": "Асбест запретили в строительстве.",
+   "Third Tra": "Asbestos was banned in construction.",
+   "Length 3": "33",
+   "Fourth Exs": "Рабочие убрали асбест.",
+   "Fourth Tra": "The workers removed the asbestos.",
+   "Length 4": "22"
+  },
+  "1794746314736": {
+   "Second Exs": "Аутентификация не прошла.",
+   "Second Tra": "Authentication failed.",
+   "Length 2": "25",
+   "Third Exs": "Без аутентификации вход закрыт.",
+   "Third Tra": "Without authentication, entry is closed.",
+   "Length 3": "31",
+   "Fourth Exs": "Он включил аутентификацию.",
+   "Fourth Tra": "He enabled authentication.",
+   "Length 4": "26"
+  },
+  "1794746314753": {
+   "Third Exs": "Байка рассмешила всех.",
+   "Third Tra": "The story made everyone laugh.",
+   "Length 3": "22",
+   "Fourth Exs": "Он рассказал старую байку.",
+   "Fourth Tra": "He told an old story.",
+   "Length 4": "26"
+  },
+  "1794746314778": {
+   "Third Exs": "Барахолка работает по выходным.",
+   "Third Tra": "The flea market is open at weekends.",
+   "Length 3": "31",
+   "Fourth Exs": "Мы поехали на барахолку.",
+   "Fourth Tra": "We went to the flea market.",
+   "Length 4": "24"
+  },
+  "1794746314968": {
+   "Fourth Exs": "Бегство было единственным выходом.",
+   "Fourth Tra": "Escape was the only way out.",
+   "Length 4": "34"
+  },
+  "1794746315014": {
+   "Third Exs": "Бездна пугала своей глубиной.",
+   "Third Tra": "The abyss frightened with its depth.",
+   "Length 3": "29",
+   "Fourth Exs": "Он смотрел в бездну.",
+   "Fourth Tra": "He looked into the abyss.",
+   "Length 4": "20"
+  },
+  "1794746315074": {
+   "Third Exs": "Богохульство считалось грехом.",
+   "Third Tra": "Blasphemy was considered a sin.",
+   "Length 3": "30",
+   "Fourth Exs": "Его обвинили в богохульстве.",
+   "Fourth Tra": "He was accused of blasphemy.",
+   "Length 4": "28"
+  },
+  "1794746315091": {
+   "Third Exs": "Брод оказался глубоким.",
+   "Third Tra": "The ford turned out to be deep.",
+   "Length 3": "23",
+   "Fourth Exs": "Мы искали брод через реку.",
+   "Fourth Tra": "We looked for a ford across the river.",
+   "Length 4": "26"
+  },
+  "1794746315110": {
+   "Third Exs": "Брокер получает процент.",
+   "Third Tra": "The broker takes a percentage.",
+   "Length 3": "24",
+   "Fourth Exs": "Он нанял брокера.",
+   "Fourth Tra": "He hired a broker.",
+   "Length 4": "17"
+  },
+  "1794746315169": {
+   "Third Exs": "Ведомство опубликовало отчёт.",
+   "Third Tra": "The department published a report.",
+   "Length 3": "29",
+   "Fourth Exs": "Он работает в ведомстве.",
+   "Fourth Tra": "He works in the department.",
+   "Length 4": "24"
+  },
+  "1794746315183": {
+   "Third Exs": "Вездеход застрял в грязи.",
+   "Third Tra": "The ATV got stuck in the mud.",
+   "Length 3": "25",
+   "Fourth Exs": "Они купили новый вездеход.",
+   "Fourth Tra": "They bought a new ATV.",
+   "Length 4": "26"
+  },
+  "1794746315219": {
+   "Fourth Exs": "Эта веха важна для нас.",
+   "Fourth Tra": "This milestone is important to us.",
+   "Length 4": "23"
+  },
+  "1794746315232": {
+   "Third Exs": "Вещание прекратили в полночь.",
+   "Third Tra": "Broadcasting stopped at midnight.",
+   "Length 3": "29",
+   "Fourth Exs": "Они возобновили вещание.",
+   "Fourth Tra": "They resumed broadcasting.",
+   "Length 4": "24"
+  },
+  "1794746315316": {
+   "First Exs": "Внедорожник стоял у дома.",
+   "First Tra": "The SUV stood by the house.",
+   "Length 1": "25",
+   "Third Exs": "Он купил новый внедорожник.",
+   "Third Tra": "He bought a new SUV.",
+   "Length 3": "27",
+   "Fourth Exs": "Внедорожник застрял в снегу.",
+   "Fourth Tra": "The SUV got stuck in the snow.",
+   "Length 4": "28"
+  },
+  "1794746315528": {
+   "Third Exs": "Водомёт разогнал толпу.",
+   "Third Tra": "The water cannon dispersed the crowd.",
+   "Length 3": "23",
+   "Fourth Exs": "Они привезли водомёт.",
+   "Fourth Tra": "They brought a water cannon.",
+   "Length 4": "21"
+  },
+  "1794746315536": {
+   "First Exs": "Водонепроницаемость часов проверили.",
+   "First Tra": "The watch's waterproofness was tested.",
+   "Length 1": "36",
+   "Third Exs": "Он сомневался в водонепроницаемости.",
+   "Third Tra": "He doubted the waterproofness.",
+   "Length 3": "36",
+   "Fourth Exs": "Водонепроницаемость важна для куртки.",
+   "Fourth Tra": "Waterproofness is important for a jacket.",
+   "Length 4": "37"
+  },
+  "1794746315560": {
+   "Third Exs": "Возбудитель передаётся по воздуху.",
+   "Third Tra": "The pathogen spreads through the air.",
+   "Length 3": "34",
+   "Fourth Exs": "Учёные изучали возбудителя.",
+   "Fourth Tra": "Scientists studied the pathogen.",
+   "Length 4": "27"
+  },
+  "1794746315589": {
+   "Third Exs": "Возобновление работы задержалось.",
+   "Third Tra": "The resumption of work was delayed.",
+   "Length 3": "33",
+   "Fourth Exs": "Они ждали возобновления поставок.",
+   "Fourth Tra": "They waited for deliveries to resume.",
+   "Length 4": "33"
+  },
+  "1794746315601": {
+   "Third Exs": "Воинство двинулось на запад.",
+   "Third Tra": "The host moved west.",
+   "Length 3": "28",
+   "Fourth Exs": "Он описал небесное воинство.",
+   "Fourth Tra": "He described the heavenly host.",
+   "Length 4": "28"
+  },
+  "1794746315607": {
+   "Third Exs": "Волокно тянется тонкой нитью.",
+   "Third Tra": "The fibre stretches into a thin thread.",
+   "Length 3": "29",
+   "Fourth Exs": "Он изучал волокно под микроскопом.",
+   "Fourth Tra": "He studied the fibre under a microscope.",
+   "Length 4": "34"
+  },
+  "1794746315636": {
+   "Third Exs": "Вотум доверия прошёл.",
+   "Third Tra": "The confidence vote passed.",
+   "Length 3": "21",
+   "Fourth Exs": "Депутаты обсуждали вотум.",
+   "Fourth Tra": "The deputies discussed the vote.",
+   "Length 4": "25"
+  },
+  "1794746315737": {
+   "Third Exs": "Выемка документов прошла утром.",
+   "Third Tra": "The seizure of documents took place in the morning.",
+   "Length 3": "31",
+   "Fourth Exs": "Он руководил выемкой грунта.",
+   "Fourth Tra": "He supervised the excavation of soil.",
+   "Length 4": "28"
+  },
+  "1794746315782": {
+   "Third Exs": "Вымогательство карается законом.",
+   "Third Tra": "Extortion is punishable by law.",
+   "Length 3": "32",
+   "Fourth Exs": "Его обвинили в вымогательстве.",
+   "Fourth Tra": "He was accused of extortion.",
+   "Length 4": "30"
+  },
+  "1794746315985": {
+   "Fourth Exs": "Выручка выросла в два раза.",
+   "Fourth Tra": "Revenue doubled.",
+   "Length 4": "27"
+  },
+  "1794746316021": {
+   "First Exs": "Газировка стоит в холодильнике.",
+   "First Tra": "The soda is in the fridge.",
+   "Length 1": "31"
+  },
+  "1794746316030": {
+   "Fourth Exs": "Гайка соскочила с болта.",
+   "Fourth Tra": "The nut slipped off the bolt.",
+   "Length 4": "24"
+  },
+  "1794746316056": {
+   "Second Exs": "Герметичность бака нарушена.",
+   "Second Tra": "The tank's seal is broken.",
+   "Length 2": "28",
+   "Third Exs": "Проверьте герметичность соединения.",
+   "Third Tra": "Check the tightness of the joint.",
+   "Length 3": "35",
+   "Fourth Exs": "Герметичность важна для скафандра.",
+   "Fourth Tra": "Sealing is important for a spacesuit.",
+   "Length 4": "34",
+   "Meaning": "tightness, sealing"
+  },
+  "1794746316082": {
+   "Third Exs": "Гребень лежал на полке.",
+   "Third Tra": "The comb lay on the shelf.",
+   "Length 3": "23",
+   "Fourth Exs": "Он расчесал волосы гребнем.",
+   "Fourth Tra": "He combed his hair with a comb.",
+   "Length 4": "27"
+  },
+  "1794746316132": {
+   "Third Exs": "Демонстрант держал плакат.",
+   "Third Tra": "The demonstrator held a poster.",
+   "Length 3": "26",
+   "Fourth Exs": "Полиция разогнала демонстрантов.",
+   "Fourth Tra": "The police dispersed the demonstrators.",
+   "Length 4": "32"
+  },
+  "1794746316138": {
+   "Third Exs": "Держатель карты вошёл в банк.",
+   "Third Tra": "The card holder entered the bank.",
+   "Length 3": "29",
+   "Fourth Exs": "Он стал держателем акций.",
+   "Fourth Tra": "He became a shareholder.",
+   "Length 4": "25"
+  },
+  "1794746316143": {
+   "Third Exs": "Диверсия остановила поезда.",
+   "Third Tra": "The sabotage stopped the trains.",
+   "Length 3": "27",
+   "Fourth Exs": "Они готовили диверсию.",
+   "Fourth Tra": "They were preparing sabotage.",
+   "Length 4": "22"
+  },
+  "1794746316175": {
+   "Second Exs": "Дозаправка заняла десять минут.",
+   "Second Tra": "Refuelling took ten minutes.",
+   "Length 2": "31",
+   "Third Exs": "Самолёт сел на дозаправку.",
+   "Third Tra": "The plane landed for refuelling.",
+   "Length 3": "26",
+   "Fourth Exs": "Без дозаправки не долететь.",
+   "Fourth Tra": "You can't get there without refuelling.",
+   "Length 4": "27"
+  },
+  "1794746316206": {
+   "Second Exs": "Домовладение выставлено на продажу.",
+   "Second Tra": "The property is up for sale.",
+   "Length 2": "35",
+   "Third Exs": "Он приобрёл домовладение.",
+   "Third Tra": "He acquired a property.",
+   "Length 3": "25",
+   "Fourth Exs": "Домовладение требует ухода.",
+   "Fourth Tra": "The property requires upkeep.",
+   "Length 4": "27"
+  },
+  "1794746316272": {
+   "Third Exs": "Дробление камней идёт в цехе.",
+   "Third Tra": "The crushing of stones takes place in the shop.",
+   "Length 3": "29",
+   "Fourth Exs": "Он наблюдал дробление клетки.",
+   "Fourth Tra": "He watched cell division.",
+   "Length 4": "29"
+  },
+  "1794746316295": {
+   "Second Exs": "Дронт жил на острове.",
+   "Second Tra": "The dodo lived on the island.",
+   "Length 2": "21",
+   "Third Exs": "Люди истребили дронта.",
+   "Third Tra": "People exterminated the dodo.",
+   "Length 3": "22",
+   "Fourth Exs": "Дронт не умел летать.",
+   "Fourth Tra": "The dodo couldn't fly.",
+   "Length 4": "21"
+  },
+  "1794746316514": {
+   "Third Exs": "Жакет висел на стуле.",
+   "Third Tra": "The jacket hung on the chair.",
+   "Length 3": "21",
+   "Fourth Exs": "Она купила новый жакет.",
+   "Fourth Tra": "She bought a new jacket.",
+   "Length 4": "23"
+  },
+  "1794746316566": {
+   "Third Exs": "Завеса скрывала сцену.",
+   "Third Tra": "The curtain hid the stage.",
+   "Length 3": "22",
+   "Fourth Exs": "Он отдёрнул завесу.",
+   "Fourth Tra": "He pulled back the curtain.",
+   "Length 4": "19"
+  },
+  "1794746316598": {
+   "Third Exs": "Задор в глазах не угас.",
+   "Third Tra": "The spark in his eyes hasn't faded.",
+   "Length 3": "23",
+   "Fourth Exs": "Он потерял задор.",
+   "Fourth Tra": "He lost his enthusiasm.",
+   "Length 4": "17"
+  },
+  "1794746316626": {
+   "Third Exs": "Закваска стояла у печи.",
+   "Third Tra": "The starter stood by the stove.",
+   "Length 3": "23",
+   "Fourth Exs": "Она добавила закваску в тесто.",
+   "Fourth Tra": "She added the starter to the dough.",
+   "Length 4": "30"
+  },
+  "1794746316648": {
+   "Third Exs": "Замедление пульса опасно.",
+   "Third Tra": "A slowing pulse is dangerous.",
+   "Length 3": "25",
+   "Fourth Exs": "Он заметил замедление темпа.",
+   "Fourth Tra": "He noticed the slowdown.",
+   "Length 4": "28"
+  },
+  "1794746316680": {
+   "Third Exs": "Замыкание повредило проводку.",
+   "Third Tra": "The short circuit damaged the wiring.",
+   "Length 3": "29",
+   "Fourth Exs": "Он нашёл замыкание в цепи.",
+   "Fourth Tra": "He found a short in the circuit.",
+   "Length 4": "26"
+  },
+  "1794746316732": {
+   "Third Exs": "Зародыш развивается быстро.",
+   "Third Tra": "The embryo develops quickly.",
+   "Length 3": "27",
+   "Fourth Exs": "Учёные изучали зародыш.",
+   "Fourth Tra": "Scientists studied the embryo.",
+   "Length 4": "23"
+  },
+  "1794746316765": {
+   "Third Exs": "Застенок находился в подвале.",
+   "Third Tra": "The torture chamber was in the basement.",
+   "Length 3": "29",
+   "Fourth Exs": "Узников вели в застенок.",
+   "Fourth Tra": "The prisoners were led to the torture chamber.",
+   "Length 4": "24"
+  },
+  "1794746316777": {
+   "Third Exs": "Затопление подвала повторилось.",
+   "Third Tra": "The basement flooding happened again.",
+   "Length 3": "31",
+   "Fourth Exs": "Они предотвратили затопление.",
+   "Fourth Tra": "They prevented the flooding.",
+   "Length 4": "29"
+  },
+  "1794746316810": {
+   "Third Exs": "Захват власти произошёл ночью.",
+   "Third Tra": "The seizure of power happened at night.",
+   "Length 3": "30",
+   "Fourth Exs": "Он осудил захват судна.",
+   "Fourth Tra": "He condemned the seizure of the ship.",
+   "Length 4": "23"
+  },
+  "1794746316833": {
+   "Third Exs": "Захоронение отходов запрещено.",
+   "Third Tra": "Waste burial is prohibited.",
+   "Length 3": "30",
+   "Fourth Exs": "Они нашли древнее захоронение.",
+   "Fourth Tra": "They found an ancient burial.",
+   "Length 4": "30"
+  },
+  "1794746316839": {
+   "Third Exs": "Зачинщик беспорядков скрылся.",
+   "Third Tra": "The instigator of the unrest disappeared.",
+   "Length 3": "29",
+   "Fourth Exs": "Он был зачинщиком ссоры.",
+   "Fourth Tra": "He was the instigator of the quarrel.",
+   "Length 4": "24"
+  },
+  "1794746317056": {
+   "Second Exs": "Заёмщик выплатил долг.",
+   "Second Tra": "The borrower repaid the debt.",
+   "Length 2": "22",
+   "Third Exs": "Банк проверил заёмщика.",
+   "Third Tra": "The bank checked the borrower.",
+   "Length 3": "23",
+   "Fourth Exs": "Заёмщику снизили ставку.",
+   "Fourth Tra": "The borrower's rate was lowered.",
+   "Length 4": "24"
+  },
+  "1794746317070": {
+   "Third Exs": "Земледелие требует воды.",
+   "Third Tra": "Agriculture requires water.",
+   "Length 3": "24",
+   "Fourth Exs": "Они занялись земледелием.",
+   "Fourth Tra": "They took up farming.",
+   "Length 4": "25"
+  },
+  "1794746317129": {
+   "Third Exs": "Изваяние покрылось мхом.",
+   "Third Tra": "The sculpture was covered with moss.",
+   "Length 3": "24",
+   "Fourth Exs": "Он разглядывал изваяние.",
+   "Fourth Tra": "He examined the sculpture.",
+   "Length 4": "24"
+  },
+  "1794746317135": {
+   "Fourth Exs": "Извержение началось ночью.",
+   "Fourth Tra": "The eruption began at night.",
+   "Length 4": "26"
+  },
+  "1794746317168": {
+   "Third Exs": "Излучение проникает сквозь стены.",
+   "Third Tra": "Radiation penetrates walls.",
+   "Length 3": "33",
+   "Fourth Exs": "Он измерил излучение.",
+   "Fourth Tra": "He measured the radiation.",
+   "Length 4": "21"
+  },
+  "1794746317215": {
+   "Fourth Exs": "Инженер-программист написал код.",
+   "Fourth Tra": "The software engineer wrote the code.",
+   "Length 4": "32"
+  },
+  "1794746317233": {
+   "Fourth Exs": "Ипотека оказалась дорогой.",
+   "Fourth Tra": "The mortgage turned out to be expensive.",
+   "Length 4": "26"
+  },
+  "1794746317250": {
+   "Third Exs": "Искоренение болезней — цель врачей.",
+   "Third Tra": "Eradicating diseases is doctors' goal.",
+   "Length 3": "35",
+   "Fourth Exs": "Они добивались искоренения нищеты.",
+   "Fourth Tra": "They sought the eradication of poverty.",
+   "Length 4": "34"
+  },
+  "1794746317273": {
+   "Third Exs": "Истребитель сопровождал бомбардировщик.",
+   "Third Tra": "The fighter escorted the bomber.",
+   "Length 3": "39",
+   "Fourth Exs": "Вражеский истребитель сбили.",
+   "Fourth Tra": "An enemy fighter was shot down.",
+   "Length 4": "28"
+  },
+  "1794746317285": {
+   "Third Exs": "Казарма стояла у леса.",
+   "Third Tra": "The barracks stood by the forest.",
+   "Length 3": "22",
+   "Fourth Exs": "Он жил в казарме.",
+   "Fourth Tra": "He lived in the barracks.",
+   "Length 4": "17"
+  },
+  "1794746317291": {
+   "Third Exs": "Казначейство проверило счета.",
+   "Third Tra": "The treasury checked the accounts.",
+   "Length 3": "29",
+   "Fourth Exs": "Деньги поступили в казначейство.",
+   "Fourth Tra": "The money went to the treasury.",
+   "Length 4": "32"
+  },
+  "1794746317298": {
+   "Third Exs": "Казус случился на экзамене.",
+   "Third Tra": "An incident occurred at the exam.",
+   "Length 3": "27",
+   "Fourth Exs": "Он описал странный казус.",
+   "Fourth Tra": "He described a strange case.",
+   "Length 4": "25"
+  },
+  "1794746317310": {
+   "Third Exs": "Камнепад перекрыл дорогу.",
+   "Third Tra": "A rockfall blocked the road.",
+   "Length 3": "25",
+   "Fourth Exs": "Они переждали камнепад.",
+   "Fourth Tra": "They waited out the rockfall.",
+   "Length 4": "23"
+  },
+  "1794746317321": {
+   "Third Exs": "Канцлер выступил с речью.",
+   "Third Tra": "The chancellor gave a speech.",
+   "Length 3": "25",
+   "Fourth Exs": "Парламент поддержал канцлера.",
+   "Fourth Tra": "Parliament supported the chancellor.",
+   "Length 4": "29"
+  },
+  "1794746317517": {
+   "First Exs": "Корабль вошёл в порт.",
+   "First Tra": "The ship entered the port.",
+   "Length 1": "21",
+   "Second Exs": "Корабль плыл на юг.",
+   "Second Tra": "The ship sailed south.",
+   "Length 2": "19",
+   "Third Exs": "Он построил корабль.",
+   "Third Tra": "He built a ship.",
+   "Length 3": "20",
+   "Fourth Exs": "Корабль бросил якорь.",
+   "Fourth Tra": "The ship dropped anchor.",
+   "Length 4": "21",
+   "Word": "кора́бль",
+   "Meaning": "ship"
+  },
+  "1794746317599": {
+   "Second Exs": "Клоп укусил меня ночью.",
+   "Second Tra": "A bug bit me at night.",
+   "Length 2": "23",
+   "Third Exs": "В диване завелись клопы.",
+   "Third Tra": "Bedbugs infested the sofa.",
+   "Length 3": "24",
+   "Fourth Exs": "Он нашёл клопа в постели.",
+   "Fourth Tra": "He found a bug in the bed.",
+   "Length 4": "25"
+  },
+  "1794746317606": {
+   "Second Exs": "Ковёр-самолёт летит над городом.",
+   "Second Tra": "The magic carpet flies over the city.",
+   "Length 2": "32",
+   "Third Exs": "Он сел на ковёр-самолёт.",
+   "Third Tra": "He sat on the magic carpet.",
+   "Length 3": "24",
+   "Fourth Exs": "Ковёр-самолёт поднялся в небо.",
+   "Fourth Tra": "The magic carpet rose into the sky.",
+   "Length 4": "30"
+  },
+  "1794746317656": {
+   "Fourth Exs": "Конус отбрасывал тень.",
+   "Fourth Tra": "The cone cast a shadow.",
+   "Length 4": "22"
+  },
+  "1794746317753": {
+   "Second Exs": "Кругосветка длилась год.",
+   "Second Tra": "The round-the-world trip lasted a year.",
+   "Length 2": "24",
+   "Third Exs": "Он мечтает о кругосветке.",
+   "Third Tra": "He dreams of a round-the-world trip.",
+   "Length 3": "25",
+   "Fourth Exs": "Кругосветка изменила его жизнь.",
+   "Fourth Tra": "The trip changed his life.",
+   "Length 4": "31",
+   "Meaning": "round-the-world trip"
+  },
+  "1794746317805": {
+   "Second Exs": "Лепёшка была ещё тёплой.",
+   "Second Tra": "The flatbread was still warm.",
+   "Length 2": "24",
+   "Third Exs": "Он съел лепёшку с мёдом.",
+   "Third Tra": "He ate a flatbread with honey.",
+   "Length 3": "24",
+   "Fourth Exs": "Лепёшки пекут в тандыре.",
+   "Fourth Tra": "Flatbreads are baked in a tandoor.",
+   "Length 4": "24"
+  },
+  "1794746318015": {
+   "First Exs": "Мы сидели в ложе театра.",
+   "First Tra": "We sat in the theatre box.",
+   "Length 1": "24",
+   "Second Exs": "Ложа была украшена бархатом.",
+   "Second Tra": "The box was decorated with velvet.",
+   "Length 2": "28",
+   "Third Exs": "Он купил ложу на балет.",
+   "Third Tra": "He bought a box for the ballet.",
+   "Length 3": "23",
+   "Fourth Exs": "Из ложи было хорошо видно.",
+   "Fourth Tra": "The stage was clearly visible from the box.",
+   "Length 4": "26"
+  },
+  "1794746318035": {
+   "Third Exs": "Лорд вошёл в зал.",
+   "Third Tra": "The lord entered the hall.",
+   "Length 3": "17",
+   "Fourth Exs": "Он служил лорду верно.",
+   "Fourth Tra": "He served the lord faithfully.",
+   "Length 4": "22"
+  },
+  "1794746318060": {
+   "Third Exs": "Льдина медленно плыла.",
+   "Third Tra": "The ice floe drifted slowly.",
+   "Length 3": "22",
+   "Fourth Exs": "Он стоял на льдине.",
+   "Fourth Tra": "He stood on the ice floe.",
+   "Length 4": "19"
+  },
+  "1794746318067": {
+   "First Exs": "Лягушка сидела на листе.",
+   "First Tra": "The frog sat on a leaf.",
+   "Length 1": "24"
+  },
+  "1794746318085": {
+   "Third Exs": "Он показал макет здания.",
+   "Third Tra": "He showed the building model.",
+   "Length 3": "24",
+   "Fourth Exs": "Макет был сделан из дерева.",
+   "Fourth Tra": "The model was made of wood.",
+   "Length 4": "27"
+  },
+  "1794746318091": {
+   "Third Exs": "Мангал стоял у беседки.",
+   "Third Tra": "The brazier stood by the gazebo.",
+   "Length 3": "23",
+   "Fourth Exs": "Он купил новый мангал.",
+   "Fourth Tra": "He bought a new brazier.",
+   "Length 4": "22"
+  },
+  "1794746318104": {
+   "Second Exs": "Марсоход сел на Марсе.",
+   "Second Tra": "The Mars rover landed on Mars.",
+   "Length 2": "22",
+   "Third Exs": "Марсоход передал снимки.",
+   "Third Tra": "The Mars rover sent pictures.",
+   "Length 3": "24",
+   "Fourth Exs": "Учёные управляют марсоходом.",
+   "Fourth Tra": "Scientists control the Mars rover.",
+   "Length 4": "28"
+  },
+  "1794746318130": {
+   "Third Exs": "Машиностроение требует инвестиций.",
+   "Third Tra": "Mechanical engineering requires investment.",
+   "Length 3": "34",
+   "Fourth Exs": "Он работает в машиностроении.",
+   "Fourth Tra": "He works in mechanical engineering.",
+   "Length 4": "29"
+  },
+  "1794746318156": {
+   "Fourth Exs": "Местоположение города очень удобно.",
+   "Fourth Tra": "The city's location is very convenient.",
+   "Length 4": "35"
+  },
+  "1794746318231": {
+   "First Exs": "Мурашки побежали по спине.",
+   "First Tra": "Goosebumps ran down his back.",
+   "Length 1": "26",
+   "Meaning": "goosebumps, tingles"
+  },
+  "1794746318238": {
+   "First Exs": "Он выбросил пакет в мусорку.",
+   "First Tra": "He threw the bag in the bin.",
+   "Length 1": "28",
+   "Second Exs": "Мусорка стояла у подъезда.",
+   "Second Tra": "The bin stood by the entrance.",
+   "Length 2": "26",
+   "Third Exs": "Он пнул мусорку.",
+   "Third Tra": "He kicked the bin.",
+   "Length 3": "16",
+   "Fourth Exs": "Мусорку вынесли утром.",
+   "Fourth Tra": "The bin was taken out in the morning.",
+   "Length 4": "22",
+   "Word": "мусо́рка",
+   "Tag": "nf",
+   "Meaning": "bin, rubbish bin"
+  },
+  "1794746318270": {
+   "Fourth Exs": "Нагревание металла меняет цвет.",
+   "Fourth Tra": "Heating metal changes its colour.",
+   "Length 4": "31"
+  },
+  "1794746318331": {
+   "Third Exs": "Нанесение удара повторилось.",
+   "Third Tra": "The blow was struck again.",
+   "Length 3": "28",
+   "Fourth Exs": "Он следил за нанесением краски.",
+   "Fourth Tra": "He watched the paint being applied.",
+   "Length 4": "31"
+  },
+  "1794746318337": {
+   "Second Exs": "Нанобот движется по крови.",
+   "Second Tra": "The nanobot moves through the blood.",
+   "Length 2": "26",
+   "Third Exs": "Учёные создали нанобота.",
+   "Third Tra": "Scientists created a nanobot.",
+   "Length 3": "24",
+   "Fourth Exs": "Нанобот передал сигнал.",
+   "Fourth Tra": "The nanobot sent a signal.",
+   "Length 4": "23"
+  },
+  "1794746318528": {
+   "Second Exs": "Наркодельца задержали ночью.",
+   "Second Tra": "The drug dealer was detained at night.",
+   "Length 2": "28",
+   "Third Exs": "Наркоделец скрылся от полиции.",
+   "Third Tra": "The drug dealer hid from the police.",
+   "Length 3": "30",
+   "Fourth Exs": "Полиция искала наркодельца.",
+   "Fourth Tra": "The police were looking for the drug dealer.",
+   "Length 4": "27"
+  },
+  "1794746318563": {
+   "Third Exs": "Он выпил настой из трав.",
+   "Third Tra": "He drank the herbal infusion.",
+   "Length 3": "24",
+   "Fourth Exs": "Настой хранят в холоде.",
+   "Fourth Tra": "The infusion is kept in the cold.",
+   "Length 4": "23"
+  },
+  "1794746318621": {
+   "Third Exs": "Недоброжелатель распустил слухи.",
+   "Third Tra": "The ill-wisher spread rumours.",
+   "Length 3": "32",
+   "Fourth Exs": "Он не боялся недоброжелателей.",
+   "Fourth Tra": "He wasn't afraid of ill-wishers.",
+   "Length 4": "30"
+  },
+  "1794746318683": {
+   "Third Exs": "Неполадка остановила конвейер.",
+   "Third Tra": "A fault stopped the conveyor.",
+   "Length 3": "30",
+   "Fourth Exs": "Он нашёл неполадку в моторе.",
+   "Fourth Tra": "He found a fault in the engine.",
+   "Length 4": "28"
+  },
+  "1794746318703": {
+   "Third Exs": "Неприкосновенность жилища защищена.",
+   "Third Tra": "The inviolability of the home is protected.",
+   "Length 3": "35",
+   "Fourth Exs": "Депутат лишился неприкосновенности.",
+   "Fourth Tra": "The deputy lost immunity.",
+   "Length 4": "35"
+  },
+  "1794746318724": {
+   "Fourth Exs": "Неточность в отчёте заметили.",
+   "Fourth Tra": "An inaccuracy in the report was noticed.",
+   "Length 4": "29"
+  },
+  "1794746318760": {
+   "Fourth Exs": "Новшество вызвало споры.",
+   "Fourth Tra": "The innovation caused debate.",
+   "Length 4": "24"
+  },
+  "1794746318770": {
+   "First Exs": "Носорог пил воду.",
+   "First Tra": "The rhino drank water.",
+   "Length 1": "17"
+  },
+  "1794746318999": {
+   "Third Exs": "Облава длилась всю ночь.",
+   "Third Tra": "The round-up lasted all night.",
+   "Length 3": "24",
+   "Fourth Exs": "Полиция устроила облаву.",
+   "Fourth Tra": "The police set up a round-up.",
+   "Length 4": "24"
+  },
+  "1794746319012": {
+   "Third Exs": "Облигации выросли в цене.",
+   "Third Tra": "The bonds rose in price.",
+   "Length 3": "25",
+   "Fourth Exs": "Он купил облигацию банка.",
+   "Fourth Tra": "He bought a bank bond.",
+   "Length 4": "25"
+  },
+  "1794746319017": {
+   "Third Exs": "Облом расстроил всю команду.",
+   "Third Tra": "The setback upset the whole team.",
+   "Length 3": "28",
+   "Fourth Exs": "Он не ожидал такого облома.",
+   "Fourth Tra": "He didn't expect such a letdown.",
+   "Length 4": "27",
+   "Meaning": "letdown, setback (slang)"
+  },
+  "1794746319134": {
+   "Third Exs": "Обстрел прекратился к вечеру.",
+   "Third Tra": "The shelling stopped by evening.",
+   "Length 3": "29",
+   "Fourth Exs": "Он пережил обстрел.",
+   "Fourth Tra": "He survived the shelling.",
+   "Length 4": "19"
+  },
+  "1794746319186": {
+   "Fourth Exs": "Одеколон приятно пахнет.",
+   "Fourth Tra": "The cologne smells nice.",
+   "Length 4": "24",
+   "Third Tra": "Which cologne do you like best?"
+  },
+  "1794746319236": {
+   "Fourth Exs": "Окоп был наполнен водой.",
+   "Fourth Tra": "The trench was full of water.",
+   "Length 4": "24"
+  },
+  "1794746319242": {
+   "Second Exs": "Окситоцин называют гормоном любви.",
+   "Second Tra": "Oxytocin is called the love hormone.",
+   "Length 2": "34",
+   "Third Exs": "Окситоцин вырабатывается в мозге.",
+   "Third Tra": "Oxytocin is produced in the brain.",
+   "Length 3": "33",
+   "Fourth Exs": "Уровень окситоцина вырос.",
+   "Fourth Tra": "The oxytocin level rose.",
+   "Length 4": "25"
+  },
+  "1794746319270": {
+   "Third Exs": "Опалубка защищает бетон.",
+   "Third Tra": "The formwork protects the concrete.",
+   "Length 3": "24",
+   "Fourth Exs": "Рабочие собрали опалубку.",
+   "Fourth Tra": "The workers assembled the formwork.",
+   "Length 4": "25"
+  },
+  "1794746319288": {
+   "First Exs": "Опечатка исказила смысл.",
+   "First Tra": "A misprint distorted the meaning.",
+   "Length 1": "24"
+  },
+  "1794746319293": {
+   "Third Exs": "Опознание прошло в морге.",
+   "Third Tra": "The identification took place in the morgue.",
+   "Length 3": "25",
+   "Fourth Exs": "Он боялся опознания.",
+   "Fourth Tra": "He feared identification.",
+   "Length 4": "20"
+  },
+  "1794746319545": {
+   "Second Exs": "Опцион даёт право на покупку.",
+   "Second Tra": "The option gives the right to buy.",
+   "Length 2": "29",
+   "Third Exs": "Он купил опцион на акции.",
+   "Third Tra": "He bought a stock option.",
+   "Length 3": "25",
+   "Fourth Exs": "Срок опциона истёк.",
+   "Fourth Tra": "The option expired.",
+   "Length 4": "19"
+  },
+  "1794746319577": {
+   "Second Exs": "Осаждение пыли идёт медленно.",
+   "Second Tra": "The settling of dust is slow.",
+   "Length 2": "29",
+   "Third Exs": "Он изучал осаждение солей.",
+   "Third Tra": "He studied salt precipitation.",
+   "Length 3": "26",
+   "Fourth Exs": "Осаждение осадка заняло час.",
+   "Fourth Tra": "The sediment settling took an hour.",
+   "Length 4": "28"
+  },
+  "1794746319589": {
+   "First Exs": "Особняк стоял за забором.",
+   "First Tra": "The mansion stood behind the fence.",
+   "Length 1": "25"
+  },
+  "1794746319595": {
+   "Third Exs": "Останки отправили на экспертизу.",
+   "Third Tra": "The remains were sent for examination.",
+   "Length 3": "32"
+  },
+  "1794746319639": {
+   "Third Exs": "Отголосок грома донёсся издалека.",
+   "Third Tra": "The echo of thunder came from afar.",
+   "Length 3": "33",
+   "Fourth Exs": "Он услышал отголосок песни.",
+   "Fourth Tra": "He heard the echo of a song.",
+   "Length 4": "27"
+  },
+  "1794746319651": {
+   "Third Exs": "Отделка квартиры затянулась.",
+   "Third Tra": "The flat's finishing dragged on.",
+   "Length 3": "28",
+   "Fourth Exs": "Он выбрал отделку под дерево.",
+   "Fourth Tra": "He chose a wood finish.",
+   "Length 4": "29"
+  },
+  "1794746319710": {
+   "Third Exs": "Отнесение находки к бронзе спорно.",
+   "Third Tra": "Classifying the find as Bronze Age is disputed.",
+   "Length 3": "34",
+   "Fourth Exs": "Он занимался отнесением документов.",
+   "Fourth Tra": "He worked on classifying the documents.",
+   "Length 4": "35"
+  },
+  "1794746319761": {
+   "Third Exs": "Отток туристов усилился.",
+   "Third Tra": "The outflow of tourists increased.",
+   "Length 3": "24",
+   "Fourth Exs": "Он заметил отток клиентов.",
+   "Fourth Tra": "He noticed a drain of clients.",
+   "Length 4": "26"
+  },
+  "1794746319773": {
+   "Fourth Exs": "Охлаждение двигателя вышло из строя.",
+   "Fourth Tra": "The engine cooling failed.",
+   "Length 4": "36"
+  },
+  "1794746319792": {
+   "Third Exs": "Он очаровательно улыбнулся.",
+   "Third Tra": "He smiled charmingly.",
+   "Length 3": "27",
+   "Fourth Exs": "Платье очаровательно сидело.",
+   "Fourth Tra": "The dress fit charmingly.",
+   "Length 4": "28"
+  },
+  "1794746319810": {
+   "Second Exs": "Он учится очно.",
+   "Second Tra": "He studies on campus.",
+   "Length 2": "15",
+   "Third Exs": "Встреча пройдёт очно.",
+   "Third Tra": "The meeting will be in person.",
+   "Length 3": "21",
+   "Fourth Exs": "Конференция прошла очно.",
+   "Fourth Tra": "The conference was held in person.",
+   "Length 4": "24"
+  },
+  "1794746320048": {
+   "Third Exs": "Панкреатит вызвал сильную боль.",
+   "Third Tra": "Pancreatitis caused severe pain.",
+   "Length 3": "31",
+   "Fourth Exs": "Врач лечил панкреатит в больнице.",
+   "Fourth Tra": "The doctor treated pancreatitis in hospital.",
+   "Length 4": "33"
+  },
+  "1794746320081": {
+   "First Exs": "Пекарня открылась в семь утра.",
+   "First Tra": "The bakery opened at seven in the morning.",
+   "Length 1": "30"
+  },
+  "1794746320090": {
+   "Second Exs": "Он получил пендель под зад.",
+   "Second Tra": "He got a kick in the arse.",
+   "Length 2": "27",
+   "Third Exs": "Пендель придал ему скорости.",
+   "Third Tra": "The kick gave him speed.",
+   "Length 3": "28",
+   "Fourth Exs": "Он отвесил другу пенделя.",
+   "Fourth Tra": "He gave his friend a kick.",
+   "Length 4": "25"
+  },
+  "1794746320112": {
+   "Third Exs": "Перевал закрыт из-за снега.",
+   "Third Tra": "The pass is closed because of snow.",
+   "Length 3": "27",
+   "Fourth Exs": "Мы дошли до перевала.",
+   "Fourth Tra": "We reached the pass.",
+   "Length 4": "21"
+  },
+  "1794746320156": {
+   "Third Exs": "Передвижение по городу затруднено.",
+   "Third Tra": "Movement around the city is difficult.",
+   "Length 3": "34",
+   "Fourth Exs": "Он ограничил передвижение войск.",
+   "Fourth Tra": "He restricted troop movement.",
+   "Length 4": "32"
+  },
+  "1794746320164": {
+   "Third Exs": "Передел границ вызвал войну.",
+   "Third Tra": "The redivision of borders caused a war.",
+   "Length 3": "28",
+   "Fourth Exs": "Они боялись нового передела.",
+   "Fourth Tra": "They feared a new redivision.",
+   "Length 4": "28"
+  },
+  "1794746320228": {
+   "Third Exs": "Перечень товаров вывесили.",
+   "Third Tra": "The list of goods was posted.",
+   "Length 3": "26",
+   "Fourth Exs": "Он проверил перечень.",
+   "Fourth Tra": "He checked the list.",
+   "Length 4": "21"
+  },
+  "1794746320236": {
+   "Fourth Exs": "Пессимизм мешает жить.",
+   "Fourth Tra": "Pessimism gets in the way of living.",
+   "Length 4": "22"
+  },
+  "1794746320322": {
+   "Third Exs": "Побои оставили синяки.",
+   "Third Tra": "The beating left bruises.",
+   "Length 3": "22"
+  },
+  "1794746320373": {
+   "Third Exs": "Погашение кредита завершилось.",
+   "Third Tra": "The loan repayment was completed.",
+   "Length 3": "30",
+   "Fourth Exs": "Он внёс платёж на погашение.",
+   "Fourth Tra": "He made a payment towards repayment.",
+   "Length 4": "28"
+  },
+  "1794746320393": {
+   "Third Exs": "Поглощение компании завершилось.",
+   "Third Tra": "The acquisition of the company was completed.",
+   "Length 3": "32",
+   "Fourth Exs": "Он изучал поглощение звука.",
+   "Fourth Tra": "He studied sound absorption.",
+   "Length 4": "27"
+  },
+  "1794746320642": {
+   "Third Exs": "Подавление эмоций вредно.",
+   "Third Tra": "Suppressing emotions is harmful.",
+   "Length 3": "25",
+   "Fourth Exs": "Они боялись подавления свободы.",
+   "Fourth Tra": "They feared the suppression of freedom.",
+   "Length 4": "31"
+  },
+  "1794746320688": {
+   "Fourth Exs": "Подлинник хранится в музее.",
+   "Fourth Tra": "The original is kept in the museum.",
+   "Length 4": "27"
+  },
+  "1794746320720": {
+   "Third Exs": "Подрыв репутации стоил дорого.",
+   "Third Tra": "The damage to his reputation cost dearly.",
+   "Length 3": "30",
+   "Fourth Exs": "Он боялся подрыва доверия.",
+   "Fourth Tra": "He feared the undermining of trust.",
+   "Length 4": "26"
+  },
+  "1794746320727": {
+   "Second Exs": "Подсластитель добавляют в чай.",
+   "Second Tra": "Sweetener is added to tea.",
+   "Length 2": "30",
+   "Third Exs": "Подсластитель не содержит сахара.",
+   "Third Tra": "The sweetener contains no sugar.",
+   "Length 3": "33",
+   "Fourth Exs": "Он купил подсластитель без калорий.",
+   "Fourth Tra": "He bought a calorie-free sweetener.",
+   "Length 4": "35"
+  },
+  "1794746320768": {
+   "Third Exs": "Подъёмник не работает с утра.",
+   "Third Tra": "The lift hasn't worked since morning.",
+   "Length 3": "29",
+   "Fourth Exs": "Он вызвал подъёмник.",
+   "Fourth Tra": "He called the lift.",
+   "Length 4": "20"
+  },
+  "1794746320824": {
+   "Third Exs": "Покровитель помог художнику.",
+   "Third Tra": "The patron helped the artist.",
+   "Length 3": "28",
+   "Fourth Exs": "Он искал покровителя.",
+   "Fourth Tra": "He was looking for a patron.",
+   "Length 4": "21"
+  },
+  "1794746320857": {
+   "Third Exs": "Помилование пришло утром.",
+   "Third Tra": "The pardon came in the morning.",
+   "Length 3": "25",
+   "Fourth Exs": "Он просил помилования.",
+   "Fourth Tra": "He asked for a pardon.",
+   "Length 4": "22"
+  },
+  "1794746320890": {
+   "First Exs": "Попугай сидел на ветке.",
+   "First Tra": "The parrot sat on a branch.",
+   "Length 1": "23"
+  },
+  "1794746320926": {
+   "Third Exs": "Посредничество помогло заключить мир.",
+   "Third Tra": "Mediation helped make peace.",
+   "Length 3": "37",
+   "Fourth Exs": "Они обратились к посредничеству.",
+   "Fourth Tra": "They turned to mediation.",
+   "Length 4": "32"
+  },
+  "1794746320939": {
+   "Second Exs": "Постоянность важна в работе.",
+   "Second Tra": "Consistency is important in work.",
+   "Length 2": "28",
+   "Third Exs": "Он ценил постоянность привычек.",
+   "Third Tra": "He valued the constancy of habits.",
+   "Length 3": "31",
+   "Fourth Exs": "Без постоянности нет доверия.",
+   "Fourth Tra": "Without consistency there is no trust.",
+   "Length 4": "29",
+   "Meaning": "constancy, consistency"
+  },
+  "1794746320991": {
+   "Third Exs": "Потомство осталось без матери.",
+   "Third Tra": "The offspring was left without a mother.",
+   "Length 3": "30",
+   "Fourth Exs": "Они вырастили потомство.",
+   "Fourth Tra": "They raised their offspring.",
+   "Length 4": "24"
+  },
+  "1794746321221": {
+   "Third Exs": "Потроха промыли водой.",
+   "Third Tra": "The guts were washed with water.",
+   "Length 3": "22"
+  },
+  "1794746321261": {
+   "Fourth Exs": "Почёт достался победителю.",
+   "Fourth Tra": "The honour went to the winner.",
+   "Length 4": "26"
+  },
+  "1794746321268": {
+   "Third Exs": "Пошлина выросла в два раза.",
+   "Third Tra": "The duty doubled.",
+   "Length 3": "27",
+   "Fourth Exs": "Он заплатил пошлину.",
+   "Fourth Tra": "He paid the duty.",
+   "Length 4": "20"
+  },
+  "1794746321276": {
+   "Second Exs": "Он любит резать правду-матку.",
+   "Second Tra": "He likes to tell it like it is.",
+   "Length 2": "29",
+   "Third Exs": "Правду-матку говорят в глаза.",
+   "Third Tra": "People say it straight to your face.",
+   "Length 3": "29",
+   "Fourth Exs": "Она резала правду-матку.",
+   "Fourth Tra": "She told it like it was.",
+   "Length 4": "24",
+   "Meaning": "to tell it like it is (set phrase)"
+  },
+  "1794746321321": {
+   "Third Exs": "Предместье утопало в зелени.",
+   "Third Tra": "The suburb was buried in greenery.",
+   "Length 3": "28",
+   "Fourth Exs": "Он вырос в предместье.",
+   "Fourth Tra": "He grew up in the suburb.",
+   "Length 4": "22"
+  },
+  "1794746321357": {
+   "Third Exs": "Предотвращение пожара зависит от нас.",
+   "Third Tra": "Preventing fire depends on us.",
+   "Length 3": "37",
+   "Fourth Exs": "Он занялся предотвращением аварий.",
+   "Fourth Tra": "He began preventing accidents.",
+   "Length 4": "34"
+  },
+  "1794746321398": {
+   "Third Exs": "Преемственность традиций сохранилась.",
+   "Third Tra": "The continuity of traditions was preserved.",
+   "Length 3": "37",
+   "Fourth Exs": "Они берегут преемственность.",
+   "Fourth Tra": "They preserve continuity.",
+   "Length 4": "28"
+  },
+  "1794746321411": {
+   "Third Exs": "Преодоление трудностей закаляет.",
+   "Third Tra": "Overcoming difficulties makes you stronger.",
+   "Length 3": "32",
+   "Fourth Exs": "Он говорил о преодолении страха.",
+   "Fourth Tra": "He talked about overcoming fear.",
+   "Length 4": "32"
+  },
+  "1794746321556": {
+   "Third Exs": "Припас кончился к зиме.",
+   "Third Tra": "The supplies ran out by winter.",
+   "Length 3": "23",
+   "Fourth Exs": "Они сделали припас на зиму.",
+   "Fourth Tra": "They laid in supplies for the winter.",
+   "Length 4": "27"
+  },
+  "1794746321789": {
+   "Third Exs": "Приставка стоит перед корнем.",
+   "Third Tra": "The prefix stands before the root.",
+   "Length 3": "29",
+   "Fourth Exs": "Он купил игровую приставку.",
+   "Fourth Tra": "He bought a game console.",
+   "Length 4": "27"
+  },
+  "1794746321809": {
+   "Fourth Exs": "Присяжный задал вопрос.",
+   "Fourth Tra": "The juror asked a question.",
+   "Length 4": "23",
+   "Meaning": "juror"
+  },
+  "1794746321822": {
+   "Fourth Exs": "Приток туристов вырос летом.",
+   "Fourth Tra": "The influx of tourists grew in summer.",
+   "Length 4": "28"
+  },
+  "1794746321829": {
+   "First Exs": "Прихватизация завода возмутила всех.",
+   "First Tra": "The illegal privatisation of the factory angered everyone.",
+   "Length 1": "36",
+   "Second Exs": "Прихватизация началась в девяностые.",
+   "Second Tra": "The seizure-privatisation began in the nineties.",
+   "Length 2": "36",
+   "Third Exs": "Он осудил прихватизацию.",
+   "Third Tra": "He condemned the seizure-privatisation.",
+   "Length 3": "24",
+   "Fourth Exs": "Прихватизация принесла им миллионы.",
+   "Fourth Tra": "The seizure-privatisation brought them millions.",
+   "Length 4": "35",
+   "Meaning": "illegal privatisation (slang)"
+  },
+  "1794746322145": {
+   "Fourth Exs": "Равнина тянулась до горизонта.",
+   "Fourth Tra": "The plain stretched to the horizon.",
+   "Length 4": "30"
+  },
+  "1794746322410": {
+   "First Exs": "Разворот на дороге запрещён.",
+   "First Tra": "U-turns on the road are prohibited.",
+   "Length 1": "28"
+  },
+  "1794746322419": {
+   "Second Exs": "Развёртывание войск началось.",
+   "Second Tra": "The deployment of troops began.",
+   "Length 2": "29",
+   "Third Exs": "Он следил за развёртыванием сети.",
+   "Third Tra": "He monitored the network deployment.",
+   "Length 3": "33",
+   "Fourth Exs": "Развёртывание системы займёт день.",
+   "Fourth Tra": "Deploying the system will take a day.",
+   "Length 4": "34"
+  },
+  "1794746322464": {
+   "Third Exs": "Разложение листьев идёт зимой.",
+   "Third Tra": "Leaf decomposition happens in winter.",
+   "Length 3": "30",
+   "Fourth Exs": "Он изучал разложение вещества.",
+   "Fourth Tra": "He studied the decomposition of the substance.",
+   "Length 4": "30"
+  },
+  "1794746322484": {
+   "Third Exs": "Размножение клеток идёт быстро.",
+   "Third Tra": "Cell reproduction is fast.",
+   "Length 3": "31",
+   "Fourth Exs": "Он изучал размножение бактерий.",
+   "Fourth Tra": "He studied bacterial reproduction.",
+   "Length 4": "31"
+  },
+  "1794746322534": {
+   "Third Exs": "Разоружение требует доверия.",
+   "Third Tra": "Disarmament requires trust.",
+   "Length 3": "28",
+   "Fourth Exs": "Они выступают за разоружение.",
+   "Fourth Tra": "They advocate disarmament.",
+   "Length 4": "29"
+  },
+  "1794746322591": {
+   "Third Exs": "Раскопка шла всё лето.",
+   "Third Tra": "The excavation went on all summer.",
+   "Length 3": "22",
+   "Fourth Exs": "Он нашёл монету при раскопке.",
+   "Fourth Tra": "He found a coin during the excavation.",
+   "Length 4": "29"
+  },
+  "1794746322605": {
+   "Third Exs": "Распознавание речи улучшилось.",
+   "Third Tra": "Speech recognition has improved.",
+   "Length 3": "30",
+   "Fourth Exs": "Он занимался распознаванием образов.",
+   "Fourth Tra": "He worked on pattern recognition.",
+   "Length 4": "36"
+  },
+  "1794746322672": {
+   "Third Exs": "Рацион спортсмена разнообразен.",
+   "Third Tra": "An athlete's diet is varied.",
+   "Length 3": "31",
+   "Fourth Exs": "Он изменил свой рацион.",
+   "Fourth Tra": "He changed his diet.",
+   "Length 4": "23"
+  },
+  "1794746322679": {
+   "Third Exs": "Реестр обновили вчера.",
+   "Third Tra": "The register was updated yesterday.",
+   "Length 3": "22",
+   "Fourth Exs": "Он проверил реестр компаний.",
+   "Fourth Tra": "He checked the company register.",
+   "Length 4": "28"
+  },
+  "1794746322695": {
+   "Fourth Exs": "Резолюция была принята единогласно.",
+   "Fourth Tra": "The resolution was adopted unanimously.",
+   "Length 4": "35"
+  },
+  "1794746322703": {
+   "Fourth Exs": "Рекламодатель заплатил вперёд.",
+   "Fourth Tra": "The advertiser paid in advance.",
+   "Length 4": "30",
+   "Third Tra": "The advertiser didn't place our ad."
+  },
+  "1794746322753": {
+   "Third Exs": "Розыгрыш закончился скандалом.",
+   "Third Tra": "The prank ended in a scandal.",
+   "Length 3": "30",
+   "Fourth Exs": "Он устроил глупый розыгрыш.",
+   "Fourth Tra": "He played a stupid prank.",
+   "Length 4": "27"
+  },
+  "1794746323024": {
+   "Third Exs": "Рубка леса шла весь день.",
+   "Third Tra": "The felling of the forest went on all day.",
+   "Length 3": "25",
+   "Fourth Exs": "Он поднялся в капитанскую рубку.",
+   "Fourth Tra": "He went up to the captain's bridge.",
+   "Length 4": "32"
+  },
+  "1794746323030": {
+   "Fourth Exs": "Руда содержит много железа.",
+   "Fourth Tra": "The ore contains a lot of iron.",
+   "Length 4": "27"
+  },
+  "1794746323037": {
+   "Third Exs": "Рудник дал первую руду.",
+   "Third Tra": "The mine produced its first ore.",
+   "Length 3": "23",
+   "Fourth Exs": "Он работал на руднике.",
+   "Fourth Tra": "He worked at the mine.",
+   "Length 4": "22"
+  },
+  "1794746323088": {
+   "Third Exs": "Самородок весил два килограмма.",
+   "Third Tra": "The nugget weighed two kilograms.",
+   "Length 3": "31",
+   "Fourth Exs": "Он нашёл золотой самородок.",
+   "Fourth Tra": "He found a gold nugget.",
+   "Length 4": "27"
+  },
+  "1794746323135": {
+   "Second Exs": "Сварщица варит трубы.",
+   "Second Tra": "The female welder welds pipes.",
+   "Length 2": "21",
+   "Third Exs": "Сварщица надела маску.",
+   "Third Tra": "The female welder put on a mask.",
+   "Length 3": "22",
+   "Fourth Exs": "На заводе нужна сварщица.",
+   "Fourth Tra": "The factory needs a female welder.",
+   "Length 4": "25"
+  },
+  "1794746323142": {
+   "Third Exs": "Свая ушла глубоко в грунт.",
+   "Third Tra": "The pile went deep into the ground.",
+   "Length 3": "26",
+   "Fourth Exs": "Мост стоит на сваях.",
+   "Fourth Tra": "The bridge stands on piles.",
+   "Length 4": "20"
+  },
+  "1794746323186": {
+   "Third Exs": "Своеобразие города привлекает туристов.",
+   "Third Tra": "The city's originality attracts tourists.",
+   "Length 3": "39",
+   "Fourth Exs": "Он ценит своеобразие языка.",
+   "Fourth Tra": "He values the peculiarity of the language.",
+   "Length 4": "27"
+  },
+  "1794746323206": {
+   "Third Exs": "Сгущение краски заняло время.",
+   "Third Tra": "Thickening the paint took time.",
+   "Length 3": "29",
+   "Fourth Exs": "Сгущение тумана испугало водителей.",
+   "Fourth Tra": "The thickening fog frightened drivers.",
+   "Length 4": "35"
+  },
+  "1794746323245": {
+   "Fourth Exs": "Он понял серьёзность угрозы.",
+   "Fourth Tra": "He understood the seriousness of the threat.",
+   "Length 4": "28"
+  },
+  "1794746323254": {
+   "Third Exs": "Сжатие файла уменьшило размер.",
+   "Third Tra": "Compressing the file reduced its size.",
+   "Length 3": "30",
+   "Fourth Exs": "Сжатие пружины требует силы.",
+   "Fourth Tra": "Compressing the spring requires force.",
+   "Length 4": "28"
+  },
+  "1794746323286": {
+   "Third Exs": "Скептицизм учёного полезен.",
+   "Third Tra": "A scientist's scepticism is useful.",
+   "Length 3": "27",
+   "Fourth Exs": "Он встретил новость со скептицизмом.",
+   "Fourth Tra": "He met the news with scepticism.",
+   "Length 4": "36"
+  },
+  "1794746323350": {
+   "Third Exs": "Скумбрия полезна для сердца.",
+   "Third Tra": "Mackerel is good for the heart.",
+   "Length 3": "28",
+   "Fourth Exs": "Он закоптил скумбрию.",
+   "Fourth Tra": "He smoked the mackerel.",
+   "Length 4": "21"
+  },
+  "1794746323370": {
+   "Fourth Exs": "Слизень оставил след.",
+   "Fourth Tra": "The slug left a trail.",
+   "Length 4": "21"
+  },
+  "1794746323644": {
+   "Third Exs": "Смерч поднял пыль в воздух.",
+   "Third Tra": "The tornado lifted dust into the air.",
+   "Length 3": "27",
+   "Fourth Exs": "Смерч снёс крышу дома.",
+   "Fourth Tra": "The tornado tore off the roof.",
+   "Length 4": "22"
+  },
+  "1794746323679": {
+   "Third Exs": "Смягчение наказания обсуждали.",
+   "Third Tra": "The softening of the punishment was discussed.",
+   "Length 3": "30",
+   "Fourth Exs": "Он просил смягчения приговора.",
+   "Fourth Tra": "He asked for the sentence to be softened.",
+   "Length 4": "30"
+  },
+  "1794746323833": {
+   "Fourth Exs": "Спряжение глагола зависит от времени.",
+   "Fourth Tra": "Verb conjugation depends on tense.",
+   "Length 4": "37"
+  },
+  "1794746323847": {
+   "First Exs": "Срочник служит уже год.",
+   "First Tra": "The conscript has served a year.",
+   "Length 1": "23",
+   "Second Exs": "Срочник получил увольнение.",
+   "Second Tra": "The conscript got leave.",
+   "Length 2": "27",
+   "Third Exs": "Он служил срочником.",
+   "Third Tra": "He served as a conscript.",
+   "Length 3": "20",
+   "Fourth Exs": "Срочника отпустили домой.",
+   "Fourth Tra": "The conscript was sent home.",
+   "Length 4": "25",
+   "Meaning": "conscript (compulsory service)"
+  },
+  "1794746323883": {
+   "Third Exs": "Стечение обстоятельств помешало.",
+   "Third Tra": "A coincidence of circumstances got in the way.",
+   "Length 3": "32",
+   "Fourth Exs": "Всё решило стечение обстоятельств.",
+   "Fourth Tra": "A coincidence of circumstances decided everything.",
+   "Length 4": "34"
+  },
+  "1794746323920": {
+   "First Exs": "Стяжка пола ещё сырая.",
+   "First Tra": "The floor screed is still wet.",
+   "Length 1": "22",
+   "Third Exs": "Стяжка высохла за сутки.",
+   "Third Tra": "The screed dried in a day.",
+   "Length 3": "24",
+   "Fourth Exs": "Рабочие залили стяжку.",
+   "Fourth Tra": "The workers poured the screed.",
+   "Length 4": "22"
+  },
+  "1794746323944": {
+   "Second Exs": "Суперяхта стоит миллионы.",
+   "Second Tra": "A superyacht costs millions.",
+   "Length 2": "25",
+   "Third Exs": "Он купил суперяхту.",
+   "Third Tra": "He bought a superyacht.",
+   "Length 3": "19",
+   "Fourth Exs": "Суперяхта пришвартовалась в порту.",
+   "Fourth Tra": "The superyacht docked in the port.",
+   "Length 4": "34",
+   "Meaning": "superyacht"
+  },
+  "1794746323960": {
+   "First Exs": "Существительное отвечает на вопрос кто?",
+   "First Tra": "A noun answers the question who?",
+   "Length 1": "39"
+  },
+  "1794746324201": {
+   "Fourth Exs": "Сырость проникла в подвал.",
+   "Fourth Tra": "The damp penetrated the basement.",
+   "Length 4": "26"
+  },
+  "1794746324217": {
+   "Second Exs": "Телесеть показала матч.",
+   "Second Tra": "The TV network showed the match.",
+   "Length 2": "23",
+   "Third Exs": "Телесеть купила права.",
+   "Third Tra": "The TV network bought the rights.",
+   "Length 3": "22",
+   "Fourth Exs": "Он работает в телесети.",
+   "Fourth Tra": "He works at the TV network.",
+   "Length 4": "23"
+  },
+  "1794746324232": {
+   "Third Exs": "Тепловоз завёлся с трудом.",
+   "Third Tra": "The diesel locomotive started with difficulty.",
+   "Length 3": "26",
+   "Fourth Exs": "Он сфотографировал тепловоз.",
+   "Fourth Tra": "He photographed the diesel locomotive.",
+   "Length 4": "28"
+  },
+  "1794746324239": {
+   "Third Exs": "Титан — спутник Сатурна.",
+   "Third Tra": "Titan is a moon of Saturn.",
+   "Length 3": "24",
+   "Fourth Exs": "Он изучает атмосферу Титана.",
+   "Fourth Tra": "He studies Titan's atmosphere.",
+   "Length 4": "28"
+  },
+  "1794746324260": {
+   "Third Exs": "Токсин быстро вывели из крови.",
+   "Third Tra": "The toxin was quickly removed from the blood.",
+   "Length 3": "30",
+   "Fourth Exs": "Токсин накапливается в печени.",
+   "Fourth Tra": "The toxin accumulates in the liver.",
+   "Length 4": "30"
+  },
+  "1794746324296": {
+   "Second Exs": "Тренд на рост цен сохранился.",
+   "Second Tra": "The upward price trend continued.",
+   "Length 2": "29",
+   "Third Exs": "Он заметил новый тренд.",
+   "Third Tra": "He noticed a new trend.",
+   "Length 3": "23",
+   "Fourth Exs": "Тренд быстро сменился.",
+   "Fourth Tra": "The trend changed quickly.",
+   "Length 4": "22",
+   "Meaning": "trend"
+  },
+  "1794746324310": {
+   "Third Exs": "Тростник растёт у воды.",
+   "Third Tra": "The reed grows by the water.",
+   "Length 3": "23",
+   "Fourth Exs": "Он срезал тростник ножом.",
+   "Fourth Tra": "He cut the reed with a knife.",
+   "Length 4": "25"
+  },
+  "1794746324319": {
+   "Third Exs": "Трубопровод проложен под землёй.",
+   "Third Tra": "The pipeline is laid underground.",
+   "Length 3": "32",
+   "Fourth Exs": "Трубопровод повредили при работах.",
+   "Fourth Tra": "The pipeline was damaged during the works.",
+   "Length 4": "34"
+  },
+  "1794746324815": {
+   "Third Exs": "Ускоритель разогнал протоны.",
+   "Third Tra": "The accelerator sped up the protons.",
+   "Length 3": "28",
+   "Fourth Exs": "Без ускорителя ракета не взлетит.",
+   "Fourth Tra": "Without the booster the rocket won't take off.",
+   "Length 4": "33"
+  },
+  "1794746324850": {
+   "Third Exs": "Устье реки впадает в море.",
+   "Third Tra": "The river's mouth flows into the sea.",
+   "Length 3": "26",
+   "Fourth Exs": "Город стоит у устья реки.",
+   "Fourth Tra": "The town stands at the river's mouth.",
+   "Length 4": "25"
+  },
+  "1794746324865": {
+   "Fourth Exs": "Усыновление заняло почти год.",
+   "Fourth Tra": "The adoption took almost a year.",
+   "Length 4": "29"
+  },
+  "1794746324924": {
+   "Fourth Exs": "Фельдшер осмотрел больного.",
+   "Fourth Tra": "The paramedic examined the patient.",
+   "Length 4": "27"
+  },
+  "1794746324931": {
+   "Third Exs": "Форточка была открыта всю ночь.",
+   "Third Tra": "The small window was open all night.",
+   "Length 3": "31",
+   "Fourth Exs": "Он закрыл форточку перед сном.",
+   "Fourth Tra": "He closed the small window before bed.",
+   "Length 4": "30"
+  },
+  "1794746324991": {
+   "Third Exs": "Химиотерапия длилась полгода.",
+   "Third Tra": "Chemotherapy lasted six months.",
+   "Length 3": "29",
+   "Fourth Exs": "После химиотерапии он окреп.",
+   "Fourth Tra": "After chemotherapy he grew stronger.",
+   "Length 4": "28"
+  },
+  "1794746325019": {
+   "First Exs": "Хлопок растёт в жарких странах.",
+   "First Tra": "Cotton grows in hot countries.",
+   "Length 1": "31"
+  },
+  "1794746325033": {
+   "Fourth Exs": "Хранилище охраняется круглосуточно.",
+   "Fourth Tra": "The storage is guarded around the clock.",
+   "Length 4": "35",
+   "Third Tra": "Tom carried two crates into the storage room."
+  },
+  "1794746325041": {
+   "Fourth Exs": "Хребет тянется на сотни километров.",
+   "Fourth Tra": "The range stretches for hundreds of kilometres.",
+   "Length 4": "35",
+   "Third Tra": "What is the mountain range called?"
+  },
+  "1794746325058": {
+   "Second Exs": "Хрупкость стекла всем известна.",
+   "Second Tra": "The fragility of glass is well known.",
+   "Length 2": "31",
+   "Third Exs": "Он боялся хрупкости отношений.",
+   "Third Tra": "He feared the fragility of the relationship.",
+   "Length 3": "30",
+   "Fourth Exs": "Хрупкость костей растёт с возрастом.",
+   "Fourth Tra": "Bone fragility increases with age.",
+   "Length 4": "36"
+  },
+  "1794746325111": {
+   "First Exs": "Чепуха какая-то!",
+   "First Tra": "What nonsense!",
+   "Length 1": "16"
+  },
+  "1794746325188": {
+   "Fourth Exs": "Шествие двинулось к площади.",
+   "Fourth Tra": "The procession moved towards the square.",
+   "Length 4": "28"
+  },
+  "1794746325397": {
+   "Third Exs": "Шлюз открыли для прохода судов.",
+   "Third Tra": "The lock was opened for ships to pass.",
+   "Length 3": "31",
+   "Fourth Exs": "Он ждал у шлюза.",
+   "Fourth Tra": "He waited at the lock.",
+   "Length 4": "16"
+  },
+  "1794746325427": {
+   "Fourth Exs": "Эта штуковина не работает.",
+   "Fourth Tra": "This thing doesn't work.",
+   "Length 4": "26",
+   "Third Tra": "Could you hand me that thingamajig?"
+  },
+  "1794746325438": {
+   "Third Exs": "Шуруп вошёл в доску легко.",
+   "Third Tra": "The screw went into the board easily.",
+   "Length 3": "26",
+   "Fourth Exs": "Он закрутил шуруп отвёрткой.",
+   "Fourth Tra": "He tightened the screw with a screwdriver.",
+   "Length 4": "28"
+  },
+  "1794746325448": {
+   "First Exs": "Щелкунчик сломал орех.",
+   "First Tra": "The nutcracker cracked the nut.",
+   "Length 1": "22",
+   "Third Exs": "Он подарил ей щелкунчика.",
+   "Third Tra": "He gave her a nutcracker.",
+   "Length 3": "25",
+   "Fourth Exs": "Щелкунчик стоял у камина.",
+   "Fourth Tra": "The nutcracker stood by the fireplace.",
+   "Length 4": "25"
+  },
+  "1794746325479": {
+   "Third Exs": "Электровоз идёт без дыма.",
+   "Third Tra": "The electric locomotive runs without smoke.",
+   "Length 3": "25",
+   "Fourth Exs": "Электровоз тянет тяжёлый состав.",
+   "Fourth Tra": "The electric locomotive hauls a heavy train.",
+   "Length 4": "32"
+  },
+  "1794746325498": {
+   "First Exs": "Электростеклоподъёмник не работает.",
+   "First Tra": "The electric window regulator doesn't work.",
+   "Length 1": "35",
+   "Second Exs": "Он починил электростеклоподъёмник.",
+   "Second Tra": "He fixed the electric window regulator.",
+   "Length 2": "34",
+   "Third Exs": "Электростеклоподъёмник сломался.",
+   "Third Tra": "The electric window regulator broke.",
+   "Length 3": "32",
+   "Fourth Exs": "В двери стоит электростеклоподъёмник.",
+   "Fourth Tra": "There is an electric window regulator in the door.",
+   "Length 4": "37",
+   "Meaning": "electric window regulator"
+  }
+ }
+}

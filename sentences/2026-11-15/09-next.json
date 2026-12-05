@@ -1,0 +1,414 @@
+[
+  {
+    "note_id": 1619783331658,
+    "word": "вы́веска",
+    "sentences": [
+      {"slot": 2, "ru": "Яркая вывеска привлекла внимание.", "en": "The bright sign attracted attention."},
+      {"slot": 3, "ru": "Без вывески магазин не найти.", "en": "The shop cannot be found without a sign."},
+      {"slot": 4, "ru": "Он повесил вывеску.", "en": "He hung up the sign."}
+    ]
+  },
+  {
+    "note_id": 1619783332807,
+    "word": "о́тзыв",
+    "sentences": [
+      {"slot": 2, "ru": "Хороший отзыв важен.", "en": "A good review is important."},
+      {"slot": 3, "ru": "Без отзыва книгу не заметят.", "en": "The book will not be noticed without a review."},
+      {"slot": 4, "ru": "Об отзыве спросили автора.", "en": "They asked the author about the review."}
+    ]
+  },
+  {
+    "note_id": 1619783333218,
+    "word": "вдоль",
+    "sentences": [
+      {"slot": 2, "ru": "Мы шли вдоль реки.", "en": "We walked along the river."},
+      {"slot": 3, "ru": "Вдоль дороги росли деревья.", "en": "Trees grew along the road."},
+      {"slot": 4, "ru": "Он смотрел вдоль улицы.", "en": "He looked along the street."}
+    ]
+  },
+  {
+    "note_id": 1619783334576,
+    "word": "звено́",
+    "sentences": [
+      {"slot": 2, "ru": "Важное звено цепи порвалось.", "en": "An important link of the chain broke."},
+      {"slot": 3, "ru": "Без звена цепь не держит.", "en": "The chain does not hold without a link."},
+      {"slot": 4, "ru": "О звене цепи говорили.", "en": "They talked about the chain link."}
+    ]
+  },
+  {
+    "note_id": 1619783335042,
+    "word": "сочета́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Удачное сочетание цветов радует.", "en": "A successful combination of colours pleases."},
+      {"slot": 3, "ru": "Без сочетания вкусов блюдо скучно.", "en": "The dish is dull without a combination of flavours."},
+      {"slot": 4, "ru": "О сочетании стилей спорили.", "en": "They argued about the combination of styles."}
+    ]
+  },
+  {
+    "note_id": 1619783334366,
+    "word": "те́сно",
+    "sentences": [
+      {"slot": 2, "ru": "В комнате тесно.", "en": "The room is cramped."},
+      {"slot": 3, "ru": "Они жили тесно.", "en": "They lived in cramped conditions."},
+      {"slot": 4, "ru": "Платье сидело тесно.", "en": "The dress fitted tightly."}
+    ]
+  },
+  {
+    "note_id": 1619783334479,
+    "word": "передово́й",
+    "sentences": [
+      {"slot": 2, "ru": "Передовой метод внедрили.", "en": "The advanced method was implemented."},
+      {"slot": 3, "ru": "Передовая технология помогла.", "en": "Advanced technology helped."},
+      {"slot": 4, "ru": "Передовые страны инвестируют.", "en": "Advanced countries invest."}
+    ]
+  },
+  {
+    "note_id": 1619783333237,
+    "word": "пресле́довать",
+    "sentences": [
+      {"slot": 2, "ru": "Я преследую свои цели.", "en": "I pursue my goals."},
+      {"slot": 3, "ru": "Она преследовала мечту.", "en": "She pursued a dream."},
+      {"slot": 4, "ru": "Они преследуют нарушителя.", "en": "They are pursuing the offender."}
+    ]
+  },
+  {
+    "note_id": 1619783334467,
+    "word": "превыша́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я превышаю скорость.", "en": "I am exceeding the speed limit."},
+      {"slot": 3, "ru": "Она превышала норму.", "en": "She exceeded the norm."},
+      {"slot": 4, "ru": "Цены превышают ожидания.", "en": "Prices exceed expectations."}
+    ]
+  },
+  {
+    "note_id": 1619783332480,
+    "word": "соверша́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я совершаю ошибку.", "en": "I am making a mistake."},
+      {"slot": 3, "ru": "Она совершала покупки.", "en": "She was making purchases."},
+      {"slot": 4, "ru": "Они совершают открытия.", "en": "They make discoveries."}
+    ]
+  },
+  {
+    "note_id": 1619783334527,
+    "word": "неоднокра́тно",
+    "sentences": [
+      {"slot": 2, "ru": "Он неоднократно звонил.", "en": "He called repeatedly."},
+      {"slot": 3, "ru": "Мы неоднократно обсуждали это.", "en": "We discussed it repeatedly."},
+      {"slot": 4, "ru": "Она неоднократно ошибалась.", "en": "She was mistaken repeatedly."}
+    ]
+  },
+  {
+    "note_id": 1619783332494,
+    "word": "выделя́ть",
+    "sentences": [
+      {"slot": 3, "ru": "Я выделяю главное.", "en": "I highlight the main point."},
+      {"slot": 4, "ru": "Она выделяла лучшее.", "en": "She singled out the best."}
+    ]
+  },
+  {
+    "note_id": 1619783334697,
+    "word": "избира́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я избираю новый путь.", "en": "I choose a new path."},
+      {"slot": 3, "ru": "Она избирала президента.", "en": "She was electing the president."},
+      {"slot": 4, "ru": "Они избирают депутатов.", "en": "They elect deputies."}
+    ]
+  },
+  {
+    "note_id": 1619783331623,
+    "word": "плита́",
+    "sentences": [
+      {"slot": 2, "ru": "Новая плита стояла на кухне.", "en": "The new stove stood in the kitchen."},
+      {"slot": 3, "ru": "Без плиты обед не согреть.", "en": "Dinner cannot be heated without a stove."},
+      {"slot": 4, "ru": "Он поставил плиту.", "en": "He installed the stove."}
+    ]
+  },
+  {
+    "note_id": 1619783332717,
+    "word": "светло́",
+    "sentences": [
+      {"slot": 2, "ru": "В комнате светло.", "en": "The room is light."},
+      {"slot": 3, "ru": "На улице стало светло.", "en": "It became light outside."},
+      {"slot": 4, "ru": "Здесь светло и тихо.", "en": "It is light and quiet here."}
+    ]
+  },
+  {
+    "note_id": 1619783334983,
+    "word": "обще́ственный",
+    "sentences": [
+      {"slot": 2, "ru": "Общественный транспорт опаздывал.", "en": "Public transport was late."},
+      {"slot": 3, "ru": "Общественная жизнь кипела.", "en": "Public life was bustling."},
+      {"slot": 4, "ru": "Общественные места закрыты.", "en": "Public places are closed."}
+    ]
+  },
+  {
+    "note_id": 1619783334836,
+    "word": "вноси́ться",
+    "sentences": [
+      {"slot": 2, "ru": "В проект вносится правка.", "en": "An amendment is being made to the project."},
+      {"slot": 3, "ru": "В отчёт вносилась правка.", "en": "An amendment was being made to the report."},
+      {"slot": 4, "ru": "В планы вносятся изменения.", "en": "Changes are being made to the plans."}
+    ]
+  },
+  {
+    "note_id": 1619783334684,
+    "word": "нали́чие",
+    "sentences": [
+      {"slot": 2, "ru": "Фактическое наличие товара проверяли.", "en": "They checked the actual availability of the goods."},
+      {"slot": 3, "ru": "Без наличия улик дело не откроют.", "en": "The case will not be opened without evidence."},
+      {"slot": 4, "ru": "О наличии проблем писали.", "en": "They wrote about the presence of problems."}
+    ]
+  },
+  {
+    "note_id": 1619783334121,
+    "word": "во́льный",
+    "sentences": [
+      {"slot": 2, "ru": "Вольный ветер гулял.", "en": "A free wind blew."},
+      {"slot": 3, "ru": "Вольная жизнь манила.", "en": "A free life beckoned."},
+      {"slot": 4, "ru": "Вольные люди живут здесь.", "en": "Free people live here."}
+    ]
+  },
+  {
+    "note_id": 1619783330569,
+    "word": "означа́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Это означает риск.", "en": "This means risk."},
+      {"slot": 3, "ru": "Раньше это означало другое.", "en": "Previously this meant something else."},
+      {"slot": 4, "ru": "Слова означают разное.", "en": "Words mean different things."}
+    ]
+  },
+  {
+    "note_id": 1619783331746,
+    "word": "достава́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Мне достаётся много работы.", "en": "I get a lot of work."},
+      {"slot": 3, "ru": "Ему доставалась лучшая доля.", "en": "He got the best share."},
+      {"slot": 4, "ru": "Детям достаются подарки.", "en": "The children get presents."}
+    ]
+  },
+  {
+    "note_id": 1619783332868,
+    "word": "привлека́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я привлекаю внимание.", "en": "I attract attention."},
+      {"slot": 3, "ru": "Она привлекала всех улыбкой.", "en": "She attracted everyone with her smile."},
+      {"slot": 4, "ru": "Они привлекают инвестиции.", "en": "They attract investment."}
+    ]
+  },
+  {
+    "note_id": 1619783334941,
+    "word": "распределе́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Равное распределение важно.", "en": "Equal distribution is important."},
+      {"slot": 3, "ru": "Без распределения ролей не начать.", "en": "They cannot start without distributing roles."},
+      {"slot": 4, "ru": "О распределении доходов спорили.", "en": "They argued about income distribution."}
+    ]
+  },
+  {
+    "note_id": 1619783331794,
+    "word": "удостовере́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Новое удостоверение выдали.", "en": "A new certificate was issued."},
+      {"slot": 3, "ru": "Без удостоверения не пустят.", "en": "They will not let you in without a certificate."},
+      {"slot": 4, "ru": "Об удостоверении спросили охранника.", "en": "They asked the guard about the certificate."}
+    ]
+  },
+  {
+    "note_id": 1619783331256,
+    "word": "вынима́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я вынимаю ключи из кармана.", "en": "I take the keys out of my pocket."},
+      {"slot": 3, "ru": "Она вынимала письмо из конверта.", "en": "She took the letter out of the envelope."},
+      {"slot": 4, "ru": "Они вынимают вещи из сумки.", "en": "They take things out of the bag."}
+    ]
+  },
+  {
+    "note_id": 1619783331264,
+    "word": "тро́гать",
+    "sentences": [
+      {"slot": 2, "ru": "Я трогаю витрину.", "en": "I touch the shop window."},
+      {"slot": 3, "ru": "Она трогала цветы.", "en": "She was touching the flowers."},
+      {"slot": 4, "ru": "Дети трогают всё подряд.", "en": "Children touch everything."}
+    ]
+  },
+  {
+    "note_id": 1619783333169,
+    "word": "возраже́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Серьёзное возражение прозвучало.", "en": "A serious objection was heard."},
+      {"slot": 3, "ru": "Без возражения решение приняли.", "en": "The decision was made without objection."},
+      {"slot": 4, "ru": "О возражении узнали поздно.", "en": "They learned about the objection late."}
+    ]
+  },
+  {
+    "note_id": 1619783332626,
+    "word": "учи́тывать",
+    "sentences": [
+      {"slot": 2, "ru": "Я учитываю все мнения.", "en": "I take all opinions into account."},
+      {"slot": 3, "ru": "Она учитывала опыт.", "en": "She considered experience."},
+      {"slot": 4, "ru": "Они учитывают погоду.", "en": "They take the weather into account."}
+    ]
+  },
+  {
+    "note_id": 1619783331701,
+    "word": "гляде́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я гляжу в окно.", "en": "I look out of the window."},
+      {"slot": 3, "ru": "Она глядела на море.", "en": "She was looking at the sea."},
+      {"slot": 4, "ru": "Они глядят на звёзды.", "en": "They look at the stars."}
+    ]
+  },
+  {
+    "note_id": 1619783332873,
+    "word": "пропада́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я пропадаю на работе.", "en": "I disappear at work."},
+      {"slot": 3, "ru": "Она пропадала надолго.", "en": "She disappeared for a long time."},
+      {"slot": 4, "ru": "Деньги пропадают зря.", "en": "Money is lost for nothing."}
+    ]
+  },
+  {
+    "note_id": 1619783331806,
+    "word": "выполза́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я выползаю из палатки.", "en": "I crawl out of the tent."},
+      {"slot": 3, "ru": "Она выползала из машины.", "en": "She was crawling out of the car."},
+      {"slot": 4, "ru": "Насекомые выползают из щелей.", "en": "Insects crawl out of the cracks."}
+    ]
+  },
+  {
+    "note_id": 1619783331610,
+    "word": "хране́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Долгое хранение портит продукты.", "en": "Long storage spoils food."},
+      {"slot": 3, "ru": "Без хранения в холоде мясо пропадёт.", "en": "Meat will spoil without cold storage."},
+      {"slot": 4, "ru": "О хранении документов писали.", "en": "They wrote about document storage."}
+    ]
+  },
+  {
+    "note_id": 1619783332182,
+    "word": "постро́йка",
+    "sentences": [
+      {"slot": 2, "ru": "Новая постройка началась весной.", "en": "The new building work began in spring."},
+      {"slot": 3, "ru": "Без постройки завода нет работы.", "en": "There is no work without building the factory."},
+      {"slot": 4, "ru": "Он осмотрел постройку.", "en": "He inspected the building."}
+    ]
+  },
+  {
+    "note_id": 1619783331340,
+    "word": "кива́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я киваю в ответ.", "en": "I nod in reply."},
+      {"slot": 3, "ru": "Она кивала головой.", "en": "She nodded her head."},
+      {"slot": 4, "ru": "Люди кивают друг другу.", "en": "People nod to each other."}
+    ]
+  },
+  {
+    "note_id": 1619783331367,
+    "word": "небе́сный",
+    "sentences": [
+      {"slot": 2, "ru": "Небесный свод потемнел.", "en": "The sky darkened."},
+      {"slot": 3, "ru": "Небесная синева манила.", "en": "The blue sky beckoned."},
+      {"slot": 4, "ru": "Небесные тела изучают.", "en": "Celestial bodies are studied."}
+    ]
+  },
+  {
+    "note_id": 1619783331944,
+    "word": "насмотре́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Я насмотрелся на это.", "en": "I have seen enough of this."},
+      {"slot": 3, "ru": "Она насмотрелась ужасов.", "en": "She has seen enough horrors."},
+      {"slot": 4, "ru": "Мы насмотрелись вдоволь.", "en": "We have seen plenty."}
+    ]
+  },
+  {
+    "note_id": 1619783333654,
+    "word": "обща́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Я общаюсь с друзьями.", "en": "I communicate with friends."},
+      {"slot": 3, "ru": "Она общалась редко.", "en": "She communicated rarely."},
+      {"slot": 4, "ru": "Они общаются каждый день.", "en": "They communicate every day."}
+    ]
+  },
+  {
+    "note_id": 1619783334796,
+    "word": "прогла́тывать",
+    "sentences": [
+      {"slot": 2, "ru": "Я проглатываю таблетку.", "en": "I swallow the pill."},
+      {"slot": 3, "ru": "Она проглатывала слова.", "en": "She swallowed her words."},
+      {"slot": 4, "ru": "Дети проглатывают еду быстро.", "en": "Children swallow food quickly."}
+    ]
+  },
+  {
+    "note_id": 1619783331719,
+    "word": "разраба́тывать",
+    "sentences": [
+      {"slot": 2, "ru": "Я разрабатываю план.", "en": "I am developing a plan."},
+      {"slot": 3, "ru": "Она разрабатывала проект.", "en": "She was developing the project."},
+      {"slot": 4, "ru": "Они разрабатывают новые модели.", "en": "They develop new models."}
+    ]
+  },
+  {
+    "note_id": 1619783335011,
+    "word": "осуществля́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я осуществляю контроль.", "en": "I exercise control."},
+      {"slot": 3, "ru": "Она осуществляла надзор.", "en": "She carried out supervision."},
+      {"slot": 4, "ru": "Они осуществляют проект.", "en": "They implement the project."}
+    ]
+  },
+  {
+    "note_id": 1619783331922,
+    "word": "отврати́тельный",
+    "sentences": [
+      {"slot": 2, "ru": "Отвратительный запах стоял в комнате.", "en": "A disgusting smell filled the room."},
+      {"slot": 3, "ru": "Отвратительная погода испортила день.", "en": "The disgusting weather ruined the day."},
+      {"slot": 4, "ru": "Отвратительные условия труда вредят.", "en": "Disgusting working conditions are harmful."}
+    ]
+  },
+  {
+    "note_id": 1619783332801,
+    "word": "расположе́ние",
+    "sentences": [
+      {"slot": 3, "ru": "Удобное расположение важно.", "en": "A convenient location is important."},
+      {"slot": 4, "ru": "Без расположения к себе не добиться.", "en": "You cannot succeed without winning people over."}
+    ]
+  },
+  {
+    "note_id": 1619783331685,
+    "word": "забыва́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я забываю имена.", "en": "I forget names."},
+      {"slot": 3, "ru": "Она забывала обещания.", "en": "She forgot promises."},
+      {"slot": 4, "ru": "Они забывают о главном.", "en": "They forget the main thing."}
+    ]
+  },
+  {
+    "note_id": 1619783331527,
+    "word": "взве́шивать",
+    "sentences": [
+      {"slot": 2, "ru": "Я взвешиваю продукты.", "en": "I weigh the products."},
+      {"slot": 3, "ru": "Она взвешивала муку.", "en": "She was weighing the flour."},
+      {"slot": 4, "ru": "Продавцы взвешивают товар.", "en": "The sellers weigh the goods."}
+    ]
+  },
+  {
+    "note_id": 1619783333227,
+    "word": "отсу́тствовать",
+    "sentences": [
+      {"slot": 2, "ru": "Я отсутствую на работе.", "en": "I am absent from work."},
+      {"slot": 3, "ru": "Она отсутствовала неделю.", "en": "She was absent for a week."},
+      {"slot": 4, "ru": "Они отсутствуют по уважительной причине.", "en": "They are absent for a valid reason."}
+    ]
+  },
+  {
+    "note_id": 1619783332673,
+    "word": "отча́сти",
+    "sentences": [
+      {"slot": 2, "ru": "Это отчасти правда.", "en": "This is partly true."},
+      {"slot": 3, "ru": "Он отчасти виноват.", "en": "He is partly to blame."},
+      {"slot": 4, "ru": "Мы отчасти согласны.", "en": "We partly agree."}
+    ]
+  }
+]

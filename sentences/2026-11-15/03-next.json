@@ -1,0 +1,444 @@
+[
+  {
+    "note_id": 1619783334049,
+    "word": "расстро́йство",
+    "sentences": [
+      {"slot": 2, "ru": "Серьёзное расстройство напугало врача.", "en": "A serious disorder alarmed the doctor."},
+      {"slot": 3, "ru": "Без расстройства не обошлось.", "en": "It did not pass without distress."},
+      {"slot": 4, "ru": "О расстройстве узнали поздно.", "en": "They learned about the disorder late."}
+    ]
+  },
+  {
+    "note_id": 1619783334459,
+    "word": "наверняка́",
+    "sentences": [
+      {"slot": 2, "ru": "Он наверняка придёт.", "en": "He will surely come."},
+      {"slot": 3, "ru": "Наверняка мы опоздаем.", "en": "We will surely be late."},
+      {"slot": 4, "ru": "Я наверняка это знаю.", "en": "I know this for certain."}
+    ]
+  },
+  {
+    "note_id": 1619783334015,
+    "word": "разве́дка",
+    "sentences": [
+      {"slot": 2, "ru": "Новая разведка донесла данные.", "en": "The new reconnaissance reported data."},
+      {"slot": 3, "ru": "Без разведки армия слепа.", "en": "Without reconnaissance an army is blind."},
+      {"slot": 4, "ru": "О разведке писали газеты.", "en": "The newspapers wrote about intelligence."}
+    ]
+  },
+  {
+    "note_id": 1619783333866,
+    "word": "совпада́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Мой ответ совпадает с твоим.", "en": "My answer coincides with yours."},
+      {"slot": 3, "ru": "Она совпадала с ним во всём.", "en": "She agreed with him in everything."},
+      {"slot": 4, "ru": "Наши планы совпадают.", "en": "Our plans coincide."}
+    ]
+  },
+  {
+    "note_id": 1619783333044,
+    "word": "схо́дство",
+    "sentences": [
+      {"slot": 2, "ru": "Поразительное сходство заметили все.", "en": "Everyone noticed the striking similarity."},
+      {"slot": 3, "ru": "Без сходства их не сравнить.", "en": "Without similarity they cannot be compared."},
+      {"slot": 4, "ru": "О сходстве говорили долго.", "en": "They talked about the similarity for a long time."}
+    ]
+  },
+  {
+    "note_id": 1619783334408,
+    "word": "попада́ться",
+    "sentences": [
+      {"slot": 3, "ru": "Я попадаюсь на уловки.", "en": "I fall for tricks."},
+      {"slot": 4, "ru": "Она попадалась мне часто.", "en": "I often came across her."}
+    ]
+  },
+  {
+    "note_id": 1619783332570,
+    "word": "отвраще́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Сильное отвращение он скрыл.", "en": "He hid his strong disgust."},
+      {"slot": 3, "ru": "Без отвращения смотреть нельзя.", "en": "One cannot watch without disgust."},
+      {"slot": 4, "ru": "Об отвращении он молчал.", "en": "He kept silent about his disgust."}
+    ]
+  },
+  {
+    "note_id": 1619783333737,
+    "word": "собира́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я собираю грибы в лесу.", "en": "I gather mushrooms in the forest."},
+      {"slot": 3, "ru": "Она собирала детей в школу.", "en": "She was getting the children ready for school."},
+      {"slot": 4, "ru": "Они собирают старые монеты.", "en": "They collect old coins."}
+    ]
+  },
+  {
+    "note_id": 1619783331445,
+    "word": "зато́",
+    "sentences": [
+      {"slot": 2, "ru": "Он устал, зато всё успел.", "en": "He was tired, but he got everything done."},
+      {"slot": 3, "ru": "Дом старый, зато тёплый.", "en": "The house is old, but warm."},
+      {"slot": 4, "ru": "Работа трудная, зато интересная.", "en": "The work is hard, but interesting."}
+    ]
+  },
+  {
+    "note_id": 1619783332778,
+    "word": "назначе́ние",
+    "sentences": [
+      {"slot": 3, "ru": "Новое назначение удивило всех.", "en": "The new appointment surprised everyone."},
+      {"slot": 4, "ru": "Без назначения врач не придёт.", "en": "The doctor will not come without a prescription."}
+    ]
+  },
+  {
+    "note_id": 1619783331314,
+    "word": "пока́зывать",
+    "sentences": [
+      {"slot": 2, "ru": "Я показываю гостям город.", "en": "I show the guests the city."},
+      {"slot": 3, "ru": "Она показывала нам альбом.", "en": "She was showing us the album."},
+      {"slot": 4, "ru": "Они показывают новые фильмы.", "en": "They show new films."}
+    ]
+  },
+  {
+    "note_id": 1619783333701,
+    "word": "пло́тно",
+    "sentences": [
+      {"slot": 2, "ru": "Дверь плотно закрыта.", "en": "The door is tightly shut."},
+      {"slot": 3, "ru": "Он плотно поел утром.", "en": "He had a hearty breakfast."},
+      {"slot": 4, "ru": "Крышка плотно прилегает.", "en": "The lid fits tightly."}
+    ]
+  },
+  {
+    "note_id": 1619783334031,
+    "word": "заме́тка",
+    "sentences": [
+      {"slot": 3, "ru": "Короткая заметка вышла утром.", "en": "A short article came out in the morning."},
+      {"slot": 4, "ru": "Без заметки редактор не поверит.", "en": "The editor will not believe it without a note."}
+    ]
+  },
+  {
+    "note_id": 1619783334855,
+    "word": "поступле́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Раннее поступление в вуз помогло.", "en": "Early admission to university helped."},
+      {"slot": 3, "ru": "Без поступления он грустил.", "en": "He was sad without an offer of admission."},
+      {"slot": 4, "ru": "О поступлении узнали в июле.", "en": "They learned about the admission in July."}
+    ]
+  },
+  {
+    "note_id": 1619783334652,
+    "word": "установле́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Мирное установление порядка важно.", "en": "The peaceful establishment of order is important."},
+      {"slot": 3, "ru": "Без установления истины нет суда.", "en": "Without establishing the truth there is no trial."},
+      {"slot": 4, "ru": "Об установлении мира писали.", "en": "They wrote about the establishment of peace."}
+    ]
+  },
+  {
+    "note_id": 1619783335161,
+    "word": "размеще́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Новое размещение войск тревожит.", "en": "The new deployment of troops is alarming."},
+      {"slot": 3, "ru": "Без размещения гостей не устроить.", "en": "The guests cannot be accommodated without placement."},
+      {"slot": 4, "ru": "О размещении баз спорили.", "en": "They argued about the deployment of bases."}
+    ]
+  },
+  {
+    "note_id": 1619783334606,
+    "word": "изображе́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Яркое изображение висело в зале.", "en": "A bright image hung in the hall."},
+      {"slot": 3, "ru": "Без изображения текст скучен.", "en": "Without an image the text is dull."},
+      {"slot": 4, "ru": "Об изображении спорили знатоки.", "en": "Experts argued about the image."}
+    ]
+  },
+  {
+    "note_id": 1619783331730,
+    "word": "упомина́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я упоминаю его часто.", "en": "I mention him often."},
+      {"slot": 3, "ru": "Она упоминала эту книгу.", "en": "She mentioned this book."},
+      {"slot": 4, "ru": "Они упоминают старые правила.", "en": "They mention the old rules."}
+    ]
+  },
+  {
+    "note_id": 1619783332813,
+    "word": "пло́тный",
+    "sentences": [
+      {"slot": 2, "ru": "Плотный туман покрыл поле.", "en": "Thick fog covered the field."},
+      {"slot": 3, "ru": "Плотная ткань не промокает.", "en": "Dense fabric does not get wet."},
+      {"slot": 4, "ru": "Плотные шторы закрывали окно.", "en": "Heavy curtains covered the window."}
+    ]
+  },
+  {
+    "note_id": 1619783331227,
+    "word": "посеща́ть",
+    "sentences": [
+      {"slot": 3, "ru": "Я посещаю музей по субботам.", "en": "I visit the museum on Saturdays."},
+      {"slot": 4, "ru": "Она посещала курсы английского.", "en": "She attended English courses."}
+    ]
+  },
+  {
+    "note_id": 1619783332492,
+    "word": "пре́жний",
+    "sentences": [
+      {"slot": 2, "ru": "Прежний директор уехал.", "en": "The previous director left."},
+      {"slot": 3, "ru": "Прежняя работа ей нравилась.", "en": "She liked her previous job."},
+      {"slot": 4, "ru": "Прежние друзья не звонили.", "en": "Her former friends did not call."}
+    ]
+  },
+  {
+    "note_id": 1619783331773,
+    "word": "предстоя́щий",
+    "sentences": [
+      {"slot": 2, "ru": "Предстоящий экзамен всех пугал.", "en": "The forthcoming exam frightened everyone."},
+      {"slot": 3, "ru": "Предстоящая поездка радовала.", "en": "The forthcoming trip was a joy."},
+      {"slot": 4, "ru": "Предстоящие дни казались долгими.", "en": "The coming days seemed long."}
+    ]
+  },
+  {
+    "note_id": 1619783330596,
+    "word": "торопи́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Я тороплюсь на работу.", "en": "I am rushing to work."},
+      {"slot": 3, "ru": "Она торопилась к поезду.", "en": "She was rushing for the train."},
+      {"slot": 4, "ru": "Они торопятся домой.", "en": "They are hurrying home."}
+    ]
+  },
+  {
+    "note_id": 1619783331590,
+    "word": "зря",
+    "sentences": [
+      {"slot": 2, "ru": "Ты зря волнуешься.", "en": "You are worrying for nothing."},
+      {"slot": 3, "ru": "Мы зря пришли так рано.", "en": "We came so early for nothing."},
+      {"slot": 4, "ru": "Он зря обидел друга.", "en": "He offended his friend for nothing."}
+    ]
+  },
+  {
+    "note_id": 1619783335066,
+    "word": "про́чный",
+    "sentences": [
+      {"slot": 2, "ru": "Прочный мост выдержит всё.", "en": "A sturdy bridge will withstand anything."},
+      {"slot": 3, "ru": "Прочная верёвка не порвётся.", "en": "A strong rope will not break."},
+      {"slot": 4, "ru": "Прочные стены защищают дом.", "en": "Solid walls protect the house."}
+    ]
+  },
+  {
+    "note_id": 1619783332286,
+    "word": "обрета́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я обретаю покой в тишине.", "en": "I find peace in silence."},
+      {"slot": 3, "ru": "Она обретала уверенность.", "en": "She was gaining confidence."},
+      {"slot": 4, "ru": "Они обретают новых друзей.", "en": "They find new friends."}
+    ]
+  },
+  {
+    "note_id": 1619783331033,
+    "word": "опуска́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Я опускаюсь по лестнице.", "en": "I go down the stairs."},
+      {"slot": 3, "ru": "Она опускалась медленно.", "en": "She was descending slowly."},
+      {"slot": 4, "ru": "Они опускаются в метро.", "en": "They go down into the metro."}
+    ]
+  },
+  {
+    "note_id": 1619783330795,
+    "word": "подходи́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я подхожу к окну.", "en": "I approach the window."},
+      {"slot": 3, "ru": "Она подходила к дому.", "en": "She was approaching the house."},
+      {"slot": 4, "ru": "Они подходят к кассе.", "en": "They approach the ticket office."}
+    ]
+  },
+  {
+    "note_id": 1619783334026,
+    "word": "подтвержде́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Письменное подтверждение пришло утром.", "en": "Written confirmation arrived in the morning."},
+      {"slot": 3, "ru": "Без подтверждения сделку не провести.", "en": "The deal cannot be made without confirmation."},
+      {"slot": 4, "ru": "О подтверждении сообщили по телефону.", "en": "They announced the confirmation by phone."}
+    ]
+  },
+  {
+    "note_id": 1619783332993,
+    "word": "расстоя́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Большое расстояние их разделяло.", "en": "A great distance separated them."},
+      {"slot": 3, "ru": "Без расстояния нет движения.", "en": "Without distance there is no movement."},
+      {"slot": 4, "ru": "О расстоянии он не думал.", "en": "He did not think about the distance."}
+    ]
+  },
+  {
+    "note_id": 1619783334222,
+    "word": "применя́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я применяю это правило.", "en": "I apply this rule."},
+      {"slot": 3, "ru": "Она применяла новые методы.", "en": "She applied new methods."},
+      {"slot": 4, "ru": "Они применяют силу редко.", "en": "They rarely use force."}
+    ]
+  },
+  {
+    "note_id": 1619783330998,
+    "word": "собира́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Я собираюсь уехать завтра.", "en": "I intend to leave tomorrow."},
+      {"slot": 3, "ru": "Она собиралась долго.", "en": "She took a long time getting ready."},
+      {"slot": 4, "ru": "Они собираются в дорогу.", "en": "They are preparing for the journey."}
+    ]
+  },
+  {
+    "note_id": 1619783333637,
+    "word": "устра́ивать",
+    "sentences": [
+      {"slot": 3, "ru": "Я устраиваю праздник дома.", "en": "I am arranging a party at home."},
+      {"slot": 4, "ru": "Она устраивала всех на работу.", "en": "She found jobs for everyone."}
+    ]
+  },
+  {
+    "note_id": 1619783333128,
+    "word": "непреме́нно",
+    "sentences": [
+      {"slot": 2, "ru": "Я непременно приду.", "en": "I will certainly come."},
+      {"slot": 3, "ru": "Она непременно всё расскажет.", "en": "She will certainly tell everything."},
+      {"slot": 4, "ru": "Непременно позвони мне вечером.", "en": "Be sure to call me in the evening."}
+    ]
+  },
+  {
+    "note_id": 1619783335127,
+    "word": "замеча́тельный",
+    "sentences": [
+      {"slot": 2, "ru": "Замечательный фильм все хвалили.", "en": "Everyone praised the remarkable film."},
+      {"slot": 3, "ru": "Замечательная идея пришла ей в голову.", "en": "A wonderful idea came to her."},
+      {"slot": 4, "ru": "Замечательные люди живут здесь.", "en": "Remarkable people live here."}
+    ]
+  },
+  {
+    "note_id": 1619783334021,
+    "word": "располага́ться",
+    "sentences": [
+      {"slot": 3, "ru": "Я располагаюсь у окна.", "en": "I settle by the window."},
+      {"slot": 4, "ru": "Она располагалась в углу.", "en": "She settled in the corner."}
+    ]
+  },
+  {
+    "note_id": 1619783332943,
+    "word": "указа́тель",
+    "sentences": [
+      {"slot": 2, "ru": "Дорожный указатель стоял у поворота.", "en": "A road sign stood at the turn."},
+      {"slot": 3, "ru": "Без указателя мы заблудились.", "en": "We got lost without the sign."},
+      {"slot": 4, "ru": "Об указателе забыли.", "en": "They forgot about the sign."}
+    ]
+  },
+  {
+    "note_id": 1619783333405,
+    "word": "отмеча́ть",
+    "sentences": [
+      {"slot": 3, "ru": "Я отмечаю день рождения дома.", "en": "I am celebrating my birthday at home."},
+      {"slot": 4, "ru": "Она отмечала успех с друзьями.", "en": "She celebrated her success with friends."}
+    ]
+  },
+  {
+    "note_id": 1619783333829,
+    "word": "направле́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Новое направление в искусстве возникло.", "en": "A new movement in art emerged."},
+      {"slot": 3, "ru": "Без направления легко заблудиться.", "en": "Without a direction it is easy to get lost."},
+      {"slot": 4, "ru": "О направлении спросили прохожего.", "en": "They asked a passer-by for directions."}
+    ]
+  },
+  {
+    "note_id": 1619783334927,
+    "word": "представи́тель",
+    "sentences": [
+      {"slot": 2, "ru": "Официальный представитель выступил.", "en": "The official representative spoke."},
+      {"slot": 3, "ru": "Я встретил представителя компании.", "en": "I met the company's representative."},
+      {"slot": 4, "ru": "О представителе узнали поздно.", "en": "They learned about the representative late."}
+    ]
+  },
+  {
+    "note_id": 1619783334821,
+    "word": "предполага́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Здесь предполагается новая стройка.", "en": "A new construction site is planned here."},
+      {"slot": 3, "ru": "Раньше предполагалось иное.", "en": "Something else was intended before."},
+      {"slot": 4, "ru": "Вскоре предполагаются перемены.", "en": "Changes are expected soon."}
+    ]
+  },
+  {
+    "note_id": 1619783334399,
+    "word": "отря́д",
+    "sentences": [
+      {"slot": 2, "ru": "Спасательный отряд выехал утром.", "en": "The rescue squad set out in the morning."},
+      {"slot": 3, "ru": "Я видел отряд в лесу.", "en": "I saw the squad in the forest."},
+      {"slot": 4, "ru": "Об отряде ничего не знали.", "en": "Nothing was known about the squad."}
+    ]
+  },
+  {
+    "note_id": 1619783332295,
+    "word": "содержа́ться",
+    "sentences": [
+      {"slot": 2, "ru": "В молоке содержится кальций.", "en": "Milk contains calcium."},
+      {"slot": 3, "ru": "В отчёте содержалась ошибка.", "en": "The report contained an error."},
+      {"slot": 4, "ru": "В книгах содержатся ответы.", "en": "The books contain answers."}
+    ]
+  },
+  {
+    "note_id": 1619783332516,
+    "word": "возвраще́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Скорое возвращение отца радовало.", "en": "The father's speedy return was a joy."},
+      {"slot": 3, "ru": "Без возвращения домой он не жил.", "en": "He could not live without returning home."},
+      {"slot": 4, "ru": "О возвращении объявили вечером.", "en": "They announced the return in the evening."}
+    ]
+  },
+  {
+    "note_id": 1619783332709,
+    "word": "отры́вок",
+    "sentences": [
+      {"slot": 2, "ru": "Короткий отрывок мы прочли вслух.", "en": "We read a short passage aloud."},
+      {"slot": 3, "ru": "Без отрывка текст непонятен.", "en": "Without the passage the text is unclear."},
+      {"slot": 4, "ru": "Об отрывке спорили критики.", "en": "Critics argued about the passage."}
+    ]
+  },
+  {
+    "note_id": 1619783333018,
+    "word": "обижа́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Я обижаюсь на пустяки.", "en": "I get offended over trifles."},
+      {"slot": 3, "ru": "Она обижалась напрасно.", "en": "She was offended for no reason."},
+      {"slot": 4, "ru": "Они обижаются зря.", "en": "They get offended for nothing."}
+    ]
+  },
+  {
+    "note_id": 1619783330944,
+    "word": "волне́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Сильное волнение мешало говорить.", "en": "Strong excitement prevented him from speaking."},
+      {"slot": 3, "ru": "Без волнения она выступила.", "en": "She performed without agitation."},
+      {"slot": 4, "ru": "О волнении забыли перед выходом.", "en": "They forgot their nerves before going out."}
+    ]
+  },
+  {
+    "note_id": 1619783330382,
+    "word": "ве́чный",
+    "sentences": [
+      {"slot": 2, "ru": "Вечный вопрос остаётся.", "en": "The eternal question remains."},
+      {"slot": 3, "ru": "Вечная мерзлота не тает.", "en": "The permafrost does not melt."},
+      {"slot": 4, "ru": "Вечные споры утомляют.", "en": "Eternal arguments are tiring."}
+    ]
+  },
+  {
+    "note_id": 1619783334504,
+    "word": "состоя́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Концерт состоится в субботу.", "en": "The concert will take place on Saturday."},
+      {"slot": 3, "ru": "Встреча состоялась утром.", "en": "The meeting took place in the morning."},
+      {"slot": 4, "ru": "Соревнования состоятся летом.", "en": "The competitions will take place in summer."}
+    ]
+  },
+  {
+    "note_id": 1619783331858,
+    "word": "обходи́ться",
+    "sentences": [
+      {"slot": 3, "ru": "Мы обходимся без машины.", "en": "We manage without a car."},
+      {"slot": 4, "ru": "Она обходилась малым.", "en": "She made do with little."}
+    ]
+  }
+]

@@ -1,0 +1,542 @@
+[
+ {
+  "lemma": "боязливый",
+  "word": "боязли́вый",
+  "tag": "a",
+  "meaning": "timid, fearful",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Мы смелые, но боязливые.",
+  "first_en": "We're brave, but fearful.",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он был боязливым ребёнком.",
+    "en": "He was a timid child."
+   },
+   {
+    "slot": 3,
+    "ru": "Собака оказалась боязливой.",
+    "en": "The dog turned out timid."
+   },
+   {
+    "slot": 4,
+    "ru": "Дети были боязливы.",
+    "en": "The children were timid."
+   }
+  ]
+ },
+ {
+  "lemma": "восхищаться",
+  "word": "восхища́ться",
+  "tag": "v",
+  "meaning": "admire, marvel at",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "я восхищаюсь вашей скрупулёзностью",
+  "first_en": "I admire your thoroughness.",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Она восхищается морем.",
+    "en": "She admires the sea."
+   },
+   {
+    "slot": 3,
+    "ru": "Мы восхищались закатом.",
+    "en": "We admired the sunset."
+   },
+   {
+    "slot": 4,
+    "ru": "Он восхищался её смелостью.",
+    "en": "He admired her courage."
+   }
+  ]
+ },
+ {
+  "lemma": "всунуть",
+  "word": "всу́нуть",
+  "tag": "v",
+  "meaning": "shove, stick, slip",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Хирург всунул вам в горло трубку",
+  "first_en": "The surgeon stuck a tube down your throat.",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он всунул ключ в замок.",
+    "en": "He shoved the key into the lock."
+   },
+   {
+    "slot": 3,
+    "ru": "Она всунула ноги в ботинки.",
+    "en": "She shoved her feet into the boots."
+   },
+   {
+    "slot": 4,
+    "ru": "Они всунули деньги в конверт.",
+    "en": "They shoved the money into the envelope."
+   }
+  ]
+ },
+ {
+  "lemma": "вычислить",
+  "word": "вы́числить",
+  "tag": "v",
+  "meaning": "calculate; identify",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "как вычислить преступника",
+  "first_en": "How to identify a criminal.",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он вычислил вора за день.",
+    "en": "He identified the thief in a day."
+   },
+   {
+    "slot": 3,
+    "ru": "Она вычислила ответ быстро.",
+    "en": "She calculated the answer quickly."
+   },
+   {
+    "slot": 4,
+    "ru": "Мы вычислили маршрут заранее.",
+    "en": "We calculated the route in advance."
+   }
+  ]
+ },
+ {
+  "lemma": "головоломка",
+  "word": "головоло́мка",
+  "tag": "nf",
+  "meaning": "puzzle, conundrum",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Раздражающая головоломка",
+  "first_en": "A vexing conundrum.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Эта головоломка оказалась трудной.",
+    "en": "This puzzle turned out difficult."
+   },
+   {
+    "slot": 3,
+    "ru": "Он решил головоломку за час.",
+    "en": "He solved the puzzle in an hour."
+   },
+   {
+    "slot": 4,
+    "ru": "Мы говорили о головоломке.",
+    "en": "We talked about the puzzle."
+   }
+  ]
+ },
+ {
+  "lemma": "знаток",
+  "word": "знато́к",
+  "tag": "nm",
+  "meaning": "expert, connoisseur",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Я, конечно, не знаток",
+  "first_en": "Of course I'm no expert.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он был известным знатоком.",
+    "en": "He was a well-known expert."
+   },
+   {
+    "slot": 3,
+    "ru": "Молодой знаток дал совет.",
+    "en": "The young expert gave advice."
+   },
+   {
+    "slot": 4,
+    "ru": "Знатоку доверили оценку.",
+    "en": "The expert was entrusted with the valuation."
+   }
+  ]
+ },
+ {
+  "lemma": "извилистый",
+  "word": "изви́листый",
+  "tag": "a",
+  "meaning": "winding, sinuous",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Путь к успеху извилист",
+  "first_en": "The road to success is winding.",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Дорога была извилистой.",
+    "en": "The road was winding."
+   },
+   {
+    "slot": 3,
+    "ru": "Путь оказался извилистым.",
+    "en": "The path turned out winding."
+   },
+   {
+    "slot": 4,
+    "ru": "Тропы здесь извилисты.",
+    "en": "The paths here are winding."
+   }
+  ]
+ },
+ {
+  "lemma": "купец",
+  "word": "купе́ц",
+  "tag": "nm",
+  "meaning": "merchant",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Венецианский купец",
+  "first_en": "The Merchant of Venice.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Богатый купец построил дом.",
+    "en": "A rich merchant built a house."
+   },
+   {
+    "slot": 3,
+    "ru": "Он торговал с купцом.",
+    "en": "He traded with the merchant."
+   },
+   {
+    "slot": 4,
+    "ru": "Купцу принадлежал корабль.",
+    "en": "The merchant owned a ship."
+   }
+  ]
+ },
+ {
+  "lemma": "лавр",
+  "word": "лавр",
+  "tag": "nm",
+  "meaning": "laurel, bay",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "просто почиваем на лаврах",
+  "first_en": "Just resting on our laurels.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вечнозелёный лавр растёт на юге.",
+    "en": "The evergreen laurel grows in the south."
+   },
+   {
+    "slot": 3,
+    "ru": "Суп приправили лавром.",
+    "en": "The soup was seasoned with laurel."
+   },
+   {
+    "slot": 4,
+    "ru": "Венок из лавра лежал на столе.",
+    "en": "A wreath of laurel lay on the table."
+   }
+  ]
+ },
+ {
+  "lemma": "легенда",
+  "word": "леге́нда",
+  "tag": "nf",
+  "meaning": "legend",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "это просто городская легенда",
+  "first_en": "It's just an urban legend.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Старая легенда оказалась правдой.",
+    "en": "The old legend turned out true."
+   },
+   {
+    "slot": 3,
+    "ru": "Он рассказал легенду о море.",
+    "en": "He told a legend about the sea."
+   },
+   {
+    "slot": 4,
+    "ru": "В легенде говорилось о герое.",
+    "en": "The legend spoke of a hero."
+   }
+  ]
+ },
+ {
+  "lemma": "набег",
+  "word": "набе́г",
+  "tag": "nm",
+  "meaning": "raid, foray",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "отбиваясь от их набегов",
+  "first_en": "Fighting off their raids.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Внезапный набег застал всех врасплох.",
+    "en": "The sudden raid caught everyone off guard."
+   },
+   {
+    "slot": 3,
+    "ru": "Они пережили набег кочевников.",
+    "en": "They survived the nomads' raid."
+   },
+   {
+    "slot": 4,
+    "ru": "После набега деревня опустела.",
+    "en": "After the raid the village was empty."
+   }
+  ]
+ },
+ {
+  "lemma": "наращивать",
+  "word": "нара́щивать",
+  "tag": "v",
+  "meaning": "build up, increase",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "мы сможем наращивать наш бизнес",
+  "first_en": "We can build up our business.",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он наращивает производство.",
+    "en": "He is building up production."
+   },
+   {
+    "slot": 3,
+    "ru": "Они наращивали темпы.",
+    "en": "They were increasing the pace."
+   },
+   {
+    "slot": 4,
+    "ru": "Она наращивала опыт.",
+    "en": "She was building up experience."
+   }
+  ]
+ },
+ {
+  "lemma": "неурочный",
+  "word": "неуро́чный",
+  "tag": "a",
+  "meaning": "inopportune, untimely",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "в столь неурочный час",
+  "first_en": "At such an unsuitable hour.",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он пришёл в неурочный час.",
+    "en": "He came at an inopportune hour."
+   },
+   {
+    "slot": 3,
+    "ru": "Встреча была неурочной.",
+    "en": "The meeting was inopportune."
+   },
+   {
+    "slot": 4,
+    "ru": "Звонки были неурочны.",
+    "en": "The calls were inopportune."
+   }
+  ]
+ },
+ {
+  "lemma": "почивать",
+  "word": "почива́ть",
+  "tag": "v",
+  "meaning": "rest, sleep (archaic); почивать на лаврах",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "просто почиваем на лаврах",
+  "first_en": "Just resting on our laurels.",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он почивает после обеда.",
+    "en": "He rests after dinner."
+   },
+   {
+    "slot": 3,
+    "ru": "Они почивали в тени.",
+    "en": "They rested in the shade."
+   },
+   {
+    "slot": 4,
+    "ru": "Она почивала на диване.",
+    "en": "She rested on the sofa."
+   }
+  ]
+ },
+ {
+  "lemma": "скрупулёзность",
+  "word": "скрупулёзность",
+  "tag": "nf",
+  "meaning": "scrupulousness",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "я восхищаюсь вашей скрупулёзностью",
+  "first_en": "I admire your thoroughness.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Поразительная скрупулёзность помогла ему.",
+    "en": "Amazing scrupulousness helped him."
+   },
+   {
+    "slot": 3,
+    "ru": "Он гордился своей скрупулёзностью.",
+    "en": "He was proud of his scrupulousness."
+   },
+   {
+    "slot": 4,
+    "ru": "Без скрупулёзности здесь не обойтись.",
+    "en": "You can't do without scrupulousness here."
+   }
+  ]
+ },
+ {
+  "lemma": "упускать",
+  "word": "упуска́ть",
+  "tag": "v",
+  "meaning": "miss, overlook",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Но вы упускаете из виду главное",
+  "first_en": "But you're missing the point.",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он упускает важные детали.",
+    "en": "He misses important details."
+   },
+   {
+    "slot": 3,
+    "ru": "Они упускали шанс за шансом.",
+    "en": "They missed chance after chance."
+   },
+   {
+    "slot": 4,
+    "ru": "Она упускала время.",
+    "en": "She was wasting time."
+   }
+  ]
+ },
+ {
+  "lemma": "хирург",
+  "word": "хиру́рг",
+  "tag": "nm",
+  "meaning": "surgeon",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Хирург всунул вам в горло трубку",
+  "first_en": "The surgeon stuck a tube down your throat.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Опытный хирург провёл операцию.",
+    "en": "An experienced surgeon performed the operation."
+   },
+   {
+    "slot": 3,
+    "ru": "Он поговорил с хирургом.",
+    "en": "He spoke with the surgeon."
+   },
+   {
+    "slot": 4,
+    "ru": "Хирургу доверили сложный случай.",
+    "en": "The surgeon was entrusted with a difficult case."
+   }
+  ]
+ },
+ {
+  "lemma": "заморочка",
+  "word": "заморо́чка",
+  "tag": "nf",
+  "meaning": "hassle, complication (slang)",
+  "classification": "GAP",
+  "note_id": null,
+  "first_ru": "Это крутая заморочка.",
+  "first_en": "It's a cool (complex) trick.",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Эта заморочка отняла весь день.",
+    "en": "This hassle took the whole day."
+   },
+   {
+    "slot": 3,
+    "ru": "Он бросил эту заморочку.",
+    "en": "He dropped this hassle."
+   },
+   {
+    "slot": 4,
+    "ru": "Без заморочки дело не обошлось.",
+    "en": "There was some hassle involved."
+   }
+  ]
+ }
+]

@@ -1,0 +1,17 @@
+{
+  "deck": "_Русский Язык::Говорение::1.7 ChatGPT Grammar",
+  "gap": "Only 39 notes: dative neuter-singular adjective has a single example, plural adjectives are thin. These extend neuter and plural dative recipients with common nouns.",
+  "direction": "eng→rus",
+  "cards": [
+    {"front": "The pigeon flew up to the tall building.", "back": "Голубь подлетел к высокому зданию."},
+    {"front": "The schoolchildren ran to the bright kiosk.", "back": "Школьники бежали к яркому киоску."},
+    {"front": "We sent postcards to distant relatives.", "back": "Мы отправили открытки дальним родственникам."},
+    {"front": "The doctor wrote a prescription for the new patient.", "back": "Врач выписал рецепт новому пациенту."},
+    {"front": "Grandpa gave a bicycle to his grandson.", "back": "Дедушка подарил велосипед внуку."},
+    {"front": "He brought the pie to his acquaintances.", "back": "Он принёс пирог знакомым."},
+    {"front": "We gave old magazines to the library.", "back": "Мы отдали старые журналы библиотеке."},
+    {"front": "The student handed in his essay to the teacher.", "back": "Студент сдал реферат преподавателю."},
+    {"front": "The waiter brought the salad to the customer.", "back": "Официант принёс салат посетителю."},
+    {"front": "We walked up to the clear lake.", "back": "Мы подошли к чистому озеру."}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "deck": "_Русский Язык::Грамматика::будущее время",
+  "gap": "No 2per/plur anywhere in the deck (zero вы будете/вы придёте); 45 of 65 verb combos are single-sentence. These fill 2per/plur with common everyday verbs.",
+  "direction": "eng→rus",
+  "cards": [
+    {"front": "Will you call me tomorrow?", "back": "Вы позвоните мне завтра?"},
+    {"front": "When will you arrive?", "back": "Когда вы приедете?"},
+    {"front": "Will you buy bread on the way back?", "back": "Вы купите хлеб по пути обратно?"},
+    {"front": "You will understand everything later.", "back": "Вы поймёте всё позже."},
+    {"front": "Will you help me move the table?", "back": "Вы поможете мне передвинуть стол?"},
+    {"front": "You will like this district.", "back": "Вам понравится этот район."},
+    {"front": "Will you be busy tomorrow?", "back": "Вы будете заняты завтра?"}
+  ]
+}

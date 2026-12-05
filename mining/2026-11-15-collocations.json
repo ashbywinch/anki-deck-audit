@@ -1,0 +1,1431 @@
+{
+ "sentences": {
+  "1794746312782": {
+   "Second Exs": "У нас есть пешеходная улица.",
+   "Second Tra": "We have one.",
+   "Length 2": "28"
+  },
+  "1794746313129": {
+   "Second Exs": "У нас есть дальнобойное орудие.",
+   "Second Tra": "We have one.",
+   "Length 2": "31",
+   "Third Exs": "У нас нет дальнобойного орудия.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "31",
+   "Fourth Exs": "Мы говорили о дальнобойном орудии.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "34"
+  },
+  "1794746313148": {
+   "Second Exs": "У нас есть животный год.",
+   "Second Tra": "We have one.",
+   "Length 2": "24",
+   "Third Exs": "У нас нет животного года.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "25"
+  },
+  "1794746313535": {
+   "Second Exs": "У нас есть намеренная ложь.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет намеренной лжи.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "25",
+   "Fourth Exs": "Мы говорили о намеренной лжи.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "29"
+  },
+  "1794746313582": {
+   "Third Exs": "У нас есть необоснованное утверждение.",
+   "Third Tra": "We have one.",
+   "Length 3": "38",
+   "Fourth Exs": "У нас нет необоснованного утверждения.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "38"
+  },
+  "1794746313599": {
+   "Second Exs": "У нас есть нефтеперерабатывающий завод.",
+   "Second Tra": "We have one.",
+   "Length 2": "39",
+   "Third Exs": "У нас нет нефтеперерабатывающего завода.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "40",
+   "Fourth Exs": "Мы говорили о нефтеперерабатывающем заводе.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "43"
+  },
+  "1794746313604": {
+   "Second Exs": "У нас есть номерной знак.",
+   "Second Tra": "We have one.",
+   "Length 2": "25",
+   "Fourth Exs": "У нас нет номерного знака.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "26"
+  },
+  "1794746314008": {
+   "Second Exs": "У нас есть поддельное мясо.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Fourth Exs": "У нас нет поддельного мяса.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "27"
+  },
+  "1794746314189": {
+   "Second Exs": "У нас есть ракетная установка.",
+   "Second Tra": "We have one.",
+   "Length 2": "30",
+   "Third Exs": "У нас нет ракетной установки.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "29",
+   "Fourth Exs": "Мы говорили о ракетной установке.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "33"
+  },
+  "1794746314501": {
+   "Third Exs": "У нас есть стихийная радость.",
+   "Third Tra": "We have one.",
+   "Length 3": "29",
+   "Fourth Exs": "У нас нет стихийной радости.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "28"
+  },
+  "1794746314537": {
+   "Fourth Exs": "У нас есть топливный бак.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "25"
+  },
+  "1794746314642": {
+   "Second Exs": "У нас есть фондовый рынок.",
+   "Second Tra": "We have one.",
+   "Length 2": "26"
+  },
+  "1794746314677": {
+   "Fourth Exs": "У нас есть акварельная живопись.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "32"
+  },
+  "1794746314698": {
+   "Second Exs": "У нас есть аллювиальный веер.",
+   "Second Tra": "We have one.",
+   "Length 2": "29",
+   "Third Exs": "У нас нет аллювиального веера.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о аллювиальном веере.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "33"
+  },
+  "1794746314725": {
+   "Second Exs": "У нас есть антенный провод.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет антенного провода.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "28",
+   "Fourth Exs": "Мы говорили о антенном проводе.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "31"
+  },
+  "1794746314762": {
+   "Third Exs": "У нас есть бакалейный товар.",
+   "Third Tra": "We have one.",
+   "Length 3": "28",
+   "Fourth Exs": "У нас нет бакалейного товара.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "29"
+  },
+  "1794746314783": {
+   "Fourth Exs": "У нас есть бархатный диван.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "27"
+  },
+  "1794746315004": {
+   "Second Exs": "У нас есть безвинный человек.",
+   "Second Tra": "We have one.",
+   "Length 2": "29",
+   "Third Exs": "У нас нет безвинного человека.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о безвинном человеке.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "33"
+  },
+  "1794746315020": {
+   "Second Exs": "У нас есть бездонное болото.",
+   "Second Tra": "We have one.",
+   "Length 2": "28",
+   "Third Exs": "У нас нет бездонного болота.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "28",
+   "Fourth Exs": "Мы говорили о бездонном болоте.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "31"
+  },
+  "1794746315032": {
+   "Second Exs": "У нас есть безымянная тень.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет безымянной тени.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "26",
+   "Fourth Exs": "Мы говорили о безымянной тени.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "30"
+  },
+  "1794746315038": {
+   "Second Exs": "У нас есть белковый порошок.",
+   "Second Tra": "We have one.",
+   "Length 2": "28",
+   "Third Exs": "У нас нет белкового порошка.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "28",
+   "Fourth Exs": "Мы говорили о белковом порошке.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "31"
+  },
+  "1794746315046": {
+   "Fourth Exs": "У нас есть бережёный бог.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "25"
+  },
+  "1794746315145": {
+   "Second Exs": "У нас есть валовая прибыль.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет валовой прибыли.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "26",
+   "Fourth Exs": "Мы говорили о валовой прибыли.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "30"
+  },
+  "1794746315189": {
+   "Third Exs": "У нас есть велосипедный насос.",
+   "Third Tra": "We have one.",
+   "Length 3": "30"
+  },
+  "1794746315263": {
+   "Third Exs": "У нас есть вилочный подъёмник.",
+   "Third Tra": "We have one.",
+   "Length 3": "30",
+   "Fourth Exs": "У нас нет вилочного подъёмника.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "31"
+  },
+  "1794746315479": {
+   "Second Exs": "У нас есть внедорожный мотоцикл.",
+   "Second Tra": "We have one.",
+   "Length 2": "32",
+   "Third Exs": "У нас нет внедорожного мотоцикла.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "33",
+   "Fourth Exs": "Мы говорили о внедорожном мотоцикле.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "36"
+  },
+  "1794746315566": {
+   "Second Exs": "У нас есть возвратный глагол.",
+   "Second Tra": "We have one.",
+   "Length 2": "29",
+   "Third Exs": "У нас нет возвратного глагола.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о возвратном глаголе.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "33"
+  },
+  "1794746315641": {
+   "Second Exs": "У нас есть вредоносный код.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет вредоносного кода.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "28",
+   "Fourth Exs": "Мы говорили о вредоносном коде.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "31"
+  },
+  "1794746315990": {
+   "Third Exs": "У нас есть высокоскоростной интернет.",
+   "Third Tra": "We have one.",
+   "Length 3": "37",
+   "Fourth Exs": "У нас нет высокоскоростного интернета.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "38"
+  },
+  "1794746316095": {
+   "Second Exs": "У нас есть грузовое судно.",
+   "Second Tra": "We have one.",
+   "Length 2": "26",
+   "Third Exs": "У нас нет грузового судна.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "26",
+   "Fourth Exs": "Мы говорили о грузовом судне.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "29"
+  },
+  "1794746316101": {
+   "Second Exs": "У нас есть грунтовая дорога.",
+   "Second Tra": "We have one.",
+   "Length 2": "28",
+   "Third Exs": "У нас нет грунтовой дороги.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "27",
+   "Fourth Exs": "Мы говорили о грунтовой дороге.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "31"
+  },
+  "1794746316113": {
+   "Second Exs": "У нас есть двухэтапная аутентификация.",
+   "Second Tra": "We have one.",
+   "Length 2": "38",
+   "Third Exs": "У нас нет двухэтапной аутентификации.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "37",
+   "Fourth Exs": "Мы говорили о двухэтапной аутентификации.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "41"
+  },
+  "1794746316125": {
+   "Fourth Exs": "У нас есть действенное правило.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "31"
+  },
+  "1794746316198": {
+   "Second Exs": "У нас есть домаленькая возможность.",
+   "Second Tra": "We have one.",
+   "Length 2": "35",
+   "Third Exs": "У нас нет домаленькой возможности.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "34",
+   "Fourth Exs": "Мы говорили о домаленькой возможности.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "38"
+  },
+  "1794746316231": {
+   "Second Exs": "У нас есть допустимый предел.",
+   "Second Tra": "We have one.",
+   "Length 2": "29",
+   "Third Exs": "У нас нет допустимого предела.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о допустимом пределе.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "33"
+  },
+  "1794746316238": {
+   "Second Exs": "У нас есть дорожно-транспортное происшествие.",
+   "Second Tra": "We have one.",
+   "Length 2": "45",
+   "Third Exs": "У нас нет дорожно-транспортного происшествия.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "45",
+   "Fourth Exs": "Мы говорили о дорожно-транспортном происшествии.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "48"
+  },
+  "1794746316255": {
+   "Second Exs": "У нас есть достигаемое устье.",
+   "Second Tra": "We have one.",
+   "Length 2": "29",
+   "Third Exs": "У нас нет достигаемого устья.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "29",
+   "Fourth Exs": "Мы говорили о достигаемом устье.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "32"
+  },
+  "1794746316305": {
+   "Second Exs": "У нас есть дутая куртка.",
+   "Second Tra": "We have one.",
+   "Length 2": "24",
+   "Third Exs": "У нас нет дутой куртки.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "23",
+   "Fourth Exs": "Мы говорили о дутой куртке.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "27"
+  },
+  "1794746316311": {
+   "Fourth Exs": "У нас есть духовная пища.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "25"
+  },
+  "1794746316316": {
+   "Third Exs": "У нас есть дымовая завеса.",
+   "Third Tra": "We have one.",
+   "Length 3": "26",
+   "Fourth Exs": "У нас нет дымовой завесы.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "25"
+  },
+  "1794746316800": {
+   "Second Exs": "У нас есть заушный аппарат.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет заушного аппарата.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "28",
+   "Fourth Exs": "Мы говорили о заушном аппарате.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "31"
+  },
+  "1794746317044": {
+   "Second Exs": "У нас есть заёмная деньга.",
+   "Second Tra": "We have one.",
+   "Length 2": "26",
+   "Third Exs": "У нас нет заёмной деньги.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "25",
+   "Fourth Exs": "Мы говорили о заёмной деньге.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "29"
+  },
+  "1794746317064": {
+   "Second Exs": "У нас есть здравый смысл.",
+   "Second Tra": "We have one.",
+   "Length 2": "25"
+  },
+  "1794746317076": {
+   "Second Exs": "У нас есть зенитное орудие.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет зенитного орудия.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "27",
+   "Fourth Exs": "Мы говорили о зенитном орудии.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "30"
+  },
+  "1794746317100": {
+   "Second Exs": "У нас есть зрелищная война.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет зрелищной войны.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "26",
+   "Fourth Exs": "Мы говорили о зрелищной войне.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "30"
+  },
+  "1794746317140": {
+   "Second Exs": "У нас есть известняковая скала.",
+   "Second Tra": "We have one.",
+   "Length 2": "31",
+   "Third Exs": "У нас нет известняковой скалы.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о известняковой скале.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "34"
+  },
+  "1794746317209": {
+   "Second Exs": "У нас есть импозантный человек.",
+   "Second Tra": "We have one.",
+   "Length 2": "31",
+   "Third Exs": "У нас нет импозантного человека.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "32",
+   "Fourth Exs": "Мы говорили о импозантном человеке.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "35"
+  },
+  "1794746317227": {
+   "Third Exs": "У нас есть инфракрасный диапазон.",
+   "Third Tra": "We have one.",
+   "Length 3": "33",
+   "Fourth Exs": "У нас нет инфракрасного диапазона.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "34"
+  },
+  "1794746317239": {
+   "Second Exs": "У нас есть ипотечный кредит.",
+   "Second Tra": "We have one.",
+   "Length 2": "28",
+   "Third Exs": "У нас нет ипотечного кредита.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "29",
+   "Fourth Exs": "Мы говорили о ипотечном кредите.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "32"
+  },
+  "1794746317316": {
+   "Second Exs": "У нас есть канатная дорога.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет канатной дороги.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "26",
+   "Fourth Exs": "Мы говорили о канатной дороге.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "30"
+  },
+  "1794746317327": {
+   "Second Exs": "У нас есть капитанская рубка.",
+   "Second Tra": "We have one.",
+   "Length 2": "29",
+   "Third Exs": "У нас нет капитанской рубки.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "28",
+   "Fourth Exs": "Мы говорили о капитанской рубке.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "32"
+  },
+  "1794746317612": {
+   "Second Exs": "У нас есть когнитивное искажение.",
+   "Second Tra": "We have one.",
+   "Length 2": "33",
+   "Third Exs": "У нас нет когнитивного искажения.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "33",
+   "Fourth Exs": "Мы говорили о когнитивном искажении.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "36"
+  },
+  "1794746317632": {
+   "Second Exs": "У нас есть козырная карта.",
+   "Second Tra": "We have one.",
+   "Length 2": "26",
+   "Third Exs": "У нас нет козырной карты.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "25",
+   "Fourth Exs": "Мы говорили о козырной карте.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "29"
+  },
+  "1794746317661": {
+   "Second Exs": "У нас есть конусный бокал.",
+   "Second Tra": "We have one.",
+   "Length 2": "26",
+   "Third Exs": "У нас нет конусного бокала.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "27",
+   "Fourth Exs": "Мы говорили о конусном бокале.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "30"
+  },
+  "1794746317677": {
+   "Third Exs": "У нас есть копчёное мясо.",
+   "Third Tra": "We have one.",
+   "Length 3": "25",
+   "Fourth Exs": "У нас нет копчёного мяса.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "25"
+  },
+  "1794746317689": {
+   "Second Exs": "У нас есть коренной житель.",
+   "Second Tra": "We have one.",
+   "Length 2": "27"
+  },
+  "1794746317707": {
+   "Second Exs": "У нас есть кочевой народ.",
+   "Second Tra": "We have one.",
+   "Length 2": "25",
+   "Third Exs": "У нас нет кочевого народа.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "26",
+   "Fourth Exs": "Мы говорили о кочевом народе.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "29"
+  },
+  "1794746317742": {
+   "Third Exs": "У нас есть кротовая нора.",
+   "Third Tra": "We have one.",
+   "Length 3": "25",
+   "Fourth Exs": "У нас нет кротовой норы.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "24"
+  },
+  "1794746317759": {
+   "Third Exs": "У нас есть крутой берег.",
+   "Third Tra": "We have one.",
+   "Length 3": "24",
+   "Fourth Exs": "У нас нет крутого берега.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "25"
+  },
+  "1794746318073": {
+   "Fourth Exs": "У нас есть магазинный вор.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "26"
+  },
+  "1794746318079": {
+   "Second Exs": "У нас есть магматическая порода.",
+   "Second Tra": "We have one.",
+   "Length 2": "32",
+   "Third Exs": "У нас нет магматической породы.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "31",
+   "Fourth Exs": "Мы говорили о магматической породе.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "35"
+  },
+  "1794746318110": {
+   "Third Exs": "У нас есть масштабное нападение.",
+   "Third Tra": "We have one.",
+   "Length 3": "32",
+   "Fourth Exs": "У нас нет масштабного нападения.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "32"
+  },
+  "1794746318185": {
+   "Second Exs": "У нас есть мозговой туман.",
+   "Second Tra": "We have one.",
+   "Length 2": "26",
+   "Fourth Exs": "У нас нет мозгового тумана.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "27"
+  },
+  "1794746318197": {
+   "Second Exs": "У нас есть мордорское воинство.",
+   "Second Tra": "We have one.",
+   "Length 2": "31",
+   "Third Exs": "У нас нет мордорского воинства.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "31",
+   "Fourth Exs": "Мы говорили о мордорском воинстве.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "34"
+  },
+  "1794746318257": {
+   "Second Exs": "У нас есть навислое проклятие.",
+   "Second Tra": "We have one.",
+   "Length 2": "30",
+   "Third Exs": "У нас нет навислого проклятия.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о навислом проклятии.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "33"
+  },
+  "1794746318610": {
+   "Second Exs": "У нас есть недвижное изваяние.",
+   "Second Tra": "We have one.",
+   "Length 2": "30",
+   "Third Exs": "У нас нет недвижного изваяния.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о недвижном изваянии.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "33"
+  },
+  "1794746318668": {
+   "Second Exs": "У нас есть немая мысль.",
+   "Second Tra": "We have one.",
+   "Length 2": "23",
+   "Third Exs": "У нас нет немой мысли.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "22"
+  },
+  "1794746318673": {
+   "Fourth Exs": "У нас есть неотъемлемая часть.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "30"
+  },
+  "1794746318688": {
+   "Second Exs": "У нас есть неположенное место.",
+   "Second Tra": "We have one.",
+   "Length 2": "30",
+   "Third Exs": "У нас нет неположенного места.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о неположенном месте.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "33"
+  },
+  "1794746318698": {
+   "Second Exs": "У нас есть неправое отношение.",
+   "Second Tra": "We have one.",
+   "Length 2": "30",
+   "Third Exs": "У нас нет неправого отношения.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о неправом отношении.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "33"
+  },
+  "1794746318708": {
+   "Second Exs": "У нас есть несовершенный вид.",
+   "Second Tra": "We have one.",
+   "Length 2": "29",
+   "Third Exs": "У нас нет несовершенного вида.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о несовершенном виде.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "33"
+  },
+  "1794746318713": {
+   "Second Exs": "У нас есть неспешная равнина.",
+   "Second Tra": "We have one.",
+   "Length 2": "29",
+   "Third Exs": "У нас нет неспешной равнины.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "28",
+   "Fourth Exs": "Мы говорили о неспешной равнине.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "32"
+  },
+  "1794746318718": {
+   "Third Exs": "У нас есть несущая часть.",
+   "Third Tra": "We have one.",
+   "Length 3": "25",
+   "Fourth Exs": "У нас нет несущей части.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "24"
+  },
+  "1794746318729": {
+   "Fourth Exs": "У нас есть неточная оценка.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "27"
+  },
+  "1794746318734": {
+   "Second Exs": "У нас есть неустановленное лицо.",
+   "Second Tra": "We have one.",
+   "Length 2": "32",
+   "Third Exs": "У нас нет неустановленного лица.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "32",
+   "Fourth Exs": "Мы говорили о неустановленном лице.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "35"
+  },
+  "1794746318739": {
+   "Fourth Exs": "У нас есть неутешительный результат.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "36"
+  },
+  "1794746319066": {
+   "Second Exs": "У нас есть обозримое будущее.",
+   "Second Tra": "We have one.",
+   "Length 2": "29",
+   "Third Exs": "У нас нет обозримого будущего.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о обозримом будущем.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "32"
+  },
+  "1794746319155": {
+   "Second Exs": "У нас есть объёмный звук.",
+   "Second Tra": "We have one.",
+   "Length 2": "25",
+   "Third Exs": "У нас нет объёмного звука.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "26",
+   "Fourth Exs": "Мы говорили о объёмном звуке.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "29"
+  },
+  "1794746319203": {
+   "Third Exs": "У нас есть одностороннее движение.",
+   "Third Tra": "We have one.",
+   "Length 3": "34",
+   "Fourth Exs": "У нас нет одностороннего движения.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "34"
+  },
+  "1794746319225": {
+   "Second Exs": "У нас есть озоновый слой.",
+   "Second Tra": "We have one.",
+   "Length 2": "25",
+   "Third Exs": "У нас нет озонового слоя.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "25",
+   "Fourth Exs": "Мы говорили о озоновом слое.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "28"
+  },
+  "1794746319531": {
+   "Second Exs": "У нас есть оптовый торговец.",
+   "Second Tra": "We have one.",
+   "Length 2": "28",
+   "Third Exs": "У нас нет оптового торговца.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "28",
+   "Fourth Exs": "Мы говорили о оптовом торговце.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "31"
+  },
+  "1794746319557": {
+   "Second Exs": "У нас есть органическое земледелие.",
+   "Second Tra": "We have one.",
+   "Length 2": "35",
+   "Third Exs": "У нас нет органического земледелия.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "35",
+   "Fourth Exs": "Мы говорили о органическом земледелии.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "38"
+  },
+  "1794746319570": {
+   "Second Exs": "У нас есть осадочная порода.",
+   "Second Tra": "We have one.",
+   "Length 2": "28",
+   "Third Exs": "У нас нет осадочной породы.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "27",
+   "Fourth Exs": "Мы говорили о осадочной породе.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "31"
+  },
+  "1794746319627": {
+   "Second Exs": "У нас есть отбойный молоток.",
+   "Second Tra": "We have one.",
+   "Length 2": "28",
+   "Third Exs": "У нас нет отбойного молотка.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "28",
+   "Fourth Exs": "Мы говорили о отбойном молотке.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "31"
+  },
+  "1794746319817": {
+   "Second Exs": "У нас есть очная ставка.",
+   "Second Tra": "We have one.",
+   "Length 2": "24",
+   "Third Exs": "У нас нет очной ставки.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "23",
+   "Fourth Exs": "Мы говорили о очной ставке.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "27"
+  },
+  "1794746320269": {
+   "Third Exs": "У нас есть пещерный человек.",
+   "Third Tra": "We have one.",
+   "Length 3": "28",
+   "Fourth Exs": "У нас нет пещерного человека.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "29"
+  },
+  "1794746320297": {
+   "Fourth Exs": "У нас есть пламенная смерть.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "28"
+  },
+  "1794746320310": {
+   "Third Exs": "У нас есть плодородное место.",
+   "Third Tra": "We have one.",
+   "Length 3": "29",
+   "Fourth Exs": "У нас нет плодородного места.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "29"
+  },
+  "1794746320361": {
+   "Second Exs": "У нас есть поворотная точка.",
+   "Second Tra": "We have one.",
+   "Length 2": "28",
+   "Third Exs": "У нас нет поворотной точки.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "27",
+   "Fourth Exs": "Мы говорили о поворотной точке.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "31"
+  },
+  "1794746320367": {
+   "Second Exs": "У нас есть повстанческое движение.",
+   "Second Tra": "We have one.",
+   "Length 2": "34",
+   "Third Exs": "У нас нет повстанческого движения.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "34",
+   "Fourth Exs": "Мы говорили о повстанческом движении.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "37"
+  },
+  "1794746320407": {
+   "Second Exs": "У нас есть поголовное бегство.",
+   "Second Tra": "We have one.",
+   "Length 2": "30",
+   "Third Exs": "У нас нет поголовного бегства.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о поголовном бегстве.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "33"
+  },
+  "1794746320628": {
+   "Second Exs": "У нас есть погребальное шествие.",
+   "Second Tra": "We have one.",
+   "Length 2": "32",
+   "Third Exs": "У нас нет погребального шествия.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "32",
+   "Fourth Exs": "Мы говорили о погребальном шествии.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "35"
+  },
+  "1794746320668": {
+   "Second Exs": "У нас есть подверженная простуда.",
+   "Second Tra": "We have one.",
+   "Length 2": "33",
+   "Third Exs": "У нас нет подверженной простуды.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "32",
+   "Fourth Exs": "Мы говорили о подверженной простуде.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "36"
+  },
+  "1794746320808": {
+   "Third Exs": "У нас есть позывной пилот.",
+   "Third Tra": "We have one.",
+   "Length 3": "26",
+   "Fourth Exs": "У нас нет позывного пилота.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "27"
+  },
+  "1794746320985": {
+   "Second Exs": "У нас есть потоковое видео.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет потокового видео.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "27",
+   "Fourth Exs": "Мы говорили о потоковом видео.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "30"
+  },
+  "1794746321282": {
+   "Second Exs": "У нас есть правозащитная группа.",
+   "Second Tra": "We have one.",
+   "Length 2": "32",
+   "Third Exs": "У нас нет правозащитной группы.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "31",
+   "Fourth Exs": "Мы говорили о правозащитной группе.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "35"
+  },
+  "1794746321337": {
+   "Fourth Exs": "У нас есть преднамеренная диверсия.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "35"
+  },
+  "1794746321447": {
+   "Second Exs": "У нас есть префронтальная кора.",
+   "Second Tra": "We have one.",
+   "Length 2": "31",
+   "Third Exs": "У нас нет префронтальной коры.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о префронтальной коре.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "34"
+  },
+  "1794746321800": {
+   "Second Exs": "У нас есть присущий человек.",
+   "Second Tra": "We have one.",
+   "Length 2": "28",
+   "Third Exs": "У нас нет присущего человека.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "29",
+   "Fourth Exs": "Мы говорили о присущем человеке.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "32"
+  },
+  "1794746322026": {
+   "Second Exs": "У нас есть противовоздушная оборона.",
+   "Second Tra": "We have one.",
+   "Length 2": "36",
+   "Third Exs": "У нас нет противовоздушной обороны.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "35",
+   "Fourth Exs": "Мы говорили о противовоздушной обороне.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "39"
+  },
+  "1794746322034": {
+   "Second Exs": "У нас есть противоречивое сведение.",
+   "Second Tra": "We have one.",
+   "Length 2": "35",
+   "Third Exs": "У нас нет противоречивого сведения.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "35",
+   "Fourth Exs": "Мы говорили о противоречивом сведении.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "38"
+  },
+  "1794746322058": {
+   "Third Exs": "У нас есть процентная ставка.",
+   "Third Tra": "We have one.",
+   "Length 3": "29",
+   "Fourth Exs": "У нас нет процентной ставки.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "28"
+  },
+  "1794746322090": {
+   "Second Exs": "У нас есть птичий грипп.",
+   "Second Tra": "We have one.",
+   "Length 2": "24"
+  },
+  "1794746322402": {
+   "Fourth Exs": "У нас есть развивающаяся страна.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "32"
+  },
+  "1794746322657": {
+   "Second Exs": "У нас есть рассыпчатый чай.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет рассыпчатого чая.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "27",
+   "Fourth Exs": "Мы говорили о рассыпчатом чае.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "30"
+  },
+  "1794746322719": {
+   "Third Exs": "У нас есть рентгеновское излучение.",
+   "Third Tra": "We have one.",
+   "Length 3": "35",
+   "Fourth Exs": "У нас нет рентгеновского излучения.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "35"
+  },
+  "1794746323075": {
+   "Second Exs": "У нас есть сакральное соглашение.",
+   "Second Tra": "We have one.",
+   "Length 2": "33",
+   "Third Exs": "У нас нет сакрального соглашения.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "33",
+   "Fourth Exs": "Мы говорили о сакральном соглашении.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "36"
+  },
+  "1794746323102": {
+   "Second Exs": "У нас есть сахарный тростник.",
+   "Second Tra": "We have one.",
+   "Length 2": "29"
+  },
+  "1794746323157": {
+   "Second Exs": "У нас есть сверхурочная работа.",
+   "Second Tra": "We have one.",
+   "Length 2": "31",
+   "Third Exs": "У нас нет сверхурочной работы.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о сверхурочной работе.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "34"
+  },
+  "1794746323178": {
+   "Third Exs": "У нас есть свидетельское показание.",
+   "Third Tra": "We have one.",
+   "Length 3": "35",
+   "Fourth Exs": "У нас нет свидетельского показания.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "35"
+  },
+  "1794746323229": {
+   "Second Exs": "У нас есть сердечно-сосудистое заболевание.",
+   "Second Tra": "We have one.",
+   "Length 2": "43",
+   "Third Exs": "У нас нет сердечно-сосудистого заболевания.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "43",
+   "Fourth Exs": "Мы говорили о сердечно-сосудистом заболевании.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "46"
+  },
+  "1794746323263": {
+   "Second Exs": "У нас есть силовая тренировка.",
+   "Second Tra": "We have one.",
+   "Length 2": "30",
+   "Third Exs": "У нас нет силовой тренировки.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "29",
+   "Fourth Exs": "Мы говорили о силовой тренировке.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "33"
+  },
+  "1794746323294": {
+   "Second Exs": "У нас есть складное устройство.",
+   "Second Tra": "We have one.",
+   "Length 2": "31"
+  },
+  "1794746323308": {
+   "Third Exs": "У нас есть скоропортящийся товар.",
+   "Third Tra": "We have one.",
+   "Length 3": "33",
+   "Fourth Exs": "У нас нет скоропортящегося товара.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "34"
+  },
+  "1794746323364": {
+   "Third Exs": "У нас есть слезоточивый газ.",
+   "Third Tra": "We have one.",
+   "Length 3": "28",
+   "Fourth Exs": "У нас нет слезоточивого газа.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "29"
+  },
+  "1794746323700": {
+   "Second Exs": "У нас есть снятая опалубка.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет снятой опалубки.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "26",
+   "Fourth Exs": "Мы говорили о снятой опалубке.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "30"
+  },
+  "1794746323713": {
+   "Second Exs": "У нас есть соведущая структура.",
+   "Second Tra": "We have one.",
+   "Length 2": "31",
+   "Third Exs": "У нас нет соведущей структуры.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "30",
+   "Fourth Exs": "Мы говорили о соведущей структуре.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "34"
+  },
+  "1794746323756": {
+   "Second Exs": "У нас есть солнцезащитное средство.",
+   "Second Tra": "We have one.",
+   "Length 2": "35"
+  },
+  "1794746323912": {
+   "Third Exs": "У нас есть сточная вода.",
+   "Third Tra": "We have one.",
+   "Length 3": "24",
+   "Fourth Exs": "У нас нет сточной воды.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "23"
+  },
+  "1794746323929": {
+   "Third Exs": "У нас есть судный день.",
+   "Third Tra": "We have one.",
+   "Length 3": "23"
+  },
+  "1794746323951": {
+   "Second Exs": "У нас есть суточный режим.",
+   "Second Tra": "We have one.",
+   "Length 2": "26",
+   "Third Exs": "У нас нет суточного режима.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "27",
+   "Fourth Exs": "Мы говорили о суточном режиме.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "30"
+  },
+  "1794746324209": {
+   "Second Exs": "У нас есть творительный падеж.",
+   "Second Tra": "We have one.",
+   "Length 2": "30",
+   "Third Exs": "У нас нет творительного падежа.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "31",
+   "Fourth Exs": "Мы говорили о творительном падеже.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "34"
+  },
+  "1794746324246": {
+   "Second Exs": "У нас есть титановый шуруп.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет титанового шурупа.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "28",
+   "Fourth Exs": "Мы говорили о титановом шурупе.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "31"
+  },
+  "1794746324289": {
+   "Fourth Exs": "У нас есть травоядное животное.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "31"
+  },
+  "1794746324303": {
+   "Second Exs": "У нас есть трепетная традиция.",
+   "Second Tra": "We have one.",
+   "Length 2": "30",
+   "Third Exs": "У нас нет трепетной традиции.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "29",
+   "Fourth Exs": "Мы говорили о трепетной традиции.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "33"
+  },
+  "1794746324367": {
+   "Second Exs": "У нас есть тюремный срок.",
+   "Second Tra": "We have one.",
+   "Length 2": "25",
+   "Fourth Exs": "У нас нет тюремного срока.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "26"
+  },
+  "1794746324374": {
+   "Fourth Exs": "У нас есть убедительный результат.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "34"
+  },
+  "1794746324439": {
+   "Second Exs": "У нас есть угодный бог.",
+   "Second Tra": "We have one.",
+   "Length 2": "23",
+   "Third Exs": "У нас нет угодного бога.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "24",
+   "Fourth Exs": "Мы говорили о угодном боге.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "27"
+  },
+  "1794746324455": {
+   "Fourth Exs": "У нас есть удалённый остров.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "28"
+  },
+  "1794746324908": {
+   "Second Exs": "У нас есть учётная запись.",
+   "Second Tra": "We have one.",
+   "Length 2": "26"
+  },
+  "1794746324985": {
+   "Third Exs": "У нас есть хвойный лес.",
+   "Third Tra": "We have one.",
+   "Length 3": "23",
+   "Fourth Exs": "У нас нет хвойного леса.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "24"
+  },
+  "1794746324998": {
+   "Second Exs": "У нас есть хитовая песня.",
+   "Second Tra": "We have one.",
+   "Length 2": "25",
+   "Third Exs": "У нас нет хитовой песни.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "24",
+   "Fourth Exs": "Мы говорили о хитовой песне.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "28"
+  },
+  "1794746325026": {
+   "Third Exs": "У нас есть холостой патрон.",
+   "Third Tra": "We have one.",
+   "Length 3": "27"
+  },
+  "1794746325049": {
+   "Fourth Exs": "У нас есть хрупкий лёд.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "23"
+  },
+  "1794746325072": {
+   "Third Exs": "У нас есть цветочный праздник.",
+   "Third Tra": "We have one.",
+   "Length 3": "30"
+  },
+  "1794746325084": {
+   "Third Exs": "У нас есть цирковой тюлень.",
+   "Third Tra": "We have one.",
+   "Length 3": "27",
+   "Fourth Exs": "У нас нет циркового тюленя.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "27"
+  },
+  "1794746325094": {
+   "Second Exs": "У нас есть чаемый разговор.",
+   "Second Tra": "We have one.",
+   "Length 2": "27",
+   "Third Exs": "У нас нет чаемого разговора.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "28",
+   "Fourth Exs": "Мы говорили о чаемом разговоре.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "31"
+  },
+  "1794746325145": {
+   "Second Exs": "У нас есть чугунный шар.",
+   "Second Tra": "We have one.",
+   "Length 2": "24",
+   "Third Exs": "У нас нет чугунного шара.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "25",
+   "Fourth Exs": "Мы говорили о чугунном шаре.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "28"
+  },
+  "1794746325367": {
+   "Second Exs": "У нас есть широкомасштабное нападение.",
+   "Second Tra": "We have one.",
+   "Length 2": "38",
+   "Third Exs": "У нас нет широкомасштабного нападения.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "38",
+   "Fourth Exs": "Мы говорили о широкомасштабном нападении.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "41"
+  },
+  "1794746325515": {
+   "Second Exs": "У нас есть элитное подразделение.",
+   "Second Tra": "We have one.",
+   "Length 2": "33",
+   "Fourth Exs": "У нас нет элитного подразделения.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "33"
+  },
+  "1794746325544": {
+   "Second Exs": "У нас есть якорная цепь.",
+   "Second Tra": "We have one.",
+   "Length 2": "24",
+   "Third Exs": "У нас нет якорной цепи.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "23",
+   "Fourth Exs": "Мы говорили о якорной цепи.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "27"
+  },
+  "1619783334372": {
+   "Third Exs": "У нас есть запасный аккумулятор.",
+   "Third Tra": "We have one.",
+   "Length 3": "32"
+  },
+  "1619783333287": {
+   "Third Exs": "У нас есть последний урок.",
+   "Third Tra": "We have one.",
+   "Length 3": "26"
+  },
+  "1619783332616": {
+   "Second Exs": "У нас есть частная собственность.",
+   "Second Tra": "We have one.",
+   "Length 2": "33"
+  },
+  "1619783332780": {
+   "Third Exs": "У нас есть воздушное пространство.",
+   "Third Tra": "We have one.",
+   "Length 3": "34"
+  },
+  "1619783334960": {
+   "Second Exs": "У нас есть крайняя точка.",
+   "Second Tra": "We have one.",
+   "Length 2": "25"
+  },
+  "1619783334911": {
+   "Second Exs": "У нас есть низкий уровень.",
+   "Second Tra": "We have one.",
+   "Length 2": "26"
+  },
+  "1619783334792": {
+   "Second Exs": "У нас есть потребительский спрос.",
+   "Second Tra": "We have one.",
+   "Length 2": "33",
+   "Third Exs": "У нас нет потребительского спроса.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "34",
+   "Fourth Exs": "Мы говорили о потребительском спросе.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "37"
+  },
+  "1619783333784": {
+   "Fourth Exs": "У нас есть устойчивая репутация.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "32"
+  },
+  "1619783334119": {
+   "Fourth Exs": "У нас есть армейская газета.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "28"
+  },
+  "1619783330339": {
+   "Fourth Exs": "У нас есть бедная семья.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "24"
+  },
+  "1619783333305": {
+   "Second Exs": "У нас есть бывший одноклассник.",
+   "Second Tra": "We have one.",
+   "Length 2": "31",
+   "Third Exs": "У нас нет бывшего одноклассника.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "32"
+  },
+  "1619783330268": {
+   "Third Exs": "У нас есть дурная баба.",
+   "Third Tra": "We have one.",
+   "Length 3": "23"
+  },
+  "1619783334471": {
+   "Third Exs": "У нас есть избирательная кампания.",
+   "Third Tra": "We have one.",
+   "Length 3": "34",
+   "Fourth Exs": "У нас нет избирательной кампании.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "33"
+  },
+  "1619783332193": {
+   "Second Exs": "У нас есть коричневое пальто.",
+   "Second Tra": "We have one.",
+   "Length 2": "29"
+  },
+  "1619783332157": {
+   "Third Exs": "У нас есть передняя лапа.",
+   "Third Tra": "We have one.",
+   "Length 3": "25"
+  },
+  "1619783334778": {
+   "Third Exs": "У нас есть последующий анализ.",
+   "Third Tra": "We have one.",
+   "Length 3": "30",
+   "Fourth Exs": "У нас нет последующего анализа.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "31"
+  },
+  "1619783334474": {
+   "Fourth Exs": "У нас есть правительственная награда.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "37"
+  },
+  "1619783335168": {
+   "Third Exs": "У нас есть предварительное слушание.",
+   "Third Tra": "We have one.",
+   "Length 3": "36",
+   "Fourth Exs": "У нас нет предварительного слушания.",
+   "Fourth Tra": "We don't have one.",
+   "Length 4": "36"
+  },
+  "1619783334489": {
+   "Second Exs": "У нас есть растительное происхождение.",
+   "Second Tra": "We have one.",
+   "Length 2": "38"
+  },
+  "1619783330918": {
+   "Second Exs": "У нас есть синий костюм.",
+   "Second Tra": "We have one.",
+   "Length 2": "24",
+   "Third Exs": "У нас нет синего костюма.",
+   "Third Tra": "We don't have one.",
+   "Length 3": "25",
+   "Fourth Exs": "Мы говорили о синем костюме.",
+   "Fourth Tra": "We talked about it.",
+   "Length 4": "28"
+  },
+  "1619783334690": {
+   "Fourth Exs": "У нас есть солнечная погода.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "28"
+  },
+  "1619783334037": {
+   "Second Exs": "У нас есть тупой сын.",
+   "Second Tra": "We have one.",
+   "Length 2": "21"
+  },
+  "1619783331726": {
+   "Fourth Exs": "У нас есть уважаемый человек.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "29"
+  },
+  "1619783334312": {
+   "Second Exs": "У нас есть устный доклад.",
+   "Second Tra": "We have one.",
+   "Length 2": "25"
+  },
+  "1619783332707": {
+   "Fourth Exs": "У нас есть уютная квартирка.",
+   "Fourth Tra": "We have one.",
+   "Length 4": "28"
+  }
+ }
+}

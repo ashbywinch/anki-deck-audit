@@ -342,7 +342,59 @@ without a check is a wish:
   points at code a reviewer can check.
 - **Ten identical whys are policy, not judgment.** A signal suppressed at
   many sites with the same why is a decision to make once, visibly: state
-  the house rule in `[lucidlint.guidance]` (the lucidlint README's
-  Configuration section — one reviewed line travels with every future
-  finding) or use a documented config `ignore` with a stated reason; do
-  not keep pasting per-site comments.
+  the house rule in one reviewed line (a module-level `ignore-file`, or a
+  documented config `ignore` with a stated reason — lucidlint 0.10.0 has
+  no `[lucidlint.guidance]` section); do not keep pasting per-site
+  comments.
+- **A framework entry point is exempt by its nature, and the exemption is
+  stated once.** `anki_deck_audit/cli.py` is the Typer option surface:
+  each parameter becomes one `--help` entry, so there is no call site to
+  shorten and grouping options into an object would delete them from
+  `--help`. `long-param-list` and `data-clump` there are therefore
+  answered by one `ignore-file` line per signal with the reason a
+  reviewer can check, never by per-command comments; the same exemption
+  is requested upstream in lucidlint (issue #174) so the line can go
+  away.
+
+## Python conventions
+
+- **Toolchain.** uv owns the interpreter and the venv (`.python-version`,
+  `uv sync`; `make deps`). ruff is the formatter and linter
+  (`select = ["E","F","I","UP","B","SIM","N"]`, line length 120, double
+  quotes). pyrefly is the type checker, gated through
+  `scripts/pyrefly_lock.py` so a new error AND a stale baseline entry both
+  fail. pytest is the runner (`tests/` mirrors the package); archunitpython
+  is the architecture-layer self-check. Dev deps live in PEP 735
+  `[dependency-groups] dev`, never split across optional-dependencies.
+- **Typer is the CLI.** Operational commands are `@app.command()` methods;
+  `[project.scripts]` exposes the tool and `--help` is the command index —
+  not the README or the Makefile. Because Typer's documented API is factory
+  calls in parameter defaults, `flake8-bugbear` exempts
+  `typer.Option`/`typer.Argument` from B008.
+- **Layout.** Flat package at the repo root (`<pkg>/`) with
+  `[tool.setuptools.packages.find] include = ["<pkg>*"]`; `src/` only when
+  distributing on PyPI.
+- **Three language servers, one job each.** ruff owns undefined names
+  (F821), import sorting and formatting; pyrefly owns the type flow
+  (including possibly-unbound-across-flows, which ruff does not cover);
+  lucidlint owns the house code-health findings. Do not duplicate a
+  diagnostic across servers.
+
+### lucidlint — the house gate, no baseline
+
+- **Pinned release bundle, not a pip dependency.** `make install-lucidlint`
+  downloads the pinned release into the gitignored `.tools/lucidlint/`
+  (version marker + SHA256 verified, so a stale bundle cannot gate-keep an
+  old rule set). `make lucidlint` runs it; `make check` and `make test`
+  include it, so CI, the pre-push hook, and the developer run the same
+  scanner.
+- **No `lucidlint.json` baseline and no rule-level config ignores.** A
+  baseline is a debt ledger and a config ignore is the same debt hidden one
+  level up; this repo has neither. Every finding is fixed. A per-site
+  `# lucidlint: ignore <signal> <why>` is only for one occurrence whose
+  local fact makes it the exception, never for a family of findings.
+- **Tests.** Use pyfakefs where the filesystem is incidental; reach a real
+  `tmp_path` only when the filesystem is the subject (JSON artifacts,
+  `.apkg` backups, the docs-link walk). Prefer a dependency-injection fake
+  over `monkeypatch`; a patch on global state hides the seam the test
+  should own.

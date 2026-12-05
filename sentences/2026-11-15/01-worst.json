@@ -1,0 +1,354 @@
+[
+  {
+    "note_id": 1619783332524,
+    "word": "охва́тывать",
+    "sentences": [
+      {"slot": 2, "ru": "Пламя охватывает старый дом.", "en": "The flame engulfs the old house."},
+      {"slot": 3, "ru": "Страх охватывал её часто.", "en": "Fear often gripped her."},
+      {"slot": 4, "ru": "Они охватывают весь рынок.", "en": "They cover the entire market."}
+    ]
+  },
+  {
+    "note_id": 1619783332263,
+    "word": "убежда́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я убеждаю его каждый день.", "en": "I convince him every day."},
+      {"slot": 3, "ru": "Она убеждала всех вокруг.", "en": "She convinced everyone around her."},
+      {"slot": 4, "ru": "Мы убеждаем клиентов спокойно.", "en": "We convince clients calmly."}
+    ]
+  },
+  {
+    "note_id": 1619783331249,
+    "word": "замеча́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Он сделал меткое замечание.", "en": "He made a sharp remark."},
+      {"slot": 3, "ru": "В замечании была ошибка.", "en": "There was a mistake in the remark."},
+      {"slot": 4, "ru": "Учитель записал замечания.", "en": "The teacher wrote down the remarks."}
+    ]
+  },
+  {
+    "note_id": 1619783334901,
+    "word": "употребле́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Частое употребление соли вредно.", "en": "Frequent use of salt is harmful."},
+      {"slot": 3, "ru": "Без употребления мяса можно жить.", "en": "One can live without eating meat."},
+      {"slot": 4, "ru": "Он изучает употребление слов.", "en": "He studies the use of words."}
+    ]
+  },
+  {
+    "note_id": 1619783332493,
+    "word": "назнача́ть",
+    "sentences": [
+      {"slot": 3, "ru": "Директор назначает встречу на утро.", "en": "The director sets the meeting for the morning."},
+      {"slot": 4, "ru": "Меня назначали на эту должность.", "en": "They appointed me to this position."}
+    ]
+  },
+  {
+    "note_id": 1619783333096,
+    "word": "обраще́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Вежливое обращение помогает всегда.", "en": "A polite address always helps."},
+      {"slot": 3, "ru": "Он ждал обращения к врачу.", "en": "He waited for a referral to a doctor."},
+      {"slot": 4, "ru": "В обращении было много тепла.", "en": "There was much warmth in the address."}
+    ]
+  },
+  {
+    "note_id": 1619783330923,
+    "word": "повезти́",
+    "sentences": [
+      {"slot": 3, "ru": "Мне повезло с билетом.", "en": "I got lucky with the ticket."},
+      {"slot": 4, "ru": "Нам повезёт в следующий раз.", "en": "We will be lucky next time."}
+    ]
+  },
+  {
+    "note_id": 1619783332279,
+    "word": "упражне́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Это простое упражнение.", "en": "This is a simple exercise."},
+      {"slot": 3, "ru": "Мы делаем упражнения каждый день.", "en": "We do the exercises every day."},
+      {"slot": 4, "ru": "В упражнении была опечатка.", "en": "There was a typo in the exercise."}
+    ]
+  },
+  {
+    "note_id": 1619783333706,
+    "word": "устана́вливаться",
+    "sentences": [
+      {"slot": 3, "ru": "Программа устанавливается быстро.", "en": "The program installs quickly."},
+      {"slot": 4, "ru": "У нас устанавливаются новые правила.", "en": "New rules are being established here."}
+    ]
+  },
+  {
+    "note_id": 1619783330386,
+    "word": "наноси́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я наношу крем на лицо.", "en": "I apply cream to my face."},
+      {"slot": 3, "ru": "Она наносила удар за ударом.", "en": "She struck blow after blow."},
+      {"slot": 4, "ru": "Они наносят крем на руки.", "en": "They apply cream to their hands."}
+    ]
+  },
+  {
+    "note_id": 1619783330642,
+    "word": "сло́вно",
+    "sentences": [
+      {"slot": 2, "ru": "Он смотрел словно сквозь стену.", "en": "He looked as if through a wall."},
+      {"slot": 3, "ru": "Её голос звучал словно музыка.", "en": "Her voice sounded like music."},
+      {"slot": 4, "ru": "Словно кто-то постучал в дверь.", "en": "It was as if someone knocked at the door."}
+    ]
+  },
+  {
+    "note_id": 1619783332739,
+    "word": "составля́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я составляю список дел.", "en": "I am making a to-do list."},
+      {"slot": 3, "ru": "Она составляла отчёт всю ночь.", "en": "She compiled the report all night."},
+      {"slot": 4, "ru": "Они составляют план на год.", "en": "They are drawing up a plan for the year."}
+    ]
+  },
+  {
+    "note_id": 1619783335186,
+    "word": "одна́ко",
+    "sentences": [
+      {"slot": 2, "ru": "Он устал, однако продолжал работать.", "en": "He was tired, however he kept working."},
+      {"slot": 3, "ru": "Однако время уже позднее.", "en": "However, it is already late."},
+      {"slot": 4, "ru": "Мы ждали, однако никто не пришёл.", "en": "We waited, but nobody came."}
+    ]
+  },
+  {
+    "note_id": 1619783330431,
+    "word": "устава́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я быстро устаю на работе.", "en": "I get tired quickly at work."},
+      {"slot": 3, "ru": "Она уставала после каждой смены.", "en": "She used to get tired after every shift."},
+      {"slot": 4, "ru": "Мы устаём к вечеру.", "en": "We get tired by evening."}
+    ]
+  },
+  {
+    "note_id": 1619783334162,
+    "word": "расстава́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Я не хочу расставаться с друзьями.", "en": "I don't want to part with my friends."},
+      {"slot": 3, "ru": "Она расставалась с ним тяжело.", "en": "She parted with him painfully."},
+      {"slot": 4, "ru": "Они расстаются навсегда.", "en": "They are parting forever."}
+    ]
+  },
+  {
+    "note_id": 1619783333199,
+    "word": "располага́ть",
+    "sentences": [
+      {"slot": 3, "ru": "Мы располагаем свободным временем.", "en": "We have free time at our disposal."},
+      {"slot": 4, "ru": "Обстановка располагала к беседе.", "en": "The setting was conducive to conversation."}
+    ]
+  },
+  {
+    "note_id": 1619783333915,
+    "word": "примене́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Широкое применение метода удивляет.", "en": "The wide application of the method is surprising."},
+      {"slot": 3, "ru": "Без применения силы не обойтись.", "en": "One cannot do without the use of force."},
+      {"slot": 4, "ru": "О применении закона спорили долго.", "en": "They argued about the application of the law for a long time."}
+    ]
+  },
+  {
+    "note_id": 1619783334455,
+    "word": "выде́рживать",
+    "sentences": [
+      {"slot": 2, "ru": "Я не выдерживаю такой шум.", "en": "I cannot stand such noise."},
+      {"slot": 3, "ru": "Она выдерживала любые нагрузки.", "en": "She withstood any workload."},
+      {"slot": 4, "ru": "Мост выдерживает многотонные грузы.", "en": "The bridge bears many-ton loads."}
+    ]
+  },
+  {
+    "note_id": 1619783334640,
+    "word": "направля́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Я направляюсь к выходу.", "en": "I am heading for the exit."},
+      {"slot": 3, "ru": "Она направлялась домой.", "en": "She was heading home."},
+      {"slot": 4, "ru": "Туристы направляются к музею.", "en": "The tourists are heading to the museum."}
+    ]
+  },
+  {
+    "note_id": 1619783334849,
+    "word": "разруша́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Война разрушает города.", "en": "War destroys cities."},
+      {"slot": 3, "ru": "Она разрушала всё вокруг.", "en": "She was destroying everything around her."},
+      {"slot": 4, "ru": "Мы разрушаем старые стены.", "en": "We are demolishing the old walls."}
+    ]
+  },
+  {
+    "note_id": 1619783334809,
+    "word": "устано́вка",
+    "sentences": [
+      {"slot": 3, "ru": "Новая установка работает тихо.", "en": "The new installation runs quietly."},
+      {"slot": 4, "ru": "Без установки программа не работает.", "en": "Without installation the program does not work."}
+    ]
+  },
+  {
+    "note_id": 1619783333988,
+    "word": "направля́ть",
+    "sentences": [
+      {"slot": 3, "ru": "Я направляю письмо директору.", "en": "I am sending the letter to the director."},
+      {"slot": 4, "ru": "Она направляла жалобы в суд.", "en": "She sent complaints to the court."}
+    ]
+  },
+  {
+    "note_id": 1619783332014,
+    "word": "подводи́ть",
+    "sentences": [
+      {"slot": 3, "ru": "Он часто подводит друзей.", "en": "He often lets his friends down."},
+      {"slot": 4, "ru": "Лодку подводили к берегу.", "en": "The boat was being brought closer to the shore."}
+    ]
+  },
+  {
+    "note_id": 1619783330429,
+    "word": "разреша́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я разрешаю ему гулять.", "en": "I allow him to go for a walk."},
+      {"slot": 3, "ru": "Она разрешала детям всё.", "en": "She allowed the children everything."},
+      {"slot": 4, "ru": "Врачи разрешают спорт.", "en": "Doctors allow sports."}
+    ]
+  },
+  {
+    "note_id": 1619783334656,
+    "word": "постано́вка",
+    "sentences": [
+      {"slot": 3, "ru": "Новая постановка имела успех.", "en": "The new production was a success."},
+      {"slot": 4, "ru": "О постановке спектакля писали газеты.", "en": "The newspapers wrote about the staging of the play."}
+    ]
+  },
+  {
+    "note_id": 1619783330964,
+    "word": "провожа́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я провожаю сестру на поезд.", "en": "I see my sister off to the train."},
+      {"slot": 3, "ru": "Она провожала гостей до двери.", "en": "She saw the guests to the door."},
+      {"slot": 4, "ru": "Мы провожаем друзей каждый вечер.", "en": "We see our friends off every evening."}
+    ]
+  },
+  {
+    "note_id": 1619783330441,
+    "word": "разбива́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я разбиваю стаканы часто.", "en": "I often break glasses."},
+      {"slot": 3, "ru": "Она разбивала окна камнем.", "en": "She used to break windows with a stone."},
+      {"slot": 4, "ru": "Дети разбивают игрушки.", "en": "Children break toys."}
+    ]
+  },
+  {
+    "note_id": 1619783333465,
+    "word": "примеча́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Важное примечание стоит внизу.", "en": "An important note is at the bottom."},
+      {"slot": 3, "ru": "Без примечания текст непонятен.", "en": "Without the note the text is unclear."},
+      {"slot": 4, "ru": "В примечаниях указаны источники.", "en": "The sources are listed in the notes."}
+    ]
+  },
+  {
+    "note_id": 1619783330929,
+    "word": "уде́рживать",
+    "sentences": [
+      {"slot": 2, "ru": "Я удерживаю тяжёлую дверь.", "en": "I hold back the heavy door."},
+      {"slot": 3, "ru": "Она удерживала слёзы с трудом.", "en": "She held back her tears with difficulty."},
+      {"slot": 4, "ru": "Насос удерживает воду.", "en": "The pump holds the water back."}
+    ]
+  },
+  {
+    "note_id": 1619783331710,
+    "word": "утвержда́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я утверждаю, что это правда.", "en": "I claim that this is true."},
+      {"slot": 3, "ru": "Она утверждала обратное.", "en": "She claimed the opposite."},
+      {"slot": 4, "ru": "Учёные утверждают это давно.", "en": "Scientists have claimed this for a long time."}
+    ]
+  },
+  {
+    "note_id": 1619783331621,
+    "word": "настава́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Настаёт тихий вечер.", "en": "A quiet evening is coming."},
+      {"slot": 3, "ru": "Наставала пора перемен.", "en": "A time of change was coming."},
+      {"slot": 4, "ru": "Настают долгие ночи.", "en": "Long nights are coming."}
+    ]
+  },
+  {
+    "note_id": 1619783335192,
+    "word": "постановле́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Новое постановление вступило в силу.", "en": "The new decree came into force."},
+      {"slot": 3, "ru": "Без постановления суда нельзя.", "en": "One cannot do it without a court ruling."},
+      {"slot": 4, "ru": "О постановлении узнали утром.", "en": "They learned about the ruling in the morning."}
+    ]
+  },
+  {
+    "note_id": 1619783333636,
+    "word": "столь",
+    "sentences": [
+      {"slot": 2, "ru": "Он не столь уверен в себе.", "en": "He is not so sure of himself."},
+      {"slot": 3, "ru": "Это столь важный вопрос.", "en": "This is such an important question."},
+      {"slot": 4, "ru": "Столь поздний звонок удивил нас.", "en": "Such a late call surprised us."}
+    ]
+  },
+  {
+    "note_id": 1619783330396,
+    "word": "наслажда́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Я наслаждаюсь тишиной.", "en": "I enjoy the silence."},
+      {"slot": 3, "ru": "Она наслаждалась прохладой.", "en": "She enjoyed the cool air."},
+      {"slot": 4, "ru": "Мы наслаждаемся отдыхом.", "en": "We are enjoying the rest."}
+    ]
+  },
+  {
+    "note_id": 1619783331458,
+    "word": "убира́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я убираю комнату утром.", "en": "I clean the room in the morning."},
+      {"slot": 3, "ru": "Она убирала посуду со стола.", "en": "She was clearing the dishes from the table."},
+      {"slot": 4, "ru": "Мы убираем снег во дворе.", "en": "We clear the snow in the yard."}
+    ]
+  },
+  {
+    "note_id": 1619783334696,
+    "word": "приступа́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я приступаю к работе завтра.", "en": "I start work tomorrow."},
+      {"slot": 3, "ru": "Она приступала к делу смело.", "en": "She set about the task boldly."},
+      {"slot": 4, "ru": "Мы приступаем к проверке.", "en": "We are beginning the inspection."}
+    ]
+  },
+  {
+    "note_id": 1619783332515,
+    "word": "раскрыва́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я раскрываю все карты.", "en": "I am laying all my cards on the table."},
+      {"slot": 3, "ru": "Она раскрывала тайны легко.", "en": "She uncovered secrets easily."},
+      {"slot": 4, "ru": "Следователи раскрывают дела.", "en": "Investigators solve cases."}
+    ]
+  },
+  {
+    "note_id": 1619783333278,
+    "word": "обнажа́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Врач обнажает плечо пациента.", "en": "The doctor bares the patient's shoulder."},
+      {"slot": 3, "ru": "Она обнажала руки на солнце.", "en": "She bared her arms in the sun."},
+      {"slot": 4, "ru": "Ветры обнажают корни деревьев.", "en": "Winds expose the roots of the trees."}
+    ]
+  },
+  {
+    "note_id": 1619783331046,
+    "word": "применя́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Этот метод применяется часто.", "en": "This method is often applied."},
+      {"slot": 3, "ru": "Раньше так не применялось.", "en": "Previously this was not applied."},
+      {"slot": 4, "ru": "Новые правила применяются всюду.", "en": "The new rules are applied everywhere."}
+    ]
+  },
+  {
+    "note_id": 1619783334687,
+    "word": "предполага́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я предполагаю худшее.", "en": "I assume the worst."},
+      {"slot": 3, "ru": "Она предполагала иное.", "en": "She assumed otherwise."},
+      {"slot": 4, "ru": "Учёные предполагают ошибку.", "en": "Scientists suspect an error."}
+    ]
+  }
+]

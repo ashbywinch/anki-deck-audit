@@ -1,0 +1,17 @@
+{
+  "deck": "_Русский Язык::Грамматика::Условное и сослагательное наклонение",
+  "gap": "бы-forms: 21× masc / 4× neut / 4× plur / 1× femn, 25 notes total. Feminine past forms deliberately skipped per request; these extend neuter/plural/impersonal coverage.",
+  "direction": "eng→rus",
+  "cards": [
+    {"front": "If the waves calmed down, we would go swimming.", "back": "Если бы волны утихли, мы бы пошли плавать."},
+    {"front": "If the light were brighter, it would be cosier.", "back": "Если бы свет был ярче, было бы уютнее."},
+    {"front": "We would take the taxi if it were faster.", "back": "Мы бы поехали на такси, если бы оно было быстрее."},
+    {"front": "They would come if they made it in time.", "back": "Они бы пришли, если бы успели."},
+    {"front": "It would be better to call before leaving.", "back": "Было бы лучше позвонить перед выходом."},
+    {"front": "If it were warm, the kids would play in the yard.", "back": "Если бы было тепло, ребята бы играли во дворе."},
+    {"front": "I would do it if I could.", "back": "Я бы сделал это, если бы мог."},
+    {"front": "We would manage if we tried harder.", "back": "Мы бы справились, если бы постарались больше."},
+    {"front": "You would understand if you read the manual.", "back": "Ты бы понял, если бы прочитал руководство."},
+    {"front": "If the cars were cheaper, people would buy them more often.", "back": "Если бы машины стоили дешевле, люди бы покупали их чаще."}
+  ]
+}

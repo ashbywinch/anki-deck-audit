@@ -1,0 +1,22 @@
+{
+ "stats": {
+  "candidates": 927,
+  "authored": 922,
+  "findings": 4,
+  "skipped_full": 1,
+  "skipped_nonword": 0,
+  "gap": 0,
+  "weak": 922
+ },
+ "findings": [
+  "занятие: no combination passed the quality gate",
+  "том (1619783333660): no masc agreement marks the noun's gender",
+  "по́зже (1619783333282): slot 2: no form of 'по́зже'",
+  "влюбить: no combination passed the quality gate"
+ ],
+ "skipped_full": [
+  "снимать"
+ ],
+ "skipped_nonword": [],
+ "selection": "remedy/2026-11-15-selection.json"
+}

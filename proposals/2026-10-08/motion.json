@@ -1,0 +1,19 @@
+{
+  "deck": "_Русский Язык::Грамматика::1. Глаголы движения",
+  "gap": "Past plural has one note; бегать/плавать/лететь/возить/везти have one note each; uni/multi pairs and persons are uneven. Feminine past forms skipped per request.",
+  "direction": "eng→rus",
+  "cards": [
+    {"front": "We swam in the sea every summer.", "back": "Мы плавали в море каждое лето."},
+    {"front": "They were running around the stadium.", "back": "Они бегали по стадиону."},
+    {"front": "In winter we always fly south.", "back": "Зимой мы всегда летаем на юг."},
+    {"front": "Dad drives his son to school.", "back": "Отец возит сына в школу."},
+    {"front": "Where are you carrying the bag?", "back": "Куда ты несёшь сумку?"},
+    {"front": "We went to the village in the autumn.", "back": "Мы ездили в деревню осенью."},
+    {"front": "Yesterday they were transporting furniture to the new office.", "back": "Вчера они везли мебель в новый офис."},
+    {"front": "The birds were flying north.", "back": "Птицы летели на север."},
+    {"front": "I am running a marathon.", "back": "Я бегу марафон."},
+    {"front": "We went to the museum on Thursday.", "back": "Мы ходили в музей в четверг."},
+    {"front": "You swim fast.", "back": "Ты плаваешь быстро."},
+    {"front": "When are you leaving for the business trip?", "back": "Когда ты уезжаешь в командировку?"}
+  ]
+}

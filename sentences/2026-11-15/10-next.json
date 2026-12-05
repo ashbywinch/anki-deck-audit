@@ -1,0 +1,403 @@
+[
+  {
+    "note_id": 1619783331452,
+    "word": "расчёт",
+    "sentences": [
+      {"slot": 2, "ru": "Точный расчёт помог.", "en": "A precise calculation helped."},
+      {"slot": 3, "ru": "Без расчёта проект рухнет.", "en": "The project will collapse without calculation."},
+      {"slot": 4, "ru": "О расчёте он не подумал.", "en": "He did not think about the calculation."}
+    ]
+  },
+  {
+    "note_id": 1619783331135,
+    "word": "учрежде́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Новое учреждение открылось.", "en": "The new institution opened."},
+      {"slot": 3, "ru": "Без учреждения документ не готов.", "en": "The document is not ready without an institution."},
+      {"slot": 4, "ru": "Об учреждении писали газеты.", "en": "The newspapers wrote about the institution."}
+    ]
+  },
+  {
+    "note_id": 1619783331125,
+    "word": "отли́чие",
+    "sentences": [
+      {"slot": 3, "ru": "Важное отличие заметно.", "en": "An important difference is noticeable."},
+      {"slot": 4, "ru": "Без отличия их не сравнить.", "en": "They cannot be compared without a difference."}
+    ]
+  },
+  {
+    "note_id": 1619783331483,
+    "word": "соревнова́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Крупное соревнование началось.", "en": "The big competition began."},
+      {"slot": 3, "ru": "Без соревнования нет рекордов.", "en": "There are no records without competition."},
+      {"slot": 4, "ru": "О соревновании объявили утром.", "en": "They announced the competition in the morning."}
+    ]
+  },
+  {
+    "note_id": 1619783332830,
+    "word": "восхище́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Искреннее восхищение видно.", "en": "Sincere admiration is visible."},
+      {"slot": 3, "ru": "Без восхищения он не хвалил.", "en": "He did not praise without admiration."},
+      {"slot": 4, "ru": "О восхищении говорили много.", "en": "They talked about admiration a lot."}
+    ]
+  },
+  {
+    "note_id": 1619783334296,
+    "word": "доро́жный",
+    "sentences": [
+      {"slot": 2, "ru": "Дорожный знак стоял у поворота.", "en": "A road sign stood at the turn."},
+      {"slot": 3, "ru": "Дорожная пыль покрыла машину.", "en": "Road dust covered the car."},
+      {"slot": 4, "ru": "Дорожные работы начались.", "en": "Road works have begun."}
+    ]
+  },
+  {
+    "note_id": 1619783333814,
+    "word": "загла́вие",
+    "sentences": [
+      {"slot": 2, "ru": "Новое заглавие удивило.", "en": "The new title surprised us."},
+      {"slot": 3, "ru": "Без заглавия текст не найти.", "en": "The text cannot be found without a title."},
+      {"slot": 4, "ru": "О заглавии спорили редакторы.", "en": "The editors argued about the title."}
+    ]
+  },
+  {
+    "note_id": 1619783330779,
+    "word": "присни́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Мне приснился странный сон.", "en": "I had a strange dream."},
+      {"slot": 3, "ru": "Ей приснилась мама.", "en": "She dreamed of her mother."},
+      {"slot": 4, "ru": "Им приснились страшные сны.", "en": "They had frightening dreams."}
+    ]
+  },
+  {
+    "note_id": 1619783330238,
+    "word": "обнима́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я обнимаю сына.", "en": "I hug my son."},
+      {"slot": 3, "ru": "Она обнимала маму.", "en": "She hugged her mother."},
+      {"slot": 4, "ru": "Они обнимают друзей.", "en": "They hug their friends."}
+    ]
+  },
+  {
+    "note_id": 1619783330559,
+    "word": "сра́зу",
+    "sentences": [
+      {"slot": 2, "ru": "Он сразу понял.", "en": "He understood at once."},
+      {"slot": 3, "ru": "Я сразу согласился.", "en": "I agreed at once."},
+      {"slot": 4, "ru": "Мы сразу ушли.", "en": "We left at once."}
+    ]
+  },
+  {
+    "note_id": 1619783332254,
+    "word": "волна́",
+    "sentences": [
+      {"slot": 2, "ru": "Высокая волна накрыла лодку.", "en": "A high wave covered the boat."},
+      {"slot": 3, "ru": "Без волны море спокойно.", "en": "The sea is calm without a wave."},
+      {"slot": 4, "ru": "Он поймал волну.", "en": "He caught a wave."}
+    ]
+  },
+  {
+    "note_id": 1619783333583,
+    "word": "пожале́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я пожалел о словах.", "en": "I regretted my words."},
+      {"slot": 3, "ru": "Она пожалела его.", "en": "She felt sorry for him."},
+      {"slot": 4, "ru": "Они пожалели о поездке.", "en": "They regretted the trip."}
+    ]
+  },
+  {
+    "note_id": 1619783331912,
+    "word": "ча́стый",
+    "sentences": [
+      {"slot": 2, "ru": "Частый дождь мешал.", "en": "Frequent rain got in the way."},
+      {"slot": 3, "ru": "Частая ошибка повторялась.", "en": "A frequent mistake repeated itself."},
+      {"slot": 4, "ru": "Частые гости утомляют.", "en": "Frequent guests are tiring."}
+    ]
+  },
+  {
+    "note_id": 1619783332971,
+    "word": "каса́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Я касаюсь рукой стены.", "en": "I touch the wall with my hand."},
+      {"slot": 3, "ru": "Она касалась его плеча.", "en": "She touched his shoulder."},
+      {"slot": 4, "ru": "Ветки касаются окна.", "en": "The branches touch the window."}
+    ]
+  },
+  {
+    "note_id": 1619783333404,
+    "word": "случа́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Это случается часто.", "en": "This happens often."},
+      {"slot": 3, "ru": "Беда случалась редко.", "en": "Trouble happened rarely."},
+      {"slot": 4, "ru": "Ошибки случаются у всех.", "en": "Mistakes happen to everyone."}
+    ]
+  },
+  {
+    "note_id": 1619783331022,
+    "word": "удиви́тельный",
+    "sentences": [
+      {"slot": 2, "ru": "Удивительный день выдался.", "en": "An amazing day turned out."},
+      {"slot": 3, "ru": "Удивительная история случилась.", "en": "An amazing story happened."},
+      {"slot": 4, "ru": "Удивительные люди живут здесь.", "en": "Amazing people live here."}
+    ]
+  },
+  {
+    "note_id": 1619783333801,
+    "word": "родны́е",
+    "sentences": [
+      {"slot": 2, "ru": "Родные приехали утром.", "en": "The relatives arrived in the morning."},
+      {"slot": 3, "ru": "Без родных праздник пуст.", "en": "The holiday is empty without relatives."},
+      {"slot": 4, "ru": "Родным он писал часто.", "en": "He often wrote to his relatives."}
+    ]
+  },
+  {
+    "note_id": 1619783332782,
+    "word": "шепта́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я шепчу ей на ухо.", "en": "I whisper in her ear."},
+      {"slot": 3, "ru": "Она шептала молитву.", "en": "She whispered a prayer."},
+      {"slot": 4, "ru": "Они шепчут молитву.", "en": "They whisper a prayer."}
+    ]
+  },
+  {
+    "note_id": 1619783333819,
+    "word": "сбо́рище",
+    "sentences": [
+      {"slot": 2, "ru": "Шумное сборище собралось.", "en": "A noisy crowd gathered."},
+      {"slot": 3, "ru": "Без сборища площадь пуста.", "en": "The square is empty without a crowd."},
+      {"slot": 4, "ru": "О сборище узнали заранее.", "en": "They knew about the gathering in advance."}
+    ]
+  },
+  {
+    "note_id": 1619783332287,
+    "word": "спасе́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Скорое спасение пришло.", "en": "Quick rescue came."},
+      {"slot": 3, "ru": "Без спасения они бы погибли.", "en": "Without rescue they would have died."},
+      {"slot": 4, "ru": "О спасении людей писали.", "en": "They wrote about the rescue of the people."}
+    ]
+  },
+  {
+    "note_id": 1619783334209,
+    "word": "вероя́тный",
+    "sentences": [
+      {"slot": 2, "ru": "Вероятный исход ясен.", "en": "The likely outcome is clear."},
+      {"slot": 3, "ru": "Вероятная причина найдена.", "en": "The likely cause has been found."},
+      {"slot": 4, "ru": "Вероятные последствия пугают.", "en": "The likely consequences are frightening."}
+    ]
+  },
+  {
+    "note_id": 1619783331438,
+    "word": "вновь",
+    "sentences": [
+      {"slot": 2, "ru": "Он вновь пришёл.", "en": "He came again."},
+      {"slot": 3, "ru": "Вновь пошёл дождь.", "en": "It began to rain again."},
+      {"slot": 4, "ru": "Мы вновь встретились.", "en": "We met again."}
+    ]
+  },
+  {
+    "note_id": 1619783331349,
+    "word": "переноси́ть",
+    "sentences": [
+      {"slot": 4, "ru": "Я переношу встречу.", "en": "I am postponing the meeting."}
+    ]
+  },
+  {
+    "note_id": 1619783330366,
+    "word": "утомля́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я утомляю себя работой.", "en": "I tire myself with work."},
+      {"slot": 3, "ru": "Она утомляла всех разговорами.", "en": "She tired everyone with conversations."},
+      {"slot": 4, "ru": "Шум утомляет меня.", "en": "Noise tires me."}
+    ]
+  },
+  {
+    "note_id": 1619783334050,
+    "word": "валю́тный",
+    "sentences": [
+      {"slot": 2, "ru": "Валютный курс вырос.", "en": "The exchange rate rose."},
+      {"slot": 3, "ru": "Валютная выручка увеличилась.", "en": "Foreign currency revenue increased."},
+      {"slot": 4, "ru": "Валютные операции проверяют.", "en": "Currency operations are checked."}
+    ]
+  },
+  {
+    "note_id": 1619783330956,
+    "word": "весе́нний",
+    "sentences": [
+      {"slot": 2, "ru": "Весенний дождь прошёл.", "en": "Spring rain passed."},
+      {"slot": 3, "ru": "Весенняя погода обманчива.", "en": "Spring weather is deceptive."},
+      {"slot": 4, "ru": "Весенние цветы расцвели.", "en": "Spring flowers bloomed."}
+    ]
+  },
+  {
+    "note_id": 1619783330403,
+    "word": "кипе́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Чайник кипит.", "en": "The kettle is boiling."},
+      {"slot": 3, "ru": "Вода кипела.", "en": "The water was boiling."},
+      {"slot": 4, "ru": "Котлы кипят.", "en": "The boilers are boiling."}
+    ]
+  },
+  {
+    "note_id": 1619783333351,
+    "word": "плен",
+    "sentences": [
+      {"slot": 2, "ru": "Долгий плен изменил его.", "en": "Long captivity changed him."},
+      {"slot": 3, "ru": "Из плена он вернулся.", "en": "He returned from captivity."},
+      {"slot": 4, "ru": "Пленом он не гордился.", "en": "He was not proud of his captivity."}
+    ]
+  },
+  {
+    "note_id": 1619783331352,
+    "word": "шту́ка",
+    "sentences": [
+      {"slot": 2, "ru": "Странная штука жизнь.", "en": "Life is a strange thing."},
+      {"slot": 3, "ru": "Без штуки деталь не собрать.", "en": "The part cannot be assembled without the piece."},
+      {"slot": 4, "ru": "Он купил штуку.", "en": "He bought one item."}
+    ]
+  },
+  {
+    "note_id": 1619783331935,
+    "word": "плыть",
+    "sentences": [
+      {"slot": 3, "ru": "Я плыву к берегу.", "en": "I swim to the shore."},
+      {"slot": 4, "ru": "Она плыла медленно.", "en": "She swam slowly."}
+    ]
+  },
+  {
+    "note_id": 1619783330647,
+    "word": "доходи́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я дохожу до дома.", "en": "I reach the house."},
+      {"slot": 3, "ru": "Она доходила до реки.", "en": "She reached the river."},
+      {"slot": 4, "ru": "Они доходят до станции.", "en": "They reach the station."}
+    ]
+  },
+  {
+    "note_id": 1619783331559,
+    "word": "уме́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я умею плавать.", "en": "I can swim."},
+      {"slot": 3, "ru": "Она умела готовить.", "en": "She could cook."},
+      {"slot": 4, "ru": "Они умеют слушать.", "en": "They know how to listen."}
+    ]
+  },
+  {
+    "note_id": 1619783332969,
+    "word": "всё-таки",
+    "sentences": [
+      {"slot": 2, "ru": "Он всё-таки пришёл.", "en": "He came after all."},
+      {"slot": 3, "ru": "Мы всё-таки успели.", "en": "We made it after all."},
+      {"slot": 4, "ru": "Она всё-таки согласилась.", "en": "She agreed after all."}
+    ]
+  },
+  {
+    "note_id": 1619783333448,
+    "word": "порожда́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я порождаю идеи.", "en": "I generate ideas."},
+      {"slot": 3, "ru": "Она порождала слухи.", "en": "She generated rumours."},
+      {"slot": 4, "ru": "Слова порождают конфликты.", "en": "Words generate conflicts."}
+    ]
+  },
+  {
+    "note_id": 1619783330643,
+    "word": "называ́ться",
+    "sentences": [
+      {"slot": 2, "ru": "Фильм называется иначе.", "en": "The film is called differently."},
+      {"slot": 3, "ru": "Улица называлась иначе.", "en": "The street was called differently."},
+      {"slot": 4, "ru": "Книги называются по-разному.", "en": "The books are called different things."}
+    ]
+  },
+  {
+    "note_id": 1619783332913,
+    "word": "посо́бие",
+    "sentences": [
+      {"slot": 2, "ru": "Щедрое пособие помогло.", "en": "A generous benefit helped."},
+      {"slot": 3, "ru": "Без пособия жить трудно.", "en": "It is hard to live without a benefit."},
+      {"slot": 4, "ru": "О пособии узнали в мае.", "en": "They learned about the benefit in May."}
+    ]
+  },
+  {
+    "note_id": 1619783334614,
+    "word": "рассмотре́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Долгое рассмотрение затянулось.", "en": "The long review dragged on."},
+      {"slot": 3, "ru": "Без рассмотрения дело не решат.", "en": "The case will not be decided without review."},
+      {"slot": 4, "ru": "О рассмотрении жалобы сообщили.", "en": "They announced the review of the complaint."}
+    ]
+  },
+  {
+    "note_id": 1619783333961,
+    "word": "превраще́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Быстрое превращение удивило.", "en": "The rapid transformation surprised us."},
+      {"slot": 3, "ru": "Без превращения нет сказки.", "en": "There is no fairy tale without transformation."},
+      {"slot": 4, "ru": "О превращении героя писали.", "en": "They wrote about the hero's transformation."}
+    ]
+  },
+  {
+    "note_id": 1619783334569,
+    "word": "наме́рение",
+    "sentences": [
+      {"slot": 2, "ru": "Твёрдое намерение помогло.", "en": "A firm intention helped."},
+      {"slot": 3, "ru": "Без намерения дело не начнётся.", "en": "The business will not start without intention."},
+      {"slot": 4, "ru": "О намерении он не сказал.", "en": "He did not speak about his intention."}
+    ]
+  },
+  {
+    "note_id": 1619783330607,
+    "word": "нару́жу",
+    "sentences": [
+      {"slot": 2, "ru": "Он смотрел наружу.", "en": "He looked outside."},
+      {"slot": 3, "ru": "Он вышел наружу.", "en": "He went outside."},
+      {"slot": 4, "ru": "Шум слышен наружу.", "en": "The noise can be heard outside."}
+    ]
+  },
+  {
+    "note_id": 1619783331680,
+    "word": "состоя́ние",
+    "sentences": [
+      {"slot": 2, "ru": "Тяжёлое состояние пугало.", "en": "The serious condition frightened us."},
+      {"slot": 3, "ru": "Без состояния покоя нет сна.", "en": "There is no sleep without a state of calm."},
+      {"slot": 4, "ru": "О состоянии больного спросили.", "en": "They asked about the patient's condition."}
+    ]
+  },
+  {
+    "note_id": 1619783331709,
+    "word": "значи́тельный",
+    "sentences": [
+      {"slot": 2, "ru": "Значительный рост заметен.", "en": "Significant growth is noticeable."},
+      {"slot": 3, "ru": "Значительная сумма нужна.", "en": "A significant sum is needed."},
+      {"slot": 4, "ru": "Значительные изменения начались.", "en": "Significant changes have begun."}
+    ]
+  },
+  {
+    "note_id": 1619783333763,
+    "word": "посту́пок",
+    "sentences": [
+      {"slot": 2, "ru": "Смелый поступок восхитил.", "en": "A brave deed inspired admiration."},
+      {"slot": 3, "ru": "Без поступка слов не хватит.", "en": "Words are not enough without a deed."},
+      {"slot": 4, "ru": "О поступке узнали все.", "en": "Everyone learned about the deed."}
+    ]
+  },
+  {
+    "note_id": 1619783331341,
+    "word": "суме́ть",
+    "sentences": [
+      {"slot": 2, "ru": "Я сумел всё сделать.", "en": "I managed to do everything."},
+      {"slot": 3, "ru": "Она сумела помочь.", "en": "She managed to help."},
+      {"slot": 4, "ru": "Они сумели договориться.", "en": "They managed to agree."}
+    ]
+  },
+  {
+    "note_id": 1619783331307,
+    "word": "тогда́",
+    "sentences": [
+      {"slot": 2, "ru": "Тогда было холодно.", "en": "It was cold then."},
+      {"slot": 3, "ru": "Я тогда не знал.", "en": "I did not know then."},
+      {"slot": 4, "ru": "Мы тогда жили в деревне.", "en": "We lived in the village then."}
+    ]
+  }
+]

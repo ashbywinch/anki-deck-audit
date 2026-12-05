@@ -1,0 +1,2952 @@
+[
+ {
+  "lemma": "завидовать",
+  "word": "зави́довать",
+  "tag": "v",
+  "meaning": "envy",
+  "classification": "WEAK",
+  "note_id": 1619783333046,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он завидовал.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она завидовала.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они завидовали.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "кругом",
+  "word": "круго́м",
+  "tag": "adv",
+  "meaning": "around",
+  "classification": "WEAK",
+  "note_id": 1619783330852,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADVB",
+  "invariant": true,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Здесь кругом.",
+    "en": "It is around here."
+   },
+   {
+    "slot": 3,
+    "ru": "Сегодня кругом.",
+    "en": "Today it is around."
+   },
+   {
+    "slot": 4,
+    "ru": "Мне кругом.",
+    "en": "I feel around."
+   }
+  ]
+ },
+ {
+  "lemma": "разоблачить",
+  "word": "разоблачи́ть",
+  "tag": "v",
+  "meaning": "expose, reveal",
+  "classification": "WEAK",
+  "note_id": 1619783334593,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он разоблачил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она разоблачила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они разоблачили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "считать",
+  "word": "счита́ть",
+  "tag": "v",
+  "meaning": "count",
+  "classification": "WEAK",
+  "note_id": 1619783330991,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он считал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она считала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они считали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "часовой",
+  "word": "часово́й",
+  "tag": "a, n-",
+  "meaning": "security guard",
+  "classification": "WEAK",
+  "note_id": 1619783331656,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это часовой дом.",
+    "en": "This is a security guard house."
+   },
+   {
+    "slot": 3,
+    "ru": "Это часовая книга.",
+    "en": "This is a security guard book."
+   },
+   {
+    "slot": 4,
+    "ru": "Это часовое окно.",
+    "en": "This is a security guard window."
+   }
+  ]
+ },
+ {
+  "lemma": "выключатель",
+  "word": "выключа́тель",
+  "tag": "nm",
+  "meaning": "switch",
+  "classification": "WEAK",
+  "note_id": 1619783330327,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший выключатель.",
+    "en": "This is a good switch."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет выключателя.",
+    "en": "I don't have a switch."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу выключатель.",
+    "en": "I see the switch."
+   }
+  ]
+ },
+ {
+  "lemma": "догадываться",
+  "word": "дога́дываться",
+  "tag": "v",
+  "meaning": "guess",
+  "classification": "WEAK",
+  "note_id": 1619783333998,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он догадывался.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она догадывалась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они догадывались.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "какой-нибудь",
+  "word": "како́й-нибудь",
+  "tag": "pron",
+  "meaning": "any, some",
+  "classification": "WEAK",
+  "note_id": 1619783330928,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": true,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший какой-нибудь.",
+    "en": "This is a good any, some."
+   },
+   {
+    "slot": 3,
+    "ru": "Я вижу какой-нибудь.",
+    "en": "I see the any, some."
+   },
+   {
+    "slot": 4,
+    "ru": "Мы говорим о какой-нибудь.",
+    "en": "We talk about the any, some."
+   }
+  ]
+ },
+ {
+  "lemma": "невеста",
+  "word": "неве́ста",
+  "tag": "nf",
+  "meaning": "bride, fiancé",
+  "classification": "WEAK",
+  "note_id": 1619783330754,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 3,
+    "ru": "Это хорошая невеста.",
+    "en": "This is a good bride, fiancé."
+   },
+   {
+    "slot": 4,
+    "ru": "У меня нет невесты.",
+    "en": "I don't have a bride, fiancé."
+   }
+  ]
+ },
+ {
+  "lemma": "ненависть",
+  "word": "не́нависть",
+  "tag": "nf",
+  "meaning": "hatred",
+  "classification": "WEAK",
+  "note_id": 1619783332659,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая ненависть.",
+    "en": "This is a good hatred."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет ненависти.",
+    "en": "I don't have a hatred."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу ненависть.",
+    "en": "I see the hatred."
+   }
+  ]
+ },
+ {
+  "lemma": "останавливать",
+  "word": "остана́вливать",
+  "tag": "v",
+  "meaning": "stop",
+  "classification": "WEAK",
+  "note_id": 1619783330736,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он останавливал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она останавливала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они останавливали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "потеть",
+  "word": "поте́ть",
+  "tag": "v",
+  "meaning": "sweat",
+  "classification": "WEAK",
+  "note_id": 1619783331669,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он потел.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она потела.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они потели.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "приводить",
+  "word": "приводи́ть",
+  "tag": "v",
+  "meaning": "bring, lead",
+  "classification": "WEAK",
+  "note_id": 1619783330905,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он приводил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она приводила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они приводили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "приказывать",
+  "word": "прика́зывать",
+  "tag": "v",
+  "meaning": "order",
+  "classification": "WEAK",
+  "note_id": 1619783331728,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он приказывал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она приказывала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они приказывали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "пятнадцатый",
+  "word": "пятна́дцатый",
+  "tag": "num",
+  "meaning": "fifteenth",
+  "classification": "WEAK",
+  "note_id": 1619783332722,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NUMR",
+  "invariant": true,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это пятнадцатый.",
+    "en": "This is fifteenth."
+   },
+   {
+    "slot": 3,
+    "ru": "Он сказал: пятнадцатый.",
+    "en": "He said: fifteenth."
+   },
+   {
+    "slot": 4,
+    "ru": "Число — пятнадцатый.",
+    "en": "The number is fifteenth."
+   }
+  ]
+ },
+ {
+  "lemma": "разработчик",
+  "word": "разрабо́тчик",
+  "tag": "nm",
+  "meaning": "developer",
+  "classification": "WEAK",
+  "note_id": 1619783335159,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший разработчик.",
+    "en": "This is a good developer."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет разработчика.",
+    "en": "I don't have a developer."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу разработчик.",
+    "en": "I see the developer."
+   }
+  ]
+ },
+ {
+  "lemma": "распродажа",
+  "word": "распрода́жа",
+  "tag": "nf",
+  "meaning": "clearance sale",
+  "classification": "WEAK",
+  "note_id": 1619783333277,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая распродажа.",
+    "en": "This is a good clearance sale."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет распродажи.",
+    "en": "I don't have a clearance sale."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу распродажу.",
+    "en": "I see the clearance sale."
+   }
+  ]
+ },
+ {
+  "lemma": "страховать",
+  "word": "страхова́ть",
+  "tag": "v",
+  "meaning": "insure",
+  "classification": "WEAK",
+  "note_id": 1619783332221,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он страховал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она страховала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они страховали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "быт",
+  "word": "быт",
+  "tag": "nm",
+  "meaning": "daily routine",
+  "classification": "WEAK",
+  "note_id": 1619783333870,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший быт.",
+    "en": "This is a good daily routine."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет быта.",
+    "en": "I don't have a daily routine."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу быт.",
+    "en": "I see the daily routine."
+   }
+  ]
+ },
+ {
+  "lemma": "висок",
+  "word": "висо́к",
+  "tag": "nm",
+  "meaning": "temple",
+  "classification": "WEAK",
+  "note_id": 1619783333167,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший висок.",
+    "en": "This is a good temple."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет виска.",
+    "en": "I don't have a temple."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу висок.",
+    "en": "I see the temple."
+   }
+  ]
+ },
+ {
+  "lemma": "дежурный",
+  "word": "дежу́рный",
+  "tag": "a, n-",
+  "meaning": "on duty",
+  "classification": "WEAK",
+  "note_id": 1619783330974,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он дежурен.",
+    "en": "He is on duty."
+   },
+   {
+    "slot": 3,
+    "ru": "Она дежурна.",
+    "en": "She is on duty."
+   },
+   {
+    "slot": 4,
+    "ru": "Они дежурны.",
+    "en": "They are on duty."
+   }
+  ]
+ },
+ {
+  "lemma": "кровавый",
+  "word": "крова́вый",
+  "tag": "a",
+  "meaning": "bloody",
+  "classification": "WEAK",
+  "note_id": 1619783330529,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он кровав.",
+    "en": "He is bloody."
+   },
+   {
+    "slot": 3,
+    "ru": "Она кровава.",
+    "en": "She is bloody."
+   },
+   {
+    "slot": 4,
+    "ru": "Они кровавы.",
+    "en": "They are bloody."
+   }
+  ]
+ },
+ {
+  "lemma": "огород",
+  "word": "огоро́д",
+  "tag": "nm",
+  "meaning": "allotment",
+  "classification": "WEAK",
+  "note_id": 1619783332197,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший огород.",
+    "en": "This is a good allotment."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет огорода.",
+    "en": "I don't have a allotment."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу огород.",
+    "en": "I see the allotment."
+   }
+  ]
+ },
+ {
+  "lemma": "освобождение",
+  "word": "освобожде́ние",
+  "tag": "nn",
+  "meaning": "release",
+  "classification": "WEAK",
+  "note_id": 1619783334414,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее освобождение.",
+    "en": "This is a good release."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет освобождения.",
+    "en": "I don't have a release."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу освобождение.",
+    "en": "I see the release."
+   }
+  ]
+ },
+ {
+  "lemma": "рог",
+  "word": "рог",
+  "tag": "nm",
+  "meaning": "horn",
+  "classification": "WEAK",
+  "note_id": 1619783334860,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший рог.",
+    "en": "This is a good horn."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет рога.",
+    "en": "I don't have a horn."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу рог.",
+    "en": "I see the horn."
+   }
+  ]
+ },
+ {
+  "lemma": "струя",
+  "word": "струя́",
+  "tag": "nf",
+  "meaning": "jet",
+  "classification": "WEAK",
+  "note_id": 1619783330692,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая струя.",
+    "en": "This is a good jet."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет струи.",
+    "en": "I don't have a jet."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу струю.",
+    "en": "I see the jet."
+   }
+  ]
+ },
+ {
+  "lemma": "вращать",
+  "word": "враща́ть",
+  "tag": "v",
+  "meaning": "rotate",
+  "classification": "WEAK",
+  "note_id": 1619783330980,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он вращал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она вращала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они вращали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "высказывание",
+  "word": "выска́зывание",
+  "tag": "nn",
+  "meaning": "statement, remark",
+  "classification": "WEAK",
+  "note_id": 1619783334894,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее высказывание.",
+    "en": "This is a good statement, remark."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет высказывания.",
+    "en": "I don't have a statement, remark."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу высказывание.",
+    "en": "I see the statement, remark."
+   }
+  ]
+ },
+ {
+  "lemma": "отверстие",
+  "word": "отве́рстие",
+  "tag": "nn",
+  "meaning": "hole",
+  "classification": "WEAK",
+  "note_id": 1619783333697,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее отверстие.",
+    "en": "This is a good hole."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет отверстия.",
+    "en": "I don't have a hole."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу отверстие.",
+    "en": "I see the hole."
+   }
+  ]
+ },
+ {
+  "lemma": "предстоять",
+  "word": "предстоя́ть",
+  "tag": "v",
+  "meaning": "be in store, be ahead",
+  "classification": "WEAK",
+  "note_id": 1619783331581,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он предстоял.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она предстояла.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они предстояли.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "толкать",
+  "word": "толка́ть",
+  "tag": "v",
+  "meaning": "push",
+  "classification": "WEAK",
+  "note_id": 1619783332569,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он толкал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она толкала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они толкали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "штурвал",
+  "word": "штурва́л",
+  "tag": "nm",
+  "meaning": "steering wheel",
+  "classification": "WEAK",
+  "note_id": 1619783335126,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший штурвал.",
+    "en": "This is a good steering wheel."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет штурвала.",
+    "en": "I don't have a steering wheel."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу штурвал.",
+    "en": "I see the steering wheel."
+   }
+  ]
+ },
+ {
+  "lemma": "бодрствовать",
+  "word": "бо́дрствовать",
+  "tag": "v",
+  "meaning": "keep awake",
+  "classification": "WEAK",
+  "note_id": 1619783331670,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он бодрствовал.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она бодрствовала.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они бодрствовали.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "гнев",
+  "word": "гнев",
+  "tag": "nm",
+  "meaning": "anger",
+  "classification": "WEAK",
+  "note_id": 1619783330943,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший гнев.",
+    "en": "This is a good anger."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет гнева.",
+    "en": "I don't have a anger."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу гнев.",
+    "en": "I see the anger."
+   }
+  ]
+ },
+ {
+  "lemma": "добавлять",
+  "word": "добавля́ть",
+  "tag": "v",
+  "meaning": "add",
+  "classification": "WEAK",
+  "note_id": 1619783333736,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он добавлял это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она добавляла это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они добавляли это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "доводить",
+  "word": "доводи́ть",
+  "tag": "v",
+  "meaning": "lead to, take to",
+  "classification": "WEAK",
+  "note_id": 1619783331588,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он доводил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она доводила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они доводили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "драка",
+  "word": "дра́ка",
+  "tag": "nf",
+  "meaning": "fight",
+  "classification": "WEAK",
+  "note_id": 1619783331503,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая драка.",
+    "en": "This is a good fight."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет драки.",
+    "en": "I don't have a fight."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу драку.",
+    "en": "I see the fight."
+   }
+  ]
+ },
+ {
+  "lemma": "имущество",
+  "word": "иму́щество",
+  "tag": "nn",
+  "meaning": "property",
+  "classification": "WEAK",
+  "note_id": 1619783332519,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее имущество.",
+    "en": "This is a good property."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет имущества.",
+    "en": "I don't have a property."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу имущество.",
+    "en": "I see the property."
+   }
+  ]
+ },
+ {
+  "lemma": "линейка",
+  "word": "лине́йка",
+  "tag": "nf",
+  "meaning": "ruler",
+  "classification": "WEAK",
+  "note_id": 1619783333896,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая линейка.",
+    "en": "This is a good ruler."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет линейки.",
+    "en": "I don't have a ruler."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу линейку.",
+    "en": "I see the ruler."
+   }
+  ]
+ },
+ {
+  "lemma": "ложка",
+  "word": "ло́жка",
+  "tag": "nf",
+  "meaning": "spoon",
+  "classification": "WEAK",
+  "note_id": 1619783331379,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая ложка.",
+    "en": "This is a good spoon."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет ложки.",
+    "en": "I don't have a spoon."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу ложку.",
+    "en": "I see the spoon."
+   }
+  ]
+ },
+ {
+  "lemma": "обширный",
+  "word": "обши́рный",
+  "tag": "a",
+  "meaning": "extensive",
+  "classification": "WEAK",
+  "note_id": 1619783334173,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он обширен.",
+    "en": "He is extensive."
+   },
+   {
+    "slot": 3,
+    "ru": "Она обширна.",
+    "en": "She is extensive."
+   },
+   {
+    "slot": 4,
+    "ru": "Они обширны.",
+    "en": "They are extensive."
+   }
+  ]
+ },
+ {
+  "lemma": "покончить",
+  "word": "поко́нчить",
+  "tag": "v",
+  "meaning": "stop, put a stop to",
+  "classification": "WEAK",
+  "note_id": 1619783335153,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он покончил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она покончила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они покончили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "послание",
+  "word": "посла́ние",
+  "tag": "nn",
+  "meaning": "message",
+  "classification": "WEAK",
+  "note_id": 1619783332805,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее послание.",
+    "en": "This is a good message."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет послания.",
+    "en": "I don't have a message."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу послание.",
+    "en": "I see the message."
+   }
+  ]
+ },
+ {
+  "lemma": "удивляться",
+  "word": "удивля́ться",
+  "tag": "v",
+  "meaning": "be surprised",
+  "classification": "WEAK",
+  "note_id": 1619783330733,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он удивлялся.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она удивлялась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они удивлялись.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "комплект",
+  "word": "компле́кт",
+  "tag": "nm",
+  "meaning": "set, kit",
+  "classification": "WEAK",
+  "note_id": 1619783334244,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший комплект.",
+    "en": "This is a good set, kit."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет комплекта.",
+    "en": "I don't have a set, kit."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу комплект.",
+    "en": "I see the set, kit."
+   }
+  ]
+ },
+ {
+  "lemma": "наименование",
+  "word": "наименова́ние",
+  "tag": "nn",
+  "meaning": "name",
+  "classification": "WEAK",
+  "note_id": 1619783333488,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее наименование.",
+    "en": "This is a good name."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет наименования.",
+    "en": "I don't have a name."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу наименование.",
+    "en": "I see the name."
+   }
+  ]
+ },
+ {
+  "lemma": "ненавидеть",
+  "word": "ненави́деть",
+  "tag": "v",
+  "meaning": "hate",
+  "classification": "WEAK",
+  "note_id": 1619783334010,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он ненавидел это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она ненавидела это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они ненавидели это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "обожать",
+  "word": "обожа́ть",
+  "tag": "v",
+  "meaning": "adore",
+  "classification": "WEAK",
+  "note_id": 1619783332060,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он обожал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она обожала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они обожали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "обозначать",
+  "word": "обознача́ть",
+  "tag": "v",
+  "meaning": "stand for, mean",
+  "classification": "WEAK",
+  "note_id": 1619783331246,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он обозначал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она обозначала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они обозначали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "пк",
+  "word": "ПК",
+  "tag": "nm",
+  "meaning": "PC",
+  "classification": "WEAK",
+  "note_id": 1619783331190,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший пк.",
+    "en": "This is a good PC."
+   }
+  ]
+ },
+ {
+  "lemma": "почва",
+  "word": "по́чва",
+  "tag": "nf",
+  "meaning": "soil",
+  "classification": "WEAK",
+  "note_id": 1619783332018,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая почва.",
+    "en": "This is a good soil."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет почвы.",
+    "en": "I don't have a soil."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу почву.",
+    "en": "I see the soil."
+   }
+  ]
+ },
+ {
+  "lemma": "продаваться",
+  "word": "продава́ться",
+  "tag": "v",
+  "meaning": "be on sale",
+  "classification": "WEAK",
+  "note_id": 1619783331266,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он продавался.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она продавалась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они продавались.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "рукопожатие",
+  "word": "рукопожа́тие",
+  "tag": "nn",
+  "meaning": "handshake",
+  "classification": "WEAK",
+  "note_id": 1619783334717,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее рукопожатие.",
+    "en": "This is a good handshake."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет рукопожатия.",
+    "en": "I don't have a handshake."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу рукопожатие.",
+    "en": "I see the handshake."
+   }
+  ]
+ },
+ {
+  "lemma": "столбец",
+  "word": "столбе́ц",
+  "tag": "nm",
+  "meaning": "column",
+  "classification": "WEAK",
+  "note_id": 1619783333280,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший столбец.",
+    "en": "This is a good column."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет столбца.",
+    "en": "I don't have a column."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу столбец.",
+    "en": "I see the column."
+   }
+  ]
+ },
+ {
+  "lemma": "всякий",
+  "word": "вся́кий",
+  "tag": "pron",
+  "meaning": "any, every",
+  "classification": "WEAK",
+  "note_id": 1619783334073,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": true,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший всякий.",
+    "en": "This is a good any, every."
+   },
+   {
+    "slot": 3,
+    "ru": "Я вижу всякий.",
+    "en": "I see the any, every."
+   },
+   {
+    "slot": 4,
+    "ru": "Мы говорим о всякий.",
+    "en": "We talk about the any, every."
+   }
+  ]
+ },
+ {
+  "lemma": "драться",
+  "word": "дра́ться",
+  "tag": "v",
+  "meaning": "fight",
+  "classification": "WEAK",
+  "note_id": 1619783331501,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он дрался.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она дралась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они дрались.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "загорать",
+  "word": "загора́ть",
+  "tag": "v",
+  "meaning": "sunbathe",
+  "classification": "WEAK",
+  "note_id": 1619783330705,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он загорал.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она загорала.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они загорали.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "командование",
+  "word": "кома́ндование",
+  "tag": "nn",
+  "meaning": "command",
+  "classification": "WEAK",
+  "note_id": 1619783334357,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее командование.",
+    "en": "This is a good command."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет командования.",
+    "en": "I don't have a command."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу командование.",
+    "en": "I see the command."
+   }
+  ]
+ },
+ {
+  "lemma": "лить",
+  "word": "лить",
+  "tag": "v",
+  "meaning": "pour",
+  "classification": "WEAK",
+  "note_id": 1619783330697,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он лил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она лила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они лили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "плакат",
+  "word": "плака́т",
+  "tag": "nm",
+  "meaning": "poster",
+  "classification": "WEAK",
+  "note_id": 1619783333369,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший плакат.",
+    "en": "This is a good poster."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет плаката.",
+    "en": "I don't have a poster."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу плакат.",
+    "en": "I see the poster."
+   }
+  ]
+ },
+ {
+  "lemma": "по-прежнему",
+  "word": "по-пре́жнему",
+  "tag": "adv",
+  "meaning": "still",
+  "classification": "WEAK",
+  "note_id": 1619783332775,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADVB",
+  "invariant": true,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он сделал это по-прежнему.",
+    "en": "He did it still."
+   },
+   {
+    "slot": 3,
+    "ru": "Это по-прежнему.",
+    "en": "It is still."
+   },
+   {
+    "slot": 4,
+    "ru": "Они сделали это по-прежнему.",
+    "en": "They did it still."
+   }
+  ]
+ },
+ {
+  "lemma": "поступать",
+  "word": "поступа́ть",
+  "tag": "v",
+  "meaning": "enter, enrol, behave, act",
+  "classification": "WEAK",
+  "note_id": 1619783335034,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 3,
+    "ru": "Вчера он поступал.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера она поступала.",
+    "en": "Yesterday she did it."
+   }
+  ]
+ },
+ {
+  "lemma": "страсть",
+  "word": "страсть",
+  "tag": "nf",
+  "meaning": "passion",
+  "classification": "WEAK",
+  "note_id": 1619783331235,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая страсть.",
+    "en": "This is a good passion."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет страсти.",
+    "en": "I don't have a passion."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу страсть.",
+    "en": "I see the passion."
+   }
+  ]
+ },
+ {
+  "lemma": "течение",
+  "word": "тече́ние",
+  "tag": "nn",
+  "meaning": "course, current",
+  "classification": "WEAK",
+  "note_id": 1619783332736,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее течение.",
+    "en": "This is a good course, current."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет течения.",
+    "en": "I don't have a course, current."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу течение.",
+    "en": "I see the course, current."
+   }
+  ]
+ },
+ {
+  "lemma": "ударять",
+  "word": "ударя́ть",
+  "tag": "v",
+  "meaning": "hit, strike",
+  "classification": "WEAK",
+  "note_id": 1619783333758,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 3,
+    "ru": "Вчера он ударял это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера она ударяла это.",
+    "en": "Yesterday she did it."
+   }
+  ]
+ },
+ {
+  "lemma": "капуста",
+  "word": "капу́ста",
+  "tag": "nf",
+  "meaning": "cabbage",
+  "classification": "WEAK",
+  "note_id": 1619783331524,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая капуста.",
+    "en": "This is a good cabbage."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет капусты.",
+    "en": "I don't have a cabbage."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу капусту.",
+    "en": "I see the cabbage."
+   }
+  ]
+ },
+ {
+  "lemma": "корзина",
+  "word": "корзи́на",
+  "tag": "nf",
+  "meaning": "basket",
+  "classification": "WEAK",
+  "note_id": 1619783333887,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая корзина.",
+    "en": "This is a good basket."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет корзины.",
+    "en": "I don't have a basket."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу корзину.",
+    "en": "I see the basket."
+   }
+  ]
+ },
+ {
+  "lemma": "пожилой",
+  "word": "пожило́й",
+  "tag": "a",
+  "meaning": "elderly",
+  "classification": "WEAK",
+  "note_id": 1619783332299,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это пожилой дом.",
+    "en": "This is a elderly house."
+   },
+   {
+    "slot": 3,
+    "ru": "Это пожилая книга.",
+    "en": "This is a elderly book."
+   },
+   {
+    "slot": 4,
+    "ru": "Это пожилое окно.",
+    "en": "This is a elderly window."
+   }
+  ]
+ },
+ {
+  "lemma": "пуговица",
+  "word": "пу́говица",
+  "tag": "nf",
+  "meaning": "button",
+  "classification": "WEAK",
+  "note_id": 1619783331931,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая пуговица.",
+    "en": "This is a good button."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет пуговицы.",
+    "en": "I don't have a button."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу пуговицу.",
+    "en": "I see the button."
+   }
+  ]
+ },
+ {
+  "lemma": "сторожить",
+  "word": "сторожи́ть",
+  "tag": "v",
+  "meaning": "guard",
+  "classification": "WEAK",
+  "note_id": 1619783330982,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он сторожил это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она сторожила это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они сторожили это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "уголок",
+  "word": "уголо́к",
+  "tag": "nm",
+  "meaning": "corner",
+  "classification": "WEAK",
+  "note_id": 1619783334417,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший уголок.",
+    "en": "This is a good corner."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет уголка.",
+    "en": "I don't have a corner."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу уголок.",
+    "en": "I see the corner."
+   }
+  ]
+ },
+ {
+  "lemma": "щель",
+  "word": "щель",
+  "tag": "nf",
+  "meaning": "chink, crack",
+  "classification": "WEAK",
+  "note_id": 1619783331284,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая щель.",
+    "en": "This is a good chink, crack."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет щели.",
+    "en": "I don't have a chink, crack."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу щель.",
+    "en": "I see the chink, crack."
+   }
+  ]
+ },
+ {
+  "lemma": "абонент",
+  "word": "абоне́нт",
+  "tag": "nm",
+  "meaning": "subscriber",
+  "classification": "WEAK",
+  "note_id": 1619783334370,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший абонент.",
+    "en": "This is a good subscriber."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет абонента.",
+    "en": "I don't have a subscriber."
+   },
+   {
+    "slot": 4,
+    "ru": "Мы говорим о абоненте.",
+    "en": "We talk about the subscriber."
+   }
+  ]
+ },
+ {
+  "lemma": "аккумулятор",
+  "word": "аккумуля́тор",
+  "tag": "nm",
+  "meaning": "rechargeable battery",
+  "classification": "WEAK",
+  "note_id": 1619783335057,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший аккумулятор.",
+    "en": "This is a good rechargeable battery."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет аккумулятора.",
+    "en": "I don't have a rechargeable battery."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу аккумулятор.",
+    "en": "I see the rechargeable battery."
+   }
+  ]
+ },
+ {
+  "lemma": "включение",
+  "word": "включе́ние",
+  "tag": "nn",
+  "meaning": "inclusion, turning on",
+  "classification": "WEAK",
+  "note_id": 1619783334484,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 3,
+    "ru": "Это хорошее включение.",
+    "en": "This is a good inclusion, turning on."
+   },
+   {
+    "slot": 4,
+    "ru": "У меня нет включения.",
+    "en": "I don't have a inclusion, turning on."
+   }
+  ]
+ },
+ {
+  "lemma": "начинающий",
+  "word": "начина́ющий",
+  "tag": "a",
+  "meaning": "amateur",
+  "classification": "WEAK",
+  "note_id": 1619783333273,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он начинающ.",
+    "en": "He is amateur."
+   },
+   {
+    "slot": 3,
+    "ru": "Она начинающа.",
+    "en": "She is amateur."
+   },
+   {
+    "slot": 4,
+    "ru": "Они начинающи.",
+    "en": "They are amateur."
+   }
+  ]
+ },
+ {
+  "lemma": "папка",
+  "word": "па́пка",
+  "tag": "nf",
+  "meaning": "folder, file",
+  "classification": "WEAK",
+  "note_id": 1619783331767,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая папка.",
+    "en": "This is a good folder, file."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет папки.",
+    "en": "I don't have a folder, file."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу папку.",
+    "en": "I see the folder, file."
+   }
+  ]
+ },
+ {
+  "lemma": "расписание",
+  "word": "расписа́ние",
+  "tag": "nn",
+  "meaning": "timetable, schedule",
+  "classification": "WEAK",
+  "note_id": 1619783332711,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее расписание.",
+    "en": "This is a good timetable, schedule."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет расписания.",
+    "en": "I don't have a timetable, schedule."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу расписание.",
+    "en": "I see the timetable, schedule."
+   }
+  ]
+ },
+ {
+  "lemma": "условный",
+  "word": "усло́вный",
+  "tag": "a",
+  "meaning": "conditional, suspended",
+  "classification": "WEAK",
+  "note_id": 1619783332826,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он условен.",
+    "en": "He is conditional, suspended."
+   },
+   {
+    "slot": 3,
+    "ru": "Она условна.",
+    "en": "She is conditional, suspended."
+   },
+   {
+    "slot": 4,
+    "ru": "Они условны.",
+    "en": "They are conditional, suspended."
+   }
+  ]
+ },
+ {
+  "lemma": "выступление",
+  "word": "выступле́ние",
+  "tag": "nn",
+  "meaning": "performance, speech",
+  "classification": "WEAK",
+  "note_id": 1619783334776,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 3,
+    "ru": "Это хорошее выступление.",
+    "en": "This is a good performance, speech."
+   },
+   {
+    "slot": 4,
+    "ru": "У меня нет выступления.",
+    "en": "I don't have a performance, speech."
+   }
+  ]
+ },
+ {
+  "lemma": "гласный",
+  "word": "гла́сный",
+  "tag": "a",
+  "meaning": "vowel",
+  "classification": "WEAK",
+  "note_id": 1619783331543,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он гласен.",
+    "en": "He is vowel."
+   },
+   {
+    "slot": 3,
+    "ru": "Она гласна.",
+    "en": "She is vowel."
+   },
+   {
+    "slot": 4,
+    "ru": "Они гласны.",
+    "en": "They are vowel."
+   }
+  ]
+ },
+ {
+  "lemma": "младенец",
+  "word": "младе́нец",
+  "tag": "nm",
+  "meaning": "baby",
+  "classification": "WEAK",
+  "note_id": 1619783333945,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший младенец.",
+    "en": "This is a good baby."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет младенца.",
+    "en": "I don't have a baby."
+   },
+   {
+    "slot": 4,
+    "ru": "Мы говорим о младенце.",
+    "en": "We talk about the baby."
+   }
+  ]
+ },
+ {
+  "lemma": "низко",
+  "word": "ни́зко",
+  "tag": "adv",
+  "meaning": "low",
+  "classification": "WEAK",
+  "note_id": 1619783331796,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADVB",
+  "invariant": true,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он сделал это низко.",
+    "en": "He did it low."
+   },
+   {
+    "slot": 3,
+    "ru": "Это низко.",
+    "en": "It is low."
+   },
+   {
+    "slot": 4,
+    "ru": "Они сделали это низко.",
+    "en": "They did it low."
+   }
+  ]
+ },
+ {
+  "lemma": "пение",
+  "word": "пе́ние",
+  "tag": "nn",
+  "meaning": "singing",
+  "classification": "WEAK",
+  "note_id": 1619783333805,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее пение.",
+    "en": "This is a good singing."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет пения.",
+    "en": "I don't have a singing."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу пение.",
+    "en": "I see the singing."
+   }
+  ]
+ },
+ {
+  "lemma": "развод",
+  "word": "разво́д",
+  "tag": "nm",
+  "meaning": "divorce",
+  "classification": "WEAK",
+  "note_id": 1619783332554,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший развод.",
+    "en": "This is a good divorce."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет развода.",
+    "en": "I don't have a divorce."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу развод.",
+    "en": "I see the divorce."
+   }
+  ]
+ },
+ {
+  "lemma": "самоуправление",
+  "word": "самоуправле́ние",
+  "tag": "nn",
+  "meaning": "self-government",
+  "classification": "WEAK",
+  "note_id": 1619783333160,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее самоуправление.",
+    "en": "This is a good self-government."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет самоуправления.",
+    "en": "I don't have a self-government."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу самоуправление.",
+    "en": "I see the self-government."
+   }
+  ]
+ },
+ {
+  "lemma": "часы",
+  "word": "часы́",
+  "tag": "n-",
+  "meaning": "clock, watch",
+  "classification": "WEAK",
+  "note_id": 1619783333320,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": true,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хороший часы.",
+    "en": "This is a good clock, watch."
+   },
+   {
+    "slot": 3,
+    "ru": "Я вижу часы.",
+    "en": "I see the clock, watch."
+   },
+   {
+    "slot": 4,
+    "ru": "Мы говорим о часы.",
+    "en": "We talk about the clock, watch."
+   }
+  ]
+ },
+ {
+  "lemma": "шляться",
+  "word": "шля́ться",
+  "tag": "v",
+  "meaning": "hang around, gallivant",
+  "classification": "WEAK",
+  "note_id": 1619783331299,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он шлялся.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она шлялась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они шлялись.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "левый",
+  "word": "ле́вый",
+  "tag": "a, n-",
+  "meaning": "left, unauthorized",
+  "classification": "WEAK",
+  "note_id": 1619783333528,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 3,
+    "ru": "Он лев.",
+    "en": "He is left, unauthorized."
+   },
+   {
+    "slot": 4,
+    "ru": "Она лева.",
+    "en": "She is left, unauthorized."
+   }
+  ]
+ },
+ {
+  "lemma": "последовательный",
+  "word": "после́довательный",
+  "tag": "a",
+  "meaning": "sequential, consistent",
+  "classification": "WEAK",
+  "note_id": 1619783334668,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "ADJF",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Он последователен.",
+    "en": "He is sequential, consistent."
+   },
+   {
+    "slot": 3,
+    "ru": "Она последовательна.",
+    "en": "She is sequential, consistent."
+   },
+   {
+    "slot": 4,
+    "ru": "Они последовательны.",
+    "en": "They are sequential, consistent."
+   }
+  ]
+ },
+ {
+  "lemma": "пугать",
+  "word": "пуга́ть",
+  "tag": "v",
+  "meaning": "scare",
+  "classification": "WEAK",
+  "note_id": 1619783330456,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он пугал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она пугала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они пугали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "садиться",
+  "word": "сади́ться",
+  "tag": "v",
+  "meaning": "sit down",
+  "classification": "WEAK",
+  "note_id": 1619783330657,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он садился.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она садилась.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они садились.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "скучать",
+  "word": "скуча́ть",
+  "tag": "v",
+  "meaning": "miss, be bored",
+  "classification": "WEAK",
+  "note_id": 1619783332562,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 3,
+    "ru": "Вчера он скучал.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера она скучала.",
+    "en": "Yesterday she did it."
+   }
+  ]
+ },
+ {
+  "lemma": "таблица",
+  "word": "табли́ца",
+  "tag": "nf",
+  "meaning": "table",
+  "classification": "WEAK",
+  "note_id": 1619783331472,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошая таблица.",
+    "en": "This is a good table."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет таблицы.",
+    "en": "I don't have a table."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу таблицу.",
+    "en": "I see the table."
+   }
+  ]
+ },
+ {
+  "lemma": "удовлетворение",
+  "word": "удовлетворе́ние",
+  "tag": "nn",
+  "meaning": "satisfaction",
+  "classification": "WEAK",
+  "note_id": 1619783333940,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее удовлетворение.",
+    "en": "This is a good satisfaction."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет удовлетворения.",
+    "en": "I don't have a satisfaction."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу удовлетворение.",
+    "en": "I see the satisfaction."
+   }
+  ]
+ },
+ {
+  "lemma": "узнавать",
+  "word": "узнава́ть",
+  "tag": "v",
+  "meaning": "recognize, find out",
+  "classification": "WEAK",
+  "note_id": 1619783332594,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 3,
+    "ru": "Вчера он узнавал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера она узнавала это.",
+    "en": "Yesterday she did it."
+   }
+  ]
+ },
+ {
+  "lemma": "бедро",
+  "word": "бедро́",
+  "tag": "nn",
+  "meaning": "hip",
+  "classification": "WEAK",
+  "note_id": 1619783330766,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее бедро.",
+    "en": "This is a good hip."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет бедра.",
+    "en": "I don't have a hip."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу бедро.",
+    "en": "I see the hip."
+   }
+  ]
+ },
+ {
+  "lemma": "вложение",
+  "word": "вложе́ние",
+  "tag": "nn",
+  "meaning": "investment",
+  "classification": "WEAK",
+  "note_id": 1619783333375,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "NOUN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Это хорошее вложение.",
+    "en": "This is a good investment."
+   },
+   {
+    "slot": 3,
+    "ru": "У меня нет вложения.",
+    "en": "I don't have a investment."
+   },
+   {
+    "slot": 4,
+    "ru": "Я вижу вложение.",
+    "en": "I see the investment."
+   }
+  ]
+ },
+ {
+  "lemma": "обучать",
+  "word": "обуча́ть",
+  "tag": "v",
+  "meaning": "teach, train",
+  "classification": "WEAK",
+  "note_id": 1619783333363,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он обучал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она обучала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они обучали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ },
+ {
+  "lemma": "оплачивать",
+  "word": "опла́чивать",
+  "tag": "v",
+  "meaning": "pay",
+  "classification": "WEAK",
+  "note_id": 1619783331047,
+  "first_ru": "",
+  "first_en": "",
+  "pos": "INFN",
+  "invariant": false,
+  "trusted": false,
+  "sentences": [
+   {
+    "slot": 2,
+    "ru": "Вчера он оплачивал это.",
+    "en": "Yesterday he did it."
+   },
+   {
+    "slot": 3,
+    "ru": "Вчера она оплачивала это.",
+    "en": "Yesterday she did it."
+   },
+   {
+    "slot": 4,
+    "ru": "Вчера они оплачивали это.",
+    "en": "Yesterday they did it."
+   }
+  ]
+ }
+]
