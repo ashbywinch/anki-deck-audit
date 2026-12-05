@@ -7,8 +7,8 @@ links to.
 
 ## Quick start
 
-- `make setup` — install toolchain + deps, install git hooks.
-- `make test` — the gate: lint + typecheck + tests.
+- `make setup` — install toolchain + deps, install git hooks, provision lucidlint.
+- `make test` — the gate: lint + typecheck + lucidlint + tests.
 - `uv run anki-deck-audit --help` — the operational command index.
 - NEVER run ad-hoc build/test commands — use `make`.
 

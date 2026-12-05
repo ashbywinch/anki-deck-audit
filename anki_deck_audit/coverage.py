@@ -56,7 +56,17 @@ _IMPERSONAL_EXPERIENCER = {
 
 Feature = tuple[str, str, str]  # (axis, combo, lemma)
 
-AxisFunction = Callable[[str, str, list[Word]], Iterable[Feature]]
+
+@dataclass(frozen=True)
+class FeatureInput:
+    """The text and parsed words one profile's extractor reads."""
+
+    front: str
+    back: str
+    words: list[Word]
+
+
+AxisFunction = Callable[[FeatureInput], Iterable[Feature]]
 
 
 @dataclass(frozen=True)
@@ -83,49 +93,52 @@ def _first_finite_verb(words: Sequence[Word]) -> Word | None:
     return next((w for w in words if w.pos == "VERB"), None)
 
 
-def _gender_features(front: str, back: str, words: list[Word]) -> Iterable[Feature]:
+def _gender_word(word: Word) -> Iterable[Feature]:
+    if word.pos == "UNKN":
+        yield ("unparsed", word.text, word.text)
+    elif word.is_adjective:
+        yield ("adj", word.gender_number, word.normalized)
+    elif word.pos == "NOUN" and (word.gender is not None or word.number == "plur"):
+        yield ("noun", word.gender_number, word.normalized)
+    elif word.is_past and word.is_verb:
+        yield ("past", word.gender_number, word.normalized)
+
+
+def _gender_features(source: FeatureInput) -> Iterable[Feature]:
+    front, back, words = source.front, source.back, source.words
     del front, back
     for word in words:
-        if word.pos == "UNKN":
-            yield ("unparsed", word.text, word.text)
-        elif word.is_adjective:
-            yield ("adj", word.gender_number, word.normalized)
-        elif word.pos == "NOUN" and (word.gender is not None or word.number == "plur"):
-            yield ("noun", word.gender_number, word.normalized)
-        elif word.is_past and word.is_verb:
-            yield ("past", word.gender_number, word.normalized)
+        yield from _gender_word(word)
     noun_gender = next((w.gender for w in words if w.pos == "NOUN" and w.case == "nomn" and w.gender), None)
     verb_gender = next((w.gender for w in words if w.is_past and w.is_verb and w.gender), None)
-    if noun_gender and verb_gender and noun_gender != verb_gender:
+    if _gender_mismatch(noun_gender, verb_gender):
         yield ("mismatch", f"{noun_gender}->{verb_gender}", "agreement")
 
 
-def _dative_features(front: str, back: str, words: list[Word]) -> Iterable[Feature]:
-    del back
-    dative_nouns = [w for w in words if w.pos == "NOUN" and w.case == "datv" and w.gender]
-    for index, word in enumerate(words):
-        if word.pos == "UNKN":
-            yield ("unparsed", word.text, word.text)
-        elif word.is_adjective:
-            # Feminine dative adjectives are homographs of the genitive
-            # (новой, молодой) — trust the dative head noun that follows.
-            head = words[index + 1] if index + 1 < len(words) else None
-            is_dative = word.case == "datv" or (
-                word.case == "gent" and head is not None and head.pos == "NOUN" and head.case == "datv"
-            )
-            if is_dative:
-                yield ("adj_datv", word.gender_number, word.normalized)
-        elif word.pos == "NOUN" and word.case == "datv" and word.gender:
-            yield ("noun_datv", word.gender_number, word.normalized)
+def _dative_word(word: Word, index: int, words: list[Word]) -> Iterable[Feature]:
+    if word.pos == "UNKN":
+        yield ("unparsed", word.text, word.text)
+    elif word.is_adjective:
+        # Feminine dative adjectives are homographs of the genitive
+        # (новой, молодой) — trust the dative head noun that follows.
+        head = words[index + 1] if index + 1 < len(words) else None
+        is_dative = word.case == "datv" or (
+            word.case == "gent" and head is not None and head.pos == "NOUN" and head.case == "datv"
+        )
+        if is_dative:
+            yield ("adj_datv", word.gender_number, word.normalized)
+    elif word.pos == "NOUN" and word.case == "datv" and word.gender:
+        yield ("noun_datv", word.gender_number, word.normalized)
+
+
+def _dative_construction(words: list[Word], dative_nouns: list[Word]) -> Iterable[Feature]:
     if not dative_nouns:
         return
     preps = {w.normalized for w in words if w.pos == "PREP"}
-    if "к" in preps:
-        yield ("construction", "к+dat", "к")
-        return
-    if "по" in preps:
-        yield ("construction", "по+dat", "по")
-        return
+    for preposition in ("к", "по"):
+        if preposition in preps:
+            yield ("construction", f"{preposition}+dat", preposition)
+            return
     normals = {w.normalized for w in words}
     if "лет" in normals:
         yield ("construction", "dat+age", "лет")
@@ -133,6 +146,15 @@ def _dative_features(front: str, back: str, words: list[Word]) -> Iterable[Featu
         yield ("construction", "dat+impersonal", "predicate")
     else:
         yield ("construction", "dat+recipient", "verb")
+
+
+def _dative_features(source: FeatureInput) -> Iterable[Feature]:
+    front, back, words = source.front, source.back, source.words
+    del back
+    dative_nouns = [w for w in words if w.pos == "NOUN" and w.case == "datv" and w.gender]
+    for index, word in enumerate(words):
+        yield from _dative_word(word, index, words)
+    yield from _dative_construction(words, dative_nouns)
     del front
 
 
@@ -144,7 +166,8 @@ def _person_combo(word: Word) -> str:
     return f"{word.tense or '?'}/?"
 
 
-def _motion_features(front: str, back: str, words: list[Word]) -> Iterable[Feature]:
+def _motion_features(source: FeatureInput) -> Iterable[Feature]:
+    front, back, words = source.front, source.back, source.words
     for word in words:
         if word.pos == "UNKN":
             yield ("unparsed", word.text, word.text)
@@ -165,7 +188,8 @@ def _motion_features(front: str, back: str, words: list[Word]) -> Iterable[Featu
     del front
 
 
-def _future_features(front: str, back: str, words: list[Word]) -> Iterable[Feature]:
+def _future_features(source: FeatureInput) -> Iterable[Feature]:
+    front, back, words = source.front, source.back, source.words
     del front, back
     for index, word in enumerate(words):
         if word.pos == "UNKN":
@@ -174,15 +198,14 @@ def _future_features(front: str, back: str, words: list[Word]) -> Iterable[Featu
             yield ("person", _person_combo(word), word.normalized)
             next_word = words[index + 1] if index + 1 < len(words) else None
             strategy = (
-                "analytic"
-                if word.normalized == "быть" and next_word and next_word.pos == "INFN"
-                else "synthetic"
+                "analytic" if word.normalized == "быть" and next_word and next_word.pos == "INFN" else "synthetic"
             )
             yield ("strategy", strategy, word.normalized)
             yield ("verb", word.normalized, word.normalized)
 
 
-def _reflexive_features(front: str, back: str, words: list[Word]) -> Iterable[Feature]:
+def _reflexive_features(source: FeatureInput) -> Iterable[Feature]:
+    front, back, words = source.front, source.back, source.words
     del front, back
     for word in words:
         if word.pos == "UNKN":
@@ -195,7 +218,8 @@ def _reflexive_features(front: str, back: str, words: list[Word]) -> Iterable[Fe
             yield ("nonreflexive", word.normalized, word.normalized)
 
 
-def _case_features(front: str, back: str, words: list[Word]) -> Iterable[Feature]:
+def _case_features(source: FeatureInput) -> Iterable[Feature]:
+    front, back, words = source.front, source.back, source.words
     del front
     for word in words:
         if word.pos == "UNKN":
@@ -216,27 +240,103 @@ def _case_features(front: str, back: str, words: list[Word]) -> Iterable[Feature
 _PAYMENT_VERBS = {"платить", "заплатить", "выплатить", "отдавать", "отдать"}
 _SUPPORT_VERBS = {"болеть", "переживать", "заступаться", "вступаться"}
 _MOTION_VERBS = {
-    "идти", "ходить", "пойти", "ехать", "ездить", "поехать", "бежать", "бегать",
-    "побежать", "лететь", "летать", "полететь", "плыть", "плавать", "поплыть",
-    "прийти", "приходить", "приехать", "приезжать", "выйти", "выходить", "войти",
-    "входить", "зайти", "заходить", "подойти", "подходить", "проехать", "проезжать",
-    "уйти", "уходить", "уехать", "уезжать", "принести", "приносить", "подъехать",
-    "положить", "класть", "ставить", "поставить", "повесить", "вешать",
-    "спрятаться", "прятаться", "сесть", "садиться", "бросить", "кинуть",
+    "идти",
+    "ходить",
+    "пойти",
+    "ехать",
+    "ездить",
+    "поехать",
+    "бежать",
+    "бегать",
+    "побежать",
+    "лететь",
+    "летать",
+    "полететь",
+    "плыть",
+    "плавать",
+    "поплыть",
+    "прийти",
+    "приходить",
+    "приехать",
+    "приезжать",
+    "выйти",
+    "выходить",
+    "войти",
+    "входить",
+    "зайти",
+    "заходить",
+    "подойти",
+    "подходить",
+    "проехать",
+    "проезжать",
+    "уйти",
+    "уходить",
+    "уехать",
+    "уезжать",
+    "принести",
+    "приносить",
+    "подъехать",
+    "положить",
+    "класть",
+    "ставить",
+    "поставить",
+    "повесить",
+    "вешать",
+    "спрятаться",
+    "прятаться",
+    "сесть",
+    "садиться",
+    "бросить",
+    "кинуть",
 }
 _SURFACE_VERBS = {"ходить", "гулять", "ездить", "плыть", "плавать", "бегать", "кататься"}
 _COMM_DEVICES = {"телефон", "интернет", "телевизор", "радио", "почта"}
 _MATERIALS = {
-    "дерево", "стекло", "пластмасса", "пластик", "металл", "железо",
-    "бумага", "кожа", "золото", "серебро", "керамика",
+    "дерево",
+    "стекло",
+    "пластмасса",
+    "пластик",
+    "металл",
+    "железо",
+    "бумага",
+    "кожа",
+    "золото",
+    "серебро",
+    "керамика",
 }
 _PURPOSE_VERBS = {"копить", "откладывать", "собирать", "зарабатывать", "экономить", "беречь"}
 _TIME_NOUNS = {
-    "минута", "час", "день", "неделя", "месяц", "год", "утро", "вечер", "ночь",
-    "зима", "весна", "лето", "осень", "пятница", "суббота", "воскресенье",
-    "время", "срок", "момент",
+    "минута",
+    "час",
+    "день",
+    "неделя",
+    "месяц",
+    "год",
+    "утро",
+    "вечер",
+    "ночь",
+    "зима",
+    "весна",
+    "лето",
+    "осень",
+    "пятница",
+    "суббота",
+    "воскресенье",
+    "время",
+    "срок",
+    "момент",
 }
 _CONTEXT_PREPS = {"за", "в", "на", "под", "по", "с", "из", "к", "через", "о", "об", "обо"}
+
+
+def _gender_mismatch(noun_gender: str | None, verb_gender: str | None) -> bool:
+    """A nominative noun and a past verb carry different genders."""
+    return bool(noun_gender and verb_gender and noun_gender != verb_gender)
+
+
+def _first(rules: tuple[tuple[bool, str], ...]) -> str:
+    """The label of the first true condition; the last rule is the fallback."""
+    return next(label for condition, label in rules if condition)
 
 
 def _prep_context(
@@ -248,96 +348,120 @@ def _prep_context(
 ) -> str | None:
     """Semantic usage context of a preposition phrase (None if not classified)."""
     if prep == "за":
-        if case == "ablt":
-            return "behind-location"
-        if verb_lemmas & _PAYMENT_VERBS:
-            return "payment"
-        if verb_lemmas & _SUPPORT_VERBS:
-            return "support"
-        if verb_lemmas & _MOTION_VERBS:
-            return "behind-direction"
-        if noun_lemmas & _TIME_NOUNS:
-            return "duration"
-        return "other-accusative"
+        return _first(
+            (
+                (case == "ablt", "behind-location"),
+                (bool(verb_lemmas & _PAYMENT_VERBS), "payment"),
+                (bool(verb_lemmas & _SUPPORT_VERBS), "support"),
+                (bool(verb_lemmas & _MOTION_VERBS), "behind-direction"),
+                (bool(noun_lemmas & _TIME_NOUNS), "duration"),
+                (True, "other-accusative"),
+            )
+        )
     if prep == "в":
-        if case == "loct":
-            return "inside"
-        if verb_lemmas & _MOTION_VERBS:
-            return "into"
-        if noun_lemmas & _TIME_NOUNS:
-            return "time-on"
-        return "other-accusative"
+        return _first(
+            (
+                (case == "loct", "inside"),
+                (bool(verb_lemmas & _MOTION_VERBS), "into"),
+                (bool(noun_lemmas & _TIME_NOUNS), "time-on"),
+                (True, "other-accusative"),
+            )
+        )
     if prep == "на":
-        if case == "loct":
-            return "on"
-        if verb_lemmas & _MOTION_VERBS:
-            return "onto"
-        if noun_lemmas & _TIME_NOUNS:
-            return "time-for"
-        if verb_lemmas & _PURPOSE_VERBS:
-            return "purpose"
-        return "other-accusative"
+        return _first(
+            (
+                (case == "loct", "on"),
+                (bool(verb_lemmas & _MOTION_VERBS), "onto"),
+                (bool(noun_lemmas & _TIME_NOUNS), "time-for"),
+                (bool(verb_lemmas & _PURPOSE_VERBS), "purpose"),
+                (True, "other-accusative"),
+            )
+        )
     if prep == "под":
-        if case == "ablt":
-            return "under-location"
-        if noun_lemmas & _TIME_NOUNS:
-            return "around-time"
-        if verb_lemmas & _MOTION_VERBS:
-            return "under-direction"
-        return "other-accusative"
+        return _first(
+            (
+                (case == "ablt", "under-location"),
+                (bool(noun_lemmas & _TIME_NOUNS), "around-time"),
+                (bool(verb_lemmas & _MOTION_VERBS), "under-direction"),
+                (True, "other-accusative"),
+            )
+        )
     if prep == "по":
-        if case == "loct":
-            return "after"
-        if head_noun in _COMM_DEVICES:
-            return "via-device"
-        if noun_lemmas & _TIME_NOUNS:
-            return "regular-time"
-        if verb_lemmas & _SURFACE_VERBS:
-            return "along"
-        return "other-dative"
+        return _first(
+            (
+                (case == "loct", "after"),
+                (head_noun in _COMM_DEVICES, "via-device"),
+                (bool(noun_lemmas & _TIME_NOUNS), "regular-time"),
+                (bool(verb_lemmas & _SURFACE_VERBS), "along"),
+                (True, "other-dative"),
+            )
+        )
     if prep == "с":
-        if case == "gent":
-            return "since" if noun_lemmas & _TIME_NOUNS else "from"
-        return "with"
+        return _first(
+            (
+                (case == "gent" and bool(noun_lemmas & _TIME_NOUNS), "since"),
+                (case == "gent", "from"),
+                (True, "with"),
+            )
+        )
     if prep == "из":
-        return "made-of" if noun_lemmas & _MATERIALS else "out-of"
+        return _first(((bool(noun_lemmas & _MATERIALS), "made-of"), (True, "out-of")))
     if prep == "к":
-        if noun_lemmas & _TIME_NOUNS:
-            return "until"
-        if verb_lemmas & _MOTION_VERBS:
-            return "towards"
-        return "other-dative"
+        return _first(
+            (
+                (bool(noun_lemmas & _TIME_NOUNS), "until"),
+                (bool(verb_lemmas & _MOTION_VERBS), "towards"),
+                (True, "other-dative"),
+            )
+        )
     if prep == "через":
-        return "time-later" if noun_lemmas & _TIME_NOUNS else "through"
+        return _first(((bool(noun_lemmas & _TIME_NOUNS), "time-later"), (True, "through")))
     if prep in {"о", "об", "обо"}:
         return "about"
     return None
 
 
-def _preposition_features(front: str, back: str, words: list[Word]) -> Iterable[Feature]:
+def _noun_has_object_case(noun: Word | None) -> bool:
+    """A noun in a non-nominative case is the preposition's object."""
+    return bool(noun and noun.case and noun.case != "nomn")
+
+
+def _preposition_word(
+    word: Word,
+    index: int,
+    words: list[Word],
+    verb_lemmas: set[str],
+    noun_lemmas: set[str],
+) -> Iterable[Feature]:
+    if word.pos == "UNKN":
+        yield ("unparsed", word.text, word.text)
+        return
+    if word.pos != "PREP":
+        return
+    noun = next((w for w in words[index + 1 :] if w.pos == "NOUN"), None)
+    if noun is None or not _noun_has_object_case(noun):
+        return
+    case = noun.case
+    if case is None:
+        return
+    yield ("prep_case", f"{word.normalized}/{case}", word.normalized)
+    if word.normalized in _CONTEXT_PREPS:
+        context = _prep_context(word.normalized, case, verb_lemmas, noun_lemmas, noun.normalized)
+        if context:
+            yield ("prep_context", f"{word.normalized}/{case}/{context}", word.normalized)
+
+
+def _preposition_features(source: FeatureInput) -> Iterable[Feature]:
+    front, back, words = source.front, source.back, source.words
     del front, back
     verb_lemmas = {word.normalized for word in words if word.is_verb}
     noun_lemmas = {word.normalized for word in words if word.pos == "NOUN"}
     for index, word in enumerate(words):
-        if word.pos == "UNKN":
-            yield ("unparsed", word.text, word.text)
-        elif word.pos == "PREP":
-            noun = next((w for w in words[index + 1 :] if w.pos == "NOUN"), None)
-            if noun and noun.case and noun.case != "nomn":
-                yield ("prep_case", f"{word.normalized}/{noun.case}", word.normalized)
-                if word.normalized in _CONTEXT_PREPS:
-                    context = _prep_context(
-                        word.normalized, noun.case, verb_lemmas, noun_lemmas, noun.normalized
-                    )
-                    if context:
-                        yield (
-                            "prep_context",
-                            f"{word.normalized}/{noun.case}/{context}",
-                            word.normalized,
-                        )
+        yield from _preposition_word(word, index, words, verb_lemmas, noun_lemmas)
 
 
-def _aspect_features(front: str, back: str, words: list[Word]) -> Iterable[Feature]:
+def _aspect_features(source: FeatureInput) -> Iterable[Feature]:
+    front, back, words = source.front, source.back, source.words
     del front
     for word in words:
         if word.pos == "UNKN":
@@ -355,7 +479,8 @@ def _aspect_features(front: str, back: str, words: list[Word]) -> Iterable[Featu
         yield ("nopair", verb.normalized, verb.normalized)
 
 
-def _conditional_features(front: str, back: str, words: list[Word]) -> Iterable[Feature]:
+def _conditional_features(source: FeatureInput) -> Iterable[Feature]:
+    front, back, words = source.front, source.back, source.words
     del front, back
     has_бы = any(w.text in {"бы", "б"} for w in words)
     has_чтобы = any(w.text == "чтобы" for w in words)
@@ -369,7 +494,8 @@ def _conditional_features(front: str, back: str, words: list[Word]) -> Iterable[
             yield ("aspect", word.aspect or "?", word.normalized)
 
 
-def _position_features(front: str, back: str, words: list[Word]) -> Iterable[Feature]:
+def _position_features(source: FeatureInput) -> Iterable[Feature]:
+    front, back, words = source.front, source.back, source.words
     del front, back
     for word in words:
         if word.pos == "UNKN":
@@ -381,55 +507,79 @@ def _position_features(front: str, back: str, words: list[Word]) -> Iterable[Fea
 
 PROFILES: tuple[Profile, ...] = (
     Profile(
-        "gender",
-        ("Род",),
-        "back",
-        {
+        name="gender",
+        matchers=("Род",),
+        field="back",
+        expected={
             "adj": EXPECTED_GENDER_COMBOS,
             "noun": EXPECTED_GENDER_COMBOS,
             "past": EXPECTED_GENDER_COMBOS,
         },
-        _gender_features,
+        extractor=_gender_features,
     ),
     Profile(
-        "dative",
-        ("ChatGPT",),
-        "front",
-        {"adj_datv": EXPECTED_GENDER_COMBOS, "noun_datv": EXPECTED_GENDER_COMBOS},
-        _dative_features,
+        name="dative",
+        matchers=("ChatGPT",),
+        field="front",
+        expected={"adj_datv": EXPECTED_GENDER_COMBOS, "noun_datv": EXPECTED_GENDER_COMBOS},
+        extractor=_dative_features,
     ),
     Profile(
-        "motion",
-        ("Глаголы движения",),
-        "front",
-        {"person": EXPECTED_PERSON_COMBOS, "stem": ["uni", "multi"]},
-        _motion_features,
+        name="motion",
+        matchers=("Глаголы движения",),
+        field="front",
+        expected={"person": EXPECTED_PERSON_COMBOS, "stem": ["uni", "multi"]},
+        extractor=_motion_features,
     ),
     Profile(
-        "future",
-        ("будущее",),
-        "back",
-        {"person": EXPECTED_PERSON_COMBOS, "strategy": ["analytic", "synthetic"]},
-        _future_features,
+        name="future",
+        matchers=("будущее",),
+        field="back",
+        expected={"person": EXPECTED_PERSON_COMBOS, "strategy": ["analytic", "synthetic"]},
+        extractor=_future_features,
     ),
     Profile(
-        "reflexive",
-        ("Возвратные",),
-        "back",
-        {"person": EXPECTED_PERSON_COMBOS, "ending": ["ся", "сь"]},
-        _reflexive_features,
+        name="reflexive",
+        matchers=("Возвратные",),
+        field="back",
+        expected={"person": EXPECTED_PERSON_COMBOS, "ending": ["ся", "сь"]},
+        extractor=_reflexive_features,
     ),
     Profile(
-        "cases",
-        ("Глаголы с Падежами",),
-        "back",
-        {"object_case": ["gent", "datv", "accs", "ablt", "loct"]},
-        _case_features,
+        name="cases",
+        matchers=("Глаголы с Падежами",),
+        field="back",
+        expected={"object_case": ["gent", "datv", "accs", "ablt", "loct"]},
+        extractor=_case_features,
     ),
-    Profile("prepositions", ("Предлоги",), "back", {}, _preposition_features),
-    Profile("aspect", ("Совершенный и несовершенный вид",), "back", {"aspect": ["perf", "impf"]}, _aspect_features),
-    Profile("conditional", ("Условное",), "back", {"gender": EXPECTED_GENDER_COMBOS}, _conditional_features),
-    Profile("position", ("Глаголы положения",), "back", {"person": EXPECTED_PERSON_COMBOS}, _position_features),
+    Profile(
+        name="prepositions",
+        matchers=("Предлоги",),
+        field="back",
+        expected={},
+        extractor=_preposition_features,
+    ),
+    Profile(
+        name="aspect",
+        matchers=("Совершенный и несовершенный вид",),
+        field="back",
+        expected={"aspect": ["perf", "impf"]},
+        extractor=_aspect_features,
+    ),
+    Profile(
+        name="conditional",
+        matchers=("Условное",),
+        field="back",
+        expected={"gender": EXPECTED_GENDER_COMBOS},
+        extractor=_conditional_features,
+    ),
+    Profile(
+        name="position",
+        matchers=("Глаголы положения",),
+        field="back",
+        expected={"person": EXPECTED_PERSON_COMBOS},
+        extractor=_position_features,
+    ),
 )
 
 
@@ -483,6 +633,7 @@ class DeckCoverage:
 def _russian_text(front: str, back: str, field: str) -> str:
     """The Russian side: prefer the profile's field, fall back to the other
     when it holds no Cyrillic (motion notes mix directions)."""
+
     def has_cyrillic(text: str) -> bool:
         return any("\u0400" <= char <= "\u04ff" for char in text)
 
@@ -510,7 +661,7 @@ def analyze_deck(deck_name: str, notes: list[Note]) -> DeckCoverage:
         words = analyze(russian)
         per_note: dict[str, set[str]] = defaultdict(set)
         per_note_lemmas: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
-        for axis, combo, lemma in profile.extractor(front, back, words):
+        for axis, combo, lemma in profile.extractor(FeatureInput(front=front, back=back, words=words)):
             per_note[axis].add(combo)
             per_note_lemmas[axis][lemma].add(combo)
         for axis, combos in per_note.items():

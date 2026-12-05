@@ -47,6 +47,12 @@ class CardTemplate:
     back: str
 
 
+def template_differs(client: AnkiConnect, model: str, template: CardTemplate) -> bool:
+    """True when ``template`` is absent or its live Front/Back differs."""
+    existing = client.model_templates(model).get(template.name)
+    return existing != {"Front": template.front, "Back": template.back}
+
+
 @dataclass(frozen=True)
 class DeckChanges:
     """Mutation operations over one AnkiConnect client."""
@@ -113,9 +119,7 @@ class DeckChanges:
         if existing is not None:
             if existing.get("Front") == template.front and existing.get("Back") == template.back:
                 return False
-            self.client.update_model_templates(
-                model, {template.name: {"Front": template.front, "Back": template.back}}
-            )
+            self.client.update_model_templates(model, {template.name: {"Front": template.front, "Back": template.back}})
             return True
         self.client.add_model_template(model, template.name, template.front, template.back)
         return True
@@ -124,25 +128,26 @@ class DeckChanges:
         if cards:
             self.client.change_deck(cards, deck)
 
-    def suspend_cards(self, cards: list[int]) -> int:
-        """Suspend the still-active cards; return how many changed state."""
+    def _change_suspension(self, cards: list[int], *, suspend: bool) -> int:
+        """Flip the cards whose current state is not the target; return the count."""
         if not cards:
             return 0
-        suspended = self.client.are_suspended(cards)
-        active = [card for card, state in zip(cards, suspended, strict=True) if not state]
-        if active:
-            self.client.suspend(active)
-        return len(active)
+        states = self.client.are_suspended(cards)
+        selected = [card for card, state in zip(cards, states, strict=True) if ((not state) if suspend else state)]
+        if selected:
+            if suspend:
+                self.client.suspend(selected)
+            else:
+                self.client.unsuspend(selected)
+        return len(selected)
+
+    def suspend_cards(self, cards: list[int]) -> int:
+        """Suspend the still-active cards; return how many changed state."""
+        return self._change_suspension(cards, suspend=True)
 
     def unsuspend_cards(self, cards: list[int]) -> int:
         """Unsuspend the currently suspended cards; return how many changed."""
-        if not cards:
-            return 0
-        suspended = self.client.are_suspended(cards)
-        blocked = [card for card, state in zip(cards, suspended, strict=True) if state]
-        if blocked:
-            self.client.unsuspend(blocked)
-        return len(blocked)
+        return self._change_suspension(cards, suspend=False)
 
     def release_new_cards(self, cards: list[int]) -> int:
         """Return never-seen cards to the new queue without a UI reset.

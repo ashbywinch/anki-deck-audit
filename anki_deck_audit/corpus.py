@@ -27,6 +27,7 @@ import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import NamedTuple
 
 from anki_deck_audit.morph import analyzer, strip_stress
 
@@ -38,12 +39,30 @@ _CONTENT_POS = frozenset({"NOUN", "VERB", "INFN", "ADJF", "ADJS", "ADVB", "PRTF"
 _ETO_FORMS = frozenset({"это"})
 
 
+class CorpusScore(NamedTuple):
+    """Lower is better: real lemma, then few hard words, names, length."""
+
+    homograph: int
+    hard_words: int
+    proper_names: int
+    chars: int
+    tokens: int
+    sentence_id: str
+
+
+class SurfaceInfo(NamedTuple):
+    """The normalized lemma, POS and name flag for one surface."""
+
+    lemma: str
+    pos: str
+    is_name: bool
+
+
 @dataclass(frozen=True)
 class CorpusSentence:
     ru: str
     en: str
-    # (homograph, hard words, proper names, chars, tokens, sentence id)
-    score: tuple[int, int, int, int, int, str]
+    score: CorpusScore
 
 
 def _open(path: Path):
@@ -69,9 +88,9 @@ class TatoebaCorpus:
         sentences: dict[str, tuple[str, str]],
         index: dict[str, list[str]],
     ) -> None:
-        self._sentences = sentences
-        self._index = index
-        self._cache: dict[str, tuple[str, str, bool]] = {}
+        self._sentences: dict[str, tuple[str, str]] = sentences
+        self._index: dict[str, list[str]] = index
+        self._cache: dict[str, SurfaceInfo] = {}
 
     @classmethod
     def load(cls, dir_path: Path, *, max_chars: int = 48, max_words: int = 9) -> TatoebaCorpus:
@@ -108,19 +127,16 @@ class TatoebaCorpus:
                     index.setdefault(token, []).append(sentence_id)
         return cls(sentences, index)
 
-    def _info(self, surface: str) -> tuple[str, str, bool]:
+    def _info(self, surface: str) -> SurfaceInfo:
         key = surface
         if key not in self._cache:
             parses = analyzer().parse(surface)
             if not parses:
-                self._cache[key] = (surface.lower(), "UNKN", False)
+                self._cache[key] = SurfaceInfo(lemma=surface.lower(), pos="UNKN", is_name=False)
             else:
                 best = parses[0]
-                named = any(
-                    _NAME_GRAMMEMES & {str(gram) for gram in parse.tag.grammemes}
-                    for parse in parses
-                )
-                self._cache[key] = (best.normal_form, str(best.tag.POS), named)
+                named = any(_NAME_GRAMMEMES & {str(gram) for gram in parse.tag.grammemes} for parse in parses)
+                self._cache[key] = SurfaceInfo(lemma=best.normal_form, pos=str(best.tag.POS), is_name=named)
         return self._cache[key]
 
     def candidates(
@@ -160,7 +176,14 @@ class TatoebaCorpus:
                 CorpusSentence(
                     ru=ru,
                     en=en,
-                    score=(homograph, hard, names, len(ru), len(tokens), sentence_id),
+                    score=CorpusScore(
+                        homograph=homograph,
+                        hard_words=hard,
+                        proper_names=names,
+                        chars=len(ru),
+                        tokens=len(tokens),
+                        sentence_id=sentence_id,
+                    ),
                 )
             )
         out.sort(key=lambda sentence: sentence.score)
@@ -177,11 +200,7 @@ def select_diverse(
     chosen: list[CorpusSentence] = []
     seen_forms: set[str] = set()
     for candidate in candidates:
-        surfaces = {
-            token.lower()
-            for token in _tokenize(candidate.ru)
-            if token.lower() in form_set
-        }
+        surfaces = {token.lower() for token in _tokenize(candidate.ru) if token.lower() in form_set}
         if surfaces & seen_forms:
             continue
         chosen.append(candidate)

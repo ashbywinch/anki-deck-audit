@@ -14,8 +14,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from anki_deck_audit.batch import chunks
 from anki_deck_audit.writes import DeckChanges
 
+CARD_CHUNK = 200
 WORDS_DECK = "_Русский Язык::Аудирование (Слова)"
 
 
@@ -29,13 +31,9 @@ def unsuspend_new_words(
 ) -> int:
     """Release never-seen suspended word cards (``queue=-1``, ``reps=0``)."""
     card_ids = client.find_cards(f'deck:"{deck}"')
-    cards: list[dict] = []
-    for start in range(0, len(card_ids), 200):
-        cards.extend(client.cards_info(card_ids[start : start + 200]))
+    cards: list[dict] = [card for chunk in chunks(card_ids, CARD_CHUNK) for card in client.cards_info(chunk)]
     candidates = [
-        card
-        for card in cards
-        if int(card["ord"]) == 0 and int(card["queue"]) == -1 and int(card["reps"]) == 0
+        card for card in cards if int(card["ord"]) == 0 and int(card["queue"]) == -1 and int(card["reps"]) == 0
     ]
     print(f"{len(candidates)} never-seen suspended word cards in {deck}")
     for card in candidates[:20]:
@@ -46,9 +44,7 @@ def unsuspend_new_words(
     changes = DeckChanges(client)
     backups = changes.backup([deck], backup_dir)
     released = changes.release_new_cards([int(card["cardId"]) for card in candidates])
-    manifest = manifest or Path(
-        f"data/applied/{datetime.now(UTC).date().isoformat()}-new-word-unsuspensions.json"
-    )
+    manifest = manifest or Path(f"data/applied/{datetime.now(UTC).date().isoformat()}-new-word-unsuspensions.json")
     manifest.parent.mkdir(parents=True, exist_ok=True)
     manifest.write_text(
         json.dumps(

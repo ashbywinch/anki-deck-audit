@@ -48,15 +48,19 @@ _ERROR_MARKERS = (
     "Traceback (most recent call last)",
 )
 _SIZE_RE = re.compile(r"Tokens:\s*(\d+),\s*total tokens over limit:\s*(\d+)")
+REDIRECT_STATUS = 302
+SNIPPET_CHARS = 200
+TAB_CHAR = 9
+SIMILAR_TAIL_LINES = 4
 _TRACEBACK_TAIL = 12  # lines after a traceback/marker worth reporting
 
 
+def _request(url: str, token: str, accept: str = "application/vnd.github+json") -> urllib.request.Request:
+    return urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "Accept": accept})
+
+
 def _get(url: str, token: str, accept: str = "application/vnd.github+json") -> bytes:
-    req = urllib.request.Request(
-        url,
-        headers={"Authorization": f"Bearer {token}", "Accept": accept},
-    )
-    return urllib.request.urlopen(req).read()
+    return urllib.request.urlopen(_request(url, token, accept)).read()
 
 
 def _get_json(url: str, token: str):
@@ -69,8 +73,12 @@ def _get_json(url: str, token: str):
 # stops at the 302 — HTTPErrorProcessor hands it to HTTPDefaultErrorHandler,
 # which raises HTTPError, and the caller fetches the signed Location bare.
 _OPENER = urllib.request.OpenerDirector()
-for _handler in (urllib.request.HTTPHandler(), urllib.request.HTTPSHandler(),
-                 urllib.request.HTTPErrorProcessor(), urllib.request.HTTPDefaultErrorHandler()):
+for _handler in (
+    urllib.request.HTTPHandler(),
+    urllib.request.HTTPSHandler(),
+    urllib.request.HTTPErrorProcessor(),
+    urllib.request.HTTPDefaultErrorHandler(),
+):
     _OPENER.add_handler(_handler)
 
 
@@ -85,20 +93,18 @@ def _job_log(repo: str, token: str) -> str | None:
         jobs = _get_json(f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/jobs", token)
         if not jobs.get("jobs"):
             return None
-        req = urllib.request.Request(
-            f"https://api.github.com/repos/{repo}/actions/jobs/{jobs['jobs'][0]['id']}/logs",
-            headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
-        )
+        req = _request(f"https://api.github.com/repos/{repo}/actions/jobs/{jobs['jobs'][0]['id']}/logs", token)
         try:
             return _OPENER.open(req).read().decode("utf-8", errors="replace")
         except HTTPError as e:
-            if e.code != 302:
+            if e.code != REDIRECT_STATUS:
                 raise
+# lucidlint: ignore duplicate-block redirect read uses bare urlopen: the signed-blob workaround
             location = e.headers.get("Location")
             if not location:
                 return None
             return urllib.request.urlopen(location).read().decode("utf-8", errors="replace")
-    except (HTTPError, KeyError, ValueError, urllib.error.URLError):
+    except HTTPError, KeyError, ValueError, urllib.error.URLError:
         return None
 
 
@@ -138,10 +144,10 @@ def _failure_reason(bot_lines: list[str]) -> str:
     for i, ln in enumerate(bot_lines):
         if any(mark in ln for mark in _ERROR_MARKERS):
             tail = [line for line in bot_lines[i : i + _TRACEBACK_TAIL] if line.strip()]
-            snippet = " | ".join(line.split("\t")[-1][:200] for line in tail[:4])
+            snippet = " | ".join(line.split("\t")[-1][:SNIPPET_CHARS] for line in tail[:SIMILAR_TAIL_LINES])
             return f"the bot logged an error before dying: {snippet}"
     last = next((line for line in reversed(bot_lines) if line.strip()), "")
-    return f"the bot's last output before going silent: {last.split(chr(9))[-1][:200]}"
+    return f"the bot's last output before going silent: {last.split(chr(TAB_CHAR))[-1][:SNIPPET_CHARS]}"
 
 
 def _review_covers(comments, sha: str, reviewed_after: str) -> bool:
@@ -169,6 +175,7 @@ def _review_covers(comments, sha: str, reviewed_after: str) -> bool:
         )
         for c in comments
     )
+
 
 def main() -> int:
     sha = os.environ["SHA"]
@@ -199,7 +206,9 @@ def main() -> int:
             # fall back to the committer date — the run API may lag or the
             # token may lack actions: read. Never silent: a degraded anchor
             # is still a conservative one (committer date predates the push).
-            print(f"::warning::run_started_at unavailable ({type(e).__name__}: {e}) — anchoring coverage to the committer date")
+            print(
+                f"::warning::run_started_at unavailable ({type(e).__name__}: {e}) — anchoring coverage to the committer date"
+            )
 
     try:
         comments = _get_json(f"https://api.github.com/repos/{repo}/issues/{pr_number}/comments?per_page=100", token)

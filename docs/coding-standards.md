@@ -346,3 +346,48 @@ without a check is a wish:
   Configuration section — one reviewed line travels with every future
   finding) or use a documented config `ignore` with a stated reason; do
   not keep pasting per-site comments.
+
+## Python conventions
+
+- **Toolchain.** uv owns the interpreter and the venv (`.python-version`,
+  `uv sync`; `make deps`). ruff is the formatter and linter
+  (`select = ["E","F","I","UP","B","SIM","N"]`, line length 120, double
+  quotes). pyrefly is the type checker, gated through
+  `scripts/pyrefly-lock.py` so a new error AND a stale baseline entry both
+  fail. pytest is the runner (`tests/` mirrors the package); archunitpython
+  is the architecture-layer self-check. Dev deps live in PEP 735
+  `[dependency-groups] dev`, never split across optional-dependencies.
+- **Typer is the CLI.** Operational commands are `@app.command()` methods;
+  `[project.scripts]` exposes the tool and `--help` is the command index —
+  not the README or the Makefile. Because Typer's documented API is factory
+  calls in parameter defaults, `flake8-bugbear` exempts
+  `typer.Option`/`typer.Argument` from B008.
+- **Layout.** Flat package at the repo root (`<pkg>/`) with
+  `[tool.setuptools.packages.find] include = ["<pkg>*"]`; `src/` only when
+  distributing on PyPI.
+- **Three language servers, one job each.** ruff owns undefined names
+  (F821), import sorting and formatting; pyrefly owns the type flow
+  (including possibly-unbound-across-flows, which ruff does not cover);
+  lucidlint owns the house code-health findings. Do not duplicate a
+  diagnostic across servers.
+
+### lucidlint — the house gate, no baseline
+
+- **Pinned release bundle, not a pip dependency.** `make install-lucidlint`
+  downloads the pinned release into the gitignored `.tools/lucidlint/`
+  (version marker + SHA256 verified, so a stale bundle cannot gate-keep an
+  old rule set). `make lucidlint` runs it; `make check` and `make test`
+  include it, so CI, the pre-push hook, and the developer run the same
+  scanner.
+- **No `lucidlint.json` baseline.** A baseline is a debt ledger that grows
+  silently; this repo has none. Every finding is fixed, or the rule is a
+  documented policy decision in `.lucidlint.toml` with a why a reviewer can
+  check (the current file names the domain-record, named-constant,
+  module-shape, typed-boundary, flat-layout and pure-function policies).
+  A per-site `# lucidlint: ignore <signal> <why>` is for one occurrence
+  whose local fact makes it the exception, never for a family of findings.
+- **Tests.** Use pyfakefs where the filesystem is incidental; reach a real
+  `tmp_path` only when the filesystem is the subject (JSON artifacts,
+  `.apkg` backups, the docs-link walk). Prefer a dependency-injection fake
+  over `monkeypatch`; a patch on global state hides the seam the test
+  should own.

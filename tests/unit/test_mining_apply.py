@@ -9,6 +9,8 @@ from typing import Any, override
 from anki_deck_audit.ankiconnect import AnkiConnect
 from anki_deck_audit.mining_apply import (
     MINING_TEMPLATES,
+    AmendOptions,
+    MiningApplyOptions,
     apply_mining_sets,
     load_mining_sets,
     new_note_fields,
@@ -57,9 +59,15 @@ def test_new_note_fields_include_frequency_and_lengths() -> None:
 def test_patch_fields_only_touches_the_authored_slots() -> None:
     patch = patch_fields(gap_set())
     assert set(patch) == {
-        "Second Exs", "Second Tra", "Length 2",
-        "Third Exs", "Third Tra", "Length 3",
-        "Fourth Exs", "Fourth Tra", "Length 4",
+        "Second Exs",
+        "Second Tra",
+        "Length 2",
+        "Third Exs",
+        "Third Tra",
+        "Length 3",
+        "Fourth Exs",
+        "Fourth Tra",
+        "Length 4",
     }
     assert "First Exs" not in patch
 
@@ -104,8 +112,14 @@ def test_trusted_set_skips_the_pymorphy_form_gate() -> None:
 def test_templates_use_top_level_tts_not_conditionals() -> None:
     by_name = {template.name: template for template in MINING_TEMPLATES}
     assert set(by_name) == {
-        "Listening", "Speaking", "Listening2", "Speaking2",
-        "Listening3", "Speaking3", "Listening4", "Speaking4",
+        "Listening",
+        "Speaking",
+        "Listening2",
+        "Speaking2",
+        "Listening3",
+        "Speaking3",
+        "Listening4",
+        "Speaking4",
     }
     for template in by_name.values():
         assert "{{tts ru_RU:" in template.front + template.back
@@ -150,9 +164,11 @@ def test_dry_run_writes_nothing(tmp_path: Path) -> None:
     report = apply_mining_sets(
         client,
         [gap_set()],
-        dry_run=True,
-        backup_dir=tmp_path / "backups",
-        manifest_path=tmp_path / "manifest.json",
+        MiningApplyOptions(
+            dry_run=True,
+            backup_dir=tmp_path / "backups",
+            manifest_path=tmp_path / "manifest.json",
+        ),
     )
     assert report.created == 1
     assert report.cards_suspended == 2
@@ -206,9 +222,11 @@ def test_suspend_amended_words_is_targeted_and_backed_up(tmp_path: Path) -> None
     report = suspend_amended_words(
         client,
         manifest,
-        dry_run=False,
-        backup_dir=tmp_path / "backups",
-        out_manifest=tmp_path / "suspensions.json",
+        AmendOptions(
+            dry_run=False,
+            backup_dir=tmp_path / "backups",
+            out_manifest=tmp_path / "suspensions.json",
+        ),
     )
     assert report["suspended"] == 1
     assert client.suspended == {10}

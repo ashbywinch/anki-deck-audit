@@ -17,6 +17,7 @@ from anki_deck_audit.ankiconnect import AnkiConnect
 from anki_deck_audit.mining_apply import note_fields
 from anki_deck_audit.morph import paradigm, read_tokens, strip_stress
 
+COLLOCATION_WINDOW = 4
 BAD = re.compile(r"^(Он |Она |Они |Нам нужен |Нам нужна |Нам нужно |Это )")
 FRAMES = (
     ("nomn", "У нас есть {adj} {noun}.", "We have one."),
@@ -46,12 +47,13 @@ def collocation(first: str, lemma: str) -> tuple[str, str] | None:
     if target is None:
         return None
     noun = None
-    for offset in range(1, 4):
+    for offset in range(1, COLLOCATION_WINDOW):
         for index in (target + offset, target - offset):
             if 0 <= index < len(tokens) and tokens[index].pos == "NOUN":
                 noun = tokens[index]
                 break
         if noun:
+# lucidlint: ignore duplicate-block the two break levels are the deliberate outward noun search
             break
     if noun is None:
         return None

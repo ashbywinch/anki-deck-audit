@@ -16,10 +16,19 @@ from anki_deck_audit.performance import (
 )
 from anki_deck_audit.pull import DeckSnapshot
 
+TOP_UNPARSED = 8
+
 TOP_WEAK_CARDS = 8
 TOP_STRUGGLING_COMBOS = 10
 MIN_REVIEWS_FOR_LISTING = 4
 MIN_REVIEWS_FOR_COMBO = 3
+
+
+def _table_header(title: str, columns: list[str]) -> list[str]:
+    """The title, blank line, header row and delimiter row of a markdown table."""
+    header = " | ".join(columns)
+    delimiter = "|" + "---|" * len(columns)
+    return [f"### {title}", "", f"| {header} |", delimiter]
 
 
 @dataclass(frozen=True)
@@ -44,6 +53,7 @@ def _coverage_rows(coverage: DeckCoverage) -> Iterable[str]:
         yield f"**{axis}**\n\n| combo | notes |\n|---|---|\n{rows}"
 
 
+# lucidlint: ignore complexity the section order and thresholds are the report UX contract
 def _deck_section(deck: str, report: DeckReport) -> Iterable[str]:
     snapshot = report.snapshot
     coverage = report.coverage
@@ -88,7 +98,7 @@ def _deck_section(deck: str, report: DeckReport) -> Iterable[str]:
 
     unparsed = coverage.axes.get("unparsed", Counter())
     if unparsed:
-        top = ", ".join(f"{token}({count})" for token, count in unparsed.most_common(8))
+        top = ", ".join(f"{token}({count})" for token, count in unparsed.most_common(TOP_UNPARSED))
         yield f"Tokens pymorphy3 could not parse: {top}"
         yield ""
 
@@ -97,10 +107,10 @@ def _deck_section(deck: str, report: DeckReport) -> Iterable[str]:
         key=lambda entry: (-entry.again_rate, -entry.reviews),
     )[:TOP_WEAK_CARDS]
     if weak:
-        yield "### Weakest reviewed cards (≥4 reviews, by Again-rate)"
-        yield ""
-        yield "| again% | reviews | lapses | interval | note |"
-        yield "|---|---|---|---|---|"
+        yield from _table_header(
+            "Weakest reviewed cards (≥4 reviews, by Again-rate)",
+            ["again%", "reviews", "lapses", "interval", "note"],
+        )
         for entry in weak:
             note = snapshot.note_index.get(entry.note_id)
             text = note_text(note) if note else f"note {entry.note_id}"
@@ -116,10 +126,10 @@ def _deck_section(deck: str, report: DeckReport) -> Iterable[str]:
         if combo.reviews >= MIN_REVIEWS_FOR_COMBO
     ][:TOP_STRUGGLING_COMBOS]
     if combos:
-        yield "### Combinations with the worst review outcomes (≥3 reviews)"
-        yield ""
-        yield "| axis | combo | notes | reviews | again% | leech cards |"
-        yield "|---|---|---|---|---|---|"
+        yield from _table_header(
+            "Combinations with the worst review outcomes (≥3 reviews)",
+            ["axis", "combo", "notes", "reviews", "again%", "leech cards"],
+        )
         for combo in combos:
             yield (
                 f"| {_md_escape(combo.axis)} | {_md_escape(combo.combo)} | {combo.notes} | "

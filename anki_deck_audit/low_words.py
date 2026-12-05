@@ -20,7 +20,7 @@ from anki_deck_audit.mining import (
     headword_lemma,
     tokenize,
 )
-from anki_deck_audit.pull import DeckSnapshot
+from anki_deck_audit.pull import Card, DeckSnapshot
 from anki_deck_audit.sentences import free_slots
 
 LOW_INTERVAL_DAYS = 200
@@ -70,6 +70,11 @@ def _reading(word: str, tag: str) -> tuple[str, str | None]:
     return "NOUN", None
 
 
+def _is_low_card(card: Card, max_interval: int) -> bool:
+    """A card the owner has not settled: suspended, never reviewed, or low."""
+    return card.queue < 0 or card.reps == 0 or card.interval >= max_interval
+
+
 def select_low_words(
     snapshot: DeckSnapshot,
     dictionary: Dictionary,
@@ -83,7 +88,7 @@ def select_low_words(
         if not cards:
             continue
         card = max(cards, key=lambda item: item.interval)
-        if card.queue < 0 or card.reps == 0 or card.interval >= max_interval:
+        if _is_low_card(card, max_interval):
             continue
         word = note.text("Word").strip()
         tag = note.text("Tag").strip()
@@ -93,11 +98,7 @@ def select_low_words(
         pos, reading_gender = _reading(word, tag)
         entry = dictionary.lookup(lemma)
         gender = (entry.gender if entry else None) or reading_gender
-        examples = sum(
-            1
-            for name in ("First Exs", "Second Exs", "Third Exs", "Fourth Exs")
-            if note.text(name).strip()
-        )
+        examples = sum(1 for name in ("First Exs", "Second Exs", "Third Exs", "Fourth Exs") if note.text(name).strip())
         out.append(
             LowWord(
                 note_id=note.id,

@@ -21,7 +21,7 @@ class AnkiConnect:
     """Minimal client for the AnkiConnect add-on."""
 
     def __init__(self, base_url: str = DEFAULT_URL) -> None:
-        self._base_url = base_url.rstrip("/")
+        self._base_url: str = base_url.rstrip("/")
 
     def invoke(self, action: str, **params: Any) -> Any:
         """Call an AnkiConnect action with keyword params; return its result."""

@@ -50,6 +50,11 @@ _INTERESTING_POS = {
 }
 
 
+def normalized_words(text: str) -> set[str]:
+    """Lower-cased words with sentence punctuation removed and ё folded to е."""
+    return {token.lower().strip(".,!?;:") for token in text.replace("ё", "е").split()}
+
+
 @lru_cache(maxsize=1)
 def analyzer() -> pymorphy3.MorphAnalyzer:
     """One shared analyzer; loading the dictionary is the slow part."""

@@ -144,7 +144,8 @@ class Dictionary:
         entry = self.lookup(word)
         return entry.partner if entry else None
 
-    def tag(self, word: str, pos: str, gender: str | None) -> str:
+    @staticmethod
+    def tag(word: str, pos: str, gender: str | None) -> str:
         """The deck's short tag for a dictionary headword."""
         if pos == "NOUN":
             return {"masc": "nm", "femn": "nf", "neut": "nn"}.get(gender or "", "n-")

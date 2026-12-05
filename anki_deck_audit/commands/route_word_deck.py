@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from anki_deck_audit.batch import chunks
 from anki_deck_audit.mining_apply import (
     LISTENING_ORDS,
     SPEAKING_ORDS,
@@ -21,6 +22,30 @@ from anki_deck_audit.mining_apply import (
 )
 from anki_deck_audit.remedy import sentence_deck
 from anki_deck_audit.writes import DeckChanges
+
+CARD_CHUNK = 200
+
+
+def _route(cards: list[dict]) -> tuple[dict[str, list[int]], list[dict]]:
+    """Group each non-word card under the deck its ordinal and length name."""
+    by_deck: dict[str, list[int]] = {}
+    skipped: list[dict] = []
+    for card in cards:
+        ordinal = int(card["ord"])
+        if ordinal == 0:
+            continue
+        if ordinal == 1:
+            by_deck.setdefault(SPEAKING_WORDS_DECK, []).append(int(card["cardId"]))
+            continue
+        ords = LISTENING_ORDS if ordinal in LISTENING_ORDS else SPEAKING_ORDS
+        if ordinal not in ords:
+            skipped.append({"card": card["cardId"], "ord": ordinal, "reason": "unknown ordinal"})
+            continue
+        slot = ords[ordinal]
+        length = int(card["fields"].get(f"Length {slot}", {}).get("value", "0") or 0)
+        target = sentence_deck(length, listening=ordinal in LISTENING_ORDS)
+        by_deck.setdefault(target, []).append(int(card["cardId"]))
+    return by_deck, skipped
 
 
 def route_word_deck(
@@ -33,31 +58,8 @@ def route_word_deck(
 ) -> int:
     """Move every non-word card out of ``deck`` by its ``Length N`` band."""
     card_ids = client.find_cards(f'deck:"{deck}"')
-    cards: list[dict] = []
-    for start in range(0, len(card_ids), 200):
-        cards.extend(client.cards_info(card_ids[start : start + 200]))
-    by_deck: dict[str, list[int]] = {}
-    skipped: list[dict] = []
-    for card in cards:
-        ordinal = int(card["ord"])
-        if ordinal == 0:
-            continue
-        fields = card["fields"]
-        if ordinal == 1:
-            by_deck.setdefault(SPEAKING_WORDS_DECK, []).append(int(card["cardId"]))
-            continue
-        if ordinal in LISTENING_ORDS:
-            slot = LISTENING_ORDS[ordinal]
-            length = int(fields.get(f"Length {slot}", {}).get("value", "0") or 0)
-            target = sentence_deck(length, listening=True)
-        elif ordinal in SPEAKING_ORDS:
-            slot = SPEAKING_ORDS[ordinal]
-            length = int(fields.get(f"Length {slot}", {}).get("value", "0") or 0)
-            target = sentence_deck(length, listening=False)
-        else:
-            skipped.append({"card": card["cardId"], "ord": ordinal, "reason": "unknown ordinal"})
-            continue
-        by_deck.setdefault(target, []).append(int(card["cardId"]))
+    cards: list[dict] = [card for chunk in chunks(card_ids, CARD_CHUNK) for card in client.cards_info(chunk)]
+    by_deck, skipped = _route(cards)
 
     print(f"{sum(len(v) for v in by_deck.values())} cards to move; {len(skipped)} skipped")
     for target, ids in sorted(by_deck.items()):
@@ -70,9 +72,7 @@ def route_word_deck(
     backups = changes.backup(decks, backup_dir)
     for target, ids in by_deck.items():
         changes.move_cards(ids, target)
-    manifest = manifest or Path(
-        f"data/applied/{datetime.now(UTC).date().isoformat()}-word-deck-routing.json"
-    )
+    manifest = manifest or Path(f"data/applied/{datetime.now(UTC).date().isoformat()}-word-deck-routing.json")
     manifest.parent.mkdir(parents=True, exist_ok=True)
     manifest.write_text(
         json.dumps(

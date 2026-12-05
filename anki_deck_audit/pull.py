@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from anki_deck_audit.ankiconnect import AnkiConnect
+from anki_deck_audit.batch import chunks
 
 BUTTON_AGAIN = 1
 _NOTE_QUERY_CHUNK = 100
@@ -129,8 +130,7 @@ class DeckSnapshot:
         return {
             "deck_name": self.deck_name,
             "notes": [
-                {"id": n.id, "model_name": n.model_name, "tags": list(n.tags), "fields": n.fields}
-                for n in self.notes
+                {"id": n.id, "model_name": n.model_name, "tags": list(n.tags), "fields": n.fields} for n in self.notes
             ],
             "cards": [
                 {
@@ -204,10 +204,6 @@ def expand_roots(deck_names: list[str], roots: list[str]) -> list[str]:
     return leaf_decks(matching)
 
 
-def _chunked(items: list[int], size: int) -> list[list[int]]:
-    return [items[i : i + size] for i in range(0, len(items), size)]
-
-
 def _note_from_info(info: dict[str, Any]) -> Note:
     return Note(
         id=info["noteId"],
@@ -226,11 +222,11 @@ def pull_deck_state(client: AnkiConnect, deck: str) -> DeckSnapshot:
     """
     note_ids = client.find_notes(f'deck:"{deck}"')
     notes: list[Note] = []
-    for chunk in _chunked(note_ids, _NOTE_QUERY_CHUNK):
+    for chunk in chunks(note_ids, _NOTE_QUERY_CHUNK):
         notes.extend(_note_from_info(info) for info in client.notes_info(chunk))
     card_ids = client.find_cards(f'deck:"{deck}"')
     cards: list[Card] = []
-    for chunk in _chunked(card_ids, _CARD_QUERY_CHUNK):
+    for chunk in chunks(card_ids, _CARD_QUERY_CHUNK):
         cards.extend(Card.from_info(info) for info in client.cards_info(chunk))
     return DeckSnapshot(deck_name=deck, notes=notes, cards=cards)
 
@@ -241,11 +237,11 @@ def pull_decks(client: AnkiConnect, decks: list[str]) -> dict[str, DeckSnapshot]
     for deck in decks:
         note_ids = client.find_notes(f'deck:"{deck}"')
         notes: list[Note] = []
-        for chunk in _chunked(note_ids, _NOTE_QUERY_CHUNK):
+        for chunk in chunks(note_ids, _NOTE_QUERY_CHUNK):
             notes.extend(_note_from_info(info) for info in client.notes_info(chunk))
         card_ids = client.find_cards(f'deck:"{deck}"')
         cards: list[Card] = []
-        for chunk in _chunked(card_ids, _CARD_QUERY_CHUNK):
+        for chunk in chunks(card_ids, _CARD_QUERY_CHUNK):
             cards.extend(Card.from_info(info) for info in client.cards_info(chunk))
 
         reviews: list[Review] = []
@@ -278,13 +274,13 @@ def pull_note_family(client: AnkiConnect, note_ids: list[int], label: str) -> De
     notes: list[Note] = []
     cards: list[Card] = []
     reviews: list[Review] = []
-    for chunk in _chunked(ordered, _NOTE_QUERY_CHUNK):
+    for chunk in chunks(ordered, _NOTE_QUERY_CHUNK):
         notes.extend(_note_from_info(info) for info in client.notes_info(chunk))
         query = " or ".join(f"nid:{note_id}" for note_id in chunk)
-        for card_chunk in _chunked(client.find_cards(query), _CARD_QUERY_CHUNK):
+        for card_chunk in chunks(client.find_cards(query), _CARD_QUERY_CHUNK):
             cards.extend(Card.from_info(info) for info in client.cards_info(card_chunk))
     card_ids = [card.id for card in cards]
-    for chunk in _chunked(card_ids, _CARD_QUERY_CHUNK):
+    for chunk in chunks(card_ids, _CARD_QUERY_CHUNK):
         for card_id, rows in client.reviews_of_cards(chunk).items():
             reviews.extend(Review.from_mapping(card_id, row) for row in rows)
     return DeckSnapshot(deck_name=label, notes=notes, cards=cards, reviews=reviews)

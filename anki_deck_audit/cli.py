@@ -14,10 +14,12 @@ from anki_deck_audit.ankiconnect import AnkiConnect, AnkiConnectError
 from anki_deck_audit.commands.audit_examples import audit_examples as run_audit_examples
 from anki_deck_audit.commands.audit_examples import render_report as render_example_report
 from anki_deck_audit.commands.audit_examples import write_report
-from anki_deck_audit.commands.fetch_dictionary import fetch as fetch_dictionary
-from anki_deck_audit.commands.fetch_tatoeba import fetch as fetch_tatoeba
+from anki_deck_audit.commands.fetch import Datasets
+from anki_deck_audit.commands.fetch import fetch as fetch_dataset
 from anki_deck_audit.commands.fix_adjective_collocations import fix_adjectives as run_fix_adjectives
+from anki_deck_audit.commands.improve_sentences import ImproveRequest
 from anki_deck_audit.commands.improve_sentences import improve_sentences as run_improve_sentences
+from anki_deck_audit.commands.mine_new import DEFAULT_TOP, MineNewRequest
 from anki_deck_audit.commands.mine_new import mine_new as run_mine_new
 from anki_deck_audit.commands.render_mining import render as render_mining
 from anki_deck_audit.commands.render_mining_by_state import render as render_mining_by_state
@@ -38,8 +40,11 @@ from anki_deck_audit.mining import KNOWN_DAYS, analyze_mining
 from anki_deck_audit.mining_apply import (
     SPEAKING_WORDS_DECK,
     WORDS_DECK,
+    AmendOptions,
+    MiningApplyOptions,
     MiningBlockedError,
     MiningVerificationError,
+    SuspendOptions,
     apply_mining_fixes,
     apply_mining_sets,
     apply_mining_templates,
@@ -67,6 +72,7 @@ from anki_deck_audit.remedy import (
     LISTENING_DECK,
     MODEL,
     SPEAKING_DECK,
+    RemedyApplyOptions,
     RemedyBlockedError,
     RemedyVerificationError,
     apply_sentence_sets,
@@ -86,6 +92,19 @@ DEFAULT_WORDS_DECK = "_Русский Язык::Аудирование (Слов
 DEFAULT_MINING_DECK = "_Русский Язык::Аудирование::1.5 Sentence Mining"
 DEFAULT_DICTIONARY = Path("data/dictionary")
 DEFAULT_BACKUP_DIR = Path(f"data/backups/{datetime.now(UTC).date().isoformat()}")
+FLAG_OFF = False
+FLAG_ON = True
+
+
+class Defaults:
+    """Presentation defaults shared by the command surface."""
+
+    ROWS = 20
+    CHUNK = 100
+    MAX_OTHER_RANK = 3000
+    REVIEW_LIMIT = 80
+    SAMPLE = 10
+    RATE_DIGITS = 3
 
 
 def _client(base_url: str | None) -> AnkiConnect:
@@ -221,7 +240,7 @@ def _cmd_weak_words(args: argparse.Namespace) -> int:
                 "leech_tagged": entry.leech_tagged,
                 "reviews": entry.word_reviews,
                 "agains": entry.word_agains,
-                "again_rate": round(entry.again_rate, 3),
+                "again_rate": round(entry.again_rate, Defaults.RATE_DIGITS),
                 "lapses": entry.word_lapses,
                 "free_slots": free_slots(fields),
                 "first_example": fields.get("First Exs", ""),
@@ -264,13 +283,15 @@ def _cmd_fill_sentences(args: argparse.Namespace) -> int:
         report = apply_sentence_sets(
             client,
             sets,
-            dry_run=args.dry_run,
-            suspend_words=args.suspend_words,
-            backup_dir=args.backup_dir,
-            manifest_path=manifest,
-            model=args.model,
-            listening_deck=args.listening_deck,
-            speaking_deck=args.speaking_deck,
+            RemedyApplyOptions(
+                dry_run=args.dry_run,
+                suspend_words=args.suspend_words,
+                backup_dir=args.backup_dir,
+                manifest_path=manifest,
+                model=args.model,
+                listening_deck=args.listening_deck,
+                speaking_deck=args.speaking_deck,
+            ),
         )
     except RemedyBlockedError as exc:
         for finding in exc.findings:
@@ -281,8 +302,6 @@ def _cmd_fill_sentences(args: argparse.Namespace) -> int:
     for line in report.lines():
         print(line)
     return 0
-
-
 
 
 def _cmd_mine_candidates(args: argparse.Namespace) -> int:
@@ -381,9 +400,7 @@ def _cmd_low_words(args: argparse.Namespace) -> int:
             "selection": str(selection),
         },
     )
-    print(
-        f"{len(low)} low-stability words -> {args.out}; authored {result.stats['authored']} sets"
-    )
+    print(f"{len(low)} low-stability words -> {args.out}; authored {result.stats['authored']} sets")
     print(
         f"  findings: {result.stats['findings']}, already full: {result.stats['skipped_full']}, "
         f"non-words: {result.stats['skipped_nonword']}, selection: {selection}"
@@ -391,6 +408,17 @@ def _cmd_low_words(args: argparse.Namespace) -> int:
     for finding in result.findings[: args.top]:
         print(f"  FINDING {finding}")
     return 0
+
+
+def _mining_apply_options(args: argparse.Namespace, manifest: Path) -> MiningApplyOptions:
+    return MiningApplyOptions(
+        dry_run=args.dry_run,
+        backup_dir=args.backup_dir,
+        manifest_path=manifest,
+        model=args.model,
+        words_deck=args.words_deck,
+        speaking_words_deck=args.speaking_words_deck,
+    )
 
 
 def _cmd_low_words_apply(args: argparse.Namespace) -> int:
@@ -401,16 +429,7 @@ def _cmd_low_words_apply(args: argparse.Namespace) -> int:
     manifest = args.manifest or Path(f"data/applied/{Path(args.dir).name}-low-words.json")
     selection = args.selection or Path(f"{args.dir}-selection.json")
     try:
-        report = apply_mining_sets(
-            client,
-            sets,
-            dry_run=args.dry_run,
-            backup_dir=args.backup_dir,
-            manifest_path=manifest,
-            model=args.model,
-            words_deck=args.words_deck,
-            speaking_words_deck=args.speaking_words_deck,
-        )
+        report = apply_mining_sets(client, sets, _mining_apply_options(args, manifest))
     except MiningBlockedError as exc:
         for finding in exc.findings:
             print(f"  FINDING {finding}")
@@ -423,10 +442,12 @@ def _cmd_low_words_apply(args: argparse.Namespace) -> int:
         suspend_report = suspend_amended_words(
             client,
             selection,
-            dry_run=False,
-            backup_dir=args.backup_dir,
-            out_manifest=Path(f"data/applied/{Path(args.dir).name}-suspensions.json"),
-            words_deck=args.words_deck,
+            AmendOptions(
+                dry_run=False,
+                backup_dir=args.backup_dir,
+                out_manifest=Path(f"data/applied/{Path(args.dir).name}-suspensions.json"),
+                words_deck=args.words_deck,
+            ),
         )
         print(
             f"  {suspend_report['suspended']} listening word cards suspended "
@@ -494,16 +515,7 @@ def _cmd_mine_apply(args: argparse.Namespace) -> int:
     client = _client(args.url)
     manifest = args.manifest or Path(f"data/applied/{Path(args.dir).name}-mining.json")
     try:
-        report = apply_mining_sets(
-            client,
-            sets,
-            dry_run=args.dry_run,
-            backup_dir=args.backup_dir,
-            manifest_path=manifest,
-            model=args.model,
-            words_deck=args.words_deck,
-            speaking_words_deck=args.speaking_words_deck,
-        )
+        report = apply_mining_sets(client, sets, _mining_apply_options(args, manifest))
     except MiningBlockedError as exc:
         for finding in exc.findings:
             print(f"  FINDING {finding}")
@@ -562,63 +574,59 @@ def _cmd_mine_fix(args: argparse.Namespace) -> int:
     return 0
 
 
+def _finish(args: argparse.Namespace, client: AnkiConnect, out_manifest: Path) -> None:
+    if not args.dry_run:
+        print(f"  manifest: {out_manifest}")
+        if args.sync:
+            try:
+                client.sync()
+                print("normal AnkiWeb sync requested")
+            except AnkiConnectError as exc:
+                raise SystemExit(f"sync failed (no full sync forced): {exc}") from exc
+
+
 def _cmd_mine_suspend(args: argparse.Namespace) -> int:
     client = _client(args.url)
-    out_manifest = args.out or Path(
-        f"data/applied/{datetime.now(UTC).date().isoformat()}-mining-word-suspensions.json"
-    )
+    out_manifest = args.out or Path(f"data/applied/{datetime.now(UTC).date().isoformat()}-mining-word-suspensions.json")
     report = suspend_amended_words(
         client,
         Path(args.manifest),
-        dry_run=args.dry_run,
-        backup_dir=args.backup_dir,
-        out_manifest=out_manifest,
-        words_deck=args.words_deck,
-        include_created=args.include_created,
+        AmendOptions(
+            dry_run=args.dry_run,
+            backup_dir=args.backup_dir,
+            out_manifest=out_manifest,
+            words_deck=args.words_deck,
+            include_created=args.include_created,
+        ),
     )
     mode = "DRY RUN — nothing written" if args.dry_run else "applied"
     print(
         f"{mode}: {report['suspended']} word cards suspended "
         f"({report['already_suspended']} already suspended, {report['ord0_cards']} ord 0 cards)"
     )
-    if not args.dry_run:
-        print(f"  manifest: {out_manifest}")
-        if args.sync:
-            try:
-                client.sync()
-                print("normal AnkiWeb sync requested")
-            except AnkiConnectError as exc:
-                raise SystemExit(f"sync failed (no full sync forced): {exc}") from exc
+    _finish(args, client, out_manifest)
     return 0
 
 
 def _cmd_mine_dedupe(args: argparse.Namespace) -> int:
     client = _client(args.url)
-    out_manifest = args.out or Path(
-        f"data/applied/{datetime.now(UTC).date().isoformat()}-mining-dedupe.json"
-    )
+    out_manifest = args.out or Path(f"data/applied/{datetime.now(UTC).date().isoformat()}-mining-dedupe.json")
     report = suspend_duplicate_sentences(
         client,
         Path(args.manifest),
-        dry_run=args.dry_run,
-        backup_dir=args.backup_dir,
-        out_manifest=out_manifest,
-        words_deck=args.words_deck,
+        SuspendOptions(
+            dry_run=args.dry_run,
+            backup_dir=args.backup_dir,
+            out_manifest=out_manifest,
+            words_deck=args.words_deck,
+        ),
     )
     mode = "DRY RUN — nothing written" if args.dry_run else "applied"
     print(f"{mode}: {report['suspended']} duplicate sentence cards suspended")
     for item in report["duplicates"][:20]:
         print(f"  {item['word']}: slot {item['slot']} {item['sentence']}")
-    if not args.dry_run:
-        print(f"  manifest: {out_manifest}")
-        if args.sync:
-            try:
-                client.sync()
-                print("normal AnkiWeb sync requested")
-            except AnkiConnectError as exc:
-                raise SystemExit(f"sync failed (no full sync forced): {exc}") from exc
+    _finish(args, client, out_manifest)
     return 0
-
 
 
 app = typer.Typer(
@@ -648,7 +656,7 @@ def audit(
     roots: list[str] = typer.Option([], "--roots", help="deck name roots (subtree prefixes)"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
     cache: Path = typer.Option(DEFAULT_CACHE, "--cache", help="cache file"),
-    refresh: bool = typer.Option(False, "--refresh", help="force a fresh pull even if the cache exists"),
+    refresh: bool = typer.Option(FLAG_OFF, "--refresh", help="force a fresh pull even if the cache exists"),
     report: Path | None = typer.Option(None, "--report", help="report path (default reports/audit-<date>.md)"),
 ) -> None:
     """Pull (or reuse the cache) and render the audit report."""
@@ -669,11 +677,9 @@ def audit(
 def import_proposal(
     directory: Path = typer.Argument(..., help="proposals/<date> directory with the JSON proposal files"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
-    dry_run: bool = typer.Option(False, "--dry-run", help="validate and print the plan, write nothing"),
-    skip_backup: bool = typer.Option(False, "--skip-backup", help="skip the per-deck .apkg backup"),
-    backup_dir: Path = typer.Option(
-        DEFAULT_BACKUP_DIR, "--backup-dir", help="where .apkg backups go"
-    ),
+    dry_run: bool = typer.Option(FLAG_OFF, "--dry-run", help="validate and print the plan, write nothing"),
+    skip_backup: bool = typer.Option(FLAG_OFF, "--skip-backup", help="skip the per-deck .apkg backup"),
+    backup_dir: Path = typer.Option(DEFAULT_BACKUP_DIR, "--backup-dir", help="where .apkg backups go"),
 ) -> None:
     """Add proposed cards (Basic, English front) to the decks."""
     raise typer.Exit(
@@ -695,28 +701,24 @@ def weak_words(
     tag: str = typer.Option("leech", "--tag", help="tag whose notes are always included (empty disables)"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
     out: Path = typer.Option(Path("data/weak-words.json"), "--out", help="analysis output path"),
-    top: int = typer.Option(20, "--top", help="rows to print"),
+    top: int = typer.Option(Defaults.ROWS, "--top", help="rows to print"),
 ) -> None:
     """Rank the vocabulary notes the owner keeps failing."""
-    raise typer.Exit(
-        _cmd_weak_words(_namespace(deck=deck, tag=tag, url=url, out=out, top=top))
-    )
+    raise typer.Exit(_cmd_weak_words(_namespace(deck=deck, tag=tag, url=url, out=out, top=top)))
 
 
 @app.command("fill-sentences")
 def fill_sentences(
     directory: Path = typer.Argument(..., help="directory of sentence-set JSON files"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
-    dry_run: bool = typer.Option(False, "--dry-run", help="validate and print the plan, write nothing"),
+    dry_run: bool = typer.Option(FLAG_OFF, "--dry-run", help="validate and print the plan, write nothing"),
     suspend_words: bool = typer.Option(
-        False, "--suspend-words", help="suspend the listening word card of each fixed note"
+        FLAG_OFF, "--suspend-words", help="suspend the listening word card of each fixed note"
     ),
     model: str = typer.Option(MODEL, "--model", help="note type"),
     listening_deck: str = typer.Option(LISTENING_DECK, "--listening-deck", help="listening sentence deck"),
     speaking_deck: str = typer.Option(SPEAKING_DECK, "--speaking-deck", help="speaking sentence deck"),
-    backup_dir: Path = typer.Option(
-        DEFAULT_BACKUP_DIR, "--backup-dir", help="where .apkg backups go"
-    ),
+    backup_dir: Path = typer.Option(DEFAULT_BACKUP_DIR, "--backup-dir", help="where .apkg backups go"),
     manifest: Path | None = typer.Option(None, "--manifest", help="applied-state record"),
 ) -> None:
     """Write authored sentence sets into empty example slots."""
@@ -745,7 +747,7 @@ def mine_candidates(
     known_days: int = typer.Option(KNOWN_DAYS, "--known-days", help="known cutoff in days"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
     out: Path = typer.Option(Path("data/mining-candidates.json"), "--out", help="candidate JSON output"),
-    top: int = typer.Option(20, "--top", help="rows to print"),
+    top: int = typer.Option(Defaults.ROWS, "--top", help="rows to print"),
 ) -> None:
     """Classify every Sentence Mining content word against the vocabulary deck."""
     raise typer.Exit(
@@ -772,8 +774,8 @@ def low_words(
     out: Path = typer.Option(Path("remedy/2026-11-15"), "--out", help="authored-set output directory"),
     selection: Path | None = typer.Option(None, "--selection", help="selection manifest path"),
     limit: int = typer.Option(0, "--limit", help="author only the first N low words (0 = all)"),
-    chunk: int = typer.Option(100, "--chunk", help="sets per JSON file"),
-    top: int = typer.Option(20, "--top", help="findings to print"),
+    chunk: int = typer.Option(Defaults.CHUNK, "--chunk", help="sets per JSON file"),
+    top: int = typer.Option(Defaults.ROWS, "--top", help="findings to print"),
 ) -> None:
     """Author sentences for active low-stability vocabulary word cards."""
     raise typer.Exit(
@@ -797,16 +799,14 @@ def low_words(
 def low_words_apply(
     directory: Path = typer.Argument(..., help="directory of authored low-word JSON files"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
-    dry_run: bool = typer.Option(False, "--dry-run", help="validate and print the plan, write nothing"),
+    dry_run: bool = typer.Option(FLAG_OFF, "--dry-run", help="validate and print the plan, write nothing"),
     selection: Path | None = typer.Option(None, "--selection", help="selection manifest (all low notes)"),
     model: str = typer.Option(MODEL, "--model", help="note type"),
     words_deck: str = typer.Option(DEFAULT_WORDS_DECK, "--words-deck", help="listening word deck"),
     speaking_words_deck: str = typer.Option(SPEAKING_WORDS_DECK, "--speaking-words-deck", help="speaking word deck"),
-    backup_dir: Path = typer.Option(
-        DEFAULT_BACKUP_DIR, "--backup-dir", help="where .apkg backups go"
-    ),
+    backup_dir: Path = typer.Option(DEFAULT_BACKUP_DIR, "--backup-dir", help="where .apkg backups go"),
     manifest: Path | None = typer.Option(None, "--manifest", help="applied-state record"),
-    sync: bool = typer.Option(False, "--sync", help="request a normal AnkiWeb sync"),
+    sync: bool = typer.Option(FLAG_OFF, "--sync", help="request a normal AnkiWeb sync"),
 ) -> None:
     """Apply a low-stability batch and suspend its listening word cards."""
     raise typer.Exit(
@@ -836,8 +836,8 @@ def mine_author(
     out: Path = typer.Option(Path("mining/2026-11-15"), "--out", help="authored-set output directory"),
     classification: str | None = typer.Option(None, "--classification", help="author only weak or gap"),
     limit: int = typer.Option(0, "--limit", help="author only the first N candidates (0 = all)"),
-    chunk: int = typer.Option(100, "--chunk", help="sets per JSON file"),
-    top: int = typer.Option(20, "--top", help="findings to print"),
+    chunk: int = typer.Option(Defaults.CHUNK, "--chunk", help="sets per JSON file"),
+    top: int = typer.Option(Defaults.ROWS, "--top", help="findings to print"),
 ) -> None:
     """Author contrast sentences for mining candidates."""
     raise typer.Exit(
@@ -861,15 +861,13 @@ def mine_author(
 def mine_apply(
     directory: Path = typer.Argument(..., help="directory of authored mining-set JSON files"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
-    dry_run: bool = typer.Option(False, "--dry-run", help="validate and print the plan, write nothing"),
+    dry_run: bool = typer.Option(FLAG_OFF, "--dry-run", help="validate and print the plan, write nothing"),
     model: str = typer.Option("Russian Vocabulary", "--model", help="note type"),
     words_deck: str = typer.Option(WORDS_DECK, "--words-deck", help="listening word deck"),
     speaking_words_deck: str = typer.Option(SPEAKING_WORDS_DECK, "--speaking-words-deck", help="speaking word deck"),
-    backup_dir: Path = typer.Option(
-        DEFAULT_BACKUP_DIR, "--backup-dir", help="where .apkg backups go"
-    ),
+    backup_dir: Path = typer.Option(DEFAULT_BACKUP_DIR, "--backup-dir", help="where .apkg backups go"),
     manifest: Path | None = typer.Option(None, "--manifest", help="applied-state record"),
-    sync: bool = typer.Option(False, "--sync", help="request a normal AnkiWeb sync after applying"),
+    sync: bool = typer.Option(FLAG_OFF, "--sync", help="request a normal AnkiWeb sync after applying"),
 ) -> None:
     """Apply authored mining sets (dry-run first)."""
     raise typer.Exit(
@@ -892,29 +890,25 @@ def mine_apply(
 @app.command("mine-templates")
 def mine_templates(
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
-    dry_run: bool = typer.Option(False, "--dry-run", help="print the templates, write nothing"),
+    dry_run: bool = typer.Option(FLAG_OFF, "--dry-run", help="print the templates, write nothing"),
     model: str = typer.Option("Russian Vocabulary", "--model", help="note type"),
     manifest: Path | None = typer.Option(None, "--manifest", help="applied-state record"),
 ) -> None:
     """Update the mining sentence templates to top-level TTS."""
-    raise typer.Exit(
-        _cmd_mine_templates(_namespace(url=url, dry_run=dry_run, model=model, manifest=manifest))
-    )
+    raise typer.Exit(_cmd_mine_templates(_namespace(url=url, dry_run=dry_run, model=model, manifest=manifest)))
 
 
 @app.command("mine-fix")
 def mine_fix(
     fixes: Path = typer.Argument(..., help="JSON with meanings/delete/sentences patches"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
-    dry_run: bool = typer.Option(False, "--dry-run", help="print the plan, write nothing"),
+    dry_run: bool = typer.Option(FLAG_OFF, "--dry-run", help="print the plan, write nothing"),
     words_deck: str = typer.Option(WORDS_DECK, "--words-deck", help="vocabulary deck"),
     manifest: Path | None = typer.Option(None, "--manifest", help="applied-state record"),
 ) -> None:
     """Fill missing glosses, delete non-word notes, and patch authored fields."""
     raise typer.Exit(
-        _cmd_mine_fix(
-            _namespace(fixes=str(fixes), url=url, dry_run=dry_run, words_deck=words_deck, manifest=manifest)
-        )
+        _cmd_mine_fix(_namespace(fixes=str(fixes), url=url, dry_run=dry_run, words_deck=words_deck, manifest=manifest))
     )
 
 
@@ -922,13 +916,11 @@ def mine_fix(
 def mine_suspend(
     manifest: Path = typer.Option(..., "--manifest", help="mining apply manifest whose notes get suspended"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
-    dry_run: bool = typer.Option(False, "--dry-run", help="print the plan, write nothing"),
-    sync: bool = typer.Option(False, "--sync", help="request a normal AnkiWeb sync"),
-    include_created: bool = typer.Option(False, "--include-created", help="also suspend the batch's new GAP notes"),
+    dry_run: bool = typer.Option(FLAG_OFF, "--dry-run", help="print the plan, write nothing"),
+    sync: bool = typer.Option(FLAG_OFF, "--sync", help="request a normal AnkiWeb sync"),
+    include_created: bool = typer.Option(FLAG_OFF, "--include-created", help="also suspend the batch's new GAP notes"),
     words_deck: str = typer.Option(WORDS_DECK, "--words-deck", help="vocabulary deck"),
-    backup_dir: Path = typer.Option(
-        DEFAULT_BACKUP_DIR, "--backup-dir", help="where .apkg backups go"
-    ),
+    backup_dir: Path = typer.Option(DEFAULT_BACKUP_DIR, "--backup-dir", help="where .apkg backups go"),
     out: Path | None = typer.Option(None, "--out", help="suspension manifest path"),
 ) -> None:
     """Suspend the listening word cards of the notes a mining batch amended."""
@@ -952,12 +944,10 @@ def mine_suspend(
 def mine_dedupe(
     manifest: Path = typer.Option(..., "--manifest", help="mining apply manifest to scan"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
-    dry_run: bool = typer.Option(False, "--dry-run", help="print the plan, write nothing"),
-    sync: bool = typer.Option(False, "--sync", help="request a normal AnkiWeb sync"),
+    dry_run: bool = typer.Option(FLAG_OFF, "--dry-run", help="print the plan, write nothing"),
+    sync: bool = typer.Option(FLAG_OFF, "--sync", help="request a normal AnkiWeb sync"),
     words_deck: str = typer.Option(WORDS_DECK, "--words-deck", help="vocabulary deck"),
-    backup_dir: Path = typer.Option(
-        DEFAULT_BACKUP_DIR, "--backup-dir", help="where .apkg backups go"
-    ),
+    backup_dir: Path = typer.Option(DEFAULT_BACKUP_DIR, "--backup-dir", help="where .apkg backups go"),
     out: Path | None = typer.Option(None, "--out", help="dedupe manifest path"),
 ) -> None:
     """Suspend new sentence cards whose text duplicates a preexisting mined card."""
@@ -989,13 +979,17 @@ def sync(
     print("normal AnkiWeb sync requested")
 
 
+def _fetch_dataset(target: Path, dataset: Any, label: str) -> None:
+    written = fetch_dataset(target, dataset)
+    print(f"{len(written)} {label} in {target}")
+
+
 @app.command()
 def dictionary(
     target: Path = typer.Option(Path("data/dictionary"), "--out", help="target directory"),
 ) -> None:
     """Download the OpenRussian stress and gloss tables."""
-    written = fetch_dictionary(target)
-    print(f"{len(written)} tables in {target}")
+    _fetch_dataset(target, Datasets.DICTIONARY, "tables")
 
 
 @app.command()
@@ -1003,8 +997,7 @@ def tatoeba(
     target: Path = typer.Option(Path("data/tatoeba"), "--out", help="target directory"),
 ) -> None:
     """Download the Tatoeba Russian–English sentence pairs."""
-    written = fetch_tatoeba(target)
-    print(f"{len(written)} files in {target}")
+    _fetch_dataset(target, Datasets.TATOEBA, "files")
 
 
 @app.command("improve-sentences")
@@ -1013,18 +1006,20 @@ def improve_sentences_command(
     corpus_dir: Path = typer.Option(Path("data/tatoeba"), "--corpus-dir"),
     out: Path = typer.Option(Path("remedy/2026-11-15-quality.json"), "--out"),
     words_deck: str = typer.Option(DEFAULT_WORDS_DECK, "--words-deck"),
-    max_other_rank: int = typer.Option(3000, "--max-other-rank"),
+    max_other_rank: int = typer.Option(Defaults.MAX_OTHER_RANK, "--max-other-rank"),
     limit: int = typer.Option(0, "--limit"),
 ) -> None:
     """Replace lazy examples with corpus sentences."""
     raise typer.Exit(
         run_improve_sentences(
-            selection_path=selection,
-            corpus_dir=corpus_dir,
-            out_path=out,
-            words_deck=words_deck,
-            max_other_rank=max_other_rank,
-            limit=limit,
+            ImproveRequest(
+                selection_path=selection,
+                corpus_dir=corpus_dir,
+                out_path=out,
+                words_deck=words_deck,
+                max_other_rank=max_other_rank,
+                limit=limit,
+            )
         )
     )
 
@@ -1042,10 +1037,8 @@ def fix_adjectives_command(
 def route_word_deck_command(
     deck: str = typer.Option(WORDS_DECK, "--deck"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
-    dry_run: bool = typer.Option(False, "--dry-run"),
-    backup_dir: Path = typer.Option(
-        DEFAULT_BACKUP_DIR, "--backup-dir"
-    ),
+    dry_run: bool = typer.Option(FLAG_OFF, "--dry-run"),
+    backup_dir: Path = typer.Option(DEFAULT_BACKUP_DIR, "--backup-dir"),
     manifest: Path | None = typer.Option(None, "--manifest"),
 ) -> None:
     """Move stray sentence cards out of the word deck."""
@@ -1064,10 +1057,8 @@ def route_word_deck_command(
 def unsuspend_new_words_command(
     deck: str = typer.Option(WORDS_DECK, "--deck"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
-    dry_run: bool = typer.Option(False, "--dry-run"),
-    backup_dir: Path = typer.Option(
-        DEFAULT_BACKUP_DIR, "--backup-dir"
-    ),
+    dry_run: bool = typer.Option(FLAG_OFF, "--dry-run"),
+    backup_dir: Path = typer.Option(DEFAULT_BACKUP_DIR, "--backup-dir"),
     manifest: Path | None = typer.Option(None, "--manifest"),
 ) -> None:
     """Release never-seen suspended word cards."""
@@ -1099,7 +1090,7 @@ def mine_verify(
 def mine_review(
     source: Path = typer.Option(Path("data/mining-candidates.json"), "--source"),
     target: Path = typer.Option(Path("mining/candidates.md"), "--out"),
-    limit: int = typer.Option(80, "--limit"),
+    limit: int = typer.Option(Defaults.REVIEW_LIMIT, "--limit"),
 ) -> None:
     """Render the mining candidate list for review."""
     print(render_mining(source, target, limit=limit))
@@ -1136,7 +1127,7 @@ def audit_examples_command(
     deck: str = typer.Option(DEFAULT_WORDS_DECK, "--deck", help="vocabulary deck"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
     out: Path | None = typer.Option(None, "--out", help="write the JSON report"),
-    sample: int = typer.Option(10, "--sample", help="samples per class"),
+    sample: int = typer.Option(Defaults.SAMPLE, "--sample", help="samples per class"),
 ) -> None:
     """Audit example sentences for stress, filler, paradigm and band defects."""
     report = run_audit_examples(client=_client(url), deck=deck, sample=sample)
@@ -1153,19 +1144,21 @@ def mine_new_command(
     dictionary_dir: Path = typer.Option(DEFAULT_DICTIONARY, "--dictionary-dir"),
     known_days: int = typer.Option(KNOWN_DAYS, "--known-days"),
     out: Path = typer.Option(Path("data/mining-new.json"), "--out"),
-    top: int = typer.Option(40, "--top"),
+    top: int = typer.Option(DEFAULT_TOP, "--top"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
 ) -> None:
     """Find GAP words introduced by mined notes added since a cutoff."""
     raise typer.Exit(
         run_mine_new(
             client=_client(url),
-            since=since,
-            mining_deck=mining_deck,
-            words_deck=words_deck,
-            dictionary_dir=dictionary_dir,
-            known_days=known_days,
-            out=out,
-            top=top,
+            request=MineNewRequest(
+                since=since,
+                mining_deck=mining_deck,
+                words_deck=words_deck,
+                dictionary_dir=dictionary_dir,
+                known_days=known_days,
+                out=out,
+                top=top,
+            ),
         )
     )

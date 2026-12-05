@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from anki_deck_audit.dictionary import Dictionary, strip_marks
-from anki_deck_audit.mining import Candidate, content_reading, tokenize
+from anki_deck_audit.mining import Candidate, contains_lemma
 from anki_deck_audit.morph import analyzer
 from anki_deck_audit.sentences import (
     MAX_CHARS,
@@ -87,10 +87,7 @@ class MiningSet:
             note_id=int(payload["note_id"]) if payload.get("note_id") is not None else None,
             first_ru=str(payload.get("first_ru", "")),
             first_en=str(payload.get("first_en", "")),
-            sentences=tuple(
-                Sentence(slot=int(item["slot"]), ru=str(item["ru"]).strip(), en=str(item["en"]).strip())
-                for item in payload.get("sentences", [])
-            ),
+            sentences=tuple(Sentence.from_mapping(item) for item in payload.get("sentences", [])),
             pos=str(payload.get("pos", "")),
             invariant=bool(payload.get("invariant", False)),
             trusted=bool(payload.get("trusted", False)),
@@ -109,10 +106,7 @@ class MiningSet:
             "pos": self.pos,
             "invariant": self.invariant,
             "trusted": self.trusted,
-            "sentences": [
-                {"slot": sentence.slot, "ru": sentence.ru, "en": sentence.en}
-                for sentence in self.sentences
-            ],
+            "sentences": [{"slot": sentence.slot, "ru": sentence.ru, "en": sentence.en} for sentence in self.sentences],
         }
 
 
@@ -128,10 +122,6 @@ class AuthorResult:
 def load_candidates(path: Path) -> list[Candidate]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     return [Candidate.from_payload(item) for item in payload["candidates"]]
-
-
-def load_candidate_payload(path: Path) -> dict[str, Any]:
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _clean_form(value: str) -> str:
@@ -192,6 +182,49 @@ _POS_FAMILY = {
 }
 
 
+def _set_numbered(forms: dict[str, str], prefix: str, tag: Any, text: str, gender: str) -> None:
+    """Store a form under ``<prefix>pl`` or ``<prefix><gender>``."""
+    if tag.number == "plur":
+        forms.setdefault(f"{prefix}pl", text)
+    elif gender:
+        forms.setdefault(f"{prefix}{gender}", text)
+
+
+def _noun_form(forms: dict[str, str], tag: Any, text: str) -> None:
+    if tag.number == "plur":
+        forms.setdefault(f"pl_{tag.case or 'nomn'}", text)
+    elif tag.case:
+        forms.setdefault(tag.case, text)
+
+
+def _verb_form(forms: dict[str, str], tag: Any, text: str, gender: str) -> None:
+    if tag.tense == "past":
+        _set_numbered(forms, "past_", tag, text, gender)
+    elif tag.person:
+        person = str(tag.person).replace("per", "")
+        suffix = "_pl" if tag.number == "plur" else ""
+        forms.setdefault(f"pres{person}{suffix}", text)
+
+
+def _adj_form(forms: dict[str, str], form_pos: str, tag: Any, text: str, gender: str) -> None:
+    if form_pos == "ADJS":
+        _set_numbered(forms, "short_", tag, text, gender)
+    elif tag.case == "nomn":
+        _set_numbered(forms, "adj_", tag, text, gender)
+
+
+def _form_for_pos(forms: dict[str, str], form_pos: str, tag: Any, text: str, gender: str) -> None:
+    # lucidlint: ignore conditional-polymorphism the four arms are the closed pymorphy POS grammar
+    if form_pos == "NOUN":
+        _noun_form(forms, tag, text)
+    elif form_pos in {"VERB", "INFN"}:
+        _verb_form(forms, tag, text, gender)
+    elif form_pos in {"ADJF", "ADJS"}:
+        _adj_form(forms, form_pos, tag, text, gender)
+    elif form_pos == "PRTF":
+        _set_numbered(forms, "part_", tag, text, gender)
+
+
 def _pymorphy_forms(word: str, pos: str) -> dict[str, str]:
     forms: dict[str, str] = {}
     parses = analyzer().parse(strip_marks(word))
@@ -204,39 +237,8 @@ def _pymorphy_forms(word: str, pos: str) -> dict[str, str]:
         if tag.POS is None or not form.word:
             continue
         text = _clean_form(form.word)
-        form_pos = str(tag.POS)
         gender = _SHORT_GENDER.get(tag.gender or "", "")
-        if form_pos == "NOUN":
-            if tag.number == "plur":
-                forms.setdefault(f"pl_{tag.case or 'nomn'}", text)
-            elif tag.case:
-                forms.setdefault(tag.case, text)
-        elif form_pos in {"VERB", "INFN"}:
-            if tag.tense == "past":
-                if tag.number == "plur":
-                    forms.setdefault("past_pl", text)
-                elif gender:
-                    forms.setdefault(f"past_{gender}", text)
-            elif tag.person:
-                person = str(tag.person).replace("per", "")
-                suffix = "_pl" if tag.number == "plur" else ""
-                forms.setdefault(f"pres{person}{suffix}", text)
-        elif form_pos in {"ADJF", "ADJS"}:
-            if form_pos == "ADJS":
-                if tag.number == "plur":
-                    forms.setdefault("short_pl", text)
-                elif gender:
-                    forms.setdefault(f"short_{gender}", text)
-            elif tag.case == "nomn":
-                if tag.number == "plur":
-                    forms.setdefault("adj_pl", text)
-                elif gender:
-                    forms.setdefault(f"adj_{gender}", text)
-        elif form_pos == "PRTF":
-            if tag.number == "plur":
-                forms.setdefault("part_pl", text)
-            elif gender:
-                forms.setdefault(f"part_{gender}", text)
+        _form_for_pos(forms, str(tag.POS), tag, text, gender)
     return forms
 
 
@@ -248,8 +250,19 @@ _MANUAL_SKIP = {"напряг"}
 # Keep in sync with mining/2026-11-15-fixes.json; authoring them again would
 # re-create the notes mine-fix deleted.
 _DELETE_LEMMAS = {
-    "сабак", "бырой", "вспомнать", "ньютон", "обратилить", "обьяснить",
-    "прорывь", "роуз", "скотний", "токий", "утикл", "воздушний", "жить-быть",
+    "сабак",
+    "бырой",
+    "вспомнать",
+    "ньютон",
+    "обратилить",
+    "обьяснить",
+    "прорывь",
+    "роуз",
+    "скотний",
+    "токий",
+    "утикл",
+    "воздушний",
+    "жить-быть",
 }
 _MANUAL_FORMS = {
     "слизень": {
@@ -288,32 +301,26 @@ def _predicative(word: str) -> bool:
     return "Prdx" in _grammemes(word)
 
 
-def build_form_sheet(candidate: Candidate, dictionary: Dictionary) -> FormSheet:
-    """Every form the templates may use, dictionary first, pymorphy second."""
-    tag = candidate.tag.strip()
-    if tag in {"a", "a, n-"}:
-        branch = "ADJF"
-    elif tag in {"nm", "nf", "nn", "nc", "n-", "n"}:
-        branch = "NOUN"
-    elif tag == "v":
-        branch = "VERB"
-    elif tag in {"adv", "part", "prep", "conj", "interj", "num"}:
-        branch = {
-            "adv": "ADVB",
-            "part": "PRCL",
-            "prep": "PREP",
-            "conj": "CONJ",
-            "interj": "INTJ",
-            "num": "NUMR",
-        }[tag]
-    else:
-        branch = candidate.pos
+_TAG_BRANCH = {
+    "a": "ADJF",
+    "a, n-": "ADJF",
+    "nm": "NOUN",
+    "nf": "NOUN",
+    "nn": "NOUN",
+    "nc": "NOUN",
+    "n-": "NOUN",
+    "n": "NOUN",
+    "v": "VERB",
+    "adv": "ADVB",
+    "part": "PRCL",
+    "prep": "PREP",
+    "conj": "CONJ",
+    "interj": "INTJ",
+    "num": "NUMR",
+}
 
-    entry = dictionary.lookup(candidate.lemma)
-    forms: dict[str, str] = {}
-    if entry is not None:
-        forms.update(_dictionary_forms(entry))
-    fallback = _pymorphy_forms(candidate.lemma, branch)
+
+def _merge_forms(forms: dict[str, str], fallback: dict[str, str]) -> None:
     for key, value in fallback.items():
         if key.startswith("pl_") and key[3:] in _CASE_ALIASES:
             forms.setdefault(f"pl_{_CASE_ALIASES[key[3:]]}", value)
@@ -321,13 +328,29 @@ def build_form_sheet(candidate: Candidate, dictionary: Dictionary) -> FormSheet:
             forms.setdefault(_CASE_ALIASES[key], value)
         else:
             forms.setdefault(key, value)
-    forms.update(_MANUAL_FORMS.get(candidate.lemma, {}))
+
+
+def _gender_for(tag: str, candidate: Candidate, entry: Any, forms: dict[str, str]) -> str | None:
     gender = _TAG_GENDER.get(tag) or candidate.gender or (entry.gender if entry else None)
-    if not gender:
-        for key in ("adj_m", "past_m", "part_m"):
-            if forms.get(key):
-                gender = "masc"
-                break
+    if gender:
+        return gender
+    for key in ("adj_m", "past_m", "part_m"):
+        if forms.get(key):
+            return "masc"
+    return None
+
+
+def build_form_sheet(candidate: Candidate, dictionary: Dictionary) -> FormSheet:
+    """Every form the templates may use, dictionary first, pymorphy second."""
+    tag = candidate.tag.strip()
+    branch = _TAG_BRANCH.get(tag, candidate.pos)
+    entry = dictionary.lookup(candidate.lemma)
+    forms: dict[str, str] = {}
+    if entry is not None:
+        forms.update(_dictionary_forms(entry))
+    _merge_forms(forms, _pymorphy_forms(candidate.lemma, branch))
+    forms.update(_MANUAL_FORMS.get(candidate.lemma, {}))
+    gender = _gender_for(tag, candidate, entry, forms)
     plural_only = branch == "NOUN" and (tag == "n-" or not forms.get("nom"))
     invariant = bool(entry.indeclinable) if entry else False
     return FormSheet(
@@ -376,58 +399,121 @@ def _english_gloss(meaning: str) -> str:
     return text
 
 
+# lucidlint: ignore complexity the branches are the six Russian noun classes
+def _noun_pool(candidate: Candidate, sheet: FormSheet, gloss: str) -> list[Draft]:
+    """The noun frames: invariant, gendered nc, plural-only, and the cases."""
+    pool: list[Draft] = []
+    if sheet.invariant:
+        word = sheet.get("nom") or sheet.word
+        _add(pool, f"Это хороший {word}.", f"This is a good {gloss}.")
+        _add(pool, f"Я вижу {word}.", f"I see the {gloss}.")
+        _add(pool, f"Мы говорим о {word}.", f"We talk about the {gloss}.")
+        return pool
+    if candidate.tag == "nc":
+        nom = sheet.get("nom") or sheet.word
+        gen = sheet.get("gen") or nom
+        # lucidlint: ignore duplicate-block each noun class has its own three argument frames
+        _add(pool, f"Этот хороший {nom} пришёл.", f"This good {gloss} (male) came.")
+        _add(pool, f"Эта хорошая {nom} пришла.", f"This good {gloss} (female) came.")
+        _add(pool, f"У меня нет {gen}.", f"I don't have a {gloss}.")
+        return pool
+    if sheet.plural_only:
+        nom = sheet.get("pl_nom") or sheet.word
+        gen = sheet.get("pl_gen") or nom
+        acc = sheet.get("pl_acc") or nom
+        _add(pool, f"Это хорошие {nom}.", f"These are good {gloss}.")
+        _add(pool, f"У меня нет {gen}.", f"I don't have any {gloss}.")
+        _add(pool, f"Я вижу {acc}.", f"I see the {gloss}.")
+        return pool
+    adjective = {"masc": "хороший", "femn": "хорошая", "neut": "хорошее"}.get(sheet.gender or "masc", "хороший")
+    nom = sheet.get("nom")
+    if nom:
+        _add(pool, f"Это {adjective} {nom}.", f"This is a good {gloss}.")
+    for role, template, english in (
+        ("gen", "У меня нет {form}.", f"I don't have a {gloss}."),
+        ("acc", "Я вижу {form}.", f"I see the {gloss}."),
+        ("prep", "Мы говорим о {form}.", f"We talk about the {gloss}."),
+        ("inst", "Он гордится {form}.", f"He is proud of the {gloss}."),
+        ("dat", "Я дал это {form}.", f"I gave it to the {gloss}."),
+    ):
+        form = sheet.get(role)
+        if form:
+            _add(pool, template.format(form=form), english)
+    return pool
+
+
+def _add_roles(pool: list[Draft], sheet: FormSheet, roles: tuple[tuple[str, str, str], ...]) -> None:
+    """Add one sentence per role whose form the sheet carries."""
+    for role, template, english in roles:
+        form = sheet.get(role)
+        if form:
+            _add(pool, template.format(form=form), english)
+
+
+_ADVERB_FRAMES = {
+    True: (
+        ("Здесь {word}.", "It is {gloss} here."),
+        ("Сегодня {word}.", "Today it is {gloss}."),
+        ("Мне {word}.", "I feel {gloss}."),
+    ),
+    False: (
+        ("Он сделал это {word}.", "He did it {gloss}."),
+        ("Это {word}.", "It is {gloss}."),
+        ("Они сделали это {word}.", "They did it {gloss}."),
+    ),
+}
+
+
+_THREE_FRAMES = {
+    "PRCL": (
+        ("Это {word} пример.", "This is {gloss} an example."),
+        ("Он {word} пришёл.", "He {gloss} came."),
+        ("Мы {word} устали.", "We {gloss} got tired."),
+    ),
+    "CONJ": (
+        ("Он устал, {word} сильно.", "He was tired, {gloss} very much."),
+        ("Он пришёл, {word} рано.", "He came, {gloss} early."),
+        ("Она сказала это, {word} уверенно.", "She said it, {gloss} confidently."),
+    ),
+    "PREP": (
+        ("Это было {word} меня.", "It was {gloss} me."),
+        ("Он сказал это {word} меня.", "He said it {gloss} me."),
+        ("Мы говорили {word} тебя.", "We talked {gloss} you."),
+    ),
+    "INTJ": (
+        ("{word}, это больно.", "{gloss}, it hurts."),
+        ("{word}, как красиво.", "{gloss}, how beautiful."),
+        ("{word}, я устал.", "{gloss}, I am tired."),
+    ),
+    "NUMR": (
+        ("Это {word}.", "This is {gloss}."),
+        ("Он сказал: {word}.", "He said: {gloss}."),
+        ("Число — {word}.", "The number is {gloss}."),
+    ),
+    "NPRO": (
+        ("Это {word}.", "This is {gloss}."),
+        ("Он сказал это {word}.", "He said it {gloss}."),
+        ("Мы говорили {word}.", "We talked {gloss}."),
+    ),
+}
+
+
 def generate_pool(candidate: Candidate, sheet: FormSheet) -> list[Draft]:
     """A pool of grammatical short sentences; selection picks the contrasts."""
     pool: list[Draft] = []
     gloss = _english_gloss(candidate.meaning)
     if sheet.branch == "NOUN":
-        if sheet.invariant:
-            word = sheet.get("nom") or sheet.word
-            _add(pool, f"Это хороший {word}.", f"This is a good {gloss}.")
-            _add(pool, f"Я вижу {word}.", f"I see the {gloss}.")
-            _add(pool, f"Мы говорим о {word}.", f"We talk about the {gloss}.")
-            return pool
-        if candidate.tag == "nc":
-            nom = sheet.get("nom") or sheet.word
-            gen = sheet.get("gen") or nom
-            _add(pool, f"Этот хороший {nom} пришёл.", f"This good {gloss} (male) came.")
-            _add(pool, f"Эта хорошая {nom} пришла.", f"This good {gloss} (female) came.")
-            _add(pool, f"У меня нет {gen}.", f"I don't have a {gloss}.")
-            return pool
-        if sheet.plural_only:
-            nom = sheet.get("pl_nom") or sheet.word
-            gen = sheet.get("pl_gen") or nom
-            acc = sheet.get("pl_acc") or nom
-            _add(pool, f"Это хорошие {nom}.", f"These are good {gloss}.")
-            _add(pool, f"У меня нет {gen}.", f"I don't have any {gloss}.")
-            _add(pool, f"Я вижу {acc}.", f"I see the {gloss}.")
-            return pool
-        adjective = {"masc": "хороший", "femn": "хорошая", "neut": "хорошее"}.get(
-            sheet.gender or "masc", "хороший"
-        )
-        nom = sheet.get("nom")
-        if nom:
-            _add(pool, f"Это {adjective} {nom}.", f"This is a good {gloss}.")
-        for role, template, english in (
-            ("gen", "У меня нет {form}.", f"I don't have a {gloss}."),
-            ("acc", "Я вижу {form}.", f"I see the {gloss}."),
-            ("prep", "Мы говорим о {form}.", f"We talk about the {gloss}."),
-            ("inst", "Он гордится {form}.", f"He is proud of the {gloss}."),
-            ("dat", "Я дал это {form}.", f"I gave it to the {gloss}."),
-        ):
-            form = sheet.get(role)
-            if form:
-                _add(pool, template.format(form=form), english)
-        return pool
+        return _noun_pool(candidate, sheet, gloss)
     if sheet.branch == "PRTF":
-        for role, template, english in (
-            ("part_m", "Он {form}.", f"He is {gloss}."),
-            ("part_f", "Она {form}.", f"She is {gloss}."),
-            ("part_pl", "Они {form}.", f"They are {gloss}."),
-        ):
-            form = sheet.get(role)
-            if form:
-                _add(pool, template.format(form=form), english)
+        _add_roles(
+            pool,
+            sheet,
+            (
+                ("part_m", "Он {form}.", f"He is {gloss}."),
+                ("part_f", "Она {form}.", f"She is {gloss}."),
+                ("part_pl", "Они {form}.", f"They are {gloss}."),
+            ),
+        )
         if not pool:
             _add(pool, f"Это {sheet.word}.", f"This is {gloss}.")
             _add(pool, f"Он {sheet.word}.", f"He is {gloss}.")
@@ -435,72 +521,48 @@ def generate_pool(candidate: Candidate, sheet: FormSheet) -> list[Draft]:
         return pool
     if sheet.branch in {"VERB", "INFN"}:
         obj = " это" if sheet.transitive else ""
-        for role, template, english in (
-            ("past_m", "Вчера он {form}" + obj + ".", "Yesterday he did it."),
-            ("past_f", "Вчера она {form}" + obj + ".", "Yesterday she did it."),
-            ("past_pl", "Вчера они {form}" + obj + ".", "Yesterday they did it."),
-            ("pres1", "Я {form}" + obj + " каждый день.", "Every day I do it."),
-            ("pres2", "Ты {form}" + obj + " каждый день.", "Every day you do it."),
-            ("pres3", "Он {form}" + obj + " каждый день.", "Every day he does it."),
-            ("imp_sg", "Пожалуйста, {form}" + obj + ".", "Please do it."),
-        ):
-            form = sheet.get(role)
-            if form:
-                _add(pool, template.format(form=form), english)
+        _add_roles(
+            pool,
+            sheet,
+            (
+                ("past_m", "Вчера он {form}" + obj + ".", "Yesterday he did it."),
+                ("past_f", "Вчера она {form}" + obj + ".", "Yesterday she did it."),
+                ("past_pl", "Вчера они {form}" + obj + ".", "Yesterday they did it."),
+                ("pres1", "Я {form}" + obj + " каждый день.", "Every day I do it."),
+                ("pres2", "Ты {form}" + obj + " каждый день.", "Every day you do it."),
+                ("pres3", "Он {form}" + obj + " каждый день.", "Every day he does it."),
+                ("imp_sg", "Пожалуйста, {form}" + obj + ".", "Please do it."),
+            ),
+        )
         return pool
     if sheet.branch in {"ADJF", "ADJS"}:
-        for role, template, english in (
-            ("short_m", "Он {form}.", f"He is {gloss}."),
-            ("short_f", "Она {form}.", f"She is {gloss}."),
-            ("short_pl", "Они {form}.", f"They are {gloss}."),
-            ("adj_m", "Это {form} дом.", f"This is a {gloss} house."),
-            ("adj_f", "Это {form} книга.", f"This is a {gloss} book."),
-            ("adj_n", "Это {form} окно.", f"This is a {gloss} window."),
-        ):
-            form = sheet.get(role)
-            if form:
-                _add(pool, template.format(form=form), english)
+        _add_roles(
+            pool,
+            sheet,
+            (
+                ("short_m", "Он {form}.", f"He is {gloss}."),
+                ("short_f", "Она {form}.", f"She is {gloss}."),
+                ("short_pl", "Они {form}.", f"They are {gloss}."),
+                ("adj_m", "Это {form} дом.", f"This is a {gloss} house."),
+                ("adj_f", "Это {form} книга.", f"This is a {gloss} book."),
+                ("adj_n", "Это {form} окно.", f"This is a {gloss} window."),
+            ),
+        )
         return pool
-    if sheet.branch == "PRCL":
-        _add(pool, f"Это {sheet.word} пример.", f"This is {gloss} an example.")
-        _add(pool, f"Он {sheet.word} пришёл.", f"He {gloss} came.")
-        _add(pool, f"Мы {sheet.word} устали.", f"We {gloss} got tired.")
-        return pool
-    if sheet.branch == "CONJ":
-        _add(pool, f"Он устал, {sheet.word} сильно.", f"He was tired, {gloss} very much.")
-        _add(pool, f"Он пришёл, {sheet.word} рано.", f"He came, {gloss} early.")
-        _add(pool, f"Она сказала это, {sheet.word} уверенно.", f"She said it, {gloss} confidently.")
-        return pool
-    if sheet.branch == "PREP":
-        _add(pool, f"Это было {sheet.word} меня.", f"It was {gloss} me.")
-        _add(pool, f"Он сказал это {sheet.word} меня.", f"He said it {gloss} me.")
-        _add(pool, f"Мы говорили {sheet.word} тебя.", f"We talked {gloss} you.")
-        return pool
-    if sheet.branch == "INTJ":
-        _add(pool, f"{sheet.word}, это больно.", f"{gloss}, it hurts.")
-        _add(pool, f"{sheet.word}, как красиво.", f"{gloss}, how beautiful.")
-        _add(pool, f"{sheet.word}, я устал.", f"{gloss}, I am tired.")
-        return pool
-    if sheet.branch == "NUMR":
-        _add(pool, f"Это {sheet.word}.", f"This is {gloss}.")
-        _add(pool, f"Он сказал: {sheet.word}.", f"He said: {gloss}.")
-        _add(pool, f"Число — {sheet.word}.", f"The number is {gloss}.")
-        return pool
-    if sheet.branch == "NPRO":
-        _add(pool, f"Это {sheet.word}.", f"This is {gloss}.")
-        _add(pool, f"Он сказал это {sheet.word}.", f"He said it {gloss}.")
-        _add(pool, f"Мы говорили {sheet.word}.", f"We talked {gloss}.")
+    frames = _THREE_FRAMES.get(sheet.branch)
+    if frames:
+        for ru, en in frames:
+            _add(pool, ru.format(word=sheet.word), en.format(gloss=gloss))
         return pool
     # Adverbs and anything invariant: three contexts, no form contrast.
-    if sheet.predicative:
-        _add(pool, f"Здесь {sheet.word}.", f"It is {gloss} here.")
-        _add(pool, f"Сегодня {sheet.word}.", f"Today it is {gloss}.")
-        _add(pool, f"Мне {sheet.word}.", f"I feel {gloss}.")
-    else:
-        _add(pool, f"Он сделал это {sheet.word}.", f"He did it {gloss}.")
-        _add(pool, f"Это {sheet.word}.", f"It is {gloss}.")
-        _add(pool, f"Они сделали это {sheet.word}.", f"They did it {gloss}.")
+    for ru, en in _ADVERB_FRAMES[sheet.predicative]:
+        _add(pool, ru.format(word=sheet.word), en.format(gloss=gloss))
     return pool
+
+
+def _mined_first_usable(candidate: Candidate, mined: Any) -> bool:
+    """The mined sentence can stand as the first example without authoring."""
+    return not candidate.needs_authored_first and bool(mined.ru.strip()) and mined.ru.strip() != candidate.word
 
 
 def _synthetic_fields(candidate: Candidate, first_ru: str, first_en: str) -> dict[str, str]:
@@ -519,38 +581,35 @@ def _synthetic_fields(candidate: Candidate, first_ru: str, first_en: str) -> dic
     }
 
 
-def _contains_lemma(text: str, candidate: Candidate) -> bool:
-    for token in tokenize(text):
-        reading = content_reading(token)
-        if reading and reading.lemma == candidate.lemma:
-            return True
-    return False
+@dataclass(frozen=True)
+class SelectionContext:
+    """The slots and field state one selection pass searches against."""
+
+    slots: list[int]
+    fields: dict[str, str]
+    first_ru: str = ""
+    first_en: str = ""
 
 
 def _select(
     candidate: Candidate,
     sheet: FormSheet,
     pool: list[Draft],
-    slots: list[int],
-    fields: dict[str, str],
-    *,
-    first_ru: str = "",
-    first_en: str = "",
+    context: SelectionContext,
 ) -> tuple[tuple[Sentence, ...] | None, list[str]]:
     findings: list[str] = []
-    if not slots:
+    if not context.slots:
         return (), findings
-    if first_ru and not _contains_lemma(first_ru, candidate):
+    if context.first_ru and not contains_lemma(context.first_ru, candidate.lemma):
         findings.append(f"{candidate.lemma}: mined sentence has no form of the lemma")
-    combos = list(itertools.combinations(pool, len(slots)))
-    if pool and len(pool) >= len(slots):
+    combos = list(itertools.combinations(pool, len(context.slots)))
+    if pool and len(pool) >= len(context.slots):
         # The first draft carries the gender agreement (noun/adjective) or
         # the primary past form (verb); keep it in front of the search.
         combos.sort(key=lambda combo: pool[0] not in combo)
     for combo in combos:
         sentences = tuple(
-            Sentence(slot=slot, ru=draft.ru, en=draft.en)
-            for slot, draft in zip(slots, combo, strict=True)
+            Sentence(slot=slot, ru=draft.ru, en=draft.en) for slot, draft in zip(context.slots, combo, strict=True)
         )
         sentence_set = SentenceSet(
             note_id=(candidate.target_note_id or 0) if candidate.classification == "WEAK" else 0,
@@ -560,7 +619,7 @@ def _select(
             pos=candidate.pos,
             invariant=sheet.invariant,
         )
-        combo_findings = validate(sentence_set, fields)
+        combo_findings = validate(sentence_set, context.fields)
         if not combo_findings:
             return sentences, findings
         findings = [str(finding) for finding in combo_findings[:3]]
@@ -569,6 +628,7 @@ def _select(
     return None, findings
 
 
+# lucidlint: ignore complexity the loop is the documented batch authoring policy
 def author_candidates(
     candidates: list[Candidate],
     dictionary: Dictionary,
@@ -606,7 +666,7 @@ def author_candidates(
         first_en = ""
         if candidate.classification == "GAP":
             mined = candidate.best
-            if not candidate.needs_authored_first and mined.ru.strip() and mined.ru.strip() != candidate.word:
+            if _mined_first_usable(candidate, mined):
                 first_ru, first_en = mined.ru.strip(), mined.en.strip() or "Mined example."
             else:
                 if not pool:
@@ -624,10 +684,12 @@ def author_candidates(
                 candidate,
                 sheet,
                 pool,
-                slots[:count],
-                fields or {},
-                first_ru=first_ru,
-                first_en=first_en,
+                SelectionContext(
+                    slots=slots[:count],
+                    fields=fields or {},
+                    first_ru=first_ru,
+                    first_en=first_en,
+                ),
             )
             if sentences is not None:
                 break

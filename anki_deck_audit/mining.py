@@ -21,53 +21,251 @@ The output is a reviewable artifact.  Nothing here writes to Anki.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, NamedTuple
 
 from anki_deck_audit.dictionary import Dictionary, strip_marks
 from anki_deck_audit.morph import analyzer, clean_text, lemma
 from anki_deck_audit.pull import DeckSnapshot
 
 KNOWN_DAYS = 200
+SLOT_COUNT = 4
+MAX_FREE_SLOTS = 3
+MIN_STEM_LENGTH = 3
+RELATED_STEM_LENGTH = 4
 CONTENT_POS = frozenset({"NOUN", "ADJF", "ADJS", "VERB", "INFN", "PRTF", "ADVB"})
 PRONOUN_POS = frozenset({"NPRO"})
 NAME_GRAMMEMES = frozenset({"Name", "Surn", "Patr", "Geox", "Orgn"})
 FUNCTION_GRAMMEMES = frozenset({"Apro", "Anum", "Abbr", "Fixd"})
 FUNCTION_LEMMAS = frozenset(
     {
-        "это", "мой", "твой", "свой", "ваш", "наш", "его", "её", "их", "весь",
-        "какой", "какой-то", "какой-нибудь", "каждый", "сам", "самый", "другой",
-        "много", "надо", "можно", "нельзя", "нужно", "очень", "уже", "ещё",
-        "здесь", "там", "теперь", "тогда", "всегда", "никогда", "часто",
-        "только", "даже", "вот", "как", "так", "потому", "поэтому", "почему",
-        "где", "куда", "когда", "откуда", "насколько", "пока", "назад", "есть",
-        "быть", "был", "была", "было", "были", "который", "чей", "некоторый",
-        "несколько", "столько", "сколько", "ничего", "никто", "всё", "все",
-        "этот", "тот", "такой", "один", "одна", "одно", "два", "три", "четыре",
-        "пять", "шесть", "семь", "восемь", "девять", "десять", "кто", "что",
-        "чтобы", "если", "или", "но", "а", "и", "в", "во", "на", "с", "со",
-        "к", "ко", "по", "о", "об", "от", "до", "из", "за", "под", "над",
-        "при", "про", "для", "без", "через", "между", "около", "после",
-        "перед", "вместо", "кроме", "также", "тоже", "ли", "же", "бы", "ведь",
-        "мол", "де", "нет", "да", "ну", "ой", "ах", "ох", "увы", "ладно",
-        "привет", "спасибо", "пожалуйста", "извините", "простите", "давай",
-        "давайте", "сейчас", "тут", "иначе", "потом", "столь", "угодно",
+        "это",
+        "мой",
+        "твой",
+        "свой",
+        "ваш",
+        "наш",
+        "его",
+        "её",
+        "их",
+        "весь",
+        "какой",
+        "какой-то",
+        "какой-нибудь",
+        "каждый",
+        "сам",
+        "самый",
+        "другой",
+        "много",
+        "надо",
+        "можно",
+        "нельзя",
+        "нужно",
+        "очень",
+        "уже",
+        "ещё",
+        "здесь",
+        "там",
+        "теперь",
+        "тогда",
+        "всегда",
+        "никогда",
+        "часто",
+        "только",
+        "даже",
+        "вот",
+        "как",
+        "так",
+        "потому",
+        "поэтому",
+        "почему",
+        "где",
+        "куда",
+        "когда",
+        "откуда",
+        "насколько",
+        "пока",
+        "назад",
+        "есть",
+        "быть",
+        "был",
+        "была",
+        "было",
+        "были",
+        "который",
+        "чей",
+        "некоторый",
+        "несколько",
+        "столько",
+        "сколько",
+        "ничего",
+        "никто",
+        "всё",
+        "все",
+        "этот",
+        "тот",
+        "такой",
+        "один",
+        "одна",
+        "одно",
+        "два",
+        "три",
+        "четыре",
+        "пять",
+        "шесть",
+        "семь",
+        "восемь",
+        "девять",
+        "десять",
+        "кто",
+        "что",
+        "чтобы",
+        "если",
+        "или",
+        "но",
+        "а",
+        "и",
+        "в",
+        "во",
+        "на",
+        "с",
+        "со",
+        "к",
+        "ко",
+        "по",
+        "о",
+        "об",
+        "от",
+        "до",
+        "из",
+        "за",
+        "под",
+        "над",
+        "при",
+        "про",
+        "для",
+        "без",
+        "через",
+        "между",
+        "около",
+        "после",
+        "перед",
+        "вместо",
+        "кроме",
+        "также",
+        "тоже",
+        "ли",
+        "же",
+        "бы",
+        "ведь",
+        "мол",
+        "де",
+        "нет",
+        "да",
+        "ну",
+        "ой",
+        "ах",
+        "ох",
+        "увы",
+        "ладно",
+        "привет",
+        "спасибо",
+        "пожалуйста",
+        "извините",
+        "простите",
+        "давай",
+        "давайте",
+        "сейчас",
+        "тут",
+        "иначе",
+        "потом",
+        "столь",
+        "угодно",
     }
 )
 FUNCTION_ADVERBS = frozenset(
     {
-        "очень", "уже", "ещё", "здесь", "там", "теперь", "тогда", "всегда",
-        "никогда", "часто", "только", "даже", "вот", "как", "так", "потому",
-        "поэтому", "почему", "где", "куда", "когда", "откуда", "насколько",
-        "пока", "назад", "довольно", "почти", "вполне", "совсем", "вдруг",
-        "опять", "снова", "вместе", "рядом", "далеко", "близко", "высоко",
-        "низко", "хорошо", "плохо", "быстро", "медленно", "громко", "тихо",
-        "легко", "трудно", "весело", "грустно", "холодно", "жарко", "темно",
-        "светло", "ясно", "понятно", "непонятно", "приятно", "удивительно",
-        "страшно", "смешно", "интересно", "важно", "нужно", "можно",
-        "нельзя", "достаточно", "наверное", "наверняка", "вероятно",
-        "возможно", "конечно", "разумеется", "кстати", "похоже", "просто",
-        "обычно", "ежедневно", "давным-давно", "взамен", "всерьёз", "наизусть",
+        "очень",
+        "уже",
+        "ещё",
+        "здесь",
+        "там",
+        "теперь",
+        "тогда",
+        "всегда",
+        "никогда",
+        "часто",
+        "только",
+        "даже",
+        "вот",
+        "как",
+        "так",
+        "потому",
+        "поэтому",
+        "почему",
+        "где",
+        "куда",
+        "когда",
+        "откуда",
+        "насколько",
+        "пока",
+        "назад",
+        "довольно",
+        "почти",
+        "вполне",
+        "совсем",
+        "вдруг",
+        "опять",
+        "снова",
+        "вместе",
+        "рядом",
+        "далеко",
+        "близко",
+        "высоко",
+        "низко",
+        "хорошо",
+        "плохо",
+        "быстро",
+        "медленно",
+        "громко",
+        "тихо",
+        "легко",
+        "трудно",
+        "весело",
+        "грустно",
+        "холодно",
+        "жарко",
+        "темно",
+        "светло",
+        "ясно",
+        "понятно",
+        "непонятно",
+        "приятно",
+        "удивительно",
+        "страшно",
+        "смешно",
+        "интересно",
+        "важно",
+        "нужно",
+        "можно",
+        "нельзя",
+        "достаточно",
+        "наверное",
+        "наверняка",
+        "вероятно",
+        "возможно",
+        "конечно",
+        "разумеется",
+        "кстати",
+        "похоже",
+        "просто",
+        "обычно",
+        "ежедневно",
+        "давным-давно",
+        "взамен",
+        "всерьёз",
+        "наизусть",
     }
 )
 SENTENCE_EXAMPLES = ("First Exs", "Second Exs", "Third Exs", "Fourth Exs")
@@ -124,7 +322,7 @@ class HeadwordNote:
 
     @property
     def free_slots(self) -> int:
-        return min(3, max(0, 4 - len(self.examples)))
+        return min(MAX_FREE_SLOTS, max(0, SLOT_COUNT - len(self.examples)))
 
 
 @dataclass(frozen=True)
@@ -166,6 +364,15 @@ class HeadwordIndex:
     by_lemma: dict[str, HeadwordGroup]
 
 
+class EvidenceScore(NamedTuple):
+    """Sort key for one evidence sentence; lower is better."""
+
+    sentence: int
+    candidates: int
+    chars: int
+    note_id: int
+
+
 @dataclass(frozen=True)
 class Evidence:
     """One mined sentence that contains a candidate lemma."""
@@ -183,9 +390,14 @@ class Evidence:
         return self.words >= 2
 
     @property
-    def score(self) -> tuple[int, int, int, int]:
+    def score(self) -> EvidenceScore:
         """Lower is better: a real sentence, then fewest other unknowns."""
-        return (0 if self.is_sentence else 1, self.candidates, self.chars, self.mining_note_id)
+        return EvidenceScore(
+            sentence=0 if self.is_sentence else 1,
+            candidates=self.candidates,
+            chars=self.chars,
+            note_id=self.mining_note_id,
+        )
 
 
 @dataclass(frozen=True)
@@ -246,7 +458,7 @@ class Candidate:
             best=evidence(payload["best"]),
             needs_authored_first=bool(payload.get("needs_authored_first", False)),
             existing_examples=int(payload.get("existing_examples", 0)),
-            free_slots=int(payload.get("free_slots", 4)),
+            free_slots=int(payload.get("free_slots", SLOT_COUNT)),
             target_note_id=int(target) if target is not None else None,
         )
 
@@ -335,6 +547,11 @@ def _reading(parse: Any) -> Reading:
     )
 
 
+def contains_lemma(text: str, lemma: str) -> bool:
+    """Does any token in ``text`` read as ``lemma``?"""
+    return any((reading := content_reading(token)) is not None and reading.lemma == lemma for token in tokenize(text))
+
+
 def content_reading(token: str) -> Reading | None:
     """The content-word reading of one token, or ``None`` for function words.
 
@@ -369,26 +586,11 @@ def content_reading(token: str) -> Reading | None:
     tied = [
         _reading(parse)
         for parse in parses
-        if parse.score >= best.score - _EPSILON
-        and _reading(parse).pos in CONTENT_POS
-        and not function(_reading(parse))
+        if parse.score >= best.score - _EPSILON and _reading(parse).pos in CONTENT_POS and not function(_reading(parse))
     ]
     if tied:
         return tied[0]
     return None
-
-
-def headword_lemmas(word_field: str) -> tuple[str, ...]:
-    """Every lemma a ``Word`` field represents (comma-separated homographs)."""
-    from anki_deck_audit.morph import lemma as morph_lemma
-
-    lemmas: list[str] = []
-    for part in re.split(r"[,;/]", word_field):
-        for token in tokenize(part):
-            value = morph_lemma(token)
-            if value and value not in lemmas:
-                lemmas.append(value)
-    return tuple(lemmas)
 
 
 FUNCTION_TAGS = frozenset({"adv", "part", "prep", "conj", "interj", "num", "pron"})
@@ -440,7 +642,15 @@ def _best_parse_for_tag(word: str, tag: str) -> Any | None:
     return parses[0] if parses else None
 
 
-def _note_forms(word_field: str, tag: str) -> tuple[frozenset[str], str, str]:
+class NoteForms(NamedTuple):
+    """Surface forms, lemma and display surface of one vocabulary note."""
+
+    forms: frozenset[str]
+    lemma: str
+    surface: str
+
+
+def _note_forms(word_field: str, tag: str) -> NoteForms:
     """Surface forms, the lemma, and the display surface of one note."""
     forms: set[str] = set()
     value = ""
@@ -459,15 +669,24 @@ def _note_forms(word_field: str, tag: str) -> tuple[frozenset[str], str, str]:
             value = value or parse.normal_form
             if tag.strip() in {"nm", "nf", "nn", "nc", "n-", "n", "v", "a", "a, n-"}:
                 forms.update(normalize_token(form.word) for form in parse.lexeme)
-    return frozenset(forms), value, " ".join(surfaces)
+    return NoteForms(forms=frozenset(forms), lemma=value, surface=" ".join(surfaces))
 
 
-def _card_state(snapshot: DeckSnapshot, note_id: int) -> tuple[int | None, int, int, int | None]:
+class CardState(NamedTuple):
+    """The scheduling state of the note's strongest word card."""
+
+    interval: int | None
+    reps: int
+    lapses: int
+    queue: int | None
+
+
+def _card_state(snapshot: DeckSnapshot, note_id: int) -> CardState:
     cards = [card for card in snapshot.cards_for_note(note_id) if card.ord in (0, 1)]
     if not cards:
-        return None, 0, 0, None
+        return CardState(interval=None, reps=0, lapses=0, queue=None)
     card = max(cards, key=lambda item: item.interval)
-    return card.interval, card.reps, card.lapses, card.queue
+    return CardState(interval=card.interval, reps=card.reps, lapses=card.lapses, queue=card.queue)
 
 
 def headword_index(snapshot: DeckSnapshot) -> HeadwordIndex:
@@ -487,9 +706,7 @@ def headword_index(snapshot: DeckSnapshot) -> HeadwordIndex:
         if not forms or not value:
             continue
         note_examples = tuple(
-            clean_text(note.text(field)).strip()
-            for field in SENTENCE_EXAMPLES
-            if clean_text(note.text(field)).strip()
+            clean_text(note.text(field)).strip() for field in SENTENCE_EXAMPLES if clean_text(note.text(field)).strip()
         )
         interval, reps, lapses, queue = _card_state(snapshot, note.id)
         headword = HeadwordNote(
@@ -548,9 +765,7 @@ def _tag_matches(tag: str, pos: str) -> bool:
     return False
 
 
-def _matching_headwords(
-    value: str, items: list[Evidence], index: HeadwordIndex, pos: str
-) -> tuple[HeadwordNote, ...]:
+def _matching_headwords(value: str, items: list[Evidence], index: HeadwordIndex, pos: str) -> tuple[HeadwordNote, ...]:
     """Notes that actually own a form found in the mined sentence.
 
     The tag filter keeps the verb ``мочь`` apart from the adverb ``мо́жет``
@@ -560,16 +775,15 @@ def _matching_headwords(
     """
     forms = {normalize_token(item.form) for item in items}
     forms.add(value)
-    found: dict[int, HeadwordNote] = {}
-    for form in forms:
-        for note in index.by_form.get(form, ()):
-            # A function-tagged note still covers a word it spells exactly
-            # (пра́вда tagged part, but the noun is the same string).  A
-            # different surface (дава́й vs давать) does not.
-            if _tag_matches(note.tag, pos) or (
-                note.surface == value and note.lemma == value
-            ):
-                found[note.note_id] = note
+    found: dict[int, HeadwordNote] = {
+        note.note_id: note
+        for form in forms
+        for note in index.by_form.get(form, ())
+        # A function-tagged note still covers a word it spells exactly
+        # (пра́вда tagged part, but the noun is the same string).  A
+        # different surface (дава́й vs давать) does not.
+        if _tag_matches(note.tag, pos) or (note.surface == value and note.lemma == value)
+    }
     matches = list(found.values())
     preferred = [note for note in matches if note.lemma == value]
     return tuple(preferred or matches)
@@ -599,9 +813,39 @@ def _common_prefix(left: str, right: str) -> int:
 # and привет share five letters but not a root.  Strip one prefix, then
 # require a four-letter stem match.  Nouns/adjectives keep their stem.
 _VERB_PREFIXES = (
-    "недо", "пере", "при", "про", "пре", "вы", "за", "на", "от", "до", "раз",
-    "рас", "из", "ис", "под", "над", "об", "обо", "воз", "вос", "низ", "нис",
-    "пред", "без", "бес", "вз", "вс", "по", "со", "у", "с", "в", "о",
+    "недо",
+    "пере",
+    "при",
+    "про",
+    "пре",
+    "вы",
+    "за",
+    "на",
+    "от",
+    "до",
+    "раз",
+    "рас",
+    "из",
+    "ис",
+    "под",
+    "над",
+    "об",
+    "обо",
+    "воз",
+    "вос",
+    "низ",
+    "нис",
+    "пред",
+    "без",
+    "бес",
+    "вз",
+    "вс",
+    "по",
+    "со",
+    "у",
+    "с",
+    "в",
+    "о",
 )
 
 
@@ -609,8 +853,8 @@ def _relation_stem(value: str, *, is_verb: bool) -> str:
     if not is_verb:
         return value
     for prefix in _VERB_PREFIXES:
-        if value.startswith(prefix) and len(value) - len(prefix) >= 3:
-            return value[len(prefix):]
+        if value.startswith(prefix) and len(value) - len(prefix) >= MIN_STEM_LENGTH:
+            return value[len(prefix) :]
     return value
 
 
@@ -634,83 +878,103 @@ def related_headwords(
             related.add(headword)
             continue
         other = _relation_stem(headword, is_verb=group.tag == "v")
-        if _common_prefix(stem, other) >= 4 and min(len(stem), len(other)) >= 4:
+        if _common_prefix(stem, other) >= RELATED_STEM_LENGTH and min(len(stem), len(other)) >= RELATED_STEM_LENGTH:
             related.add(headword)
     return tuple(sorted(related))
 
 
-def _covered(
-    value: str, related: tuple[str, ...], headwords: dict[str, HeadwordGroup]
-) -> tuple[bool, int]:
+def _covered(value: str, related: tuple[str, ...], headwords: dict[str, HeadwordGroup]) -> tuple[bool, int]:
     """Covered when the actual lemma appears in two distinct related examples."""
     for relation in related:
         headword = headwords[relation]
-        count = sum(
-            1
-            for example in headword.examples
-            if value in {lemma(token) for token in tokenize(example)}
-        )
+        count = sum(1 for example in headword.examples if value in {lemma(token) for token in tokenize(example)})
         if count >= 2:
             return True, count
     return False, 0
 
 
-def analyze_mining(
-    mining: DeckSnapshot,
-    words: DeckSnapshot,
-    *,
-    dictionary: Dictionary | None = None,
-    known_days: int = KNOWN_DAYS,
-) -> MiningAnalysis:
-    """Classify every content word in the mining deck against the word deck."""
-    dictionary = dictionary or Dictionary()
-    index = headword_index(words)
+def _is_function_word(reading: Reading, surface: str) -> bool:
+    """A pronoun/determiner/function word is not vocabulary."""
+    return (
+        reading.lemma in FUNCTION_LEMMAS
+        or surface in FUNCTION_LEMMAS
+        or reading.lemma in FUNCTION_ADVERBS
+        or surface in FUNCTION_ADVERBS
+    )
+
+
+def _note_readings(tokens: list[str], skipped: Counter[str]) -> list[tuple[str, Reading]]:
+    """One reading per content lemma in a mined sentence, in first-seen order."""
+    readings: list[tuple[str, Reading]] = []
+    seen: set[str] = set()
+    for token in tokens:
+        surface = normalize_token(token)
+        reading = content_reading(token)
+        if reading is None:
+            continue
+        if _is_function_word(reading, surface):
+            skipped["function"] += 1
+            continue
+        if reading.lemma in seen:
+            continue
+        seen.add(reading.lemma)
+        readings.append((token, reading))
+    return readings
+
+
+class EvidenceRows(NamedTuple):
+    """The evidence, lemma POS, token count and skipped-token tally."""
+
+    evidence: dict[str, list[Evidence]]
+    pos_by_lemma: dict[str, str]
+    total_tokens: int
+    skipped: Counter[str]
+
+
+def _collect_evidence(mining: DeckSnapshot) -> EvidenceRows:
     evidence: dict[str, list[Evidence]] = {}
-    classified: dict[str, str] = {}
-    related_by_lemma: dict[str, tuple[str, ...]] = {}
     pos_by_lemma: dict[str, str] = {}
     total_tokens = 0
-    skipped = {"function": 0, "pronoun": 0, "name": 0}
-
+    skipped: Counter[str] = Counter()
     for note in mining.notes:
         ru = clean_text(note.text("Front")).strip()
         en = clean_text(note.text("Back")).strip()
         tokens = tokenize(ru)
         total_tokens += len(tokens)
-        readings: list[tuple[str, Reading]] = []
-        seen: set[str] = set()
-        for token in tokens:
-            surface = normalize_token(token)
-            reading = content_reading(token)
-            if reading is None:
-                continue
-            if (
-                reading.lemma in FUNCTION_LEMMAS
-                or surface in FUNCTION_LEMMAS
-                or reading.lemma in FUNCTION_ADVERBS
-                or surface in FUNCTION_ADVERBS
-            ):
-                skipped["function"] += 1
-                continue
-            if reading.lemma in seen:
-                continue
-            seen.add(reading.lemma)
-            pos_by_lemma.setdefault(reading.lemma, reading.pos)
-            readings.append((token, reading))
-        count = len(readings)
+        readings = _note_readings(tokens, skipped)
         for token, reading in readings:
-            item = Evidence(
-                mining_note_id=note.id,
-                ru=ru,
-                en=en,
-                form=token,
-                candidates=count,
-                chars=len(ru),
-                words=len(tokens),
+            pos_by_lemma.setdefault(reading.lemma, reading.pos)
+            evidence.setdefault(reading.lemma, []).append(
+                Evidence(
+                    mining_note_id=note.id,
+                    ru=ru,
+                    en=en,
+                    form=token,
+                    candidates=len(readings),
+                    chars=len(ru),
+                    words=len(tokens),
+                )
             )
-            evidence.setdefault(reading.lemma, []).append(item)
+    return EvidenceRows(evidence=evidence, pos_by_lemma=pos_by_lemma, total_tokens=total_tokens, skipped=skipped)
 
+
+class Classification(NamedTuple):
+    """Classification plus the exact-headword and related-lemma maps."""
+
+    classified: dict[str, str]
+    exact_by_lemma: dict[str, tuple[HeadwordNote, ...]]
+    related_by_lemma: dict[str, tuple[str, ...]]
+
+
+def _classify(
+    evidence: dict[str, list[Evidence]],
+    index: HeadwordIndex,
+    dictionary: Dictionary,
+    pos_by_lemma: dict[str, str],
+) -> Classification:
     exact_by_lemma: dict[str, tuple[HeadwordNote, ...]] = {}
+    classified: dict[str, str] = {}
+    related_by_lemma: dict[str, tuple[str, ...]] = {}
     for value, items in evidence.items():
         matches = _matching_headwords(value, items, index, pos_by_lemma[value])
         if matches:
@@ -726,68 +990,111 @@ def analyze_mining(
         related_by_lemma[value] = related
         covered, _ = _covered(value, related, index.by_lemma)
         classified[value] = "COVERED" if covered else "GAP"
+    return Classification(classified=classified, exact_by_lemma=exact_by_lemma, related_by_lemma=related_by_lemma)
 
-    candidates: list[Candidate] = []
-    for value, classification in classified.items():
-        if classification not in {"WEAK", "GAP"}:
-            continue
-        items = sorted(evidence[value], key=lambda item: item.score)
-        matches = exact_by_lemma.get(value)
-        reading = _representative_reading(value, items, mining)
-        target_note_id: int | None = None
-        if matches:
-            target = _target_note(matches)
-            strongest = _strongest(matches)
-            word = target.word
-            tag = target.tag
-            meaning = target.meaning
-            note_ids = tuple(note.note_id for note in matches)
-            interval = strongest.interval
-            reps = strongest.reps
-            lapses = strongest.lapses
-            queue = strongest.queue
-            existing = len(target.examples)
-            free_slots = target.free_slots
-            target_note_id = target.note_id
-        else:
-            entry = dictionary.lookup(value)
-            word = entry.word if entry else value
-            tag = entry_tag(dictionary, value, reading)
-            meaning = entry.meaning if entry else ""
-            if not meaning:
-                meaning = _related_meaning(value, related_by_lemma.get(value, ()), index.by_lemma)
-            note_ids = ()
-            interval = reps = lapses = None
-            queue = None
-            existing = 0
-            free_slots = 4
-        best = items[0]
-        candidates.append(
-            Candidate(
-                lemma=value,
-                word=word,
-                pos=reading.pos if reading else "NOUN",
-                gender=reading.gender if reading else None,
-                tag=tag,
-                meaning=meaning,
-                classification=classification,
-                note_ids=note_ids,
-                interval=interval,
-                reps=reps or 0,
-                lapses=lapses or 0,
-                queue=queue,
-                related=related_by_lemma.get(value, ()),
-                evidence=tuple(items),
-                best=best,
-                needs_authored_first=not best.is_sentence,
-                existing_examples=existing,
-                free_slots=free_slots,
-                target_note_id=target_note_id,
-            )
-        )
 
+@dataclass(frozen=True)
+class CandidateContext:
+    """The classified evidence, dictionary and index one candidate reads."""
+
+    evidence: dict[str, list[Evidence]]
+    exact_by_lemma: dict[str, tuple[HeadwordNote, ...]]
+    related_by_lemma: dict[str, tuple[str, ...]]
+    dictionary: Dictionary
+    index: HeadwordIndex
+    mining: DeckSnapshot
+    pos_by_lemma: dict[str, str]
+
+
+def _candidate_for(value: str, classification: str, context: CandidateContext) -> Candidate:
+    items = sorted(context.evidence[value], key=lambda item: item.score)
+    matches = context.exact_by_lemma.get(value)
+    reading = _representative_reading(value, items, context.mining)
+    target_note_id: int | None = None
+    if matches:
+        target = _target_note(matches)
+        strongest = _strongest(matches)
+        word = target.word
+        tag = target.tag
+        meaning = target.meaning
+        note_ids = tuple(note.note_id for note in matches)
+# lucidlint: ignore duplicate-block matched/GAP fill the same candidate state from different sources
+        interval = strongest.interval
+        reps = strongest.reps
+        lapses = strongest.lapses
+        queue = strongest.queue
+        existing = len(target.examples)
+        free_slots = target.free_slots
+        target_note_id = target.note_id
+    else:
+        entry = context.dictionary.lookup(value)
+        word = entry.word if entry else value
+        tag = entry_tag(context.dictionary, value, reading)
+        meaning = entry.meaning if entry else ""
+        if not meaning:
+            meaning = _related_meaning(value, context.related_by_lemma.get(value, ()), context.index.by_lemma)
+        note_ids = ()
+        interval = reps = lapses = None
+        queue = None
+        existing = 0
+        free_slots = SLOT_COUNT
+    best = items[0]
+    return Candidate(
+        lemma=value,
+        word=word,
+        pos=reading.pos if reading else "NOUN",
+        gender=reading.gender if reading else None,
+        tag=tag,
+        meaning=meaning,
+        classification=classification,
+        note_ids=note_ids,
+        interval=interval,
+        reps=reps or 0,
+        lapses=lapses or 0,
+        queue=queue,
+        related=context.related_by_lemma.get(value, ()),
+        evidence=tuple(items),
+        best=best,
+        needs_authored_first=not best.is_sentence,
+        existing_examples=existing,
+        free_slots=free_slots,
+        target_note_id=target_note_id,
+    )
+
+
+def analyze_mining(
+    mining: DeckSnapshot,
+    words: DeckSnapshot,
+    *,
+    dictionary: Dictionary | None = None,
+    known_days: int = KNOWN_DAYS,
+) -> MiningAnalysis:
+    """Classify every content word in the mining deck against the word deck."""
+    dictionary = dictionary or Dictionary()
+    index = headword_index(words)
+    rows = _collect_evidence(mining)
+    classification = _classify(rows.evidence, index, dictionary, rows.pos_by_lemma)
+    evidence = rows.evidence
+    classified = classification.classified
+    exact_by_lemma = classification.exact_by_lemma
+    related_by_lemma = classification.related_by_lemma
+    pos_by_lemma = rows.pos_by_lemma
+    context = CandidateContext(
+        evidence=evidence,
+        exact_by_lemma=exact_by_lemma,
+        related_by_lemma=related_by_lemma,
+        dictionary=dictionary,
+        index=index,
+        mining=mining,
+        pos_by_lemma=pos_by_lemma,
+    )
+    candidates = [
+        _candidate_for(value, classification, context)
+        for value, classification in classified.items()
+        if classification in {"WEAK", "GAP"}
+    ]
     candidates.sort(key=lambda item: (item.classification != "WEAK", -len(item.evidence), item.lemma))
-    stats = _stats(evidence, classified, candidates, skipped, total_tokens)
+    stats = _stats(evidence, classified, candidates, rows.skipped, rows.total_tokens)
     return MiningAnalysis(candidates=tuple(candidates), headwords=index, stats=stats)
 
 
@@ -813,14 +1120,17 @@ def entry_tag(dictionary: Dictionary, value: str, reading: Reading | None) -> st
     return dictionary.tag(value, pos, gender)
 
 
-def _related_meaning(
-    value: str, related: tuple[str, ...], headwords: dict[str, HeadwordGroup]
-) -> str:
+def _related_meaning(value: str, related: tuple[str, ...], headwords: dict[str, HeadwordGroup]) -> str:
     for relation in related:
         headword = headwords.get(relation)
         if headword and headword.meaning:
             return headword.meaning
     return ""
+
+
+def _count(items: list[Candidate], predicate: Any) -> int:
+    """How many candidates satisfy a named predicate."""
+    return sum(1 for item in items if predicate(item))
 
 
 def _stats(
@@ -830,12 +1140,8 @@ def _stats(
     skipped: dict[str, int],
     total_tokens: int,
 ) -> dict[str, Any]:
-    counts: dict[str, int] = {}
-    for classification in classified.values():
-        counts[classification] = counts.get(classification, 0) + 1
-    by_pos: dict[str, int] = {}
-    for candidate in candidates:
-        by_pos[candidate.pos] = by_pos.get(candidate.pos, 0) + 1
+    counts = dict(Counter(classified.values()))
+    by_pos = dict(Counter(candidate.pos for candidate in candidates))
     weak = [item for item in candidates if item.classification == "WEAK"]
     gap = [item for item in candidates if item.classification == "GAP"]
     return {
@@ -852,13 +1158,14 @@ def _stats(
         },
         "by_pos": dict(sorted(by_pos.items(), key=lambda item: (-item[1], item[0]))),
         "skipped_function_tokens": skipped["function"],
-        "weak_with_free_slots": sum(1 for item in weak if item.free_slots > 0),
-        "weak_already_full": sum(1 for item in weak if item.free_slots == 0),
-        "gap_with_related": sum(1 for item in gap if item.related),
-        "gap_without_related": sum(1 for item in gap if not item.related),
-        "single_word_notes": sum(1 for item in candidates if item.needs_authored_first),
-        "missing_meaning": sum(1 for item in candidates if not item.meaning),
-        "missing_stress": sum(
-            1 for item in candidates if "\u0301" not in item.word and "ё" not in item.word
+        "weak_with_free_slots": _count(weak, lambda item: item.free_slots > 0),
+        "weak_already_full": _count(weak, lambda item: item.free_slots == 0),
+        "gap_with_related": _count(gap, lambda item: bool(item.related)),
+        "gap_without_related": _count(gap, lambda item: not item.related),
+        "single_word_notes": _count(candidates, lambda item: item.needs_authored_first),
+        "missing_meaning": _count(candidates, lambda item: not item.meaning),
+        "missing_stress": _count(
+            candidates,
+            lambda item: "\u0301" not in item.word and "ё" not in item.word,
         ),
     }

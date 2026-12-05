@@ -10,16 +10,20 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, cast
 
 from anki_deck_audit.mining import headword_lemma
-from anki_deck_audit.morph import paradigm
+from anki_deck_audit.morph import normalized_words, paradigm
 from anki_deck_audit.remedy import sentence_deck
 from anki_deck_audit.sentences import tag_pos_family
 
 WORDS_DECK = "_Русский Язык::Аудирование (Слова)"
 SLOTS = ("First", "Second", "Third", "Fourth")
+NOTE_INFO_CHUNK = 200
+CARD_QUERY_CHUNK = 100
+CARD_INFO_CHUNK = 200
 LISTENING_ORDS = {4: 2, 6: 3, 8: 4}
 SPEAKING_ORDS = {5: 2, 7: 3, 9: 4}
 FRAME = re.compile(
@@ -46,6 +50,106 @@ def _is_generated(ru: str, en: str, meaning: str, tag: str) -> bool:
     return meaning.strip().lower() in en.strip().lower()
 
 
+@dataclass
+class _Tally:
+    """Counts and bounded samples for every defect class."""
+
+    sample: int
+    counts: Counter[str] = field(default_factory=Counter)
+    samples: dict[str, list[dict[str, str]]] = field(default_factory=dict)
+
+    def flag(self, kind: str, note: dict[str, str], slot: str, text: str) -> None:
+        self.counts[kind] += 1
+        bucket = self.samples.setdefault(kind, [])
+        if len(bucket) < self.sample:
+            bucket.append({"word": note["word"], "slot": slot, "text": text})
+
+
+def _load(client: Any, note_ids: list[int]) -> tuple[list[dict], dict[int, list[dict[str, Any]]]]:
+    """Every note and every card, keyed by note id, in chunked calls."""
+    notes: list[dict] = [
+        item
+        for start in range(0, len(note_ids), NOTE_INFO_CHUNK)
+        for item in client.notes_info(note_ids[start : start + NOTE_INFO_CHUNK])
+    ]
+    card_ids: list[int] = [
+        card
+        for start in range(0, len(note_ids), CARD_QUERY_CHUNK)
+        for card in client.find_cards(
+            " or ".join(f"nid:{note_id}" for note_id in note_ids[start : start + CARD_QUERY_CHUNK])
+        )
+    ]
+    cards_by_note: dict[int, list[dict[str, Any]]] = {}
+    for start in range(0, len(card_ids), CARD_INFO_CHUNK):
+        for card in client.cards_info(card_ids[start : start + CARD_INFO_CHUNK]):
+            cards_by_note.setdefault(int(card["note"]), []).append(card)
+    return notes, cards_by_note
+
+
+def _audit_slots(
+    fields: dict[str, str],
+    note: dict[str, str],
+    tally: _Tally,
+) -> int:
+    """Flag the defect classes inside one note's four example slots."""
+    ru_values = {slot: fields.get(f"{slot} Exs", "").strip() for slot in SLOTS}
+    en_values = {slot: fields.get(f"{slot} Tra", "").strip() for slot in SLOTS}
+    seen_ru: set[str] = set()
+    seen_en: set[str] = set()
+    for slot in SLOTS:
+        ru, en = ru_values[slot], en_values[slot]
+        if not ru:
+            continue
+        if "\u0301" in ru:
+            tally.flag(kind="stress", note=note, slot=slot, text=ru)
+        if _is_generated(ru, en, fields.get("Meaning", ""), note["tag"]):
+            tally.flag(kind="generated_filler", note=note, slot=slot, text=ru)
+        if "это" in normalized_words(ru):
+            tally.flag(kind="exact_eto", note=note, slot=slot, text=ru)
+        if ru in seen_ru:
+            tally.flag(kind="duplicate_ru", note=note, slot=slot, text=ru)
+        if en in seen_en:
+            tally.flag(kind="duplicate_en", note=note, slot=slot, text=en)
+        seen_ru.add(ru)
+        seen_en.add(en)
+    return sum(1 for value in ru_values.values() if value)
+
+
+def _audit_paradigm(note: dict[str, str], tally: _Tally) -> None:
+    lemma = headword_lemma(note["word"], note["tag"])
+    family = tag_pos_family(note["tag"])
+    if not lemma or not family:
+        return
+    forms = paradigm(lemma)
+    if not forms or forms[0].pos not in family:
+        tally.flag(kind="paradigm_mismatch", note=note, slot="—", text=lemma)
+
+
+def _audit_cards(
+    info: dict[str, Any],
+    cards_by_note: dict[int, list[dict[str, Any]]],
+    fields: dict[str, str],
+    note: dict[str, str],
+    tally: _Tally,
+) -> None:
+    for card in cards_by_note.get(int(info["noteId"]), []):
+        ordinal = int(card["ord"])
+        slot = LISTENING_ORDS.get(ordinal) or SPEAKING_ORDS.get(ordinal)
+        if slot is None:
+            continue
+        length = int(fields.get(f"Length {slot}", "0") or 0)
+        expected = sentence_deck(length, listening=ordinal in LISTENING_ORDS)
+        if card["deckName"] != expected:
+            tally.flag(
+                kind="band_mismatch",
+                note=note,
+                slot=SLOTS[slot - 1],
+                text=f"{card['deckName']} != {expected}",
+            )
+        if int(card["reps"]) > 0:
+            tally.counts["reviewed_slots"] += 1
+
+
 def audit_examples(
     *,
     client: Any,
@@ -54,78 +158,21 @@ def audit_examples(
 ) -> dict[str, object]:
     """Return counts and samples for every example-quality defect class."""
     note_ids = client.find_notes(f'deck:"{deck}"')
-    notes: list[dict] = []
-    for start in range(0, len(note_ids), 200):
-        notes.extend(client.notes_info(note_ids[start : start + 200]))
-
-    card_ids: list[int] = []
-    for start in range(0, len(note_ids), 100):
-        query = " or ".join(f"nid:{note_id}" for note_id in note_ids[start : start + 100])
-        card_ids.extend(client.find_cards(query))
-    cards_by_note: dict[int, list[dict[str, Any]]] = {}
-    for start in range(0, len(card_ids), 200):
-        for card in client.cards_info(card_ids[start : start + 200]):
-            cards_by_note.setdefault(int(card["note"]), []).append(card)
-
-    counts: Counter[str] = Counter()
-    samples: dict[str, list[dict[str, str]]] = {}
-
-    def flag(kind: str, note: dict[str, str], slot: str, text: str) -> None:
-        counts[kind] += 1
-        bucket = samples.setdefault(kind, [])
-        if len(bucket) < sample:
-            bucket.append({"word": note["word"], "slot": slot, "text": text})
-
+    notes, cards_by_note = _load(client, note_ids)
+    tally = _Tally(sample=sample)
     total_slots = 0
     for info in notes:
         fields = {name: value["value"] for name, value in info["fields"].items()}
         note = {"word": fields.get("Word", ""), "tag": fields.get("Tag", "")}
-        ru_values = {slot: fields.get(f"{slot} Exs", "").strip() for slot in SLOTS}
-        total_slots += sum(1 for value in ru_values.values() if value)
-        en_values = {slot: fields.get(f"{slot} Tra", "").strip() for slot in SLOTS}
-        seen_ru: set[str] = set()
-        seen_en: set[str] = set()
-        for slot in SLOTS:
-            ru, en = ru_values[slot], en_values[slot]
-            if not ru:
-                continue
-            if "\u0301" in ru:
-                flag("stress", note, slot, ru)
-            if _is_generated(ru, en, fields.get("Meaning", ""), note["tag"]):
-                flag("generated_filler", note, slot, ru)
-            if "это" in {token.lower().strip(".,!?;:") for token in ru.replace("ё", "е").split()}:
-                flag("exact_eto", note, slot, ru)
-            if ru in seen_ru:
-                flag("duplicate_ru", note, slot, ru)
-            if en in seen_en:
-                flag("duplicate_en", note, slot, en)
-            seen_ru.add(ru)
-            seen_en.add(en)
-
-        lemma = headword_lemma(note["word"], note["tag"])
-        family = tag_pos_family(note["tag"])
-        if lemma and family:
-            forms = paradigm(lemma)
-            if not forms or forms[0].pos not in family:
-                flag("paradigm_mismatch", note, "—", lemma)
-
-        for card in cards_by_note.get(int(info["noteId"]), []):
-            ordinal = int(card["ord"])
-            slot = LISTENING_ORDS.get(ordinal) or SPEAKING_ORDS.get(ordinal)
-            if slot is None:
-                continue
-            length = int(fields.get(f"Length {slot}", "0") or 0)
-            expected = sentence_deck(length, listening=ordinal in LISTENING_ORDS)
-            if card["deckName"] != expected:
-                flag("band_mismatch", note, SLOTS[slot - 1], f"{card['deckName']} != {expected}")
-            if int(card["reps"]) > 0:
-                counts["reviewed_slots"] += 1
+        total_slots += _audit_slots(fields, note, tally)
+        _audit_paradigm(note, tally)
+        _audit_cards(info, cards_by_note, fields, note, tally)
 
     return {
         "notes": len(notes),
         "example_slots": total_slots,
-        "counts": dict(counts),
-        "samples": samples,
+        "counts": dict(tally.counts),
+        "samples": tally.samples,
     }
 
 

@@ -11,6 +11,7 @@ from anki_deck_audit.ankiconnect import AnkiConnect
 from anki_deck_audit.remedy import (
     LISTENING_DECK,
     SPEAKING_DECK,
+    RemedyApplyOptions,
     RemedyBlockedError,
     apply_sentence_sets,
 )
@@ -140,10 +141,12 @@ def test_dry_run_writes_nothing(tmp_path: Path) -> None:
     report = apply_sentence_sets(
         client,
         [water_set()],
-        dry_run=True,
-        suspend_words=True,
-        backup_dir=tmp_path / "backups",
-        manifest_path=tmp_path / "manifest.json",
+        RemedyApplyOptions(
+            dry_run=True,
+            suspend_words=True,
+            backup_dir=tmp_path / "backups",
+            manifest_path=tmp_path / "manifest.json",
+        ),
     )
     assert report.fields_changed == 9
     assert report.cards_created == 6
@@ -159,20 +162,18 @@ def test_apply_writes_fields_moves_cards_and_suspends_the_word(tmp_path: Path) -
     report = apply_sentence_sets(
         client,
         [water_set()],
-        dry_run=False,
-        suspend_words=True,
-        backup_dir=tmp_path / "backups",
-        manifest_path=manifest,
+        RemedyApplyOptions(
+            dry_run=False,
+            suspend_words=True,
+            backup_dir=tmp_path / "backups",
+            manifest_path=manifest,
+        ),
     )
     assert report.cards_created == 6
     assert report.cards_moved == {LISTENING_DECK: 3, SPEAKING_DECK: 3}
     assert client.notes[1]["Third Exs"] == "Я выпил стакан воды."
     assert client.notes[1]["Length 4"] == str(len("В воде плавают рыбы."))
-    moved = {
-        card["ord"]: card["deckName"]
-        for card in client.cards.values()
-        if card["ord"] >= 4
-    }
+    moved = {card["ord"]: card["deckName"] for card in client.cards.values() if card["ord"] >= 4}
     assert moved == {
         4: LISTENING_DECK,
         5: SPEAKING_DECK,
@@ -196,10 +197,12 @@ def test_gate_stops_the_batch_before_any_write(tmp_path: Path) -> None:
         apply_sentence_sets(
             client,
             [bad],
-            dry_run=False,
-            suspend_words=True,
-            backup_dir=tmp_path / "backups",
-            manifest_path=tmp_path / "manifest.json",
+            RemedyApplyOptions(
+                dry_run=False,
+                suspend_words=True,
+                backup_dir=tmp_path / "backups",
+                manifest_path=tmp_path / "manifest.json",
+            ),
         )
     assert "updateNoteFields" not in client.calls
     assert not (tmp_path / "manifest.json").exists()

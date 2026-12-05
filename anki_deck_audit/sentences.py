@@ -9,11 +9,12 @@ Anki. Applying a set is :mod:`anki_deck_audit.remedy`.
 
 from __future__ import annotations
 
-import json
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from anki_deck_audit.batch import load_sets
 from anki_deck_audit.morph import Word, lemma, paradigm, read_tokens, readings
 
 SENTENCE_SLOTS = (2, 3, 4)
@@ -56,9 +57,9 @@ class SlotFields:
 
 
 SLOT_FIELDS = {
-    2: SlotFields("Second Exs", "Second Tra", "2nd Audio", "Length 2"),
-    3: SlotFields("Third Exs", "Third Tra", "3rd Audio", "Length 3"),
-    4: SlotFields("Fourth Exs", "Fourth Tra", "4th Audio", "Length 4"),
+    2: SlotFields(exs="Second Exs", tra="Second Tra", audio="2nd Audio", length="Length 2"),
+    3: SlotFields(exs="Third Exs", tra="Third Tra", audio="3rd Audio", length="Length 3"),
+    4: SlotFields(exs="Fourth Exs", tra="Fourth Tra", audio="4th Audio", length="Length 4"),
 }
 ALL_EXAMPLES = ("First Exs", "Second Exs", "Third Exs", "Fourth Exs")
 ALL_TRANSLATIONS = ("First Tra", "Second Tra", "Third Tra", "Fourth Tra")
@@ -69,6 +70,11 @@ class Sentence:
     slot: int
     ru: str
     en: str
+
+    @classmethod
+    def from_mapping(cls, item: dict[str, Any]) -> Sentence:
+        """One authored sentence from its JSON object."""
+        return cls(slot=int(item["slot"]), ru=str(item["ru"]).strip(), en=str(item["en"]).strip())
 
 
 @dataclass(frozen=True)
@@ -88,10 +94,7 @@ class SentenceSet:
         return cls(
             note_id=int(payload["note_id"]),
             word=str(payload["word"]),
-            sentences=tuple(
-                Sentence(slot=int(item["slot"]), ru=str(item["ru"]).strip(), en=str(item["en"]).strip())
-                for item in payload["sentences"]
-            ),
+            sentences=tuple(Sentence.from_mapping(item) for item in payload["sentences"]),
             lemma=str(payload["lemma"]) if payload.get("lemma") else None,
             pos=str(payload["pos"]) if payload.get("pos") else None,
             invariant=bool(payload.get("invariant", False)),
@@ -113,17 +116,8 @@ class Finding:
 
 
 def load_sentence_sets(dir_path: Path) -> list[SentenceSet]:
-    """Every set in every ``*.json`` under ``dir_path``, sorted by filename.
-
-    A file holds either one set object or a list of them, so a batch can be
-    reviewed and applied as one unit.
-    """
-    sets: list[SentenceSet] = []
-    for path in sorted(dir_path.glob("*.json")):
-        payload: Any = json.loads(path.read_text(encoding="utf-8"))
-        items = payload if isinstance(payload, list) else [payload]
-        sets.extend(SentenceSet.from_payload(item) for item in items)
-    return sets
+    """Every set in every ``*.json`` under ``dir_path``, sorted by filename."""
+    return load_sets(dir_path, SentenceSet.from_payload)
 
 
 def free_slots(fields: dict[str, str]) -> list[int]:
@@ -174,9 +168,9 @@ def _agreement_gender(tokens: list[Word], index: int, number: str | None, case: 
     away and makes the gender check meaningless.
     """
     target_case = case or "nomn"
-    best: tuple[int, str] | None = None
+    best: tuple[int, str | None] | None = None
     for offset, token in enumerate(tokens):
-        if offset == index or not token.gender or (token.number and number and token.number != number):
+        if _is_gender_token(token, index, offset, number):
             continue
         distance = abs(offset - index)
         modifier = token.pos in {"ADJF", "PRTF"} and distance <= 2
@@ -201,9 +195,30 @@ def _form_signature(sentence: str, target_lemma: str, target_pos: str | None) ->
     return (token.pos, token.gender, token.number, token.case, token.tense, token.person)
 
 
-def _gender_findings(sentence_set: SentenceSet, fields: dict[str, str], target_pos: str | None,
-                     target_lemma: str, *, plural_only: bool = False) -> list[Finding]:
-    if target_pos not in {"NOUN", "ADJF", "ADJS"} or plural_only or sentence_set.invariant:
+def _is_gender_token(token: Any, index: int, offset: int, number: str | None) -> bool:
+    """A token that cannot be the gender-agreeing neighbour."""
+    return offset == index or not token.gender or bool(token.number and number and token.number != number)
+
+
+def _needs_gender_check(target_pos: str | None, plural_only: bool, sentence_set: SentenceSet) -> bool:
+    """The target is a gendered nominal that the check can judge."""
+    return target_pos in {"NOUN", "ADJF", "ADJS"} and not plural_only and not sentence_set.invariant
+
+
+def _needs_form_check(sentence_set: SentenceSet, effective_pos: str | None, target_forms: Sequence[Any]) -> bool:
+    """A contrasting form check applies to this set."""
+    return not sentence_set.invariant and effective_pos not in INVARIANT_POS and len(target_forms) > 1
+
+
+def _gender_findings(
+    sentence_set: SentenceSet,
+    fields: dict[str, str],
+    target_pos: str | None,
+    target_lemma: str,
+    *,
+    plural_only: bool = False,
+) -> list[Finding]:
+    if not _needs_gender_check(target_pos, plural_only, sentence_set):
         return []
     genders: set[str | None] = set()
     adjective_shapes: set[tuple[str | None, str | None]] = set()
@@ -225,21 +240,27 @@ def _gender_findings(sentence_set: SentenceSet, fields: dict[str, str], target_p
     tag = fields.get("Tag", "").strip()
     if tag in COMMON_GENDER_TAGS:
         if not {"masc", "femn"}.issubset(genders):
-            return [Finding(sentence_set.note_id, sentence_set.word,
-                            "common-gender noun needs both masculine and feminine agreement")]
+            return [
+                Finding(
+                    sentence_set.note_id,
+                    sentence_set.word,
+                    "common-gender noun needs both masculine and feminine agreement",
+                )
+            ]
         return []
     declared = GENDER_TAGS.get(tag)
     if declared is None:
         if not any(genders):
-            return [Finding(sentence_set.note_id, sentence_set.word,
-                            "no adjective or past verb marks the noun's gender")]
+            return [
+                Finding(sentence_set.note_id, sentence_set.word, "no adjective or past verb marks the noun's gender")
+            ]
         return []
     if declared not in genders:
-        return [Finding(sentence_set.note_id, sentence_set.word,
-                        f"no {declared} agreement marks the noun's gender")]
+        return [Finding(sentence_set.note_id, sentence_set.word, f"no {declared} agreement marks the noun's gender")]
     return []
 
 
+# lucidlint: ignore complexity the ordered checks are the published sentence gate
 def validate(
     sentence_set: SentenceSet,
     fields: dict[str, str],
@@ -252,9 +273,7 @@ def validate(
     note_id, word = sentence_set.note_id, sentence_set.word
     tag = fields.get("Tag", "").strip()
     target_lemma = sentence_set.lemma or lemma(word)
-    target_forms = [
-        form for form in paradigm(sentence_set.lemma or word, tag_pos_family(tag)) if form.pos is not None
-    ]
+    target_forms = [form for form in paradigm(sentence_set.lemma or word, tag_pos_family(tag)) if form.pos is not None]
     target_pos = sentence_set.pos or (target_forms[0].pos if target_forms else None)
     # The deck's Tag says what the word is used as: сборная/вселенная are
     # tagged nf but pymorphy sees the adjective they came from. Validate them
@@ -276,17 +295,9 @@ def validate(
         findings.append(Finding(note_id, word, f"slot outside {SENTENCE_SLOTS}"))
 
     own_slots = set(sentence_set.slots)
-    other_ru = {
-        fields.get(SLOT_FIELDS[slot].exs, "").strip()
-        for slot in SENTENCE_SLOTS
-        if slot not in own_slots
-    }
+    other_ru = {fields.get(SLOT_FIELDS[slot].exs, "").strip() for slot in SENTENCE_SLOTS if slot not in own_slots}
     other_ru.add(fields.get("First Exs", "").strip())
-    other_en = {
-        fields.get(SLOT_FIELDS[slot].tra, "").strip()
-        for slot in SENTENCE_SLOTS
-        if slot not in own_slots
-    }
+    other_en = {fields.get(SLOT_FIELDS[slot].tra, "").strip() for slot in SENTENCE_SLOTS if slot not in own_slots}
     other_en.add(fields.get("First Tra", "").strip())
     seen_ru: set[str] = set()
     seen_en: set[str] = set()
@@ -299,11 +310,11 @@ def validate(
         if _has_cyrillic(sentence.en):
             findings.append(Finding(note_id, word, f"slot {sentence.slot}: English side has Cyrillic"))
         if len(sentence.ru) > max_chars:
-            findings.append(Finding(note_id, word,
-                                    f"slot {sentence.slot}: {len(sentence.ru)} chars > {max_chars}"))
+            findings.append(Finding(note_id, word, f"slot {sentence.slot}: {len(sentence.ru)} chars > {max_chars}"))
         if len(sentence.ru.split()) > max_words:
-            findings.append(Finding(note_id, word,
-                                    f"slot {sentence.slot}: {len(sentence.ru.split())} words > {max_words}"))
+            findings.append(
+                Finding(note_id, word, f"slot {sentence.slot}: {len(sentence.ru.split())} words > {max_words}")
+            )
         if sentence.ru in seen_ru or sentence.ru in other_ru:
             findings.append(Finding(note_id, word, f"slot {sentence.slot}: duplicate Russian sentence"))
         if sentence.en in seen_en or sentence.en in other_en:
@@ -321,14 +332,10 @@ def validate(
         if signature:
             signatures.add(signature)
 
-    if (
-        not sentence_set.invariant
-        and effective_pos not in INVARIANT_POS
-        and len(target_forms) > 1
-        and len(signatures) < min(MAX_DISTINCT_FORMS, len(sentence_set.sentences))
+    if _needs_form_check(sentence_set, effective_pos, target_forms) and len(signatures) < min(
+        MAX_DISTINCT_FORMS, len(sentence_set.sentences)
     ):
-        findings.append(Finding(note_id, word,
-                                f"only {len(signatures)} distinct forms of '{word}' across the set"))
+        findings.append(Finding(note_id, word, f"only {len(signatures)} distinct forms of '{word}' across the set"))
     findings.extend(_gender_findings(sentence_set, fields, effective_pos, target_lemma, plural_only=plural_only))
     return findings
 

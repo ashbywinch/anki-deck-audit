@@ -9,7 +9,7 @@ dry-runs, and verifies.
 ## Quick start
 
 ```bash
-make setup                     # venv + deps + git hooks
+make setup                     # venv + deps + git hooks + lucidlint bundle
 uv run anki-deck-audit audit   # pull the decks and write the report
 # report: reports/audit-<date>.md
 ```
@@ -18,6 +18,15 @@ Requires Anki running with the [AnkiConnect](https://ankiweb.net/shared/info/205
 add-on (localhost:8765). Reuse the cached snapshot with
 `uv run anki-deck-audit audit` (no re-pull); force a fresh pull with
 `--refresh`.
+
+## Quality gates
+
+`make test` is the gate: ruff, pyrefly (baseline-locked both ways),
+lucidlint, then pytest. lucidlint is a pinned release bundle in the
+gitignored `.tools/lucidlint/`, provisioned by `make install-lucidlint`;
+there is no baseline — every finding is fixed, or a rule the house standard
+intentionally permits is documented in `.lucidlint.toml` with a checkable
+why. `make coverage` writes the HTML report (current: 82%).
 
 ## Usage
 

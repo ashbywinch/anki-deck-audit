@@ -20,20 +20,21 @@ import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from anki_deck_audit.ankiconnect import AnkiConnect
-from anki_deck_audit.mining import content_reading, normalize_token, tokenize
+from anki_deck_audit.batch import chunks, load_sets, write_json
+from anki_deck_audit.mining import contains_lemma, normalize_token
 from anki_deck_audit.mining_author import MiningSet
 from anki_deck_audit.pull import Card
-from anki_deck_audit.remedy import sentence_deck
+from anki_deck_audit.remedy import sentence_deck, sentence_templates
 from anki_deck_audit.sentences import (
     MAX_CHARS,
     MAX_WORDS,
     SentenceSet,
     validate,
 )
-from anki_deck_audit.writes import CardTemplate, DeckChanges, NotePayload
+from anki_deck_audit.writes import CardTemplate, DeckChanges, NotePayload, template_differs
 
 MODEL = "Russian Vocabulary"
 WORDS_DECK = "_Русский Язык::Аудирование (Слова)"
@@ -48,6 +49,7 @@ LISTENING_ORDS = {2: 1, 4: 2, 6: 3, 8: 4}
 SPEAKING_ORDS = {3: 1, 5: 2, 7: 3, 9: 4}
 DUPLICATE_ORDS = {2, 3}
 NOTE_CHUNK = 50
+INFO_CHUNK = 100
 CARD_CHUNK = 200
 
 
@@ -55,7 +57,7 @@ class MiningBlockedError(RuntimeError):
     """The batch failed the quality gate; nothing was written."""
 
     def __init__(self, findings: list[str]) -> None:
-        self.findings = findings
+        self.findings: list[str] = findings
         super().__init__(f"{len(findings)} findings, nothing written: {'; '.join(findings[:3])}")
 
 
@@ -63,7 +65,7 @@ class MiningVerificationError(RuntimeError):
     """The writes landed but the collection does not show the expected result."""
 
     def __init__(self, message: str, manifest: Path) -> None:
-        self.manifest = manifest
+        self.manifest: Path = manifest
         super().__init__(f"{message}; state recorded in {manifest}")
 
 
@@ -95,21 +97,64 @@ class MiningApplyReport:
         return lines
 
 
+@dataclass(frozen=True)
+class RouteOptions:
+    """How a routing pass should behave."""
+
+    dry_run: bool
+    words_deck: str = WORDS_DECK
+
+
+@dataclass(frozen=True)
+class SuspendOptions:
+    """Inputs for a duplicate-suspension pass."""
+
+    dry_run: bool
+    backup_dir: Path
+    out_manifest: Path
+    words_deck: str = WORDS_DECK
+    mining_deck: str = MINING_DECK
+
+
+@dataclass(frozen=True)
+class AmendOptions:
+    """Inputs for suspending the word cards a batch amended."""
+
+    dry_run: bool
+    backup_dir: Path
+    out_manifest: Path
+    words_deck: str = WORDS_DECK
+    include_created: bool = False
+
+
+@dataclass(frozen=True)
+class MiningApplyOptions:
+    """Everything a mining batch write needs besides the sets."""
+
+    dry_run: bool
+    backup_dir: Path
+    manifest_path: Path
+    model: str = MODEL
+    words_deck: str = WORDS_DECK
+    speaking_words_deck: str = SPEAKING_WORDS_DECK
+
+
 def load_mining_sets(dir_path: Path) -> list[MiningSet]:
-    """Every authored set in every ``*.json`` under ``dir_path``."""
-    sets: list[MiningSet] = []
-    for path in sorted(dir_path.glob("*.json")):
-        if path.name == "summary.json":
-            continue
-        payload: Any = json.loads(path.read_text(encoding="utf-8"))
-        items = payload if isinstance(payload, list) else [payload]
-        sets.extend(MiningSet.from_payload(item) for item in items)
-    return sets
+    """Every set in every ``*.json`` under ``dir_path``, sorted by filename."""
+    return load_sets(dir_path, MiningSet.from_payload, skip=lambda item: "lemma" not in item)
 
 
-def _slot_fields(slot: int) -> tuple[str, str, str]:
+class SlotFields(NamedTuple):
+    """The three model fields one sentence slot owns."""
+
+    exs: str
+    tra: str
+    length: str
+
+
+def _slot_fields(slot: int) -> SlotFields:
     name = SLOT_NAMES[slot - 1]
-    return f"{name} Exs", f"{name} Tra", f"Length {slot}"
+    return SlotFields(exs=f"{name} Exs", tra=f"{name} Tra", length=f"Length {slot}")
 
 
 def new_note_fields(mining_set: MiningSet) -> dict[str, str]:
@@ -158,14 +203,6 @@ def synthetic_fields(mining_set: MiningSet) -> dict[str, str]:
     return new_note_fields(mining_set)
 
 
-def _contains_lemma(text: str, lemma: str) -> bool:
-    for token in tokenize(text):
-        reading = content_reading(token)
-        if reading and reading.lemma == lemma:
-            return True
-    return False
-
-
 _CYRILLIC_RE = re.compile(r"[А-Яа-яЁё]")
 
 
@@ -210,7 +247,7 @@ def validate_sets(sets: list[MiningSet], fields_by_note: dict[int, dict[str, str
             fields = synthetic_fields(mining_set)
             if not mining_set.first_ru.strip():
                 findings.append(f"{mining_set.word}: new note has no first example")
-            elif not _contains_lemma(mining_set.first_ru, mining_set.lemma):
+            elif not contains_lemma(mining_set.first_ru, mining_set.lemma):
                 findings.append(f"{mining_set.word}: first example has no form of the lemma")
             note_id = 0
         else:
@@ -233,33 +270,14 @@ def validate_sets(sets: list[MiningSet], fields_by_note: dict[int, dict[str, str
 
 def _templates() -> tuple[CardTemplate, ...]:
     """Top-level TTS for all four sentence slots, listening and speaking."""
-    out: list[CardTemplate] = []
-    for slot, exs, tra in (
-        (1, "First Exs", "First Tra"),
-        (2, "Second Exs", "Second Tra"),
-        (3, "Third Exs", "Third Tra"),
-        (4, "Fourth Exs", "Fourth Tra"),
-    ):
-        suffix = "" if slot == 1 else str(slot)
-        tts = "{{tts ru_RU:" + exs + "}}"
-        out.append(
-            CardTemplate(
-                name=f"Listening{suffix}",
-                front='<div class="center">{{' + exs + "}}</div>\n" + tts,
-                back='<div class="center">{{' + exs + "}}</div>\n"
-                + '<div class="center">{{' + tra + "}}</div>",
-            )
+    return sentence_templates(
+        (
+            (1, "First Exs", "First Tra"),
+            (2, "Second Exs", "Second Tra"),
+            (3, "Third Exs", "Third Tra"),
+            (4, "Fourth Exs", "Fourth Tra"),
         )
-        out.append(
-            CardTemplate(
-                name=f"Speaking{suffix}",
-                front='<div class="center">{{' + tra + "}}</div>",
-                back='<div class="center">{{' + tra + "}}</div>\n<br/>\n"
-                + '<div class="center">{{' + exs + "}}</div>\n"
-                + tts,
-            )
-        )
-    return tuple(out)
+    )
 
 
 MINING_TEMPLATES = _templates()
@@ -282,25 +300,26 @@ def speaking_word_template(client: AnkiConnect) -> CardTemplate:
     return CardTemplate(name="Speak Word", front=existing["Front"], back=back)
 
 
-def _chunks(items: list[Any], size: int) -> list[list[Any]]:
-    return [items[index : index + size] for index in range(0, len(items), size)]
-
-
 def note_fields(client: AnkiConnect, note_ids: list[int]) -> dict[int, dict[str, str]]:
-    out: dict[int, dict[str, str]] = {}
     ordered = sorted(set(note_ids))
-    for chunk in _chunks(ordered, 100):
-        for info in client.notes_info(chunk):
-            out[int(info["noteId"])] = {name: value["value"] for name, value in info["fields"].items()}
-    return out
+    return {
+        int(info["noteId"]): {name: value["value"] for name, value in info["fields"].items()}
+        for chunk in chunks(ordered, INFO_CHUNK)
+        for info in client.notes_info(chunk)
+    }
+
+
+def _card_ids(client: AnkiConnect, note_id: int) -> set[int]:
+    """The card ids of one note."""
+    return {card.id for card in _cards_for_notes(client, [note_id]).get(note_id, [])}
 
 
 def _cards_for_notes(client: AnkiConnect, note_ids: list[int]) -> dict[int, list[Card]]:
     out: dict[int, list[Card]] = {}
     ordered = sorted(set(note_ids))
-    for chunk in _chunks(ordered, 100):
+    for chunk in chunks(ordered, INFO_CHUNK):
         query = " or ".join(f"nid:{note_id}" for note_id in chunk)
-        for card_chunk in _chunks(client.find_cards(query), CARD_CHUNK):
+        for card_chunk in chunks(client.find_cards(query), CARD_CHUNK):
             for info in client.cards_info(card_chunk):
                 card = Card.from_info(info)
                 out.setdefault(card.note_id, []).append(card)
@@ -310,7 +329,7 @@ def _cards_for_notes(client: AnkiConnect, note_ids: list[int]) -> dict[int, list
 def _word_surfaces(client: AnkiConnect, deck: str) -> set[str]:
     note_ids = client.find_notes(f'deck:"{deck}"')
     surfaces: set[str] = set()
-    for chunk in _chunks(note_ids, 100):
+    for chunk in chunks(note_ids, INFO_CHUNK):
         for info in client.notes_info(chunk):
             word = info["fields"].get("Word", {}).get("value", "")
             surfaces.add(normalize_token(word))
@@ -322,9 +341,7 @@ def _route_cards(
     changes: DeckChanges,
     sets_by_note: dict[int, MiningSet],
     new_cards: set[int],
-    *,
-    dry_run: bool,
-    words_deck: str = WORDS_DECK,
+    options: RouteOptions,
 ) -> tuple[dict[str, list[int]], list[int]]:
     """Move new cards to their decks; suspend duplicate mined-sentence cards.
 
@@ -344,7 +361,7 @@ def _route_cards(
                 continue
             if card.ord == 0:
                 if mining_set.note_id is None:
-                    by_deck.setdefault(words_deck, []).append(card.id)
+                    by_deck.setdefault(options.words_deck, []).append(card.id)
                 continue
             if card.ord == 1:
                 by_deck.setdefault(SPEAKING_WORDS_DECK, []).append(card.id)
@@ -355,17 +372,12 @@ def _route_cards(
                 if mining_set.note_id is None:
                     to_suspend.append(card.id)
                 continue
-            if card.ord in LISTENING_ORDS:
-                slot = LISTENING_ORDS[card.ord]
-                length = int(mining_set_length(mining_set, slot))
-                deck = sentence_deck(length, listening=True)
-                by_deck.setdefault(deck, []).append(card.id)
-            elif card.ord in SPEAKING_ORDS:
-                slot = SPEAKING_ORDS[card.ord]
-                length = int(mining_set_length(mining_set, slot))
-                deck = sentence_deck(length, listening=False)
-                by_deck.setdefault(deck, []).append(card.id)
-    if not dry_run:
+            ords = LISTENING_ORDS if card.ord in LISTENING_ORDS else SPEAKING_ORDS
+            slot = ords[card.ord]
+            length = int(mining_set_length(mining_set, slot))
+            deck = sentence_deck(length, listening=card.ord in LISTENING_ORDS)
+            by_deck.setdefault(deck, []).append(card.id)
+    if not options.dry_run:
         for deck, card_ids in by_deck.items():
             changes.move_cards(card_ids, deck)
         changes.suspend_cards(to_suspend)
@@ -379,11 +391,6 @@ def mining_set_length(mining_set: MiningSet, slot: int) -> int:
         if sentence.slot == slot:
             return len(sentence.ru)
     return 0
-
-
-def _write_manifest(path: Path, payload: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 _TAG_RE = re.compile(r"<[^>]+>")
@@ -400,7 +407,7 @@ def normalize_sentence(text: str) -> str:
 def _mining_fronts(client: AnkiConnect, deck: str) -> set[str]:
     note_ids = client.find_notes(f'deck:"{deck}"')
     fronts: set[str] = set()
-    for chunk in _chunks(note_ids, 100):
+    for chunk in chunks(note_ids, INFO_CHUNK):
         for info in client.notes_info(chunk):
             if not info:
                 continue
@@ -408,40 +415,13 @@ def _mining_fronts(client: AnkiConnect, deck: str) -> set[str]:
     return fronts
 
 
-def suspend_duplicate_sentences(
+def _duplicate_collisions(
     client: AnkiConnect,
-    manifest_path: Path,
-    *,
-    dry_run: bool,
-    backup_dir: Path,
-    out_manifest: Path,
-    words_deck: str = WORDS_DECK,
-    mining_deck: str = MINING_DECK,
-) -> dict[str, Any]:
-    """Suspend new sentence cards whose text duplicates a preexisting mine card.
-
-    The preexisting Basic card carries the review history; the new
-    ``Russian Vocabulary`` sentence card is the duplicate and is the one that
-    goes.  First-example duplicates (ords 2/3) were already suspended by the
-    apply pass; this catches the contrast slots (ords 4–9) too.
-    """
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    note_ids = [
-        int(item["note_id"])
-        for key in ("created", "updated")
-        for item in manifest.get(key, [])
-        if item.get("note_id") is not None
-    ]
-    note_ids = list(dict.fromkeys(note_ids))
-    fields_by_note: dict[int, dict[str, str]] = {}
-    for chunk in _chunks(note_ids, 100):
-        for info in client.notes_info(chunk):
-            if info:
-                fields_by_note[int(info["noteId"])] = {
-                    name: value["value"] for name, value in info["fields"].items()
-                }
-    cards_by_note = _cards_for_notes(client, note_ids)
-    fronts = _mining_fronts(client, mining_deck)
+    fields_by_note: dict[int, dict[str, str]],
+    cards_by_note: dict[int, list[Card]],
+    fronts: set[str],
+) -> tuple[list[dict[str, Any]], list[int]]:
+    """The new cards whose sentence duplicates a preexisting mined card."""
     collisions: list[dict[str, Any]] = []
     to_suspend: list[int] = []
     for note_id, fields in fields_by_note.items():
@@ -464,13 +444,45 @@ def suspend_duplicate_sentences(
                             "card": card.id,
                         }
                     )
+    return collisions, to_suspend
+
+
+def suspend_duplicate_sentences(
+    client: AnkiConnect,
+    manifest_path: Path,
+    options: SuspendOptions,
+) -> dict[str, Any]:
+    """Suspend new sentence cards whose text duplicates a preexisting mine card.
+
+    The preexisting Basic card carries the review history; the new
+    ``Russian Vocabulary`` sentence card is the duplicate and is the one that
+    goes.  First-example duplicates (ords 2/3) were already suspended by the
+    apply pass; this catches the contrast slots (ords 4–9) too.
+    """
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    note_ids = [
+        int(item["note_id"])
+        for key in ("created", "updated")
+        for item in manifest.get(key, [])
+        if item.get("note_id") is not None
+    ]
+    note_ids = list(dict.fromkeys(note_ids))
+    fields_by_note: dict[int, dict[str, str]] = {
+        int(info["noteId"]): {name: value["value"] for name, value in info["fields"].items()}
+        for chunk in chunks(note_ids, INFO_CHUNK)
+        for info in client.notes_info(chunk)
+        if info
+    }
+    cards_by_note = _cards_for_notes(client, note_ids)
+    fronts = _mining_fronts(client, options.mining_deck)
+    collisions, to_suspend = _duplicate_collisions(client, fields_by_note, cards_by_note, fronts)
     changes = DeckChanges(client)
     backups: list[Path] = []
     suspended = 0
-    if not dry_run and to_suspend:
+    if not options.dry_run and to_suspend:
         backups = changes.backup(
             [
-                words_deck,
+                options.words_deck,
                 f"{LISTENING_ROOT}::1. Short Sentences",
                 f"{LISTENING_ROOT}::2. Medium Sentences",
                 f"{LISTENING_ROOT}::3. Long Sentences",
@@ -478,30 +490,33 @@ def suspend_duplicate_sentences(
                 f"{SPEAKING_ROOT}::2. Medium Sentences",
                 f"{SPEAKING_ROOT}::3. Long Sentences",
             ],
-            backup_dir,
+            options.backup_dir,
         )
         suspended = changes.suspend_cards(to_suspend)
     payload = {
         "applied": datetime.now(UTC).date().isoformat(),
         "source_manifest": str(manifest_path),
         "duplicates": collisions,
-        "suspended": suspended if not dry_run else len(to_suspend),
+        "suspended": suspended if not options.dry_run else len(to_suspend),
         "backups": [str(path) for path in backups],
     }
-    if not dry_run:
-        _write_manifest(out_manifest, payload)
+    if not options.dry_run:
+        write_json(options.out_manifest, payload)
     return payload
+
+
+def _active_ord0(client: AnkiConnect, cards_by_note: dict[int, list[Card]]) -> tuple[list[Card], list[int]]:
+    """The ord-0 cards and the ids among them that are still active."""
+    ord0 = [card for cards in cards_by_note.values() for card in cards if card.ord == 0]
+    states = client.are_suspended([card.id for card in ord0]) if ord0 else []
+    active = [card.id for card, state in zip(ord0, states, strict=True) if state is False]
+    return ord0, active
 
 
 def suspend_amended_words(
     client: AnkiConnect,
     manifest_path: Path,
-    *,
-    dry_run: bool,
-    backup_dir: Path,
-    out_manifest: Path,
-    words_deck: str = WORDS_DECK,
-    include_created: bool = False,
+    options: AmendOptions,
 ) -> dict[str, Any]:
     """Suspend the listening word cards of the notes a mining batch touched.
 
@@ -512,17 +527,15 @@ def suspend_amended_words(
     """
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     note_ids = [int(item["note_id"]) for item in manifest.get("updated", [])]
-    if include_created:
+    if options.include_created:
         note_ids.extend(int(item["note_id"]) for item in manifest.get("created", []))
     cards_by_note = _cards_for_notes(client, note_ids)
-    ord0 = [card for cards in cards_by_note.values() for card in cards if card.ord == 0]
-    states = client.are_suspended([card.id for card in ord0]) if ord0 else []
-    active = [card.id for card, state in zip(ord0, states, strict=True) if state is False]
+    ord0, active = _active_ord0(client, cards_by_note)
     changes = DeckChanges(client)
     backups: list[Path] = []
     suspended = 0
-    if not dry_run and active:
-        backups = changes.backup([words_deck], backup_dir)
+    if not options.dry_run and active:
+        backups = changes.backup([options.words_deck], options.backup_dir)
         suspended = changes.suspend_cards(active)
     payload = {
         "applied": datetime.now(UTC).date().isoformat(),
@@ -530,12 +543,81 @@ def suspend_amended_words(
         "notes": len(note_ids),
         "ord0_cards": len(ord0),
         "already_suspended": len(ord0) - len(active),
-        "suspended": suspended if not dry_run else len(active),
+        "suspended": suspended if not options.dry_run else len(active),
         "backups": [str(path) for path in backups],
     }
-    if not dry_run:
-        _write_manifest(out_manifest, payload)
+    if not options.dry_run:
+        write_json(options.out_manifest, payload)
     return payload
+
+
+def _matches(by_word: dict[str, list[int]], word: str, missing: list[str]) -> list[int]:
+    """The notes that spell ``word``; record a miss so the report can name it."""
+    matches = by_word.get(normalize_token(word), [])
+    if not matches:
+        missing.append(word)
+    return matches
+
+
+def _apply_word_fixes(changes: DeckChanges, fixes: dict[str, Any], dry_run: bool) -> list[dict[str, Any]]:
+    updated: list[dict[str, Any]] = []
+    for raw_note_id, new_word in fixes.get("words", {}).items():
+        note_id = int(raw_note_id)
+        if not dry_run:
+            changes.update_fields(note_id, {"Word": str(new_word)})
+        updated.append({"note_id": note_id, "word": str(new_word)})
+    return updated
+
+
+def _apply_sentence_fixes(changes: DeckChanges, fixes: dict[str, Any], dry_run: bool) -> list[dict[str, Any]]:
+    updated: list[dict[str, Any]] = []
+    for raw_note_id, raw_fields in fixes.get("sentences", {}).items():
+        note_id = int(raw_note_id)
+        patch = {str(name): str(value) for name, value in raw_fields.items()}
+        if not dry_run:
+            changes.update_fields(note_id, patch)
+        updated.append({"note_id": note_id, "fields": patch})
+    return updated
+
+
+def _apply_meaning_fixes(
+    changes: DeckChanges,
+    by_word: dict[str, list[int]],
+    fixes: dict[str, Any],
+    missing: list[str],
+    dry_run: bool,
+) -> list[dict[str, Any]]:
+    updated: list[dict[str, Any]] = []
+    for word, gloss in fixes.get("meanings", {}).items():
+        matches = _matches(by_word, word, missing)
+        if not matches:
+            continue
+        if not dry_run:
+            for note_id in matches:
+                changes.update_fields(note_id, {"Meaning": str(gloss)})
+        updated.append({"word": word, "meaning": str(gloss), "notes": matches})
+    return updated
+
+
+def _apply_delete_fixes(
+    changes: DeckChanges,
+    by_word: dict[str, list[int]],
+    fixes: dict[str, Any],
+    missing: list[str],
+    dry_run: bool,
+) -> list[dict[str, Any]]:
+    deleted: list[dict[str, Any]] = []
+    for word in fixes.get("delete", []):
+        matches = _matches(by_word, word, missing)
+        if not matches:
+            continue
+        if len(matches) > 1:
+            missing.append(f"{word} (ambiguous: {matches})")
+            continue
+        if not dry_run:
+            changes.delete_notes(matches)
+        deleted.append({"word": word, "notes": matches})
+    return deleted
 
 
 def apply_mining_fixes(
@@ -556,48 +638,18 @@ def apply_mining_fixes(
     fixes = json.loads(fixes_path.read_text(encoding="utf-8"))
     note_ids = client.find_notes(f'deck:"{words_deck}"')
     by_word: dict[str, list[int]] = {}
-    for chunk in _chunks(note_ids, 100):
+    for chunk in chunks(note_ids, INFO_CHUNK):
         for info in client.notes_info(chunk):
             word = info["fields"].get("Word", {}).get("value", "")
             by_word.setdefault(normalize_token(word), []).append(int(info["noteId"]))
 
     changes = DeckChanges(client)
-    updated: list[dict[str, Any]] = []
-    updated_words: list[dict[str, Any]] = []
-    deleted: list[dict[str, Any]] = []
+    updated_words = _apply_word_fixes(changes, fixes, dry_run)
+    updated_sentences = _apply_sentence_fixes(changes, fixes, dry_run)
     missing: list[str] = []
-    for raw_note_id, new_word in fixes.get("words", {}).items():
-        note_id = int(raw_note_id)
-        if not dry_run:
-            changes.update_fields(note_id, {"Word": str(new_word)})
-        updated_words.append({"note_id": note_id, "word": str(new_word)})
-    updated_sentences: list[dict[str, Any]] = []
-    for raw_note_id, raw_fields in fixes.get("sentences", {}).items():
-        note_id = int(raw_note_id)
-        patch = {str(name): str(value) for name, value in raw_fields.items()}
-        if not dry_run:
-            changes.update_fields(note_id, patch)
-        updated_sentences.append({"note_id": note_id, "fields": patch})
-    for word, gloss in fixes.get("meanings", {}).items():
-        matches = by_word.get(normalize_token(word), [])
-        if not matches:
-            missing.append(word)
-            continue
-        if not dry_run:
-            for note_id in matches:
-                changes.update_fields(note_id, {"Meaning": str(gloss)})
-        updated.append({"word": word, "meaning": str(gloss), "notes": matches})
-    for word in fixes.get("delete", []):
-        matches = by_word.get(normalize_token(word), [])
-        if not matches:
-            missing.append(word)
-            continue
-        if len(matches) > 1:
-            missing.append(f"{word} (ambiguous: {matches})")
-            continue
-        if not dry_run:
-            changes.delete_notes(matches)
-        deleted.append({"word": word, "notes": matches})
+    updated = _apply_meaning_fixes(changes, by_word, fixes, missing, dry_run)
+    deleted = _apply_delete_fixes(changes, by_word, fixes, missing, dry_run)
+
     manifest = {
         "applied": datetime.now(UTC).date().isoformat(),
         "fixes": str(fixes_path),
@@ -608,7 +660,7 @@ def apply_mining_fixes(
         "missing": missing,
     }
     if not dry_run:
-        _write_manifest(manifest_path, manifest)
+        write_json(manifest_path, manifest)
     return manifest
 
 
@@ -625,15 +677,12 @@ def apply_mining_templates(
     written: list[str] = []
     for template in templates:
         if dry_run:
-            if client.model_templates(model).get(template.name) != {
-                "Front": template.front,
-                "Back": template.back,
-            }:
+            if template_differs(client, model, template):
                 written.append(template.name)
         elif changes.add_template(model, template):
             written.append(template.name)
     if not dry_run:
-        _write_manifest(
+        write_json(
             manifest_path,
             {
                 "applied": datetime.now(UTC).date().isoformat(),
@@ -644,54 +693,59 @@ def apply_mining_templates(
     return tuple(written)
 
 
-def apply_mining_sets(
-    client: AnkiConnect,
-    sets: list[MiningSet],
-    *,
-    dry_run: bool,
-    backup_dir: Path,
-    manifest_path: Path,
-    model: str = MODEL,
-    words_deck: str = WORDS_DECK,
-    speaking_words_deck: str = SPEAKING_WORDS_DECK,
-) -> MiningApplyReport:
-    """Validate, then write the batch (or describe exactly what would change)."""
+@dataclass(frozen=True)
+class MiningPlan:
+    """The validated batch plan: what exists, what is new, what is missing."""
+
+    weak: list[MiningSet]
+    created_sets: list[MiningSet]
+    skipped_existing: tuple[str, ...]
+    templates: tuple[CardTemplate, ...]
+    missing_templates: tuple[str, ...]
+    fields_by_note: dict[int, dict[str, str]]
+
+
+def _plan(client: AnkiConnect, sets: list[MiningSet], options: MiningApplyOptions) -> MiningPlan:
     weak = [item for item in sets if item.note_id is not None]
     gap = [item for item in sets if item.note_id is None]
     fields_by_note = note_fields(client, [item.note_id for item in weak if item.note_id is not None])
     findings = validate_sets(sets, fields_by_note)
     if findings:
         raise MiningBlockedError(findings)
-
-    existing = _word_surfaces(client, words_deck)
-    from anki_deck_audit.mining import normalize_token
-
+    existing = _word_surfaces(client, options.words_deck)
     created_sets = [item for item in gap if normalize_token(item.word) not in existing]
     skipped_existing = tuple(item.lemma for item in gap if normalize_token(item.word) in existing)
     templates = (*MINING_TEMPLATES, speaking_word_template(client))
-    missing_templates = [
-        template.name
-        for template in templates
-        if client.model_templates(model).get(template.name)
-        != {"Front": template.front, "Back": template.back}
-    ]
+    missing_templates = tuple(
+        template.name for template in templates if template_differs(client, options.model, template)
+    )
+    return MiningPlan(
+        weak=weak,
+        created_sets=created_sets,
+        skipped_existing=skipped_existing,
+        templates=templates,
+        missing_templates=missing_templates,
+        fields_by_note=fields_by_note,
+    )
 
-    if dry_run:
-        return MiningApplyReport(
-            dry_run=True,
-            created=len(created_sets),
-            updated=len(weak),
-            cards_moved={},
-            cards_suspended=len(created_sets) * 2,
-            templates_written=tuple(missing_templates),
-            skipped_existing=skipped_existing,
-            manifest=None,
-        )
 
-    changes = DeckChanges(client)
-    decks = [
-        words_deck,
-        speaking_words_deck,
+def _dry_run_report(plan: MiningPlan) -> MiningApplyReport:
+    return MiningApplyReport(
+        dry_run=True,
+        created=len(plan.created_sets),
+        updated=len(plan.weak),
+        cards_moved={},
+        cards_suspended=len(plan.created_sets) * 2,
+        templates_written=plan.missing_templates,
+        skipped_existing=plan.skipped_existing,
+        manifest=None,
+    )
+
+
+def _deck_names(options: MiningApplyOptions) -> list[str]:
+    return [
+        options.words_deck,
+        options.speaking_words_deck,
         f"{LISTENING_ROOT}::1. Short Sentences",
         f"{LISTENING_ROOT}::2. Medium Sentences",
         f"{LISTENING_ROOT}::3. Long Sentences",
@@ -699,50 +753,70 @@ def apply_mining_sets(
         f"{SPEAKING_ROOT}::2. Medium Sentences",
         f"{SPEAKING_ROOT}::3. Long Sentences",
     ]
-    backups = changes.backup(decks, backup_dir)
-    changes.ensure_decks(decks)
-    templates_written = tuple(
-        template.name for template in templates if changes.add_template(model, template)
-    )
 
-    before_cards: dict[int, set[int]] = {
-        item.note_id: {card.id for card in _cards_for_notes(client, [item.note_id]).get(item.note_id, [])}
-        for item in weak
-        if item.note_id is not None
-    }
 
-    created_notes: list[tuple[MiningSet, int]] = []
-    for chunk in _chunks(created_sets, NOTE_CHUNK):
+def _create_notes(
+    changes: DeckChanges,
+    plan: MiningPlan,
+    options: MiningApplyOptions,
+) -> list[tuple[MiningSet, int]]:
+    created: list[tuple[MiningSet, int]] = []
+    for chunk in chunks(plan.created_sets, NOTE_CHUNK):
         payloads = [
-            NotePayload(deck=words_deck, model=model, fields=new_note_fields(item))
-            for item in chunk
+            NotePayload(deck=options.words_deck, model=options.model, fields=new_note_fields(item)) for item in chunk
         ]
         ids = changes.add_notes(payloads)
-        created_notes.extend(zip(chunk, ids, strict=True))
+        created.extend(zip(chunk, ids, strict=True))
+    return created
 
+
+def _update_weak(changes: DeckChanges, plan: MiningPlan) -> list[tuple[MiningSet, dict[str, str]]]:
     updated: list[tuple[MiningSet, dict[str, str]]] = []
-    for item in weak:
+    for item in plan.weak:
         if item.note_id is None:
             continue
         patch = patch_fields(item)
         changes.update_fields(item.note_id, patch)
         updated.append((item, patch))
+    return updated
 
-    sets_by_note: dict[int, MiningSet] = {note_id: item for item, note_id in created_notes}
-    sets_by_note.update({item.note_id: item for item in weak if item.note_id is not None})
-    new_cards: set[int] = set()
-    for _item, note_id in created_notes:
-        new_cards.update(card.id for card in _cards_for_notes(client, [note_id]).get(note_id, []))
+
+def _new_cards(
+    client: AnkiConnect,
+    created_notes: list[tuple[MiningSet, int]],
+    weak: list[MiningSet],
+    before_cards: dict[int, set[int]],
+) -> set[int]:
+    new_cards = {
+        card.id for _item, note_id in created_notes for card in _cards_for_notes(client, [note_id]).get(note_id, [])
+    }
     for item in weak:
         if item.note_id is None:
             continue
         after = {card.id for card in _cards_for_notes(client, [item.note_id]).get(item.note_id, [])}
         new_cards.update(after - before_cards.get(item.note_id, set()))
+    return new_cards
 
-    cards_moved, suspended = _route_cards(
-        client, changes, sets_by_note, new_cards, dry_run=False, words_deck=words_deck
-    )
 
+@dataclass(frozen=True)
+class BatchManifestInput:
+    """The write outcomes the manifest records."""
+
+    backups: list[Path]
+    templates_written: tuple[str, ...]
+    created_notes: list[tuple[MiningSet, int]]
+    updated: list[tuple[MiningSet, dict[str, str]]]
+    cards_moved: dict[str, list[int]]
+    suspended: list[int]
+    new_cards: set[int]
+
+
+def _batch_manifest(
+    client: AnkiConnect,
+    plan: MiningPlan,
+    options: MiningApplyOptions,
+    inputs: BatchManifestInput,
+) -> dict[str, Any]:
     manifest_notes = [
         {
             "note_id": note_id,
@@ -752,7 +826,7 @@ def apply_mining_sets(
             "fields": new_note_fields(item),
             "cards": [card.id for card in _cards_for_notes(client, [note_id]).get(note_id, [])],
         }
-        for item, note_id in created_notes
+        for item, note_id in inputs.created_notes
     ]
     manifest_updates = [
         {
@@ -762,39 +836,81 @@ def apply_mining_sets(
             "new_cards": [
                 card.id
                 for card in _cards_for_notes(client, [item.note_id]).get(item.note_id, [])
-                if card.id in new_cards
+                if card.id in inputs.new_cards
             ],
         }
-        for item, patch in updated
+        for item, patch in inputs.updated
         if item.note_id is not None
     ]
-    manifest = {
+    return {
         "applied": datetime.now(UTC).date().isoformat(),
-        "model": model,
-        "backups": [str(path) for path in backups],
-        "templates_written": list(templates_written),
+        "model": options.model,
+        "backups": [str(path) for path in inputs.backups],
+        "templates_written": list(inputs.templates_written),
         "created": manifest_notes,
         "updated": manifest_updates,
-        "moved": {deck: len(ids) for deck, ids in cards_moved.items()},
-        "suspended": suspended,
-        "skipped_existing": list(skipped_existing),
+        "moved": {deck: len(ids) for deck, ids in inputs.cards_moved.items()},
+        "suspended": inputs.suspended,
+        "skipped_existing": list(plan.skipped_existing),
     }
-    _write_manifest(manifest_path, manifest)
 
-    expected_created = len(created_notes)
-    if expected_created != len(created_sets):
+
+def _write_batch(client: AnkiConnect, plan: MiningPlan, options: MiningApplyOptions) -> MiningApplyReport:
+    changes = DeckChanges(client)
+    decks = _deck_names(options)
+    backups = changes.backup(decks, options.backup_dir)
+    changes.ensure_decks(decks)
+    templates_written = tuple(
+        template.name for template in plan.templates if changes.add_template(options.model, template)
+    )
+    before_cards = {item.note_id: _card_ids(client, item.note_id) for item in plan.weak if item.note_id is not None}
+    created_notes = _create_notes(changes, plan, options)
+    updated = _update_weak(changes, plan)
+    sets_by_note: dict[int, MiningSet] = {note_id: item for item, note_id in created_notes}
+    sets_by_note.update({item.note_id: item for item in plan.weak if item.note_id is not None})
+    new_cards = _new_cards(client, created_notes, plan.weak, before_cards)
+    cards_moved, suspended = _route_cards(
+        client, changes, sets_by_note, new_cards, RouteOptions(dry_run=False, words_deck=options.words_deck)
+    )
+    manifest = _batch_manifest(
+        client,
+        plan,
+        options,
+        BatchManifestInput(
+            backups=backups,
+            templates_written=templates_written,
+            created_notes=created_notes,
+            updated=updated,
+            cards_moved=cards_moved,
+            suspended=suspended,
+            new_cards=new_cards,
+        ),
+    )
+    write_json(options.manifest_path, manifest)
+    if len(created_notes) != len(plan.created_sets):
         raise MiningVerificationError(
-            f"expected {len(created_sets)} new notes, Anki created {expected_created}",
-            manifest_path,
+            f"expected {len(plan.created_sets)} new notes, Anki created {len(created_notes)}",
+            options.manifest_path,
         )
-    report = MiningApplyReport(
+    return MiningApplyReport(
         dry_run=False,
         created=len(created_notes),
         updated=len(updated),
         cards_moved={deck: len(ids) for deck, ids in cards_moved.items()},
         cards_suspended=len(suspended),
         templates_written=templates_written,
-        skipped_existing=skipped_existing,
-        manifest=manifest_path,
+        skipped_existing=plan.skipped_existing,
+        manifest=options.manifest_path,
     )
-    return report
+
+
+def apply_mining_sets(
+    client: AnkiConnect,
+    sets: list[MiningSet],
+    options: MiningApplyOptions,
+) -> MiningApplyReport:
+    """Validate, then write the batch (or describe exactly what would change)."""
+    plan = _plan(client, sets, options)
+    if options.dry_run:
+        return _dry_run_report(plan)
+    return _write_batch(client, plan, options)

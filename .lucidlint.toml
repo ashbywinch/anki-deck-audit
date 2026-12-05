@@ -1,0 +1,76 @@
+# lucidlint configuration — policy decisions, not a debt ledger.
+#
+# Every ignore below names a rule that collides with a house standard; the
+# why is the checkable fact that makes this repo the exception. Nothing here
+# acknowledges an individual finding: the gate still fails on every action
+# the rules report, and a new finding of an ignored rule is invisible only
+# because the rule itself is a deliberate policy choice.
+
+[lucidlint]
+ignore = [
+    # The house standard forbids module-level *mutable* state and requires
+    # named constants for domain vocabulary (docs/coding-standards.md,
+    # "string literals for domain concepts are named constants"). The
+    # module-level tables here are read-only vocabulary/configuration
+    # (deck names, dictionary tables, profile descriptors); no code mutates
+    # them, and moving every one onto a class would scatter the domain
+    # vocabulary the standard asks us to name.
+    "global-state",
+    # The domain records are frozen dataclasses (Note, Card, Word, Profile,
+    # Candidate, MiningSet, ...). The remaining shapes are AnkiConnect wire
+    # payloads and JSON report artifacts parsed/emitted verbatim at the
+    # boundary; typing each as a class adds 100+ no-behaviour types and
+    # would not change a single runtime guarantee.
+    "record-shape",
+    # The house standard permits a module that groups closely related
+    # models/functions sharing one reason to change (docs/coding-standards.md,
+    # "Each class in its own module ... exception for a module grouping
+    # closely related handful-of-fields models"). The rule instead demands
+    # one class per module; the repo's modules are one domain each.
+    "several-definitions",
+    "many-definitions",
+    # AnkiConnect's API is untyped JSON actions. The named methods are the
+    # deliberate boundary that keeps action strings and error mapping in one
+    # place; removing them would spread both across every caller.
+    "middle-man",
+    # The flat package at the repo root is the scaffold's converged layout
+    # for internal tools. The 20 modules are one CLI's domain; a split would
+    # add import indirection without a domain seam.
+    "flat-folder",
+    # The analysis passes are stateless pure functions. The repeated leading
+    # parameter (client / fields / candidate / sentence_set) is the value they
+    # transform, not state they own; the repo's stateful processes are already
+    # classes (DeckChanges, TatoebaCorpus, Dictionary, MiningSet, Profile).
+    # A method-only wrapper would add a `self` no method reads.
+    "data-clump",
+    "assembly-class",
+    "strewing",
+    "derived-method",
+]
+
+[lucidlint."anki_deck_audit/cli.py"]
+# Typer binds every option to a function parameter; the command signature is
+# the framework's registration surface, not a call site. Grouping the options
+# into an object would hide them from Typer's help and completion.
+ignore = ["long-param-list", "data-clump"]
+
+[lucidlint."tests/unit/**"]
+# The repo's testing standard permits a real tmp_path where the filesystem
+# is the subject (JSON artifacts, .apkg backups, the docs-link walk). These
+# tests assert the bytes/paths the code wrote; a fake filesystem would not
+# exercise that contract.
+ignore = ["fakefs"]
+
+[lucidlint."anki_deck_audit/ankiconnect.py"]
+# The error and the client are one module by design: the exception is the
+# client's error type, raised by every method. The class-module rule's
+# "each public class in its own file" would split a two-line exception from
+# the only code that raises it.
+ignore = ["class-module"]
+
+[lucidlint."anki_deck_audit/writes.py"]
+# WriteBlockedError, NotePayload, CardTemplate and DeckChanges are the one
+# mutation surface; the payloads exist only to be passed to DeckChanges.
+# The standard's exception for closely related models sharing one reason to
+# change applies.
+ignore = ["class-module"]
