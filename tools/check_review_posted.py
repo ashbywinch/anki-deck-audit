@@ -69,12 +69,8 @@ def _get_json(url: str, token: str):
 # stops at the 302 — HTTPErrorProcessor hands it to HTTPDefaultErrorHandler,
 # which raises HTTPError, and the caller fetches the signed Location bare.
 _OPENER = urllib.request.OpenerDirector()
-for _handler in (
-    urllib.request.HTTPHandler(),
-    urllib.request.HTTPSHandler(),
-    urllib.request.HTTPErrorProcessor(),
-    urllib.request.HTTPDefaultErrorHandler(),
-):
+for _handler in (urllib.request.HTTPHandler(), urllib.request.HTTPSHandler(),
+                 urllib.request.HTTPErrorProcessor(), urllib.request.HTTPDefaultErrorHandler()):
     _OPENER.add_handler(_handler)
 
 
@@ -102,7 +98,7 @@ def _job_log(repo: str, token: str) -> str | None:
             if not location:
                 return None
             return urllib.request.urlopen(location).read().decode("utf-8", errors="replace")
-    except HTTPError, KeyError, ValueError, urllib.error.URLError:
+    except (HTTPError, KeyError, ValueError, urllib.error.URLError):
         return None
 
 
@@ -121,15 +117,6 @@ def _bot_failure_reason(repo: str, token: str) -> str:
     # The raw job blob is TIMESTAMPZ + message lines with no step prefixes
     # (the runner's processed view adds them); the bot's own records are the
     # structured JSON lines with a "text" field — those carry the markers.
-    # A skipped synchronize is not a failed one: PR-Agent logs why and exits
-    # 0, so without this branch every agent-pushed head reads as "no log
-    # output" and the real fix (the config key) is invisible.
-    if "Skipping synchronize: bot commit detected" in log:
-        return (
-            "the review was skipped because the head was pushed by a bot — set "
-            "push_trigger_ignore_bot_commits = false in [github_action_config] of "
-            ".pr_agent.toml (the harness pushes every commit as an App)"
-        )
     bot_lines = [ln for ln in log.splitlines() if '"text"' in ln]
     if not bot_lines:
         return "the bot's step produced no log output"
@@ -183,7 +170,6 @@ def _review_covers(comments, sha: str, reviewed_after: str) -> bool:
         for c in comments
     )
 
-
 def main() -> int:
     sha = os.environ["SHA"]
     repo = os.environ["GITHUB_REPOSITORY"]
@@ -213,9 +199,7 @@ def main() -> int:
             # fall back to the committer date — the run API may lag or the
             # token may lack actions: read. Never silent: a degraded anchor
             # is still a conservative one (committer date predates the push).
-            print(
-                f"::warning::run_started_at unavailable ({type(e).__name__}: {e}) — anchoring coverage to the committer date"
-            )
+            print(f"::warning::run_started_at unavailable ({type(e).__name__}: {e}) — anchoring coverage to the committer date")
 
     try:
         comments = _get_json(f"https://api.github.com/repos/{repo}/issues/{pr_number}/comments?per_page=100", token)
