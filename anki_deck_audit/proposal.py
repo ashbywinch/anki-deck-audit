@@ -2,8 +2,8 @@
 
 Proposals are plain Front/Back cards in JSON under ``proposals/<date>/``
 (no tags, no annotations). This module is their model and loader; the
-review document is derived output (``anki_deck_audit.commands.render_proposal``), and a
-future ``import-proposal`` subcommand will consume the same model.
+review document is derived output (``anki_deck_audit.commands.render_proposal``), and
+a future ``import-proposal`` subcommand will consume the same model.
 """
 
 from __future__ import annotations
@@ -11,33 +11,45 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
-
-
-@dataclass(frozen=True)
-class ProposalCard:
-    front: str
-    back: str
+from typing import Any, TypedDict
 
 
 @dataclass(frozen=True)
 class Proposal:
+    """One deck's proposed cards for a gap."""
+
     deck: str
     gap: str
-    cards: list[ProposalCard] = field(default_factory=list)
+    cards: Cards = field(default_factory=lambda: Proposal.Cards())
+
+    @dataclass(frozen=True)
+    class Card:
+        front: str
+        back: str
+
+    class Cards(list["Proposal.Card"]):
+        """The proposal's card list."""
+
+    class Proposals(list["Proposal"]):
+        """Every proposal in one directory."""
+
+    class Payload(TypedDict):
+        deck: str
+        gap: str
+        cards: list[Any]
 
     @classmethod
-    def from_payload(cls, payload: dict[str, Any]) -> Proposal:
+    def from_payload(cls, payload: Payload) -> Proposal:
         """Build from raw JSON; ``str()`` keeps exotic types out of the model."""
         return cls(
             deck=str(payload["deck"]),
             gap=str(payload["gap"]),
-            cards=[ProposalCard(front=str(item["front"]), back=str(item["back"])) for item in payload["cards"]],
+            cards=cls.Cards(cls.Card(front=str(item["front"]), back=str(item["back"])) for item in payload["cards"]),
         )
 
-
-def load_proposals(dir_path: Path) -> list[Proposal]:
-    """Every proposal JSON under ``dir_path``, sorted by filename."""
-    return [
-        Proposal.from_payload(json.loads(path.read_text(encoding="utf-8"))) for path in sorted(dir_path.glob("*.json"))
-    ]
+    @classmethod
+    def load(cls, dir_path: Path) -> Proposals:
+        """Every proposal JSON under ``dir_path``, sorted by filename."""
+        return cls.Proposals(
+            cls.from_payload(json.loads(path.read_text(encoding="utf-8"))) for path in sorted(dir_path.glob("*.json"))
+        )

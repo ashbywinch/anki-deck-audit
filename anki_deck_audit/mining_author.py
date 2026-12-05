@@ -20,9 +20,9 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
-from anki_deck_audit.dictionary import Dictionary, strip_marks
+from anki_deck_audit.dictionary import Dictionary
 from anki_deck_audit.mining import Candidate, contains_lemma
-from anki_deck_audit.morph import analyzer
+from anki_deck_audit.morphology import Morphology
 from anki_deck_audit.sentences import (
     MAX_CHARS,
     MAX_WORDS,
@@ -126,7 +126,7 @@ def load_candidates(path: Path) -> list[Candidate]:
 
 def _clean_form(value: str) -> str:
     """The dictionary sometimes lists variants comma-separated; keep one."""
-    return strip_marks(value).split(",")[0].strip()
+    return Dictionary.strip_marks(value).split(",")[0].strip()
 
 
 def _dictionary_forms(entry: Any) -> dict[str, str]:
@@ -226,7 +226,7 @@ def _form_for_pos(forms: dict[str, str], form_pos: str, tag: Any, text: str, gen
 
 def _pymorphy_forms(word: str, pos: str) -> dict[str, str]:
     forms: dict[str, str] = {}
-    parses = analyzer().parse(strip_marks(word))
+    parses = Morphology.analyzer().parse(Dictionary.strip_marks(word))
     if not parses:
         return forms
     preferred = _POS_FAMILY.get(pos, set())
@@ -292,7 +292,7 @@ _MANUAL_FORMS = {
 
 
 def _grammemes(word: str) -> set[str]:
-    parses = analyzer().parse(word)
+    parses = Morphology.analyzer().parse(word)
     return {str(gram) for gram in parses[0].tag.grammemes} if parses else set()
 
 
@@ -353,7 +353,7 @@ def build_form_sheet(candidate: Candidate, dictionary: Dictionary) -> FormSheet:
     plural_only = branch == "NOUN" and (tag == "n-" or not forms.get("nom"))
     invariant = bool(entry.indeclinable) if entry else False
     return FormSheet(
-        word=strip_marks(candidate.word).strip().lower(),
+        word=Dictionary.strip_marks(candidate.word).strip().lower(),
         pos=branch,
         gender=gender,
         forms=forms,

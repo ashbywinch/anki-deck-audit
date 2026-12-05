@@ -8,7 +8,7 @@ Layers (one module each, bottom-up):
   proposal    anki_deck_audit/proposal.py    — stdlib only (model + JSON loader)
   dictionary  anki_deck_audit/dictionary.py  — stdlib only (CSV stress/gloss tables)
   corpus      anki_deck_audit/corpus.py      — text (Tatoeba sentence selection)
-  text        anki_deck_audit/morph.py       — stdlib + pymorphy3 only
+  text        anki_deck_audit/morphology.py       — stdlib + pymorphy3 only
   io          anki_deck_audit/ankiconnect.py — stdlib only
   data        anki_deck_audit/pull.py        — io
   coverage    anki_deck_audit/coverage.py    — data, io, text, proposal
@@ -38,7 +38,7 @@ ROOT = str(Path(__file__).resolve().parents[2])
 PROPOSAL = f"{ROOT}/anki_deck_audit/proposal.py"
 DICTIONARY = f"{ROOT}/anki_deck_audit/dictionary.py"
 CORPUS = f"{ROOT}/anki_deck_audit/corpus.py"
-TEXT = f"{ROOT}/anki_deck_audit/morph.py"
+TEXT = f"{ROOT}/anki_deck_audit/morphology.py"
 IO = f"{ROOT}/anki_deck_audit/ankiconnect.py"
 DATA = f"{ROOT}/anki_deck_audit/pull.py"
 COVERAGE = f"{ROOT}/anki_deck_audit/coverage.py"

@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from anki_deck_audit.pull import BUTTON_AGAIN, Card, DeckSnapshot, Note, Review
+from anki_deck_audit.pull import Pull
 from anki_deck_audit.words import Words
 
 
-def note(note_id: int, word: str, *, tags: tuple[str, ...] = ()) -> Note:
-    return Note(
+def note(note_id: int, word: str, *, tags: tuple[str, ...] = ()) -> Pull.Note:
+    return Pull.Note(
         id=note_id,
         model_name="Russian Vocabulary",
         tags=tags,
@@ -15,8 +15,8 @@ def note(note_id: int, word: str, *, tags: tuple[str, ...] = ()) -> Note:
     )
 
 
-def card(card_id: int, note_id: int, *, ordinal: int = 0, lapses: int = 0, reps: int = 0, queue: int = 2) -> Card:
-    return Card(
+def card(card_id: int, note_id: int, *, ordinal: int = 0, lapses: int = 0, reps: int = 0, queue: int = 2) -> Pull.Card:
+    return Pull.Card(
         id=card_id,
         note_id=note_id,
         model_name="Russian Vocabulary",
@@ -32,8 +32,8 @@ def card(card_id: int, note_id: int, *, ordinal: int = 0, lapses: int = 0, reps:
     )
 
 
-def review(card_id: int, button: int = 3) -> Review:
-    return Review(
+def review(card_id: int, button: int = 3) -> Pull.Review:
+    return Pull.Review(
         time=1,
         card_id=card_id,
         button=button,
@@ -45,11 +45,11 @@ def review(card_id: int, button: int = 3) -> Review:
 
 
 def test_word_strength_aggregates_both_word_cards() -> None:
-    snapshot = DeckSnapshot(
+    snapshot = Pull.DeckSnapshot(
         deck_name="D",
         notes=[note(1, "слово")],
         cards=[card(10, 1, ordinal=0, lapses=3), card(11, 1, ordinal=1, lapses=4, queue=-1)],
-        reviews=[review(10, BUTTON_AGAIN), review(10), review(11)],
+        reviews=[review(10, Pull.BUTTON_AGAIN), review(10), review(11)],
     )
     entry = Words(snapshot).strength()[0]
     assert entry.word_lapses == 7
@@ -60,7 +60,7 @@ def test_word_strength_aggregates_both_word_cards() -> None:
 
 
 def test_rank_unions_leech_tag_with_lapse_evidence() -> None:
-    snapshot = DeckSnapshot(
+    snapshot = Pull.DeckSnapshot(
         deck_name="D",
         notes=[
             note(1, "трудное", tags=()),
@@ -81,17 +81,17 @@ def test_rank_unions_leech_tag_with_lapse_evidence() -> None:
 
 
 def test_high_again_rate_qualifies_without_lapses() -> None:
-    snapshot = DeckSnapshot(
+    snapshot = Pull.DeckSnapshot(
         deck_name="D",
         notes=[note(1, "частое")],
         cards=[card(10, 1, lapses=0, reps=30)],
-        reviews=[review(10, BUTTON_AGAIN) for _ in range(10)] + [review(10) for _ in range(20)],
+        reviews=[review(10, Pull.BUTTON_AGAIN) for _ in range(10)] + [review(10) for _ in range(20)],
     )
     assert Words(snapshot).rank()[0].note_id == 1
 
 
 def test_rank_can_disable_the_tag() -> None:
-    snapshot = DeckSnapshot(
+    snapshot = Pull.DeckSnapshot(
         deck_name="D",
         notes=[note(1, "помеченное", tags=("leech",))],
         cards=[card(10, 1)],

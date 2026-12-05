@@ -14,8 +14,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from anki_deck_audit.performance import card_performance
-from anki_deck_audit.pull import DeckSnapshot
+from anki_deck_audit.performance import Performance
+from anki_deck_audit.pull import Pull
 
 
 class Words:
@@ -61,12 +61,12 @@ class Words:
             min_rate = Words.HIGH_AGAIN_RATE if min_rate is None else min_rate
             return self.word_lapses >= min_lapses or (self.word_reviews >= min_reviews and self.again_rate >= min_rate)
 
-    def __init__(self, snapshot: DeckSnapshot) -> None:
-        self.snapshot: DeckSnapshot = snapshot
+    def __init__(self, snapshot: Pull.DeckSnapshot) -> None:
+        self.snapshot: Pull.DeckSnapshot = snapshot
 
     def strength(self) -> list[Words.Strength]:
         """Aggregate each note's word cards (ords 0 and 1) into one record."""
-        perfs = card_performance(self.snapshot)
+        perfs = Performance(self.snapshot).cards()
         by_note: dict[int, list[int]] = {}
         for card in self.snapshot.cards:
             if card.ord in self.WORD_ORDS:

@@ -27,7 +27,7 @@ from anki_deck_audit.batch import Batch
 from anki_deck_audit.deck_changes import DeckChanges
 from anki_deck_audit.mining import contains_lemma, normalize_token
 from anki_deck_audit.mining_author import MiningSet
-from anki_deck_audit.pull import Card
+from anki_deck_audit.pull import Pull
 from anki_deck_audit.remedy import sentence_deck, sentence_templates
 from anki_deck_audit.sentences import (
     MAX_CHARS,
@@ -314,14 +314,14 @@ def _card_ids(client: AnkiConnect, note_id: int) -> set[int]:
     return {card.id for card in _cards_for_notes(client, [note_id]).get(note_id, [])}
 
 
-def _cards_for_notes(client: AnkiConnect, note_ids: list[int]) -> dict[int, list[Card]]:
-    out: dict[int, list[Card]] = {}
+def _cards_for_notes(client: AnkiConnect, note_ids: list[int]) -> dict[int, list[Pull.Card]]:
+    out: dict[int, list[Pull.Card]] = {}
     ordered = sorted(set(note_ids))
     for chunk in Batch.chunks(ordered, INFO_CHUNK):
         query = " or ".join(f"nid:{note_id}" for note_id in chunk)
         for card_chunk in Batch.chunks(client.find_cards(query), CARD_CHUNK):
             for info in client.cards_info(card_chunk):
-                card = Card.from_info(info)
+                card = Pull.Card.from_info(info)
                 out.setdefault(card.note_id, []).append(card)
     return out
 
@@ -418,7 +418,7 @@ def _mining_fronts(client: AnkiConnect, deck: str) -> set[str]:
 def _duplicate_collisions(
     client: AnkiConnect,
     fields_by_note: dict[int, dict[str, str]],
-    cards_by_note: dict[int, list[Card]],
+    cards_by_note: dict[int, list[Pull.Card]],
     fronts: set[str],
 ) -> tuple[list[dict[str, Any]], list[int]]:
     """The new cards whose sentence duplicates a preexisting mined card."""
@@ -505,7 +505,7 @@ def suspend_duplicate_sentences(
     return payload
 
 
-def _active_ord0(client: AnkiConnect, cards_by_note: dict[int, list[Card]]) -> tuple[list[Card], list[int]]:
+def _active_ord0(client: AnkiConnect, cards_by_note: dict[int, list[Pull.Card]]) -> tuple[list[Pull.Card], list[int]]:
     """The ord-0 cards and the ids among them that are still active."""
     ord0 = [card for cards in cards_by_note.values() for card in cards if card.ord == 0]
     states = client.are_suspended([card.id for card in ord0]) if ord0 else []

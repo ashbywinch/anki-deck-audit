@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from anki_deck_audit.proposal import Proposal, load_proposals
+from anki_deck_audit.proposal import Proposal
 
 
 def _merge_by_deck(proposals: list[Proposal]) -> dict[str, Proposal]:
@@ -29,7 +29,7 @@ def _merge_by_deck(proposals: list[Proposal]) -> dict[str, Proposal]:
 
 
 def render_dir(proposals_dir: Path) -> Path:
-    proposals = load_proposals(proposals_dir)
+    proposals = Proposal.load(proposals_dir)
     if not proposals:
         raise SystemExit(f"no proposals/*.json in {proposals_dir}")
     by_deck = _merge_by_deck(proposals)

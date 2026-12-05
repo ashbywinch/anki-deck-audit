@@ -15,9 +15,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from anki_deck_audit.dictionary import Dictionary, load_dictionary
+from anki_deck_audit.dictionary import Dictionary
 from anki_deck_audit.mining import KNOWN_DAYS, analyze_mining
-from anki_deck_audit.pull import pull_deck_state
+from anki_deck_audit.pull import Pull
 
 DEFAULT_MINING_DECK = "_Русский Язык::Аудирование::1.5 Sentence Mining"
 DEFAULT_WORDS_DECK = "_Русский Язык::Аудирование (Слова)"
@@ -31,10 +31,10 @@ MS_PER_SECOND = 1000
 class MineNewDeps:
     """The read/analysis seam, injectable for tests."""
 
-    pull: Callable[[Any, str], Any] = pull_deck_state
+    pull: Callable[[Any, str], Any] = lambda client, deck: Pull(client).deck(deck)
     analyze: Callable[..., Any] = analyze_mining
-    load: Callable[[Path], Any] = load_dictionary
-    dictionary_factory: Callable[[Any], Any] = Dictionary
+    load: Callable[[Path], Any] = Dictionary.load
+    dictionary_factory: Callable[[Any], Any] = lambda data: data
 
 
 @dataclass(frozen=True)

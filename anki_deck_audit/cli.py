@@ -30,13 +30,9 @@ from anki_deck_audit.commands.unsuspend_new_words import unsuspend_new_words as 
 from anki_deck_audit.commands.verify_mining import verify as verify_mining
 from anki_deck_audit.coverage import analyze_deck
 from anki_deck_audit.deck_changes import DeckChanges
-from anki_deck_audit.dictionary import Dictionary, load_dictionary
-from anki_deck_audit.importing import (
-    import_planned,
-    missing_decks,
-    plan_notes,
-)
-from anki_deck_audit.low_words import LOW_INTERVAL_DAYS, select_low_words, to_candidate
+from anki_deck_audit.dictionary import Dictionary
+from anki_deck_audit.importing import Importing
+from anki_deck_audit.low_words import LowWords
 from anki_deck_audit.mining import KNOWN_DAYS, analyze_mining
 from anki_deck_audit.mining_apply import (
     SPEAKING_WORDS_DECK,
@@ -54,21 +50,10 @@ from anki_deck_audit.mining_apply import (
     suspend_duplicate_sentences,
 )
 from anki_deck_audit.mining_author import author_candidates, load_candidates
-from anki_deck_audit.morph import paradigm
-from anki_deck_audit.performance import (
-    card_performance,
-    deck_metrics,
-    deck_performance,
-)
-from anki_deck_audit.proposal import load_proposals
-from anki_deck_audit.pull import (
-    expand_roots,
-    load_snapshots,
-    pull_deck_state,
-    pull_decks,
-    pull_note_family,
-    save_snapshots,
-)
+from anki_deck_audit.morphology import Morphology
+from anki_deck_audit.performance import Performance
+from anki_deck_audit.proposal import Proposal
+from anki_deck_audit.pull import Pull
 from anki_deck_audit.remedy import (
     LISTENING_DECK,
     MODEL,
@@ -78,7 +63,7 @@ from anki_deck_audit.remedy import (
     RemedyVerificationError,
     apply_sentence_sets,
 )
-from anki_deck_audit.report import DeckReport, render_report
+from anki_deck_audit.report import Report
 from anki_deck_audit.sentences import free_slots, load_sentence_sets
 from anki_deck_audit.words import Words
 
@@ -117,7 +102,7 @@ def _resolve_decks(client: AnkiConnect, roots: list[str]) -> list[str]:
         deck_names = client.deck_names()
     except AnkiConnect.Error as exc:
         raise SystemExit(f"AnkiConnect error: {exc}\nIs Anki running with the AnkiConnect add-on installed?") from exc
-    matched = expand_roots(deck_names, roots)
+    matched = Pull.expand_roots(deck_names, roots)
     if not matched:
         hints = sorted(
             {deck for deck in deck_names if any(root.split("::")[-1].lower() in deck.lower() for root in roots)}
@@ -129,8 +114,8 @@ def _resolve_decks(client: AnkiConnect, roots: list[str]) -> list[str]:
 def _cmd_pull(args: argparse.Namespace) -> int:
     client = _client(args.url)
     decks = _resolve_decks(client, args.roots)
-    snapshots = pull_decks(client, decks)
-    save_snapshots(snapshots, args.cache)
+    snapshots = Pull(client).decks(decks)
+    Pull.save(snapshots, args.cache)
     for deck in decks:
         print(f"{len(snapshots[deck].notes):5d} notes  {deck}")
     return 0
@@ -142,24 +127,24 @@ def _cmd_audit(args: argparse.Namespace) -> int:
 
     pulled_fresh = args.refresh or not args.cache.exists()
     if pulled_fresh:
-        snapshots = pull_decks(client, decks)
-        save_snapshots(snapshots, args.cache)
+        snapshots = Pull(client).decks(decks)
+        Pull.save(snapshots, args.cache)
     else:
-        snapshots = load_snapshots(args.cache)
+        snapshots = Pull.load(args.cache)
         missing = [deck for deck in decks if deck not in snapshots]
         if missing:
             raise SystemExit(f"cache {args.cache} lacks decks: {missing}; re-run with --refresh")
 
-    by_deck: dict[str, DeckReport] = {}
+    by_deck = Report.DeckReports()
     for deck in decks:
         snapshot = snapshots[deck]
-        perfs = card_performance(snapshot)
-        by_deck[deck] = DeckReport(
+        perfs = Performance(snapshot).cards()
+        by_deck[deck] = Report.DeckReport(
             snapshot=snapshot,
             coverage=analyze_deck(deck, snapshot.notes),
-            perf=deck_performance(snapshot, perfs),
+            perf=Performance(snapshot).deck(perfs),
             card_perfs=perfs,
-            metrics=deck_metrics(perfs),
+            metrics=Performance(snapshot).metrics(perfs),
         )
 
     report_path = args.report or Path(f"reports/audit-{datetime.now(UTC).date().isoformat()}.md")
@@ -170,7 +155,7 @@ def _cmd_audit(args: argparse.Namespace) -> int:
         else f"cache {args.cache}"
     )
     report_path.write_text(
-        render_report(
+        Report.render(
             scope_roots=args.roots,
             decks=decks,
             by_deck=by_deck,
@@ -192,12 +177,12 @@ def _cmd_audit(args: argparse.Namespace) -> int:
 
 
 def _cmd_import_proposal(args: argparse.Namespace) -> int:
-    proposals = load_proposals(Path(args.dir))
+    proposals = Proposal.load(Path(args.dir))
     client = _client(args.url)
-    missing = missing_decks(client, proposals)
+    missing = Importing.missing(client, proposals)
     if missing:
         raise SystemExit(f"proposal decks not in Anki: {missing}")
-    planned = plan_notes(proposals)
+    planned = Importing.plan(proposals)
     decks = sorted({note.deck for note in planned})
     print(f"{len(planned)} notes across {len(decks)} decks")
     if args.dry_run:
@@ -209,7 +194,7 @@ def _cmd_import_proposal(args: argparse.Namespace) -> int:
     backups: list[Path] = []
     if not args.skip_backup:
         backups = DeckChanges(client).backup(decks, args.backup_dir)
-    results = import_planned(client, planned)
+    results = Importing.run(client, planned)
     for result in results:
         print(f"  added {result.added:3d} -> {result.deck}")
     for backup in backups:
@@ -225,7 +210,7 @@ def _cmd_weak_words(args: argparse.Namespace) -> int:
         raise SystemExit(f"AnkiConnect error: {exc}") from exc
     if not note_ids:
         raise SystemExit(f"deck not found or empty: {args.deck}")
-    snapshot = pull_note_family(client, note_ids, args.deck)
+    snapshot = Pull(client).note_family(note_ids, args.deck)
     entries = Words(snapshot).rank(tag=args.tag or None)
     note_index = {note.id: note for note in snapshot.notes}
     payload: list[dict[str, Any]] = []
@@ -254,7 +239,7 @@ def _cmd_weak_words(args: argparse.Namespace) -> int:
                         "tense": form.tense,
                         "person": form.person,
                     }
-                    for form in paradigm(entry.word)
+                    for form in Morphology.paradigm(entry.word)
                 ],
             }
         )
@@ -307,15 +292,15 @@ def _cmd_fill_sentences(args: argparse.Namespace) -> int:
 def _cmd_mine_candidates(args: argparse.Namespace) -> int:
     client = _client(args.url)
     try:
-        mining = pull_deck_state(client, args.mining_deck)
-        words = pull_deck_state(client, args.words_deck)
+        mining = Pull(client).deck(args.mining_deck)
+        words = Pull(client).deck(args.words_deck)
     except AnkiConnect.Error as exc:
         raise SystemExit(f"AnkiConnect error: {exc}") from exc
     if not mining.notes:
         raise SystemExit(f"deck not found or empty: {args.mining_deck}")
     if not words.notes:
         raise SystemExit(f"deck not found or empty: {args.words_deck}")
-    dictionary = Dictionary(load_dictionary(args.dictionary_dir)) if args.dictionary_dir else Dictionary()
+    dictionary = Dictionary.load(args.dictionary_dir) if args.dictionary_dir else Dictionary.empty()
     analysis = analyze_mining(
         mining,
         words,
@@ -356,15 +341,15 @@ def _write_json(path: Path, payload: Any) -> None:
 def _cmd_low_words(args: argparse.Namespace) -> int:
     client = _client(args.url)
     try:
-        words = pull_deck_state(client, args.words_deck)
+        words = Pull(client).deck(args.words_deck)
     except AnkiConnect.Error as exc:
         raise SystemExit(f"AnkiConnect error: {exc}") from exc
-    dictionary = Dictionary(load_dictionary(args.dictionary_dir)) if args.dictionary_dir else Dictionary()
-    low = select_low_words(words, dictionary, max_interval=args.max_interval)
+    dictionary = Dictionary.load(args.dictionary_dir) if args.dictionary_dir else Dictionary.empty()
+    low = LowWords(words, dictionary, max_interval=args.max_interval).select()
     if args.limit:
         low = low[: args.limit]
     fields = {note.id: dict(note.fields) for note in words.notes}
-    result = author_candidates([to_candidate(item) for item in low], dictionary, fields)
+    result = author_candidates([item.to_candidate() for item in low], dictionary, fields)
     args.out.mkdir(parents=True, exist_ok=True)
     for old in sorted(args.out.glob("*.json")):
         old.unlink()
@@ -469,10 +454,10 @@ def _cmd_mine_author(args: argparse.Namespace) -> int:
         candidates = [item for item in candidates if item.classification == wanted]
     if args.limit:
         candidates = candidates[: args.limit]
-    dictionary = Dictionary(load_dictionary(args.dictionary_dir)) if args.dictionary_dir else Dictionary()
+    dictionary = Dictionary.load(args.dictionary_dir) if args.dictionary_dir else Dictionary.empty()
     client = _client(args.url)
     try:
-        words = pull_deck_state(client, args.words_deck)
+        words = Pull(client).deck(args.words_deck)
     except AnkiConnect.Error as exc:
         raise SystemExit(f"AnkiConnect error: {exc}") from exc
     fields_by_note = {note.id: dict(note.fields) for note in words.notes}
@@ -769,7 +754,7 @@ def mine_candidates(
 def low_words(
     words_deck: str = typer.Option(DEFAULT_WORDS_DECK, "--words-deck", help="vocabulary deck"),
     dictionary_dir: Path = typer.Option(DEFAULT_DICTIONARY, "--dictionary-dir", help="OpenRussian CSV directory"),
-    max_interval: int = typer.Option(LOW_INTERVAL_DAYS, "--max-interval", help="low cutoff in days"),
+    max_interval: int = typer.Option(LowWords.LOW_INTERVAL_DAYS, "--max-interval", help="low cutoff in days"),
     url: str | None = typer.Option(None, "--url", help="AnkiConnect base URL"),
     out: Path = typer.Option(Path("remedy/2026-11-15"), "--out", help="authored-set output directory"),
     selection: Path | None = typer.Option(None, "--selection", help="selection manifest path"),

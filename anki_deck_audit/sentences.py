@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from anki_deck_audit.batch import Batch
-from anki_deck_audit.morph import Word, lemma, paradigm, read_tokens, readings
+from anki_deck_audit.morphology import Morphology
 
 SENTENCE_SLOTS = (2, 3, 4)
 MAX_CHARS = 48
@@ -142,24 +142,24 @@ def _has_cyrillic(text: str) -> bool:
     return any(char in CYRILLIC for char in text.lower())
 
 
-def _target_reading(sentence: str, target_lemma: str) -> tuple[int, Word, list[Word]] | None:
+def _target_reading(sentence: str, target_lemma: str) -> tuple[int, Morphology.Word, list[Morphology.Word]] | None:
     """The token reading that matches the target lemma, best reading first.
 
     Falls back to every parse of the token so a homograph (``душ`` shower vs
     the genitive plural of ``душа``) can resolve to the deck's sense.
     """
-    tokens = read_tokens(sentence)
+    tokens = Morphology.read_tokens(sentence)
     for index, token in enumerate(tokens):
         if token.normalized == target_lemma:
             return index, token, tokens
     for index, token in enumerate(tokens):
-        for reading in readings(token.text):
+        for reading in Morphology.readings(token.text):
             if reading.normalized == target_lemma:
                 return index, reading, tokens
     return None
 
 
-def _agreement_gender(tokens: list[Word], index: int, number: str | None, case: str | None) -> str | None:
+def _agreement_gender(tokens: list[Morphology.Word], index: int, number: str | None, case: str | None) -> str | None:
     """Gender of the token that actually agrees with the noun at ``index``.
 
     A modifier (adjective/participle) agrees when adjacent; a past-tense verb
@@ -271,8 +271,10 @@ def validate(
     findings: list[Finding] = []
     note_id, word = sentence_set.note_id, sentence_set.word
     tag = fields.get("Tag", "").strip()
-    target_lemma = sentence_set.lemma or lemma(word)
-    target_forms = [form for form in paradigm(sentence_set.lemma or word, tag_pos_family(tag)) if form.pos is not None]
+    target_lemma = sentence_set.lemma or Morphology.lemma(word)
+    target_forms = [
+        form for form in Morphology.paradigm(sentence_set.lemma or word, tag_pos_family(tag)) if form.pos is not None
+    ]
     target_pos = sentence_set.pos or (target_forms[0].pos if target_forms else None)
     # The deck's Tag says what the word is used as: сборная/вселенная are
     # tagged nf but pymorphy sees the adjective they came from. Validate them
@@ -283,7 +285,7 @@ def validate(
         effective_pos = "ADJF"
     else:
         effective_pos = target_pos
-    word_reading = read_tokens(word)
+    word_reading = Morphology.read_tokens(word)
     plural_only = bool(word_reading) and word_reading[0].number == "plur"
 
     if not sentence_set.sentences:

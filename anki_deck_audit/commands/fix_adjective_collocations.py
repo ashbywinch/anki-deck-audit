@@ -15,7 +15,7 @@ from pathlib import Path
 
 from anki_deck_audit.ankiconnect import AnkiConnect
 from anki_deck_audit.mining_apply import note_fields
-from anki_deck_audit.morph import paradigm, read_tokens, strip_stress
+from anki_deck_audit.morphology import Morphology
 
 COLLOCATION_WINDOW = 4
 BAD = re.compile(r"^(Он |Она |Они |Нам нужен |Нам нужна |Нам нужно |Это )")
@@ -29,16 +29,16 @@ FRAMES = (
 
 def forms_for(lemma: str, pos: str) -> dict[tuple[str, str, str], str]:
     out: dict[tuple[str, str, str], str] = {}
-    for form in paradigm(lemma):
+    for form in Morphology.paradigm(lemma):
         if form.pos != pos or not form.case:
             continue
         key = (form.case, form.gender or "", form.number or "")
-        out.setdefault(key, strip_stress(form.text))
+        out.setdefault(key, Morphology.strip_stress(form.text))
     return out
 
 
 def collocation(first: str, lemma: str) -> tuple[str, str] | None:
-    tokens = read_tokens(first)
+    tokens = Morphology.read_tokens(first)
     target = None
     for index, token in enumerate(tokens):
         if token.normalized == lemma:
@@ -98,7 +98,7 @@ def fix_adjectives(*, selection_path: Path, out_path: Path) -> int:
             continue
         replacements = build(fields.get("First Exs", ""), item["lemma"])
         if not replacements:
-            skipped.append(f"{fields.get('Word', note_id)}: no noun collocation in first example")
+            skipped.append(f"{fields.get('Morphology.Word', note_id)}: no noun collocation in first example")
             continue
         patch: dict[str, str] = {}
         for slot, (text, translation) in zip(bad_slots, replacements, strict=False):

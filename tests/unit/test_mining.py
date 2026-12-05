@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from anki_deck_audit.dictionary import Dictionary, Entry
+from anki_deck_audit.dictionary import Dictionary
 from anki_deck_audit.mining import (
     Candidate,
     analyze_mining,
@@ -10,14 +10,14 @@ from anki_deck_audit.mining import (
     headword_index,
     tokenize,
 )
-from anki_deck_audit.pull import Card, DeckSnapshot, Note
+from anki_deck_audit.pull import Pull
 
 WORD_DECK = "_Русский Язык::Аудирование (Слова)"
 MINING_DECK = "_Русский Язык::Аудирование::1.5 Sentence Mining"
 
 
-def card(card_id: int, note_id: int, ordinal: int, interval: int) -> Card:
-    return Card(
+def card(card_id: int, note_id: int, ordinal: int, interval: int) -> Pull.Card:
+    return Pull.Card(
         id=card_id,
         note_id=note_id,
         model_name="Russian Vocabulary",
@@ -33,72 +33,74 @@ def card(card_id: int, note_id: int, ordinal: int, interval: int) -> Card:
     )
 
 
-def word_note(note_id: int, word: str, tag: str, meaning: str, *examples: tuple[str, str]) -> Note:
+def word_note(note_id: int, word: str, tag: str, meaning: str, *examples: tuple[str, str]) -> Pull.Note:
     fields = {"Word": word, "Tag": tag, "Meaning": meaning}
     for index, (ru, en) in enumerate(examples, start=1):
         names = ("First", "Second", "Third", "Fourth")
         fields[f"{names[index - 1]} Exs"] = ru
         fields[f"{names[index - 1]} Tra"] = en
-    return Note(id=note_id, model_name="Russian Vocabulary", tags=(), fields=fields)
+    return Pull.Note(id=note_id, model_name="Russian Vocabulary", tags=(), fields=fields)
 
 
-def mining_note(note_id: int, front: str, back: str) -> Note:
-    return Note(id=note_id, model_name="Basic (and reversed card)", tags=(), fields={"Front": front, "Back": back})
+def mining_note(note_id: int, front: str, back: str) -> Pull.Note:
+    return Pull.Note(id=note_id, model_name="Basic (and reversed card)", tags=(), fields={"Front": front, "Back": back})
 
 
-def words_snapshot(notes: list[Note], intervals: dict[int, int]) -> DeckSnapshot:
+def words_snapshot(notes: list[Pull.Note], intervals: dict[int, int]) -> Pull.DeckSnapshot:
     cards = [card(note_id + 1000, note_id, 0, interval) for note_id, interval in intervals.items()]
-    return DeckSnapshot(deck_name=WORD_DECK, notes=notes, cards=cards)
+    return Pull.DeckSnapshot(deck_name=WORD_DECK, notes=notes, cards=cards)
 
 
-def mining_snapshot(notes: list[Note]) -> DeckSnapshot:
+def mining_snapshot(notes: list[Pull.Note]) -> Pull.DeckSnapshot:
     cards = [card(note_id + 5000, note_id, 0, 100) for note_id in (note.id for note in notes)]
-    return DeckSnapshot(deck_name=MINING_DECK, notes=notes, cards=cards)
+    return Pull.DeckSnapshot(deck_name=MINING_DECK, notes=notes, cards=cards)
 
 
 def dictionary() -> Dictionary:
     return Dictionary(
-        {
-            "надеть": Entry(
-                bare="надеть",
-                accented="наде'ть",
-                translations_en="put on",
-                pos="VERB",
-                aspect="perfective",
-                partner="надевать",
-            ),
-            "показать": Entry(
-                bare="показать",
-                accented="показа'ть",
-                translations_en="show",
-                pos="VERB",
-                aspect="perfective",
-                partner="показывать",
-            ),
-            "надевать": Entry(
-                bare="надевать",
-                accented="надева'ть",
-                translations_en="put on",
-                pos="VERB",
-                aspect="imperfective",
-                partner="надеть",
-            ),
-            "показывать": Entry(
-                bare="показывать",
-                accented="пока'зывать",
-                translations_en="show",
-                pos="VERB",
-                aspect="imperfective",
-                partner="показать",
-            ),
-            "лягушка": Entry(
-                bare="лягушка",
-                accented="лягу'шка",
-                translations_en="frog",
-                pos="NOUN",
-                gender="femn",
-            ),
-        }
+        Dictionary.Entries(
+            {
+                "надеть": Dictionary.Entry(
+                    bare="надеть",
+                    accented="наде'ть",
+                    translations_en="put on",
+                    pos="VERB",
+                    aspect="perfective",
+                    partner="надевать",
+                ),
+                "показать": Dictionary.Entry(
+                    bare="показать",
+                    accented="показа'ть",
+                    translations_en="show",
+                    pos="VERB",
+                    aspect="perfective",
+                    partner="показывать",
+                ),
+                "надевать": Dictionary.Entry(
+                    bare="надевать",
+                    accented="надева'ть",
+                    translations_en="put on",
+                    pos="VERB",
+                    aspect="imperfective",
+                    partner="надеть",
+                ),
+                "показывать": Dictionary.Entry(
+                    bare="показывать",
+                    accented="пока'зывать",
+                    translations_en="show",
+                    pos="VERB",
+                    aspect="imperfective",
+                    partner="показать",
+                ),
+                "лягушка": Dictionary.Entry(
+                    bare="лягушка",
+                    accented="лягу'шка",
+                    translations_en="frog",
+                    pos="NOUN",
+                    gender="femn",
+                ),
+            }
+        )
     )
 
 

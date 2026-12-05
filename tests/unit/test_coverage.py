@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from anki_deck_audit.coverage import analyze_deck
-from anki_deck_audit.pull import Note
+from anki_deck_audit.pull import Pull
 
 GENDER_DECK = "_Русский Язык::Говорение::Род"
 DATIVE_DECK = "_Русский Язык::Говорение::1.7 ChatGPT Grammar"
@@ -11,8 +11,8 @@ CONDITIONAL_DECK = "_Русский Язык::Грамматика::Условн
 MOTION_DECK = "_Русский Язык::Грамматика::1. Глаголы движения"
 
 
-def note(note_id: int, front: str, back: str, model: str = "Basic", tags: tuple[str, ...] = ()) -> Note:
-    return Note(id=note_id, model_name=model, tags=tags, fields={"Front": front, "Back": back})
+def note(note_id: int, front: str, back: str, model: str = "Basic", tags: tuple[str, ...] = ()) -> Pull.Note:
+    return Pull.Note(id=note_id, model_name=model, tags=tags, fields={"Front": front, "Back": back})
 
 
 def test_gender_profile_counts_all_combinations() -> None:

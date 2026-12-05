@@ -14,8 +14,8 @@ from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 
-from anki_deck_audit.morph import Word, analyze, clean_text
-from anki_deck_audit.pull import Note
+from anki_deck_audit.morphology import Morphology
+from anki_deck_audit.pull import Pull
 
 EXPECTED_GENDER_COMBOS = ["masc/sing", "femn/sing", "neut/sing", "plur"]
 EXPECTED_PERSON_COMBOS = [
@@ -63,7 +63,7 @@ class FeatureInput:
 
     front: str
     back: str
-    words: list[Word]
+    words: list[Morphology.Word]
 
 
 AxisFunction = Callable[[FeatureInput], Iterable[Feature]]
@@ -89,11 +89,11 @@ def _case_from_annotation(text: str) -> str | None:
     return None
 
 
-def _first_finite_verb(words: Sequence[Word]) -> Word | None:
+def _first_finite_verb(words: Sequence[Morphology.Word]) -> Morphology.Word | None:
     return next((w for w in words if w.pos == "VERB"), None)
 
 
-def _gender_word(word: Word) -> Iterable[Feature]:
+def _gender_word(word: Morphology.Word) -> Iterable[Feature]:
     if word.pos == "UNKN":
         yield ("unparsed", word.text, word.text)
     elif word.is_adjective:
@@ -115,7 +115,7 @@ def _gender_features(source: FeatureInput) -> Iterable[Feature]:
         yield ("mismatch", f"{noun_gender}->{verb_gender}", "agreement")
 
 
-def _dative_word(word: Word, index: int, words: list[Word]) -> Iterable[Feature]:
+def _dative_word(word: Morphology.Word, index: int, words: list[Morphology.Word]) -> Iterable[Feature]:
     if word.pos == "UNKN":
         yield ("unparsed", word.text, word.text)
     elif word.is_adjective:
@@ -131,7 +131,7 @@ def _dative_word(word: Word, index: int, words: list[Word]) -> Iterable[Feature]
         yield ("noun_datv", word.gender_number, word.normalized)
 
 
-def _dative_construction(words: list[Word], dative_nouns: list[Word]) -> Iterable[Feature]:
+def _dative_construction(words: list[Morphology.Word], dative_nouns: list[Morphology.Word]) -> Iterable[Feature]:
     if not dative_nouns:
         return
     preps = {w.normalized for w in words if w.pos == "PREP"}
@@ -158,7 +158,7 @@ def _dative_features(source: FeatureInput) -> Iterable[Feature]:
     del front
 
 
-def _person_combo(word: Word) -> str:
+def _person_combo(word: Morphology.Word) -> str:
     if word.person:
         return word.person_number
     if word.is_past:
@@ -421,15 +421,15 @@ def _prep_context(
     return None
 
 
-def _noun_has_object_case(noun: Word | None) -> bool:
+def _noun_has_object_case(noun: Morphology.Word | None) -> bool:
     """A noun in a non-nominative case is the preposition's object."""
     return bool(noun and noun.case and noun.case != "nomn")
 
 
 def _preposition_word(
-    word: Word,
+    word: Morphology.Word,
     index: int,
-    words: list[Word],
+    words: list[Morphology.Word],
     verb_lemmas: set[str],
     noun_lemmas: set[str],
 ) -> Iterable[Feature]:
@@ -642,7 +642,7 @@ def _russian_text(front: str, back: str, field: str) -> str:
     return back if has_cyrillic(back) else front
 
 
-def analyze_deck(deck_name: str, notes: list[Note]) -> DeckCoverage:
+def analyze_deck(deck_name: str, notes: list[Pull.Note]) -> DeckCoverage:
     profile = profile_for(deck_name)
     coverage = DeckCoverage(deck_name=deck_name, profile=profile.name if profile else None)
     if profile is None:
@@ -651,14 +651,14 @@ def analyze_deck(deck_name: str, notes: list[Note]) -> DeckCoverage:
 
     seen_back: dict[str, list[int]] = defaultdict(list)
     for note in notes:
-        front = clean_text(note.text("Front"))
-        back = clean_text(note.text("Back"))
+        front = Morphology.clean_text(note.text("Front"))
+        back = Morphology.clean_text(note.text("Back"))
         russian = _russian_text(front, back, profile.field)
         if not russian.strip():
             continue
         if back.strip():
             seen_back[back.strip()].append(note.id)
-        words = analyze(russian)
+        words = Morphology.analyze(russian)
         per_note: dict[str, set[str]] = defaultdict(set)
         per_note_lemmas: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
         for axis, combo, lemma in profile.extractor(FeatureInput(front=front, back=back, words=words)):

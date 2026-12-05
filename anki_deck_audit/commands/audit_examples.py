@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, cast
 
 from anki_deck_audit.mining import headword_lemma
-from anki_deck_audit.morph import normalized_words, paradigm
+from anki_deck_audit.morphology import Morphology
 from anki_deck_audit.remedy import sentence_deck
 from anki_deck_audit.sentences import tag_pos_family
 
@@ -104,7 +104,7 @@ def _audit_slots(
             tally.flag(kind="stress", note=note, slot=slot, text=ru)
         if _is_generated(ru, en, fields.get("Meaning", ""), note["tag"]):
             tally.flag(kind="generated_filler", note=note, slot=slot, text=ru)
-        if "это" in normalized_words(ru):
+        if "это" in Morphology.normalized_words(ru):
             tally.flag(kind="exact_eto", note=note, slot=slot, text=ru)
         if ru in seen_ru:
             tally.flag(kind="duplicate_ru", note=note, slot=slot, text=ru)
@@ -120,7 +120,7 @@ def _audit_paradigm(note: dict[str, str], tally: _Tally) -> None:
     family = tag_pos_family(note["tag"])
     if not lemma or not family:
         return
-    forms = paradigm(lemma)
+    forms = Morphology.paradigm(lemma)
     if not forms or forms[0].pos not in family:
         tally.flag(kind="paradigm_mismatch", note=note, slot="—", text=lemma)
 

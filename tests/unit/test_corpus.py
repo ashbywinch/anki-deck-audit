@@ -7,7 +7,7 @@ from pathlib import Path
 from conftest import allow_morphology
 from pyfakefs.fake_filesystem import FakeFilesystem
 
-from anki_deck_audit.corpus import TatoebaCorpus, select_diverse
+from anki_deck_audit.corpus import Corpus
 
 
 def write_corpus(tmp_path: Path) -> None:
@@ -43,7 +43,7 @@ def test_corpus_filters_eto_and_ranks_common_vocabulary(fs: FakeFilesystem) -> N
     fs.create_dir(tmp_path)
     allow_morphology(fs)
     write_corpus(tmp_path)
-    corpus = TatoebaCorpus.load(tmp_path)
+    corpus = Corpus.load(tmp_path)
     candidates = corpus.candidates("куст", {"куст", "куста", "кусты"}, {"сад", "расти"})
     texts = [candidate.ru for candidate in candidates]
     assert "Это хороший куст." not in texts
@@ -56,9 +56,9 @@ def test_select_diverse_prefers_different_target_surfaces(fs: FakeFilesystem) ->
     fs.create_dir(tmp_path)
     allow_morphology(fs)
     write_corpus(tmp_path)
-    corpus = TatoebaCorpus.load(tmp_path)
+    corpus = Corpus.load(tmp_path)
     candidates = corpus.candidates("куст", {"куст", "куста", "кусты"}, {"сад", "расти"})
-    chosen = select_diverse(candidates, {"куст", "куста", "кусты"}, 2)
+    chosen = Corpus.select_diverse(candidates, {"куст", "куста", "кусты"}, 2)
     assert len(chosen) == 2
     assert len({candidate.ru for candidate in chosen}) == 2
 
@@ -73,6 +73,6 @@ def test_homograph_only_matches_rank_last(fs: FakeFilesystem) -> None:
     (tmp_path / "rus_sentences.tsv").write_text("1\trus\tЖаль.\n2\trus\tОсы жалят.\n", encoding="utf-8")
     (tmp_path / "rus-eng_links.tsv").write_text("1\t11\n2\t12\n", encoding="utf-8")
     (tmp_path / "eng_sentences.tsv").write_text("11\teng\tThat's a pity.\n12\teng\tWasps sting.\n", encoding="utf-8")
-    corpus = TatoebaCorpus.load(tmp_path)
+    corpus = Corpus.load(tmp_path)
     candidates = corpus.candidates("жалить", {"жаль", "жалят"}, set())
     assert [candidate.ru for candidate in candidates] == ["Осы жалят.", "Жаль."]

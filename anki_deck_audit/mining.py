@@ -25,9 +25,9 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Any, NamedTuple
 
-from anki_deck_audit.dictionary import Dictionary, strip_marks
-from anki_deck_audit.morph import analyzer, clean_text, lemma
-from anki_deck_audit.pull import DeckSnapshot
+from anki_deck_audit.dictionary import Dictionary
+from anki_deck_audit.morphology import Morphology
+from anki_deck_audit.pull import Pull
 
 KNOWN_DAYS = 200
 SLOT_COUNT = 4
@@ -561,7 +561,7 @@ def content_reading(token: str) -> Reading | None:
     (``правда`` is PRCL and NOUN at the same score), and a lowercase
     name-looking token falls back to its common-noun reading.
     """
-    parses = analyzer().parse(strip_marks(normalize_token(token)))
+    parses = Morphology.analyzer().parse(Dictionary.strip_marks(normalize_token(token)))
     if not parses:
         return None
     best = _reading(parses[0])
@@ -597,7 +597,7 @@ FUNCTION_TAGS = frozenset({"adv", "part", "prep", "conj", "interj", "num", "pron
 
 
 def headword_lemma(word_field: str, tag: str) -> str:
-    """The lemma of a ``Word`` field, using the deck tag to pick the lexeme.
+    """The lemma of a ``Morphology.Word`` field, using the deck tag to pick the lexeme.
 
     ``влюблённый`` tagged ``a`` must resolve to the adjective, not the verb
     ``влюбить``; a function-tagged word is its own lemma.
@@ -634,7 +634,7 @@ def _best_parse_for_tag(word: str, tag: str) -> Any | None:
     the noun ``дорога``; ``мо́жет`` tagged ``adv`` is the adverb, not the verb
     ``мочь``.
     """
-    parses = analyzer().parse(strip_marks(word))
+    parses = Morphology.analyzer().parse(Dictionary.strip_marks(word))
     preferred = _tag_positions(tag)
     for parse in parses:
         if str(parse.tag.POS) in preferred:
@@ -681,7 +681,7 @@ class CardState(NamedTuple):
     queue: int | None
 
 
-def _card_state(snapshot: DeckSnapshot, note_id: int) -> CardState:
+def _card_state(snapshot: Pull.DeckSnapshot, note_id: int) -> CardState:
     cards = [card for card in snapshot.cards_for_note(note_id) if card.ord in (0, 1)]
     if not cards:
         return CardState(interval=None, reps=0, lapses=0, queue=None)
@@ -689,7 +689,7 @@ def _card_state(snapshot: DeckSnapshot, note_id: int) -> CardState:
     return CardState(interval=card.interval, reps=card.reps, lapses=card.lapses, queue=card.queue)
 
 
-def headword_index(snapshot: DeckSnapshot) -> HeadwordIndex:
+def headword_index(snapshot: Pull.DeckSnapshot) -> HeadwordIndex:
     """Index every vocabulary note by its own word forms and by lemma.
 
     Duplicate notes for one lemma are kept separate: a known ``мочь`` note
@@ -706,7 +706,9 @@ def headword_index(snapshot: DeckSnapshot) -> HeadwordIndex:
         if not forms or not value:
             continue
         note_examples = tuple(
-            clean_text(note.text(field)).strip() for field in SENTENCE_EXAMPLES if clean_text(note.text(field)).strip()
+            Morphology.clean_text(note.text(field)).strip()
+            for field in SENTENCE_EXAMPLES
+            if Morphology.clean_text(note.text(field)).strip()
         )
         interval, reps, lapses, queue = _card_state(snapshot, note.id)
         headword = HeadwordNote(
@@ -735,7 +737,7 @@ def headword_index(snapshot: DeckSnapshot) -> HeadwordIndex:
         for headword in group_notes:
             group_examples.extend(headword.examples)
             for example in headword.examples:
-                example_lemmas.update(lemma(token) for token in tokenize(example))
+                example_lemmas.update(Morphology.lemma(token) for token in tokenize(example))
         by_lemma[value] = HeadwordGroup(
             lemma=value,
             notes=tuple(group_notes),
@@ -887,7 +889,9 @@ def _covered(value: str, related: tuple[str, ...], headwords: dict[str, Headword
     """Covered when the actual lemma appears in two distinct related examples."""
     for relation in related:
         headword = headwords[relation]
-        count = sum(1 for example in headword.examples if value in {lemma(token) for token in tokenize(example)})
+        count = sum(
+            1 for example in headword.examples if value in {Morphology.lemma(token) for token in tokenize(example)}
+        )
         if count >= 2:
             return True, count
     return False, 0
@@ -931,14 +935,14 @@ class EvidenceRows(NamedTuple):
     skipped: Counter[str]
 
 
-def _collect_evidence(mining: DeckSnapshot) -> EvidenceRows:
+def _collect_evidence(mining: Pull.DeckSnapshot) -> EvidenceRows:
     evidence: dict[str, list[Evidence]] = {}
     pos_by_lemma: dict[str, str] = {}
     total_tokens = 0
     skipped: Counter[str] = Counter()
     for note in mining.notes:
-        ru = clean_text(note.text("Front")).strip()
-        en = clean_text(note.text("Back")).strip()
+        ru = Morphology.clean_text(note.text("Front")).strip()
+        en = Morphology.clean_text(note.text("Back")).strip()
         tokens = tokenize(ru)
         total_tokens += len(tokens)
         readings = _note_readings(tokens, skipped)
@@ -1002,7 +1006,7 @@ class CandidateContext:
     related_by_lemma: dict[str, tuple[str, ...]]
     dictionary: Dictionary
     index: HeadwordIndex
-    mining: DeckSnapshot
+    mining: Pull.DeckSnapshot
     pos_by_lemma: dict[str, str]
 
 
@@ -1062,14 +1066,14 @@ def _candidate_for(value: str, classification: str, context: CandidateContext) -
 
 
 def analyze_mining(
-    mining: DeckSnapshot,
-    words: DeckSnapshot,
+    mining: Pull.DeckSnapshot,
+    words: Pull.DeckSnapshot,
     *,
     dictionary: Dictionary | None = None,
     known_days: int = KNOWN_DAYS,
 ) -> MiningAnalysis:
     """Classify every content word in the mining deck against the word deck."""
-    dictionary = dictionary or Dictionary()
+    dictionary = dictionary or Dictionary.empty()
     index = headword_index(words)
     rows = _collect_evidence(mining)
     classification = _classify(rows.evidence, index, dictionary, rows.pos_by_lemma)
@@ -1097,14 +1101,14 @@ def analyze_mining(
     return MiningAnalysis(candidates=tuple(candidates), headwords=index, stats=stats)
 
 
-def _representative_reading(value: str, items: list[Evidence], mining: DeckSnapshot) -> Reading | None:
+def _representative_reading(value: str, items: list[Evidence], mining: Pull.DeckSnapshot) -> Reading | None:
     """The reading of ``value`` from its best evidence sentence."""
     if not items:
         return None
     note = mining.note_index.get(items[0].mining_note_id)
     if note is None:
         return None
-    for token in tokenize(clean_text(note.text("Front"))):
+    for token in tokenize(Morphology.clean_text(note.text("Front"))):
         reading = content_reading(token)
         if reading and reading.lemma == value:
             return reading

@@ -17,11 +17,11 @@ from pathlib import Path
 from typing import Any
 
 from anki_deck_audit.ankiconnect import AnkiConnect
-from anki_deck_audit.corpus import TatoebaCorpus, select_diverse
+from anki_deck_audit.corpus import Corpus
 from anki_deck_audit.mining import headword_lemma
 from anki_deck_audit.mining_apply import note_fields
-from anki_deck_audit.morph import normalized_words, paradigm, strip_stress
-from anki_deck_audit.pull import pull_deck_state
+from anki_deck_audit.morphology import Morphology
+from anki_deck_audit.pull import Pull
 from anki_deck_audit.sentences import tag_pos_family
 
 UNRANKED = 10**9
@@ -34,19 +34,19 @@ ETO_FORMS = {"это"}
 
 
 def forms_for(lemma: str, word: str, tag: str = "") -> list[str]:
-    forms = {strip_stress(word).lower(), strip_stress(lemma).lower()}
-    for form in paradigm(lemma, tag_pos_family(tag)):
+    forms = {Morphology.strip_stress(word).lower(), Morphology.strip_stress(lemma).lower()}
+    for form in Morphology.paradigm(lemma, tag_pos_family(tag)):
         if form.text:
-            forms.add(strip_stress(form.text).lower())
+            forms.add(Morphology.strip_stress(form.text).lower())
     return sorted(forms)
 
 
 def has_eto(text: str) -> bool:
-    return bool(ETO_FORMS & normalized_words(text))
+    return bool(ETO_FORMS & Morphology.normalized_words(text))
 
 
 def fallback(word: str, tag: str) -> str:
-    word = strip_stress(word)
+    word = Morphology.strip_stress(word)
     if tag in {"nm", "nf", "nn", "n-", "n", "a, n-"}:
         if tag == "n-":
             return f"Мне нравятся {word}."
@@ -77,7 +77,7 @@ def _tier(candidates: list[Any], score0: int, common_max: int, *, target_only: b
     ]
 
 
-def _candidate_pool(corpus: TatoebaCorpus, lemma: str, forms: list[str], common: set[str]) -> list[Any]:
+def _candidate_pool(corpus: Corpus, lemma: str, forms: list[str], common: set[str]) -> list[Any]:
     candidates = corpus.candidates(lemma, forms, common, limit=MAX_CANDIDATES)
     # Real-lemma matches first (homograph == 0), then the same tiers again
     # for sentences whose only match is a homograph, as a last resort.
@@ -139,7 +139,7 @@ class ImproveRequest:
 
 def improve_sentences(request: ImproveRequest) -> int:
     client = AnkiConnect()
-    words = pull_deck_state(client, request.words_deck)
+    words = Pull(client).deck(request.words_deck)
     common = _common_lemmas(words, request.max_other_rank)
 
     selection = json.loads(request.selection_path.read_text(encoding="utf-8"))["updated"]
@@ -149,7 +149,7 @@ def improve_sentences(request: ImproveRequest) -> int:
     live = note_fields(client, note_ids)
 
     print(f"loading corpus from {request.corpus_dir} ...", file=sys.stderr)
-    corpus = TatoebaCorpus.load(request.corpus_dir)
+    corpus = Corpus.load(request.corpus_dir)
 
     sentences: dict[str, dict[str, str]] = {}
     stats = {"notes": 0, "three": 0, "two": 0, "one": 0, "zero": 0, "replaced": 0, "eto_left": 0}
@@ -162,7 +162,7 @@ def improve_sentences(request: ImproveRequest) -> int:
         tag = fields.get("Tag", "").strip()
         forms = forms_for(item["lemma"], word, tag)
         pool = _candidate_pool(corpus, item["lemma"], forms, common)
-        chosen = select_diverse(pool, forms, SENTENCES_PER_NOTE)
+        chosen = Corpus.select_diverse(pool, forms, SENTENCES_PER_NOTE)
         stats["notes"] += 1
         stats[{3: "three", 2: "two", 1: "one", 0: "zero"}[len(chosen)]] += 1
         patch = _patch_slots(chosen, fields, word, tag, stats)

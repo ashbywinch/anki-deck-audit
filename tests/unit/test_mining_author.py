@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from anki_deck_audit.dictionary import Dictionary, Entry
+from anki_deck_audit.dictionary import Dictionary
 from anki_deck_audit.mining import Candidate, Evidence
 from anki_deck_audit.mining_author import (
     author_candidates,
@@ -61,37 +61,39 @@ def candidate(
 
 def dictionary() -> Dictionary:
     return Dictionary(
-        {
-            "надеть": Entry(
-                bare="надеть",
-                accented="наде'ть",
-                translations_en="put on",
-                pos="VERB",
-                forms={"past_m": "наде'л", "past_f": "наде'ла", "past_pl": "наде'ли"},
-            ),
-            "цена": Entry(
-                bare="цена",
-                accented="цена'",
-                translations_en="price",
-                pos="NOUN",
-                gender="femn",
-                forms={"sg_nom": "цена'", "sg_gen": "цены'", "sg_acc": "це'ну"},
-            ),
-            "важный": Entry(
-                bare="важный",
-                accented="ва'жный",
-                translations_en="important",
-                pos="ADJF",
-                forms={
-                    "decl_m_nom": "ва'жный",
-                    "decl_f_nom": "ва'жная",
-                    "decl_n_nom": "ва'жное",
-                    "short_m": "ва'жен",
-                    "short_f": "важна'",
-                    "short_pl": "важны'",
-                },
-            ),
-        }
+        Dictionary.Entries(
+            {
+                "надеть": Dictionary.Entry(
+                    bare="надеть",
+                    accented="наде'ть",
+                    translations_en="put on",
+                    pos="VERB",
+                    forms={"past_m": "наде'л", "past_f": "наде'ла", "past_pl": "наде'ли"},
+                ),
+                "цена": Dictionary.Entry(
+                    bare="цена",
+                    accented="цена'",
+                    translations_en="price",
+                    pos="NOUN",
+                    gender="femn",
+                    forms={"sg_nom": "цена'", "sg_gen": "цены'", "sg_acc": "це'ну"},
+                ),
+                "важный": Dictionary.Entry(
+                    bare="важный",
+                    accented="ва'жный",
+                    translations_en="important",
+                    pos="ADJF",
+                    forms={
+                        "decl_m_nom": "ва'жный",
+                        "decl_f_nom": "ва'жная",
+                        "decl_n_nom": "ва'жное",
+                        "short_m": "ва'жен",
+                        "short_f": "важна'",
+                        "short_pl": "важны'",
+                    },
+                ),
+            }
+        )
     )
 
 
