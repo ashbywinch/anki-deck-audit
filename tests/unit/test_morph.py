@@ -50,6 +50,16 @@ def test_paradigm_keeps_finite_forms_and_distinct_signatures() -> None:
     assert len({form.signature for form in forms}) == len(forms)
 
 
+def test_paradigm_pos_picks_the_tag_lexeme_not_the_homograph() -> None:
+    # «мочь» is a verb and a noun; «том» a volume and a form of «тот».
+    verb = {form.text for form in paradigm("мочь", frozenset({"INFN", "VERB"}))}
+    assert {"могу", "может", "могут"} <= verb
+    assert "мочами" not in verb
+    noun = {form.text for form in paradigm("том", frozenset({"NOUN"}))}
+    assert {"том", "тома", "томом", "томе"} <= noun
+    assert "те" not in noun
+
+
 def test_read_tokens_includes_adverbs_and_hyphenated_words() -> None:
     words = read_tokens("Когда-то здесь было светло.")
     by_text = {word.text: word for word in words}

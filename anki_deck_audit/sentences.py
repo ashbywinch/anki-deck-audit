@@ -24,7 +24,25 @@ INVARIANT_POS = frozenset({"ADVB", "PRED", "COMP", "PREP", "CONJ", "PRCL", "INTJ
 GENDER_TAGS = {"nm": "masc", "nf": "femn", "nn": "neut"}
 COMMON_GENDER_TAGS = frozenset({"nc"})
 NOUN_TAGS = frozenset({"nm", "nf", "nn", "nc", "n-", "n"})
+ADJECTIVE_TAGS = frozenset({"a", "a, n-"})
+VERB_TAGS = frozenset({"v"})
 CYRILLIC = set("абвгдеёжзийклмнопрстуфхцчшщъыьэюя")
+
+
+def tag_pos_family(tag: str) -> frozenset[str] | None:
+    """The pymorphy3 POS family a deck tag describes, or ``None`` if unknown.
+
+    A bare lemma is often a homograph (``мочь`` verb vs noun, ``том`` volume
+    vs pronoun form); the tag decides which lexeme the examples drill.
+    """
+    tag = tag.strip()
+    if tag in NOUN_TAGS:
+        return frozenset({"NOUN"})
+    if tag in ADJECTIVE_TAGS:
+        return frozenset({"ADJF", "ADJS"})
+    if tag in VERB_TAGS:
+        return frozenset({"INFN", "VERB"})
+    return None
 
 
 @dataclass(frozen=True)
@@ -158,7 +176,7 @@ def _agreement_gender(tokens: list[Word], index: int, number: str | None, case: 
     target_case = case or "nomn"
     best: tuple[int, str] | None = None
     for offset, token in enumerate(tokens):
-        if not token.gender or (token.number and number and token.number != number):
+        if offset == index or not token.gender or (token.number and number and token.number != number):
             continue
         distance = abs(offset - index)
         modifier = token.pos in {"ADJF", "PRTF"} and distance <= 2
@@ -232,13 +250,21 @@ def validate(
     """Every rule the authored set must satisfy before it may be written."""
     findings: list[Finding] = []
     note_id, word = sentence_set.note_id, sentence_set.word
+    tag = fields.get("Tag", "").strip()
     target_lemma = sentence_set.lemma or lemma(word)
-    target_forms = [form for form in paradigm(sentence_set.lemma or word) if form.pos is not None]
+    target_forms = [
+        form for form in paradigm(sentence_set.lemma or word, tag_pos_family(tag)) if form.pos is not None
+    ]
     target_pos = sentence_set.pos or (target_forms[0].pos if target_forms else None)
     # The deck's Tag says what the word is used as: сборная/вселенная are
     # tagged nf but pymorphy sees the adjective they came from. Validate them
     # as nouns so gender agreement is checked against the right paradigm.
-    effective_pos = "NOUN" if fields.get("Tag", "").strip() in NOUN_TAGS else target_pos
+    if tag in NOUN_TAGS:
+        effective_pos = "NOUN"
+    elif tag in ADJECTIVE_TAGS:
+        effective_pos = "ADJF"
+    else:
+        effective_pos = target_pos
     word_reading = read_tokens(word)
     plural_only = bool(word_reading) and word_reading[0].number == "plur"
 

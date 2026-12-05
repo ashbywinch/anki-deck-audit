@@ -13,6 +13,11 @@ sentences, and returns candidates that:
 
 The caller supplies the common-lemma set (the deck's frequency ranks), so
 the example never introduces a word harder than the one being learned.
+
+A sentence whose only match is a homograph—the target surface parses best
+as a different word (``жаль`` is the predicative, not the imperative of
+``жалить``)—ranks after every sentence where the target lemma is the best
+reading.  It is still usable when nothing better exists.
 """
 
 from __future__ import annotations
@@ -37,7 +42,8 @@ _ETO_FORMS = frozenset({"это"})
 class CorpusSentence:
     ru: str
     en: str
-    score: tuple[int, int, int, int, str]
+    # (homograph, hard words, proper names, chars, tokens, sentence id)
+    score: tuple[int, int, int, int, int, str]
 
 
 def _open(path: Path):
@@ -127,6 +133,7 @@ class TatoebaCorpus:
     ) -> list[CorpusSentence]:
         """Short, natural sentences with no harder content words and no names."""
         form_set = {strip_stress(form).lower() for form in forms}
+        target_lemma = strip_stress(lemma).lower().replace("ё", "е")
         ids: set[str] = set()
         for form in form_set:
             ids.update(self._index.get(form, ()))
@@ -136,6 +143,7 @@ class TatoebaCorpus:
             tokens = _tokenize(ru)
             if not any(token.lower() in form_set for token in tokens):
                 continue
+            homograph = 1
             hard = 0
             names = 0
             for token in tokens:
@@ -144,11 +152,15 @@ class TatoebaCorpus:
                     names += 1
                 elif pos in _CONTENT_POS and token_lemma != lemma and token_lemma not in common_lemmas:
                     hard += 1
+                if token.lower() in form_set:
+                    token_lemma = token_lemma.lower().replace("ё", "е")
+                    if token_lemma == target_lemma:
+                        homograph = 0
             out.append(
                 CorpusSentence(
                     ru=ru,
                     en=en,
-                    score=(hard, names, len(ru), len(tokens), sentence_id),
+                    score=(homograph, hard, names, len(ru), len(tokens), sentence_id),
                 )
             )
         out.sort(key=lambda sentence: sentence.score)

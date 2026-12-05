@@ -1,0 +1,99 @@
+{
+ "_why": "Follow-up to the fallback pass: the notes whose gloss/word was corrected still had auto-generated slots that used the old gloss (and настройка still carried the masculine forms of the typo word). Re-author those slots with natural sentences.",
+ "sentences": {
+  "1619783335064": {
+   "Third Exs": "Он изменил настройки телефона.",
+   "Third Tra": "He changed the phone settings.",
+   "Length 3": "30",
+   "Fourth Exs": "Без настройки прибор не работает.",
+   "Fourth Tra": "The device doesn't work without setup.",
+   "Length 4": "33"
+  },
+  "1794746316709": {
+   "Third Exs": "Он занимался запугиванием соседей.",
+   "Third Tra": "He engaged in intimidating his neighbours.",
+   "Length 3": "34",
+   "Fourth Exs": "Любое запугивание запрещено законом.",
+   "Fourth Tra": "Any intimidation is prohibited by law.",
+   "Length 4": "36"
+  },
+  "1794746318604": {
+   "Third Exs": "Он находится под невыездом.",
+   "Third Tra": "He is under a travel ban.",
+   "Length 3": "27",
+   "Fourth Exs": "Невыезд — мера пресечения.",
+   "Fourth Tra": "A travel ban is a preventive measure.",
+   "Length 4": "26"
+  },
+  "1794746320708": {
+   "Third Exs": "Подпитка энергией нужна городу.",
+   "Third Tra": "The city needs an energy supply.",
+   "Length 3": "31",
+   "Fourth Exs": "Он наладил подпитку системы.",
+   "Fourth Tra": "He set up the replenishment of the system.",
+   "Length 4": "28"
+  },
+  "1794746319670": {
+   "Third Exs": "Отключение газа затронуло весь район.",
+   "Third Tra": "The gas shutdown affected the whole district.",
+   "Length 3": "37",
+   "Fourth Exs": "Плановое отключение начнётся утром.",
+   "Fourth Tra": "The scheduled shutdown starts in the morning.",
+   "Length 4": "35"
+  },
+  "1794746324886": {
+   "Third Exs": "Уточнение маршрута заняло время.",
+   "Third Tra": "Clarifying the route took time.",
+   "Length 3": "32",
+   "Fourth Exs": "Без уточнения данных вывод ошибочен.",
+   "Fourth Tra": "Without clarifying the data, the conclusion is wrong.",
+   "Length 4": "36"
+  },
+  "1794746319493": {
+   "Third Exs": "Отряд ополченцев держал оборону.",
+   "Third Tra": "A detachment of militiamen held the defence.",
+   "Length 3": "32",
+   "Fourth Exs": "Молодой ополченец получил награду.",
+   "Fourth Tra": "The young militiaman received a medal.",
+   "Length 4": "34"
+  },
+  "1794746322118": {
+   "First Exs": "Зимой он носит пуховик.",
+   "First Tra": "In winter he wears a parka.",
+   "Length 1": "23",
+   "Third Exs": "У меня нет тёплого пуховика.",
+   "Third Tra": "I don't have a warm parka.",
+   "Length 3": "28",
+   "Fourth Exs": "Пуховик висит в шкафу.",
+   "Fourth Tra": "The parka hangs in the wardrobe.",
+   "Length 4": "22"
+  },
+  "1794746321481": {
+   "Third Exs": "Ремонт привода занял день.",
+   "Third Tra": "Repairing the drive took a day.",
+   "Length 3": "26",
+   "Fourth Exs": "Он проверил привод перед поездкой.",
+   "Fourth Tra": "He checked the drive before the trip.",
+   "Length 4": "34"
+  },
+  "1794746323637": {
+   "Third Exs": "Он передал дела сменщику.",
+   "Third Tra": "He handed the work over to his replacement.",
+   "Length 3": "25",
+   "Fourth Exs": "Без сменщика работать тяжело.",
+   "Fourth Tra": "It's hard to work without a relief worker.",
+   "Length 4": "29"
+  },
+  "1794746324525": {
+   "First Exs": "Ультраправого не пустили на дебаты.",
+   "First Tra": "The far-right candidate was kept out of the debate.",
+   "Length 1": "35",
+   "Third Exs": "Партия ультраправых набрала голоса.",
+   "Third Tra": "The far-right party won votes.",
+   "Length 3": "35",
+   "Fourth Exs": "Он говорил об ультраправом.",
+   "Fourth Tra": "He spoke about the far-right man.",
+   "Length 4": "27"
+  }
+ }
+}

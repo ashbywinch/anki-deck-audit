@@ -195,19 +195,30 @@ class WordForm:
         return (self.pos, self.gender, self.number, self.case, self.tense, self.person)
 
 
-def paradigm(word: str) -> list[WordForm]:
+def paradigm(word: str, pos: frozenset[str] | None = None) -> list[WordForm]:
     """Every inflected form of ``word``, deduplicated and in dictionary order.
 
     Participles and gerunds are excluded: sentence sets drill the finite
     forms (conjugations, cases, genders), not the verbal adjectives.
+
+    A bare lemma can be a homograph (``мочь`` is both the verb and a noun,
+    ``том`` both a volume and a pronoun form).  ``pos`` selects the lexeme
+    whose part of speech is in that set, so the caller's deck tag wins over
+    pymorphy3's default reading.
     """
     parsed = analyzer().parse(strip_stress(word).strip().lower())
     if not parsed:
         return []
-    best = parsed[0]
+    if pos is not None:
+        best = next((parse for parse in parsed if str(parse.tag.POS) in pos), None)
+        if best is None:
+            return []
+        family = set(pos)
+    else:
+        best = parsed[0]
+        family = {str(best.tag.POS)}
     if best.tag.POS is None:
         return []
-    family = {str(best.tag.POS)}
     if family & {"INFN", "VERB"}:
         family |= {"INFN", "VERB"}
     seen: set[tuple[str, tuple[str | None, ...]]] = set()

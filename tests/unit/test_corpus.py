@@ -54,3 +54,19 @@ def test_select_diverse_prefers_different_target_surfaces(tmp_path: Path) -> Non
     chosen = select_diverse(candidates, {"куст", "куста", "кусты"}, 2)
     assert len(chosen) == 2
     assert len({candidate.ru for candidate in chosen}) == 2
+
+
+def test_homograph_only_matches_rank_last(tmp_path: Path) -> None:
+    # «жаль» is the predicative ("a pity"), but it is also the shape of
+    # жа́лить's imperative.  A sentence where the target parses best as the
+    # lemma must beat a homograph even when it contains a harder word.
+    (tmp_path / "rus_sentences.tsv").write_text(
+        "1\trus\tЖаль.\n2\trus\tОсы жалят.\n", encoding="utf-8"
+    )
+    (tmp_path / "rus-eng_links.tsv").write_text("1\t11\n2\t12\n", encoding="utf-8")
+    (tmp_path / "eng_sentences.tsv").write_text(
+        "11\teng\tThat's a pity.\n12\teng\tWasps sting.\n", encoding="utf-8"
+    )
+    corpus = TatoebaCorpus.load(tmp_path)
+    candidates = corpus.candidates("жалить", {"жаль", "жалят"}, set())
+    assert [candidate.ru for candidate in candidates] == ["Осы жалят.", "Жаль."]

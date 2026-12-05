@@ -176,6 +176,34 @@ def test_lemma_override_resolves_a_homograph() -> None:
     assert validate(sentence, noun) == []
 
 
+def test_verb_tag_picks_the_verb_lexeme_of_a_homograph() -> None:
+    # «мочь» is also a noun, so the bare lemma's paradigm used to be the
+    # noun (мочами, мочи…).  The deck tag must pick the verb lexeme.
+    note = fields(
+        "мочь",
+        "v",
+        first="Я могу писать.",
+        **{
+            "Second Exs": "Я могу прийти завтра.",
+            "Second Tra": "I can come tomorrow.",
+            "Third Exs": "Он может помочь.",
+            "Third Tra": "He can help.",
+            "Fourth Exs": "Они могут петь.",
+            "Fourth Tra": "They can sing.",
+        },
+    )
+    sentence = SentenceSet(
+        note_id=1,
+        word="мочь",
+        sentences=(
+            Sentence(slot=2, ru="Я могу прийти завтра.", en="I can come tomorrow."),
+            Sentence(slot=3, ru="Он может помочь.", en="He can help."),
+            Sentence(slot=4, ru="Они могут петь.", en="They can sing."),
+        ),
+    )
+    assert validate(sentence, note) == []
+
+
 def test_pos_override_treats_a_particle_as_invariant() -> None:
     particle = fields("всего́", "part")
     sentence = SentenceSet(

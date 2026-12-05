@@ -133,3 +133,60 @@ proved it. No later phase depends on a later one.
   mining-verify` checked every created note, every updated note, 2,440
   suspended cards, and the TTS templates with 0 failures. A normal AnkiWeb
   sync was requested after the canary, the full batch, and the manual sets.
+## Phase 11 — Homograph example sweep
+
+- **Input**: vocabulary notes whose examples matched a homograph surface
+  instead of the deck word (`жаль`/`жа́лить`, `забрал`/`забра́ло`,
+  `примет`/`приме́та`, `тест`/`те́сто`, `виски`/`висо́к`, `мочи`/`мочь`,
+  `мести`/`месть`, `том`/`тот`), plus notes whose examples used the wrong
+  lexeme of a homograph lemma (`род`, `течь`, `на́сыпь`, `пропа́сть`,
+  `влюблённый`, `желающий`, `учащийся`, `отдыхающий`).
+- **Output**: 34 notes corrected — `жа́лить` plus 33 swept notes — with
+  translations and `Length` fields updated. Every replaced slot was
+  unreviewed; all replacements are ≤39 characters, so the cards stay in
+  their short-sentence decks (two pre-existing medium-band mismatches
+  became consistent).
+- **Code**: the deck tag now selects the homograph lexeme for both the
+  candidate form sheet and the sentence gate; a homograph-only corpus match
+  ranks last; the target token no longer counts as its own agreement marker.
+- **Gate**: `make test` 106 passed (new corpus/morph/sentence regressions);
+  live fields match both fix files; normal AnkiWeb sync.
+
+## Phase 12 — Fallback hygiene
+
+- **Input**: 154 examples carrying Tatoeba/fallback stress marks across
+  142 notes — mostly ``Мне нравится X`` / ``Он говорил X`` fallbacks that
+  embedded the stressed ``Word`` field, plus a few real sentences.
+- **Output**: every example is stress-free; 122 rare words with no corpus
+  candidate got a hand-written sentence (access, gender and meaning checked
+  against the note); the adverb frames and the ``рог`` slot (which held the
+  unrelated ``дорог``) were re-authored; duplicate translations were
+  separated.  The nominalised adjective duplicates ``пожилое``/``старое``
+  were deleted (their ``пожилой``/``старый`` notes remain), ``настроика``
+  became ``настро́йка``, and clear gloss defects (``запугивание``,
+  ``невыезд``, ``подпитка``, ``отключение``, ``уточнение``,
+  ``незначительно``) were corrected; a follow-up re-authored the
+  auto-generated slots that still used an old gloss or the typo word.
+- **Code**: ``fallback()`` strips the stress it used to copy from ``Word``.
+- **Gate**: ``make test`` 106 passed; live re-read shows 0 stress marks,
+  142/142 patches applied, both duplicates gone; normal AnkiWeb sync.
+
+## Phase 13 — Generated-filler sweep
+
+- **Input**: 584 auto-generated example slots across 318 notes
+  (``У меня нет X``, ``Я вижу X``, ``Мне нравится X``, ``Мы говорим о X``,
+  ``Он гордится X``, ``Он говорил X``, ``Я дал это X``).  The corpus has
+  no alternative for 519 of them; 281 notes already had 2–3 real examples.
+- **Output**: all 584 slots replaced with hand-written sentences, so every
+  note keeps four examples.  589 slots were written across 317 notes
+  (583 filler slots plus six slots on the two typo notes that needed the
+  wrong-word example replaced).  No slot was cleared or suspended.
+- **Data fixes**: ``карабль`` → ``кора́бль`` (ship), ``мусорк`` →
+  ``мусо́рка`` (bin), and the wrong glosses those notes carried
+  (``герметичность``, ``прихватизация``, ``срочник``, ``суперяхта``,
+  ``тренд``, ``постоянность``, ``облом``, ``кругосветка``, ``мурашки``,
+  ``правду-матка``, ``электростеклоподъёмник``, ``присяжный``).
+- **Gate**: ``make test`` 108 passed; live re-read shows 317/317 patches
+  applied, 0 generated filler slots, 0 stress marks, no duplicate
+  Russian/English in a note, and no card in a length band that disagrees
+  with its ``Length N``; normal AnkiWeb sync.

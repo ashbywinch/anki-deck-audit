@@ -119,7 +119,10 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
   contrasts at least three distinct form signatures. Nouns need gender
   agreement; common-gender nouns need both masculine and feminine; adjectives
   must contrast gender/number. Duplicate Russian or English text is a
-  finding. Nothing is written while a finding stands.
+  finding. Nothing is written while a finding stands. The deck tag selects
+  the lexeme of a homograph lemma (`мочь` verb vs noun, `том` volume vs
+  `тот`, `мести` sweep vs `месть`) for both the form sheet and this gate;
+  the target token is never counted as its own agreement marker.
 - **Card routing**: new listening cards (ords 4/6/8) go to
   `…::Аудирование::1. Short Sentences`; speaking cards (ords 5/7/9) to
   `…::Говорение::1. Short Sentences`. Cards already in a deck (the older
@@ -248,7 +251,14 @@ human-written Tatoeba sentences (`corpus.py`):
 - short (≤48 chars/9 words), English translation present;
 - no exact ``это`` token;
 - no other content word outside the deck's top-3,000 frequency set;
-- proper names are penalised (used only when no name-free candidate exists).
+- proper names are penalised (used only when no name-free candidate exists);
+- a homograph-only match ranks last: ``жаль`` is the predicative (“a
+  pity”), not the imperative of ``жа́лить``, so the corpus prefers a real
+  sting sentence even when it carries one harder word.
+- the tag-selected paradigm supplies the candidate forms, so a verb note
+  never pulls a noun homograph (``мочь``/``моча``, ``мести``/``месть``,
+  ``том``/``тот``).  Nominalised participles (``желающий``, ``учащийся``,
+  ``отдыхающий``) lemmatise to their verb and are authored manually.
 
 `improve-sentences` writes a `sentences` patch; `mine-fix` applies it in
 place.  A field update that fills a formerly empty slot creates a card in
@@ -259,9 +269,19 @@ relational adjectives the corpus has nothing, so
 example and generates nominative/genitive/prepositional variants of that
 same collocation (антенный провод, белковый порошок, номерной знак,
 затяжной дождь, ракетный двигатель).  The last 232 exact-``это`` mining
-slots were rewritten to concrete objects or need-frames.  Final check:
-**0 exact ``это`` tokens in both batches**, and the low-word notes keep
-four examples with suspended listening word cards.
+slots were rewritten to concrete objects or need-frames.  The last
+fallback frames had embedded the stressed ``Word`` field
+(``Мне нравится струя́``): the fallback now strips the stress, the 154
+marked slots are clean, and the 122 rare words with no corpus candidate
+were re-authored by hand; clear gloss/typo defects in that batch and the
+nominalised duplicates ``пожилое``/``старое`` were corrected.  The last
+584 auto-generated filler slots (318 notes) were then replaced with
+hand-written sentences — no note keeps ``У меня нет X`` / ``Я вижу X``
+filler; the two typo headwords ``карабль``/``мусорк`` became
+``кора́бль``/``мусо́рка`` and their wrong glosses were fixed.  Final check:
+**0 exact ``это`` tokens in both batches**, **0 generated filler slots**,
+and the low-word notes keep four examples with suspended listening word
+cards.
 
 ## Key decisions
 

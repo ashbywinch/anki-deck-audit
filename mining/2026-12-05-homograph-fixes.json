@@ -1,0 +1,287 @@
+{
+ "_why": "Sweep of notes whose examples teach a homograph instead of the deck word (жаль/жалить, забрал/забрало, примет/примета, тест/тесто, виски/висок, мочи/мочь, мести/месть, том/тот, ...), plus notes whose examples used the wrong lexeme of a homograph lemma (род/родиться, течь/течь, насыпь/насыпать, пропасть/пропасть, влюблённый/влюбить, желающий/желать, учащийся/учиться, отдыхающий/отдыхать).",
+ "sentences": {
+  "1619783330318": {
+   "Second Exs": "На лбу выступил холодный пот.",
+   "Second Tra": "Cold sweat broke out on his forehead.",
+   "Length 2": "29"
+  },
+  "1619783330528": {
+   "Second Exs": "Я мою посуду после ужина.",
+   "Second Tra": "I wash the dishes after dinner.",
+   "Length 2": "25",
+   "Third Exs": "Она мыла окна всё утро.",
+   "Third Tra": "She washed the windows all morning.",
+   "Length 3": "23",
+   "Fourth Exs": "Вчера мы мыли машину.",
+   "Fourth Tra": "Yesterday we washed the car.",
+   "Length 4": "21"
+  },
+  "1619783330871": {
+   "Second Exs": "Влюблённая пара гуляла по парку.",
+   "Second Tra": "A couple in love walked in the park.",
+   "Length 2": "32",
+   "Third Exs": "Влюблённые не замечают времени.",
+   "Third Tra": "Lovers don't notice time.",
+   "Length 3": "31",
+   "Fourth Exs": "Он был влюблён в неё.",
+   "Fourth Tra": "He was in love with her.",
+   "Length 4": "21"
+  },
+  "1619783331062": {
+   "Second Exs": "Он съел добрую треть пирога.",
+   "Second Tra": "He ate a good third of the pie.",
+   "Length 2": "28"
+  },
+  "1619783331169": {
+   "Second Exs": "Он привык мыслить самостоятельно.",
+   "Second Tra": "He is used to thinking for himself.",
+   "Length 2": "33"
+  },
+  "1619783331369": {
+   "Third Exs": "Из крана течёт вода.",
+   "Third Tra": "Water is flowing from the tap.",
+   "Length 3": "20",
+   "Fourth Exs": "Вода текла по стене.",
+   "Fourth Tra": "Water was running down the wall.",
+   "Length 4": "20"
+  },
+  "1619783331643": {
+   "Third Exs": "В нашем городе много кружков.",
+   "Third Tra": "There are many clubs in our city.",
+   "Length 3": "29",
+   "Fourth Exs": "Она рассказала о своём кружке.",
+   "Fourth Tra": "She talked about her club.",
+   "Length 4": "30"
+  },
+  "1619783331666": {
+   "Third Exs": "Договор найма квартиры уже подписан.",
+   "Third Tra": "The apartment lease has already been signed.",
+   "Length 3": "36",
+   "Fourth Exs": "Долгосрочный наём жилья стоит дорого.",
+   "Fourth Tra": "Long-term renting of housing is expensive.",
+   "Length 4": "37"
+  },
+  "1619783331724": {
+   "Second Exs": "Не пускай собаку на кухню.",
+   "Second Tra": "Don't let the dog into the kitchen.",
+   "Length 2": "26"
+  },
+  "1619783332109": {
+   "Second Exs": "Прошлая неделя была очень дождливой.",
+   "Second Tra": "Last week was very rainy.",
+   "Length 2": "36",
+   "Third Exs": "В прошлом году мы ездили в деревню.",
+   "Third Tra": "Last year we went to the country.",
+   "Length 3": "35",
+   "Fourth Exs": "Прошлые выходные я провёл дома.",
+   "Fourth Tra": "I spent last weekend at home.",
+   "Length 4": "31"
+  },
+  "1619783333038": {
+   "Second Exs": "Желающие записались заранее.",
+   "Second Tra": "Those who wanted to signed up in advance.",
+   "Length 2": "28",
+   "Third Exs": "Помогите этому желающему войти.",
+   "Third Tra": "Help this person who wants to come in.",
+   "Length 3": "31",
+   "Fourth Exs": "Список желающих уже готов.",
+   "Fourth Tra": "The list of applicants is ready.",
+   "Length 4": "26"
+  },
+  "1619783333167": {
+   "Second Exs": "Он потёр висок рукой.",
+   "Second Tra": "He rubbed his temple with his hand.",
+   "Length 2": "21",
+   "Third Exs": "Пульс бился у виска.",
+   "Third Tra": "A pulse throbbed at his temple.",
+   "Length 3": "20",
+   "Fourth Exs": "Волосы прилипли к вискам.",
+   "Fourth Tra": "His hair stuck to his temples.",
+   "Length 4": "25"
+  },
+  "1619783333320": {
+   "Second Exs": "Я привык к этим часам.",
+   "Second Tra": "I'm used to this watch.",
+   "Length 2": "22"
+  },
+  "1619783333344": {
+   "Second Exs": "Он говорил с послом.",
+   "Second Tra": "He spoke with the ambassador.",
+   "Length 2": "20"
+  },
+  "1619783333384": {
+   "Second Exs": "Жидкое тесто растекается по столу.",
+   "Second Tra": "Liquid dough spreads across the table.",
+   "Length 2": "34",
+   "Third Exs": "Она раскатала тесто тонко.",
+   "Third Tra": "She rolled the dough out thinly.",
+   "Length 3": "26",
+   "Fourth Exs": "Из теста пекут хлеб.",
+   "Fourth Tra": "Bread is baked from dough.",
+   "Length 4": "20"
+  },
+  "1619783333502": {
+   "Third Exs": "Я не могу прийти сегодня.",
+   "Third Tra": "I can't come today.",
+   "Length 3": "25",
+   "Fourth Exs": "Ты можешь мне помочь?",
+   "Fourth Tra": "Can you help me?",
+   "Length 4": "21"
+  },
+  "1619783333623": {
+   "Third Exs": "Он стоит у окна.",
+   "Third Tra": "He is standing by the window.",
+   "Length 3": "16"
+  },
+  "1619783333660": {
+   "Second Exs": "Толстый том лежал на столе.",
+   "Second Tra": "A thick volume lay on the table.",
+   "Length 2": "27",
+   "Third Exs": "Я жду второго тома.",
+   "Third Tra": "I'm waiting for the second volume.",
+   "Length 3": "19",
+   "Fourth Exs": "Я доволен этим томом.",
+   "Fourth Tra": "I'm pleased with this volume.",
+   "Length 4": "21"
+  },
+  "1619783333821": {
+   "Second Exs": "Я мету пол каждый вечер.",
+   "Second Tra": "I sweep the floor every evening.",
+   "Length 2": "24",
+   "Third Exs": "Она мела двор всё утро.",
+   "Third Tra": "She swept the yard all morning.",
+   "Length 3": "23",
+   "Fourth Exs": "Мы мели коридор вместе.",
+   "Fourth Tra": "We swept the corridor together.",
+   "Length 4": "23"
+  },
+  "1619783333970": {
+   "Second Exs": "Отдыхающие загорали на пляже.",
+   "Second Tra": "Holidaymakers sunbathed on the beach.",
+   "Length 2": "29",
+   "Third Exs": "Он помог усталому отдыхающему.",
+   "Third Tra": "He helped a tired holidaymaker.",
+   "Length 3": "30",
+   "Fourth Exs": "Здесь много отдыхающих.",
+   "Fourth Tra": "There are many holidaymakers here.",
+   "Length 4": "23"
+  },
+  "1619783334131": {
+   "Second Exs": "Я вешу семьдесят килограммов.",
+   "Second Tra": "I weigh seventy kilograms.",
+   "Length 2": "29"
+  },
+  "1619783334237": {
+   "Second Exs": "Учитель похвалил учащегося.",
+   "Second Tra": "The teacher praised the student.",
+   "Length 2": "27",
+   "Third Exs": "Каждому учащемуся нужен учебник.",
+   "Third Tra": "Every student needs a textbook.",
+   "Length 3": "32",
+   "Fourth Exs": "Список учащихся уже готов.",
+   "Fourth Tra": "The list of students is ready.",
+   "Length 4": "26"
+  },
+  "1619783334553": {
+   "Second Exs": "Определи род слова.",
+   "Second Tra": "Determine the gender of the word.",
+   "Length 2": "19",
+   "Third Exs": "В русском языке три рода.",
+   "Third Tra": "There are three genders in Russian.",
+   "Length 3": "25",
+   "Fourth Exs": "Каждый род имеет свои правила.",
+   "Fourth Tra": "Every kind has its own rules.",
+   "Length 4": "30"
+  },
+  "1794746312981": {
+   "Second Exs": "Ключи пропали вчера вечером.",
+   "Second Tra": "The keys disappeared yesterday evening.",
+   "Length 2": "28",
+   "Third Exs": "Он пропадёт без работы.",
+   "Third Tra": "He'll be lost without work.",
+   "Length 3": "23",
+   "Fourth Exs": "Она пропала на два дня.",
+   "Fourth Tra": "She disappeared for two days.",
+   "Length 4": "23"
+  },
+  "1794746313148": {
+   "First Exs": "Животный мир очень разнообразен.",
+   "First Tra": "The animal world is very diverse.",
+   "Length 1": "32",
+   "Second Exs": "Животные жиры вредны для сердца.",
+   "Second Tra": "Animal fats are bad for the heart.",
+   "Length 2": "32",
+   "Third Exs": "Животная клетка не имеет стенки.",
+   "Third Tra": "An animal cell has no wall.",
+   "Length 3": "32",
+   "Fourth Exs": "У него животный страх.",
+   "Fourth Tra": "He feels an animal fear.",
+   "Length 4": "22"
+  },
+  "1794746314137": {
+   "Second Exs": "Он верит в приметы.",
+   "Second Tra": "He believes in omens.",
+   "Length 2": "19",
+   "Third Exs": "Не верь этой примете.",
+   "Third Tra": "Don't believe that omen.",
+   "Length 3": "21"
+  },
+  "1794746314379": {
+   "Fourth Exs": "Резкий скачок цен удивил всех.",
+   "Fourth Tra": "The sharp jump in prices surprised everyone.",
+   "Length 4": "30"
+  },
+  "1794746314574": {
+   "Fourth Exs": "Они узнают правду завтра.",
+   "Fourth Tra": "They will learn the truth tomorrow.",
+   "Length 4": "25"
+  },
+  "1794746316548": {
+   "Second Exs": "Рыцарь опустил забрало.",
+   "Second Tra": "The knight lowered his visor.",
+   "Length 2": "23",
+   "Third Exs": "Стальное забрало блестело на солнце.",
+   "Third Tra": "The steel visor gleamed in the sun.",
+   "Length 3": "36",
+   "Fourth Exs": "В забрале была узкая щель.",
+   "Fourth Tra": "There was a narrow slit in the visor.",
+   "Length 4": "26"
+  },
+  "1794746318568": {
+   "Second Exs": "Мы шли по узкой насыпи.",
+   "Second Tra": "We walked along the narrow embankment.",
+   "Length 2": "23",
+   "Third Exs": "Путь укрепили каменной насыпью.",
+   "Third Tra": "The path was reinforced with a stone embankment.",
+   "Length 3": "31",
+   "Fourth Exs": "Высокая насыпь закрывала вид.",
+   "Fourth Tra": "A high embankment blocked the view.",
+   "Length 4": "29"
+  },
+  "1794746320068": {
+   "Second Exs": "Она пасёт овец в горах.",
+   "Second Tra": "She grazes sheep in the mountains.",
+   "Length 2": "23"
+  },
+  "1794746323222": {
+   "First Exs": "В горах сошёл сель.",
+   "First Tra": "A mudflow came down in the mountains.",
+   "Length 1": "19",
+   "Second Exs": "Последствия селя были ужасны.",
+   "Second Tra": "The aftermath of the mudflow was terrible.",
+   "Length 2": "29",
+   "Third Exs": "Дорогу завалило грязевым селем.",
+   "Third Tra": "The road was buried by a mudflow.",
+   "Length 3": "31",
+   "Fourth Exs": "Весной в горах бывают сели.",
+   "Fourth Tra": "In spring there are mudflows in the mountains.",
+   "Length 4": "27"
+  },
+  "1794746323302": {
+   "Fourth Exs": "Вся страна скорбит о нём.",
+   "Fourth Tra": "The whole country mourns him.",
+   "Length 4": "25"
+  }
+ }
+}

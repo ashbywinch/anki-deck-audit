@@ -1,0 +1,19 @@
+{
+  "_why": "жа́лить (to sting) was mined from 'Мне жаль вас разочаровывать': pymorphy3 reads жаль as the imperative of жа́лить, but all four examples use the predicative жаль (pity). Replace them with sting sentences contrasting present singular/plural and past feminine/plural.",
+  "sentences": {
+    "1794746312702": {
+      "First Exs": "Оса больно жалит.",
+      "First Tra": "A wasp stings painfully.",
+      "Length 1": "17",
+      "Second Exs": "Пчёлы жалят, если их трогать.",
+      "Second Tra": "Bees sting if you touch them.",
+      "Length 2": "29",
+      "Third Exs": "В детстве меня часто жалили пчёлы.",
+      "Third Tra": "As a child, bees often stung me.",
+      "Length 3": "34",
+      "Fourth Exs": "Меня жалила пчела.",
+      "Fourth Tra": "A bee stung me.",
+      "Length 4": "18"
+    }
+  }
+}
