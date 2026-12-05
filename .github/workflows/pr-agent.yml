@@ -70,7 +70,7 @@ jobs:
           OPENAI_KEY: ${{ secrets.CLOUDFLARE_AIGATEWAY_TOKEN }}
           OPENAI_BASE_URL: https://gateway.ai.cloudflare.com/v1/e21a5be58ac1e8f7d5619539feb2dc3d/default/compat
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_AGENT_CONFIG_BRANCH: main
+          PR_AGENT_CONFIG_BRANCH: pr-agent-config
 
   verify:
     # A SEPARATE job that runs AFTER the bot job completes: GitHub does not
