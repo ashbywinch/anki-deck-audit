@@ -65,7 +65,7 @@ omit = ["*/__main__.py", "*/cli.py"]  # entry points — the Typer app and its h
 
 # Type checker config: the standalone pyrefly.toml is the single source —
 # top-level keys, no [pyrefly] wrapper. The baseline lock lives in
-# scripts/pyrefly-lock.py (see the type-checker bullet) — pyrefly's OWN
+# scripts/pyrefly_lock.py (see the type-checker bullet) — pyrefly's OWN
 # baseline is one-way and misses stale entries.
 
 # ALTERNATIVE — basedpyright (config-driven, no subcommand; scope with
