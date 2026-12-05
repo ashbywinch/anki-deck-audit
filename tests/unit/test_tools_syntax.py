@@ -14,6 +14,7 @@ does cannot be caught by running the gate locally, because nothing imports
 from __future__ import annotations
 
 import ast
+import importlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,3 +28,14 @@ def test_the_tooling_scripts_parse_on_the_ci_runner() -> None:
             filename=str(path),
             feature_version=RUNNER_FLOOR,
         )
+
+
+def test_the_tools_import_without_running_their_entry_point() -> None:
+    """A `__main__` block indented into the class runs at import and dies with a
+    NameError — the defect that broke check_review_posted.py after a refactor, and
+    with it every pull request's verify job."""
+    for module, expected in (
+        ("tools.action_pins", "ActionPins"),
+        ("tools.check_review_posted", "CheckReviewPosted"),
+    ):
+        assert isinstance(vars(importlib.import_module(module))[expected], type)
