@@ -88,7 +88,7 @@ jobs:
       # SECURITY: checkout the DEFAULT branch, not the PR head — the script
       # runs with GITHUB_TOKEN, and a PR could replace tools/check_review_posted.py
       # with code that exfiltrates it. python3 -I only blocks stdlib shadowing.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.repository.default_branch }}
       - name: Fail loud if no review covers the head commit
