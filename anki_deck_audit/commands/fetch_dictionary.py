@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download the OpenRussian CSV tables used for stress and glosses.
 
-The tables are too large to commit (about 22 MB).  ``make dictionary``
+The tables are too large to commit (about 22 MB).  ``anki-deck-audit dictionary``
 downloads them into ``data/dictionary/``; ``data/`` is gitignored.  The
 analysis resolves stress/glosses into its candidate artifact, so an apply
 run does not need the dictionary afterwards.
@@ -9,7 +9,6 @@ run does not need the dictionary afterwards.
 
 from __future__ import annotations
 
-import sys
 import urllib.request
 from pathlib import Path
 
@@ -32,14 +31,3 @@ def fetch(target: Path) -> list[Path]:
             path.write_bytes(response.read())
         written.append(path)
     return written
-
-
-def main() -> int:
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data/dictionary")
-    written = fetch(target)
-    print(f"{len(written)} tables in {target}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

@@ -34,7 +34,7 @@ proved it. No later phase depends on a later one.
 - **Input**: coverages + performance per deck.
 - **Output**: `reports/audit-<date>.md`; `pull`/`audit` subcommands with
   fail-fast errors (Anki down, unknown roots, stale cache).
-- **Gate**: full `make audit` on the live collection; report reviewed
+- **Gate**: full `uv run anki-deck-audit audit` on the live collection; report reviewed
   end-to-end.
 
 ## Phase 5 — Repo gates
@@ -108,8 +108,8 @@ proved it. No later phase depends on a later one.
   that is WEAK (`interval < 200` on its exact word card) or GAP (no exact
   headword; fewer than two distinct related-headword examples). At the
   owner's 200-day cutoff: 1,726 candidates (501 WEAK / 1,225 GAP), 1,017
-  known, 11 covered. `make mining-review` renders the scope document;
-  `make mining-by-state` orders it by interval.
+  known, 11 covered. `uv run anki-deck-audit mine-review` renders the scope document;
+  `uv run anki-deck-audit mine-by-state` orders it by interval.
 - **Authored**: 1,592 sets (1,224 GAP, 368 WEAK) after the gate; 132 WEAK
   notes were already full from Phase 6; 2 manual `trusted` exceptions
   (`напряг`, `о́стрый`). Applied: 1,220 new notes, 368 amendments, 2,440
@@ -128,7 +128,7 @@ proved it. No later phase depends on a later one.
   suspended their four new sentence cards; the preexisting cards retain
   their history (941 d / 4 reps and 122 d / 40 reps).
 - **Gate**: `tests/unit/test_{dictionary,mining,mining_author,mining_apply}.py`;
-  live counts reproduced by `make mining-candidates`. The canary (3 GAP +
+  live counts reproduced by `uv run anki-deck-audit mine-candidates`. The canary (3 GAP +
   3 WEAK) and the full batch were applied after dry-runs; `make
   mining-verify` checked every created note, every updated note, 2,440
   suspended cards, and the TTS templates with 0 failures. A normal AnkiWeb
@@ -190,3 +190,19 @@ proved it. No later phase depends on a later one.
   applied, 0 generated filler slots, 0 stress marks, no duplicate
   Russian/English in a note, and no card in a length band that disagrees
   with its ``Length N``; normal AnkiWeb sync.
+
+## Phase 14 — CLI is the operational surface
+
+- **Input**: tool operations spread across Makefile targets and standalone
+  scripts, so an agent needed the spec to find the sequence.
+- **Output**: a Typer CLI (`anki-deck-audit`) with every operational command
+  and generated `--help`; command modules under `anki_deck_audit/commands/`;
+  the Makefile reduced to build/release/gates; README is the human entry
+  point and AGENTS routes agents to `--help`.
+- **New commands**: ``mine-new --since`` filters mining candidates to notes
+  added after a cutoff; ``audit-examples`` reports stress, generated filler,
+  tag-vs-paradigm, band and duplicate defects read-only.
+- **Gate**: ``make test`` 120 passed, coverage 80%; ``uv run anki-deck-audit --help``
+  lists the commands; live ``mine-new --since 2026-11-16`` returns the 4
+  remaining GAPs; ``mine-verify`` reproduces the 18-note batch with 0
+  failures.

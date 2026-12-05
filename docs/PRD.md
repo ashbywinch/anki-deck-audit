@@ -56,7 +56,7 @@ that is not backed up, dry-run first, and verified afterwards.
 
 ## Acceptance criteria
 
-- [ ] `make audit` produces a report without errors on the live collection.
+- [ ] `uv run anki-deck-audit audit` produces a report without errors on the live collection.
 - [ ] Report lists, per deck: expected-but-absent combinations, combos with
       a single source note, duplicated Russian sentences, and the weakest
       reviewed cards with Again-rates.

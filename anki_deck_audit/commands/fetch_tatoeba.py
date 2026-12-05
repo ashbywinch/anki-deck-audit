@@ -6,7 +6,6 @@ The three files are ~40 MB and stay in gitignored ``data/tatoeba/``.
 
 from __future__ import annotations
 
-import sys
 import urllib.request
 from pathlib import Path
 
@@ -33,14 +32,3 @@ def fetch(target: Path) -> list[Path]:
             path.write_bytes(response.read())
         written.append(path)
     return written
-
-
-def main() -> int:
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data/tatoeba")
-    written = fetch(target)
-    print(f"{len(written)} files in {target}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

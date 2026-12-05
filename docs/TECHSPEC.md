@@ -6,7 +6,7 @@
 |---|---|---|
 | Anki access | AnkiConnect add-on HTTP API (v6), localhost:8765 | Sanctioned interface; direct `.anki2` access fights Anki's lock and can corrupt a live collection; AnkiConnect exposes notes/cards/review logs read-only |
 | Morphology | `pymorphy3` 2.x (+ built-in dict) | Russian morphological analysis: POS, gender, number, case, tense, aspect, person per token |
-| Stress/glosses | OpenRussian CSV tables (`Badestrand/russian-dictionary`, CC BY-SA 4.0), downloaded by `make dictionary` | The deck carries stress and English glosses; new headwords need both. The tables are ~22 MB and stay in gitignored `data/dictionary/`; analysis resolves them into the candidate artifact |
+| Stress/glosses | OpenRussian CSV tables (`Badestrand/russian-dictionary`, CC BY-SA 4.0), downloaded by `uv run anki-deck-audit dictionary` | The deck carries stress and English glosses; new headwords need both. The tables are ~22 MB and stay in gitignored `data/dictionary/`; analysis resolves them into the candidate artifact |
 | Cache | JSON snapshot per leaf deck under `data/` | Review logs are large; pull once, analyze repeatedly (`audit --refresh` to re-pull) |
 | Report | Markdown under `reports/` | Diffable, readable in any viewer, greppable |
 | Packaging | uv + ruff + pyrefly + pytest per the house Python layer | See `docs/coding-standards.md` |
@@ -28,7 +28,8 @@ flowchart BT
     importing[importing.py — proposal → notes]
     remedy[remedy.py — apply sentence sets]
     output[report.py — markdown rendering]
-    cli[__main__.py — argparse CLI]
+    commands[commands/*.py — operational commands]
+    cli[cli.py — Typer app]
     text --> coverage
     io --> data
     data --> coverage
@@ -45,12 +46,13 @@ flowchart BT
     writes --> importing
     sentences --> remedy
     writes --> remedy
-    output --> cli
+    output --> commands
     coverage --> performance
-    words --> cli
-    mining --> cli
-    dictionary --> cli
-    remedy --> cli
+    words --> commands
+    mining --> commands
+    dictionary --> commands
+    remedy --> commands
+    commands --> cli
 ```
 
 Enforced by `tests/unit/test_architecture.py` (absolute patterns per
@@ -68,7 +70,8 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
 - `importing.py` — `proposal` + `writes`.
 - `remedy.py` — `sentences` + `writes`.
 - `report.py` — `coverage` + `performance` + `pull`.
-- `__main__.py` — everything below.
+- `commands/*.py` — operational commands; everything below.
+- `cli.py` — the Typer app; `commands` + everything below.
 
 ## Analysis design
 
@@ -157,7 +160,7 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
   best mined sentence (a real sentence, then fewest other unknown content
   words, then shortest), all evidence, the related headwords, and the
   dictionary stress/gloss.  The artifact is
-  `data/mining-candidates.json`; `make mining-review` renders the review
+  `data/mining-candidates.json`; `uv run anki-deck-audit mine-review` renders the review
   list.
 - **Expression rule**: a sentence with no single-word candidate is skipped;
   no expression cards are generated.
@@ -214,7 +217,7 @@ Enforced by `tests/unit/test_architecture.py` (absolute patterns per
   `setSpecificValueOfCard(queue=0)`.  On 2026-11-17 this released 1,211 new
   GAP word cards; 1,915 seen cards stayed suspended.
 - **Safety**: backups, `--dry-run`, an applied manifest, post-write
-  verification (`scripts/verify_mining.py`) and a normal AnkiWeb sync.  The
+  verification (`anki-deck-audit mine-verify`) and a normal AnkiWeb sync.  The
   sync is never forced into a full sync; a full-sync error stops and asks.
 
 ## Low-stability word remedy

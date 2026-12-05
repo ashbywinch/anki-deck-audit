@@ -8,7 +8,6 @@ markdown is derived output.
 
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 from anki_deck_audit.proposal import Proposal, load_proposals
@@ -68,21 +67,3 @@ def render_dir(proposals_dir: Path) -> Path:
     ]
     target.write_text("\n".join(header + body), encoding="utf-8")
     return target
-
-
-def main() -> int:
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: render_proposal.py <proposals-dir>")
-    root = Path(sys.argv[1])
-    rendered = 0
-    for proposals_dir in sorted(p for p in root.iterdir() if p.is_dir()):
-        target = render_dir(proposals_dir)
-        print(f"rendered {target}")
-        rendered += 1
-    if rendered == 0:
-        raise SystemExit(f"no proposal dirs under {root}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the Sentence Mining candidate artifact for human review.
 
-The JSON is the source of truth (``make mining-candidates``); this markdown
+The JSON is the source of truth (``anki-deck-audit mine-candidates``); this markdown
 is derived output so the owner can approve a scope before anything is
 authored or written.  It deliberately prints the full evidence sentence and
 the related headword for every row: the whole point is to judge whether the
@@ -11,7 +11,6 @@ lemma really is uncovered.
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 from typing import Any
 
@@ -102,17 +101,3 @@ def render(source: Path, target: Path, *, limit: int = 80) -> Path:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text("\n".join(lines), encoding="utf-8")
     return target
-
-
-def main() -> int:
-    if len(sys.argv) not in (2, 3, 4):
-        raise SystemExit("usage: render_mining.py <candidates.json> [target.md] [limit]")
-    source = Path(sys.argv[1])
-    target = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("mining/candidates.md")
-    limit = int(sys.argv[3]) if len(sys.argv) > 3 else 80
-    print(f"rendered {render(source, target, limit=limit)}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

@@ -9,7 +9,6 @@ genitive and prepositional, and writes simple frames around them.
 
 from __future__ import annotations
 
-import argparse
 import json
 import re
 from pathlib import Path
@@ -77,12 +76,8 @@ def build(first: str, lemma: str) -> list[tuple[str, str]]:
     return out
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("selection", type=Path)
-    parser.add_argument("out", type=Path)
-    args = parser.parse_args()
-    selection = json.loads(args.selection.read_text(encoding="utf-8"))["updated"]
+def fix_adjectives(*, selection_path: Path, out_path: Path) -> int:
+    selection = json.loads(selection_path.read_text(encoding="utf-8"))["updated"]
     client = AnkiConnect()
     live = note_fields(client, [int(item["note_id"]) for item in selection])
     out: dict[str, dict[str, str]] = {}
@@ -113,12 +108,8 @@ def main() -> int:
             changed += 1
         if patch:
             out[str(note_id)] = patch
-    args.out.write_text(json.dumps({"sentences": out}, ensure_ascii=False, indent=1), encoding="utf-8")
+    out_path.write_text(json.dumps({"sentences": out}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"rewrote {changed} adjective slots in {len(out)} notes; skipped {len(skipped)}")
     for item in skipped[:20]:
         print(f"  SKIP {item}")
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

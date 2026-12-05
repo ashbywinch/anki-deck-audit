@@ -9,7 +9,6 @@ context comes from ``data/weak-words.json`` when that analysis exists.
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 from anki_deck_audit.sentences import load_sentence_sets
@@ -67,17 +66,3 @@ def render_dir(sentences_dir: Path, words_path: Path) -> Path:
     target = sentences_dir.with_suffix(".md")
     target.write_text("\n".join(lines), encoding="utf-8")
     return target
-
-
-def main() -> int:
-    if len(sys.argv) not in (2, 3):
-        raise SystemExit("usage: render_sentences.py <sentences-dir> [weak-words.json]")
-    sentences_dir = Path(sys.argv[1])
-    words_path = Path(sys.argv[2]) if len(sys.argv) == 3 else Path("data/weak-words.json")
-    target = render_dir(sentences_dir, words_path)
-    print(f"rendered {target}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

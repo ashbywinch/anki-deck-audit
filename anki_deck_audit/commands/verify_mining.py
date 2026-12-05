@@ -10,7 +10,6 @@ the templates use top-level TTS.  Exits non-zero with the failures.
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 from typing import Any
 
@@ -38,7 +37,7 @@ def _fail(failures: list[str], message: str) -> None:
     failures.append(message)
 
 
-def verify(manifest_path: Path, client: AnkiConnect, fixes_path: Path | None = None) -> list[str]:
+def verify(manifest_path: Path, client: Any, fixes_path: Path | None = None) -> list[str]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     failures: list[str] = []
     deleted_ids: set[int] = set()
@@ -104,7 +103,16 @@ def verify(manifest_path: Path, client: AnkiConnect, fixes_path: Path | None = N
             _fail(failures, f"{sum(1 for state in states if state is False)} manifest cards not suspended")
 
     templates = client.model_templates("Russian Vocabulary")
-    for name in ("Listening", "Speaking", "Listening2", "Speaking2", "Listening3", "Speaking3", "Listening4", "Speaking4"):
+    for name in (
+        "Listening",
+        "Speaking",
+        "Listening2",
+        "Speaking2",
+        "Listening3",
+        "Speaking3",
+        "Listening4",
+        "Speaking4",
+    ):
         template = templates.get(name, {})
         if "{{tts ru_RU:" not in template.get("Front", "") + template.get("Back", ""):
             _fail(failures, f"template {name} has no top-level TTS")
@@ -118,17 +126,3 @@ def verify(manifest_path: Path, client: AnkiConnect, fixes_path: Path | None = N
         f"{len(suspended)} suspended cards, {len(failures)} failures"
     )
     return failures
-
-
-def main() -> int:
-    if len(sys.argv) not in (2, 3):
-        raise SystemExit("usage: verify_mining.py <manifest.json> [fixes.json]")
-    fixes = Path(sys.argv[2]) if len(sys.argv) == 3 else None
-    failures = verify(Path(sys.argv[1]), AnkiConnect(), fixes)
-    for failure in failures[:50]:
-        print(f"  FAIL {failure}")
-    return 1 if failures else 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

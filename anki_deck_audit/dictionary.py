@@ -6,7 +6,7 @@ aspect partner that decides which existing note is "related".  The
 OpenRussian dictionary data (Badestrand/russian-dictionary, CC BY-SA 4.0)
 publishes all three as CSV, including every inflected form with its stress.
 
-The CSVs are large and are therefore *not* committed: ``make dictionary``
+The CSVs are large and are therefore *not* committed: ``anki-deck-audit dictionary``
 downloads them into ``data/dictionary/`` (gitignored).  Analysis writes the
 resolved stress and gloss into its candidate artifact, so an apply run does
 not need the dictionary at all.  When it is missing, callers fall back to the

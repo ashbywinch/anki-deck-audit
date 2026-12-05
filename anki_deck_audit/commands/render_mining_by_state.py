@@ -10,7 +10,6 @@ example slots (2–4) are still free on the existing note; `full` means the
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 from typing import Any
 
@@ -84,16 +83,3 @@ def render(source: Path, target: Path) -> Path:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return target
-
-
-def main() -> int:
-    if len(sys.argv) not in (2, 3):
-        raise SystemExit("usage: render_mining_by_state.py <candidates.json> [target.md]")
-    source = Path(sys.argv[1])
-    target = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("mining/candidates-by-state.md")
-    print(f"rendered {render(source, target)}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

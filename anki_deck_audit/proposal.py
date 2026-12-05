@@ -2,7 +2,7 @@
 
 Proposals are plain Front/Back cards in JSON under ``proposals/<date>/``
 (no tags, no annotations). This module is their model and loader; the
-review document is derived output (``scripts/render_proposal.py``), and a
+review document is derived output (``anki_deck_audit.commands.render_proposal``), and a
 future ``import-proposal`` subcommand will consume the same model.
 """
 

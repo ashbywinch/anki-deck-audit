@@ -23,7 +23,8 @@ Layers (one module each, bottom-up):
   importing   anki_deck_audit/importing.py   — io, proposal, writes
   remedy      anki_deck_audit/remedy.py      — io, sentences, writes
   output      anki_deck_audit/report.py      — coverage, performance, data, io, text
-  cli         anki_deck_audit/__main__.py    — everything below
+  commands    anki_deck_audit/commands/*.py  — operational commands, everything below
+  cli         anki_deck_audit/cli.py         — commands + everything below
 """
 
 from __future__ import annotations
@@ -52,7 +53,8 @@ WRITES = f"{ROOT}/anki_deck_audit/writes.py"
 IMPORTING = f"{ROOT}/anki_deck_audit/importing.py"
 REMEDY = f"{ROOT}/anki_deck_audit/remedy.py"
 OUTPUT = f"{ROOT}/anki_deck_audit/report.py"
-CLI = f"{ROOT}/anki_deck_audit/__main__.py"
+COMMANDS = f"{ROOT}/anki_deck_audit/commands/*.py"
+CLI = f"{ROOT}/anki_deck_audit/cli.py"
 
 
 def test_architecture_layers() -> None:
@@ -75,6 +77,7 @@ def test_architecture_layers() -> None:
     layers = layers.layer("importing").defined_by(IMPORTING)
     layers = layers.layer("remedy").defined_by(REMEDY)
     layers = layers.layer("output").defined_by(OUTPUT)
+    layers = layers.layer("commands").defined_by(COMMANDS)
     layers = layers.layer("cli").defined_by(CLI)
 
     layers = layers.where_layer("proposal").may_only_depend_on_layers()
@@ -101,7 +104,13 @@ def test_architecture_layers() -> None:
     layers = layers.where_layer("importing").may_only_depend_on_layers("io", "proposal", "writes")
     layers = layers.where_layer("remedy").may_only_depend_on_layers("io", "sentences", "writes")
     layers = layers.where_layer("output").may_only_depend_on_layers("coverage", "performance", "data", "io", "text")
+    layers = layers.where_layer("commands").may_only_depend_on_layers(
+        "proposal", "dictionary", "corpus", "text", "io", "data", "coverage", "performance",
+        "words", "low_words", "sentences", "mining", "mining_author", "mining_apply",
+        "writes", "importing", "remedy", "output",
+    )
     layers = layers.where_layer("cli").may_only_depend_on_layers(
+        "commands",
         "proposal", "dictionary", "importing", "output", "coverage", "performance", "words",
         "low_words", "sentences", "mining", "mining_author", "mining_apply", "writes", "remedy",
         "data", "io", "text",

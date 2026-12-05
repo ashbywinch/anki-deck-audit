@@ -23,7 +23,11 @@ readme = "README.md"
 requires-python = ">=3.14"  # pinned to current stable at scaffold time (uv python list)
 dependencies = [
     "pymorphy3>=2.0",
+    "typer>=0.24.1",
 ]
+
+[project.scripts]
+anki-deck-audit = "anki_deck_audit.cli:app"
 
 [dependency-groups]
 dev = ["pytest>=8.0.0", "pytest-cov>=5.0.0", "ruff>=0.11.0", "pyrefly>=1.2.0", "archunitpython"]
@@ -45,6 +49,11 @@ select = ["E", "F", "I", "UP", "B", "SIM", "N"]
 # skip (a reflection constraint there, not a general practice).
 fixable = ["ALL"]
 
+[tool.ruff.lint.flake8-bugbear]
+# Typer's documented API is factory calls in parameter defaults; B008 is a
+# false positive for them.
+extend-immutable-calls = ["typer.Option", "typer.Argument"]
+
 [tool.ruff.format]
 quote-style = "double"
 
@@ -52,7 +61,7 @@ quote-style = "double"
 testpaths = ["tests"]
 
 [tool.coverage.run]
-omit = ["*/__main__.py"]  # entry points are never imported by tests — omit them or the 80% CI gate fails
+omit = ["*/__main__.py", "*/cli.py"]  # entry points — the Typer app and its handlers are exercised live
 
 # Type checker config: the standalone pyrefly.toml is the single source —
 # top-level keys, no [pyrefly] wrapper. The baseline lock lives in
