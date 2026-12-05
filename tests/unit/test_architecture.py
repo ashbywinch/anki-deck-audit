@@ -5,7 +5,7 @@ patterns match nothing and make the check pass vacuously
 (skill://archunitpython-glob-rules).
 
 Layers (one module each, bottom-up):
-  proposal    anki_deck_audit/proposal.py    — stdlib only (model + JSON loader)
+  proposal    anki_deck_audit/shared/proposal.py    — stdlib only (model + JSON loader)
   dictionary  anki_deck_audit/dictionary.py  — stdlib only (CSV stress/gloss tables)
   corpus      anki_deck_audit/corpus.py      — text (Tatoeba sentence selection)
   text        anki_deck_audit/morphology.py       — stdlib + pymorphy3 only
@@ -35,7 +35,7 @@ from archunitpython import project_layers
 
 ROOT = str(Path(__file__).resolve().parents[2])
 
-PROPOSAL = f"{ROOT}/anki_deck_audit/proposal.py"
+PROPOSAL = f"{ROOT}/anki_deck_audit/shared/proposal.py"
 DICTIONARY = f"{ROOT}/anki_deck_audit/dictionary.py"
 CORPUS = f"{ROOT}/anki_deck_audit/corpus.py"
 TEXT = f"{ROOT}/anki_deck_audit/morphology.py"

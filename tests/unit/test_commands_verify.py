@@ -7,9 +7,9 @@ from pathlib import Path
 
 from pyfakefs.fake_filesystem import FakeFilesystem
 
-from anki_deck_audit.commands.verify_mining import verify
-from anki_deck_audit.mining_apply import SPEAKING_WORDS_DECK, WORDS_DECK
-from anki_deck_audit.remedy import sentence_deck
+from anki_deck_audit.commands.verify_mining import VerifyMining
+from anki_deck_audit.mining_apply import MiningApply
+from anki_deck_audit.remedy import Remedy
 
 
 class FakeClient:
@@ -33,16 +33,16 @@ class FakeClient:
 
     def cards_info(self, ids: list[int]) -> list[dict]:
         decks = {
-            0: WORDS_DECK,
-            1: SPEAKING_WORDS_DECK,
-            2: sentence_deck(20, listening=True),
-            3: sentence_deck(20, listening=False),
-            4: sentence_deck(20, listening=True),
-            5: sentence_deck(20, listening=False),
-            6: sentence_deck(20, listening=True),
-            7: sentence_deck(20, listening=False),
-            8: sentence_deck(20, listening=True),
-            9: sentence_deck(20, listening=False),
+            0: MiningApply.WORDS_DECK,
+            1: MiningApply.SPEAKING_WORDS_DECK,
+            2: Remedy.sentence_deck(20, listening=True),
+            3: Remedy.sentence_deck(20, listening=False),
+            4: Remedy.sentence_deck(20, listening=True),
+            5: Remedy.sentence_deck(20, listening=False),
+            6: Remedy.sentence_deck(20, listening=True),
+            7: Remedy.sentence_deck(20, listening=False),
+            8: Remedy.sentence_deck(20, listening=True),
+            9: Remedy.sentence_deck(20, listening=False),
         }
         return [
             {"cardId": card_id, "ord": card_id, "deckName": decks[card_id], "queue": -1 if card_id in {2, 3} else 0}
@@ -76,4 +76,4 @@ def test_verify_accepts_a_good_manifest(fs: FakeFilesystem) -> None:
         json.dumps({"created": [{"note_id": 1, "word": "куст"}], "updated": [], "suspended": [2, 3]}),
         encoding="utf-8",
     )
-    assert verify(manifest, FakeClient()) == []
+    assert VerifyMining.verify(manifest, FakeClient()) == []

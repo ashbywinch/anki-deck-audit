@@ -6,8 +6,8 @@ from pathlib import Path
 
 from pyfakefs.fake_filesystem import FakeFilesystem
 
-from anki_deck_audit.commands.route_word_deck import route_word_deck
-from anki_deck_audit.commands.unsuspend_new_words import unsuspend_new_words
+from anki_deck_audit.commands.route_word_deck import RouteWordDeck
+from anki_deck_audit.commands.unsuspend_new_words import UnsuspendNewWords
 
 
 class FakeClient:
@@ -91,7 +91,7 @@ def test_route_moves_sentence_and_speaking_word_cards(fs: FakeFilesystem) -> Non
     client = FakeClient()
     manifest = tmp_path / "route.json"
     assert (
-        route_word_deck(
+        RouteWordDeck.route_word_deck(
             client=client,
             dry_run=False,
             backup_dir=tmp_path / "backups",
@@ -110,7 +110,7 @@ def test_unsuspend_releases_only_never_seen_cards(fs: FakeFilesystem) -> None:
     client = FakeClient()
     manifest = tmp_path / "unsuspend.json"
     assert (
-        unsuspend_new_words(
+        UnsuspendNewWords.unsuspend_new_words(
             client=client,
             dry_run=False,
             backup_dir=tmp_path / "backups",

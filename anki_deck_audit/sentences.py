@@ -13,8 +13,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, NamedTuple, TypedDict
 
-from anki_deck_audit.batch import Batch
 from anki_deck_audit.morphology import Morphology
+from anki_deck_audit.shared.batch import Batch
 
 
 @dataclass(frozen=True)
@@ -436,7 +436,7 @@ class Sentences:
         return [slot for slot in cls.SENTENCE_SLOTS if not fields.get(cls.SLOT_FIELDS[slot].exs, "").strip()]
 
     @classmethod
-    def validate_all(cls, sets: Sets, fields_by_note: dict[int, dict[str, str]]) -> Findings:
+    def validate_all(cls, sets: list[Sentences.SentenceSet], fields_by_note: dict[int, dict[str, str]]) -> Findings:
         """Validate a batch; a note missing from ``fields_by_note`` is a finding."""
         findings = cls.Findings()
         for sentence_set in sets:

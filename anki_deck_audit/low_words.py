@@ -14,13 +14,7 @@ from dataclasses import dataclass
 from typing import NamedTuple
 
 from anki_deck_audit.dictionary import Dictionary
-from anki_deck_audit.mining import (
-    Candidate,
-    Evidence,
-    content_reading,
-    headword_lemma,
-    tokenize,
-)
+from anki_deck_audit.mining import Mining
 from anki_deck_audit.pull import Pull
 from anki_deck_audit.sentences import Sentences
 
@@ -37,7 +31,7 @@ class LowWords:
         "interj": "INTJ",
         "num": "NUMR",
     }
-    DUMMY = Evidence(mining_note_id=0, ru="", en="", form="", candidates=0, chars=0, words=0)
+    DUMMY = Mining.Evidence(mining_note_id=0, ru="", en="", form="", candidates=0, chars=0, words=0)
 
     @dataclass(frozen=True)
     class LowWord:
@@ -55,8 +49,8 @@ class LowWords:
         free_slots: int
         existing_examples: int
 
-        def to_candidate(self) -> Candidate:
-            return Candidate(
+        def to_candidate(self) -> Mining.Candidate:
+            return Mining.Candidate(
                 lemma=self.lemma,
                 word=self.word,
                 pos=self.pos,
@@ -106,8 +100,8 @@ class LowWords:
             return cls.Reading(pos="INFN", gender=None)
         if tag in {"a", "a, n-"}:
             return cls.Reading(pos="ADJF", gender=None)
-        for token in tokenize(word):
-            reading = content_reading(token)
+        for token in Mining.tokenize(word):
+            reading = Mining.content_reading(token)
             if reading is not None:
                 return cls.Reading(pos=reading.pos, gender=reading.gender)
         return cls.Reading(pos="NOUN", gender=None)
@@ -129,7 +123,7 @@ class LowWords:
                 continue
             word = note.text("Word").strip()
             tag = note.text("Tag").strip()
-            lemma = headword_lemma(word, tag)
+            lemma = Mining.headword_lemma(word, tag)
             if not lemma:
                 continue
             reading = self._reading(word, tag)

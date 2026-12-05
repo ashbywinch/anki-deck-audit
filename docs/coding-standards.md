@@ -342,10 +342,19 @@ without a check is a wish:
   points at code a reviewer can check.
 - **Ten identical whys are policy, not judgment.** A signal suppressed at
   many sites with the same why is a decision to make once, visibly: state
-  the house rule in `[lucidlint.guidance]` (the lucidlint README's
-  Configuration section — one reviewed line travels with every future
-  finding) or use a documented config `ignore` with a stated reason; do
-  not keep pasting per-site comments.
+  the house rule in one reviewed line (a module-level `ignore-file`, or a
+  documented config `ignore` with a stated reason — lucidlint 0.10.0 has
+  no `[lucidlint.guidance]` section); do not keep pasting per-site
+  comments.
+- **A framework entry point is exempt by its nature, and the exemption is
+  stated once.** `anki_deck_audit/cli.py` is the Typer option surface:
+  each parameter becomes one `--help` entry, so there is no call site to
+  shorten and grouping options into an object would delete them from
+  `--help`. `long-param-list` and `data-clump` there are therefore
+  answered by one `ignore-file` line per signal with the reason a
+  reviewer can check, never by per-command comments; the same exemption
+  is requested upstream in lucidlint (issue #174) so the line can go
+  away.
 
 ## Python conventions
 
@@ -353,7 +362,7 @@ without a check is a wish:
   `uv sync`; `make deps`). ruff is the formatter and linter
   (`select = ["E","F","I","UP","B","SIM","N"]`, line length 120, double
   quotes). pyrefly is the type checker, gated through
-  `scripts/pyrefly-lock.py` so a new error AND a stale baseline entry both
+  `scripts/pyrefly_lock.py` so a new error AND a stale baseline entry both
   fail. pytest is the runner (`tests/` mirrors the package); archunitpython
   is the architecture-layer self-check. Dev deps live in PEP 735
   `[dependency-groups] dev`, never split across optional-dependencies.

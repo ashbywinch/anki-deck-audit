@@ -14,8 +14,10 @@ from anki_deck_audit.deck_changes import DeckChanges
 
 class _FakeTransport(AnkiConnect.Transport):
     def __init__(self, owner: FakeAnki) -> None:
+        super().__init__("http://fake.invalid")
         self.owner = owner
 
+    @override
     def send(self, request: AnkiConnect.Request) -> Any:
         return self.owner.handle(request["action"], **request["params"])
 

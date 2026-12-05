@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, TypedDict
 
 from anki_deck_audit.ankiconnect import AnkiConnect
-from anki_deck_audit.batch import Batch
+from anki_deck_audit.shared.batch import Batch
 
 
 class Pull:
@@ -351,4 +351,4 @@ class Pull:
     @staticmethod
     def load(path: Path) -> Pull.Snapshots:
         payload = json.loads(path.read_text(encoding="utf-8"))
-        return {data["deck_name"]: Pull.DeckSnapshot.from_dict(data) for data in payload["decks"]}
+        return Pull.Snapshots({data["deck_name"]: Pull.DeckSnapshot.from_dict(data) for data in payload["decks"]})

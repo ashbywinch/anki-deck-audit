@@ -10,13 +10,7 @@ from conftest import allow_morphology
 from pyfakefs.fake_filesystem import FakeFilesystem
 
 from anki_deck_audit.ankiconnect import AnkiConnect
-from anki_deck_audit.remedy import (
-    LISTENING_DECK,
-    SPEAKING_DECK,
-    RemedyApplyOptions,
-    RemedyBlockedError,
-    apply_sentence_sets,
-)
+from anki_deck_audit.remedy import Remedy
 from anki_deck_audit.sentences import Sentences
 
 WORD_DECK = "_Русский Язык::Аудирование (Слова)"
@@ -56,8 +50,10 @@ def water_set() -> Sentences.SentenceSet:
 
 class _FakeTransport(AnkiConnect.Transport):
     def __init__(self, owner: Any) -> None:
+        super().__init__("http://fake.invalid")
         self.owner = owner
 
+    @override
     def send(self, request: AnkiConnect.Request) -> Any:
         return self.owner.handle(request["action"], **request["params"])
 
@@ -140,7 +136,7 @@ class FakeCollection(AnkiConnect):
         if action == "exportPackage":
             return True
         if action == "deckNames":
-            return [WORD_DECK, LISTENING_DECK, SPEAKING_DECK]
+            return [WORD_DECK, Remedy.LISTENING_DECK, Remedy.SPEAKING_DECK]
         if action == "createDeck":
             return 1
         raise AssertionError(f"unexpected action {action}")
@@ -155,10 +151,10 @@ def test_dry_run_writes_nothing(fs: FakeFilesystem) -> None:
     fs.create_dir(tmp_path)
     allow_morphology(fs)
     client = FakeCollection()
-    report = apply_sentence_sets(
+    report = Remedy.apply_sentence_sets(
         client,
         [water_set()],
-        RemedyApplyOptions(
+        Remedy.RemedyApplyOptions(
             dry_run=True,
             suspend_words=True,
             backup_dir=tmp_path / "backups",
@@ -179,10 +175,10 @@ def test_apply_writes_fields_moves_cards_and_suspends_the_word(fs: FakeFilesyste
     allow_morphology(fs)
     client = FakeCollection()
     manifest = tmp_path / "manifest.json"
-    report = apply_sentence_sets(
+    report = Remedy.apply_sentence_sets(
         client,
         [water_set()],
-        RemedyApplyOptions(
+        Remedy.RemedyApplyOptions(
             dry_run=False,
             suspend_words=True,
             backup_dir=tmp_path / "backups",
@@ -190,17 +186,17 @@ def test_apply_writes_fields_moves_cards_and_suspends_the_word(fs: FakeFilesyste
         ),
     )
     assert report.cards_created == 6
-    assert report.cards_moved == {LISTENING_DECK: 3, SPEAKING_DECK: 3}
+    assert report.cards_moved == {Remedy.LISTENING_DECK: 3, Remedy.SPEAKING_DECK: 3}
     assert client.notes[1]["Third Exs"] == "Я выпил стакан воды."
     assert client.notes[1]["Length 4"] == str(len("В воде плавают рыбы."))
     moved = {card["ord"]: card["deckName"] for card in client.cards.values() if card["ord"] >= 4}
     assert moved == {
-        4: LISTENING_DECK,
-        5: SPEAKING_DECK,
-        6: LISTENING_DECK,
-        7: SPEAKING_DECK,
-        8: LISTENING_DECK,
-        9: SPEAKING_DECK,
+        4: Remedy.LISTENING_DECK,
+        5: Remedy.SPEAKING_DECK,
+        6: Remedy.LISTENING_DECK,
+        7: Remedy.SPEAKING_DECK,
+        8: Remedy.LISTENING_DECK,
+        9: Remedy.SPEAKING_DECK,
     }
     assert client.suspended == {10}
     assert manifest.exists()
@@ -216,11 +212,11 @@ def test_gate_stops_the_batch_before_any_write(fs: FakeFilesystem) -> None:
         word="вода́",
         sentences=(Sentences.Sentence(slot=2, ru="Холодная жидкость стоит здесь.", en="Cold liquid stands here."),),
     )
-    with pytest.raises(RemedyBlockedError):
-        apply_sentence_sets(
+    with pytest.raises(Remedy.RemedyBlockedError):
+        Remedy.apply_sentence_sets(
             client,
             [bad],
-            RemedyApplyOptions(
+            Remedy.RemedyApplyOptions(
                 dry_run=False,
                 suspend_words=True,
                 backup_dir=tmp_path / "backups",

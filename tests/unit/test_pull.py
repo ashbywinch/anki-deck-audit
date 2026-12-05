@@ -30,7 +30,6 @@ class FamilyClient(AnkiConnect):
     def __init__(self) -> None:
         super().__init__("http://fake.invalid")
 
-    @override
     def notes_info(self, notes: list[int]) -> list[dict[str, Any]]:
         return [
             {
@@ -42,11 +41,9 @@ class FamilyClient(AnkiConnect):
             for note in notes
         ]
 
-    @override
     def find_cards(self, query: str) -> list[int]:
         return [10, 11]
 
-    @override
     def cards_info(self, cards: list[int]) -> list[dict[str, Any]]:
         return [
             {
@@ -127,7 +124,7 @@ def test_snapshot_cache_round_trip(fs: FakeFilesystem) -> None:
         ],
     )
     path = tmp_path / "cache.json"
-    Pull.save({"D": snapshot}, path)
+    Pull.save(Pull.Snapshots({"D": snapshot}), path)
     loaded = Pull.load(path)
     restored = loaded["D"]
     assert restored.deck_name == "D"

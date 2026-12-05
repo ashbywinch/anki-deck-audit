@@ -24,16 +24,18 @@ class AnkiConnect:
         version: int
         params: dict[str, Any]
 
+    class NoteOptions(TypedDict):
+        """The duplicate policy for one new note."""
+
+        allowDuplicate: bool
+
     class NotePayload(TypedDict):
         """One note payload for addNotes/canAddNotes."""
-
-        class Options(TypedDict):
-            allowDuplicate: bool
 
         deckName: str
         modelName: str
         fields: dict[str, str]
-        options: Options
+        options: AnkiConnect.NoteOptions
 
     class NoteUpdate(TypedDict):
         """The note object updateNoteFields expects."""

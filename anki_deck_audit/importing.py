@@ -12,7 +12,7 @@ from typing import TypedDict
 
 from anki_deck_audit.ankiconnect import AnkiConnect
 from anki_deck_audit.deck_changes import DeckChanges
-from anki_deck_audit.proposal import Proposal
+from anki_deck_audit.shared.proposal import Proposal
 
 
 class Importing:

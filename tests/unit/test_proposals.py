@@ -14,7 +14,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from anki_deck_audit.morphology import Morphology
-from anki_deck_audit.proposal import Proposal
+from anki_deck_audit.shared.proposal import Proposal
 
 PROPOSALS = Path(__file__).resolve().parents[2] / "proposals"
 FORBIDDEN_MARKERS = ("(", ")", "[", "]")

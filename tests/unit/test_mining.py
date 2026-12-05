@@ -3,13 +3,7 @@
 from __future__ import annotations
 
 from anki_deck_audit.dictionary import Dictionary
-from anki_deck_audit.mining import (
-    Candidate,
-    analyze_mining,
-    content_reading,
-    headword_index,
-    tokenize,
-)
+from anki_deck_audit.mining import Mining
 from anki_deck_audit.pull import Pull
 
 WORD_DECK = "_Русский Язык::Аудирование (Слова)"
@@ -104,13 +98,13 @@ def dictionary() -> Dictionary:
     )
 
 
-def candidates_by_lemma(candidates: tuple[Candidate, ...]) -> dict[str, Candidate]:
+def candidates_by_lemma(candidates: tuple[Mining.Candidate, ...]) -> dict[str, Mining.Candidate]:
     return {candidate.lemma: candidate for candidate in candidates}
 
 
 def test_tokenize_repairs_latin_lookalikes_and_stress() -> None:
-    assert tokenize("Полотенцe и вода́") == ["Полотенце", "и", "вода"]
-    assert content_reading("Полотенцe") is not None
+    assert Mining.tokenize("Полотенцe и вода́") == ["Полотенце", "и", "вода"]
+    assert Mining.content_reading("Полотенцe") is not None
 
 
 def test_headword_index_pools_examples_and_uses_the_strongest_card() -> None:
@@ -121,7 +115,7 @@ def test_headword_index_pools_examples_and_uses_the_strongest_card() -> None:
         ],
         {1: 100, 2: 800},
     )
-    index = headword_index(words)
+    index = Mining.headword_index(words)
     group = index.by_lemma["надевать"]
     assert group.best.interval == 800
     assert group.known
@@ -152,7 +146,7 @@ def test_gap_and_weak_and_known_are_classified_by_the_actual_lemma() -> None:
             mining_note(105, "Я выпил воды.", "I drank water."),
         ]
     )
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     found = candidates_by_lemma(analysis.candidates)
 
     assert set(found) == {"надеть", "показать", "правда", "дом"}
@@ -194,7 +188,7 @@ def test_two_distinct_related_examples_make_a_word_covered() -> None:
         {1: 300, 2: 500},
     )
     mining = mining_snapshot([mining_note(101, "Он показал город.", "He showed the city.")])
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     assert analysis.stats["covered"] == 1
     assert analysis.stats["candidates"] == 0
 
@@ -214,7 +208,7 @@ def test_one_related_example_is_not_coverage() -> None:
         {1: 300, 2: 500},
     )
     mining = mining_snapshot([mining_note(101, "Он показал город.", "He showed the city.")])
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     assert analysis.stats["covered"] == 0
     assert analysis.stats["candidates"] == 1
 
@@ -227,7 +221,7 @@ def test_pronominal_homographs_and_names_are_not_candidates() -> None:
             mining_note(102, "Волков пришёл.", "Volkov came."),
         ]
     )
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     found = {candidate.lemma for candidate in analysis.candidates}
     assert "том" not in found
     assert "волков" not in found
@@ -248,7 +242,7 @@ def test_duplicate_lemmas_get_one_candidate_with_all_evidence() -> None:
             mining_note(102, "Он надел шапку.", "He put on a hat."),
         ]
     )
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     found = candidates_by_lemma(analysis.candidates)
     assert len(found) == 1
     assert len(found["надеть"].evidence) == 2
@@ -277,7 +271,7 @@ def test_homograph_notes_do_not_mask_the_real_headword() -> None:
             mining_note(103, "В хорошем доме.", "In a good house."),
         ]
     )
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     found = candidates_by_lemma(analysis.candidates)
     assert found["мочь"].classification == "WEAK"
     assert found["мочь"].interval == 163
@@ -288,7 +282,7 @@ def test_homograph_notes_do_not_mask_the_real_headword() -> None:
 def test_single_word_note_requests_an_authored_first_example() -> None:
     words = words_snapshot([word_note(1, "вода́", "nf", "water")], {1: 400})
     mining = mining_snapshot([mining_note(101, "Лягушка", "Frog")])
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     found = candidates_by_lemma(analysis.candidates)
     assert found["лягушка"].needs_authored_first
     assert found["лягушка"].best.ru == "Лягушка"

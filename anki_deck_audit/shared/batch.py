@@ -26,9 +26,9 @@ class Batch:
     @staticmethod
     def load_sets[T](
         dir_path: Path,
-        factory: Callable[[dict[str, Any]], T],
+        factory: Callable[[Any], T],
         *,
-        skip: Callable[[dict[str, Any]], bool] | None = None,
+        skip: Callable[[Any], bool] | None = None,
     ) -> list[T]:
         """Every set in every ``*.json`` under ``dir_path``, sorted by filename.
 

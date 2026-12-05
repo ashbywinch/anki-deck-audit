@@ -11,14 +11,14 @@ from pyfakefs.fake_filesystem import FakeFilesystem
 from anki_deck_audit.ankiconnect import AnkiConnect
 from anki_deck_audit.deck_changes import DeckChanges
 from anki_deck_audit.importing import Importing
-from anki_deck_audit.proposal import Proposal
+from anki_deck_audit.shared.proposal import Proposal
 
 
 def proposal(deck: str, *cards: tuple[str, str]) -> Proposal:
     return Proposal(
         deck=deck,
         gap="test",
-        cards=[Proposal.Card(front=front, back=back) for front, back in cards],
+        cards=Proposal.Cards([Proposal.Card(front=front, back=back) for front, back in cards]),
     )
 
 
@@ -32,7 +32,6 @@ class FakeClient(AnkiConnect):
         self.calls: list[str] = []
         self.exported: list[str] = []
 
-    @override
     def deck_names(self) -> list[str]:
         return list(self._decks)
 

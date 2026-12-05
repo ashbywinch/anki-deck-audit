@@ -3,16 +3,12 @@
 from __future__ import annotations
 
 from anki_deck_audit.dictionary import Dictionary
-from anki_deck_audit.mining import Candidate, Evidence
-from anki_deck_audit.mining_author import (
-    author_candidates,
-    build_form_sheet,
-    generate_pool,
-)
+from anki_deck_audit.mining import Mining
+from anki_deck_audit.mining_author import MiningAuthor
 
 
-def evidence(ru: str, en: str, form: str, candidates: int = 1) -> Evidence:
-    return Evidence(
+def evidence(ru: str, en: str, form: str, candidates: int = 1) -> Mining.Evidence:
+    return Mining.Evidence(
         mining_note_id=1,
         ru=ru,
         en=en,
@@ -32,11 +28,11 @@ def candidate(
     *,
     classification: str = "GAP",
     note_id: int | None = None,
-    best: Evidence | None = None,
+    best: Mining.Evidence | None = None,
     free_slots: int = 4,
-) -> Candidate:
+) -> Mining.Candidate:
     item = best or evidence("Тест.", "Test.", word)
-    return Candidate(
+    return Mining.Candidate(
         lemma=lemma,
         word=word,
         pos=pos,
@@ -111,24 +107,24 @@ def fields(*examples: str) -> dict[str, str]:
 
 
 def test_form_sheet_uses_tag_gender_and_dictionary_forms() -> None:
-    noun = build_form_sheet(candidate("цена", "цена́", "nf", "NOUN", "price"), dictionary())
+    noun = MiningAuthor.build_form_sheet(candidate("цена", "цена́", "nf", "NOUN", "price"), dictionary())
     assert noun.gender == "femn"
     assert noun.branch == "NOUN"
     assert noun.get("nom") == "цена"
     assert noun.get("gen") == "цены"
 
-    verb = build_form_sheet(candidate("надеть", "наде́ть", "v", "INFN", "put on"), dictionary())
+    verb = MiningAuthor.build_form_sheet(candidate("надеть", "наде́ть", "v", "INFN", "put on"), dictionary())
     assert verb.branch == "VERB"
     assert verb.get("past_f") == "надела"
 
-    adjective = build_form_sheet(candidate("важный", "ва́жный", "a", "ADJF", "important"), dictionary())
+    adjective = MiningAuthor.build_form_sheet(candidate("важный", "ва́жный", "a", "ADJF", "important"), dictionary())
     assert adjective.branch == "ADJF"
     assert adjective.get("adj_f") == "важная"
 
 
 def test_noun_pool_starts_with_gender_agreement() -> None:
-    sheet = build_form_sheet(candidate("цена", "цена́", "nf", "NOUN", "price"), dictionary())
-    pool = generate_pool(candidate("цена", "цена́", "nf", "NOUN", "price"), sheet)
+    sheet = MiningAuthor.build_form_sheet(candidate("цена", "цена́", "nf", "NOUN", "price"), dictionary())
+    pool = MiningAuthor.generate_pool(candidate("цена", "цена́", "nf", "NOUN", "price"), sheet)
     assert pool[0].ru == "Это хорошая цена."
     assert any(item.ru == "У меня нет цены." for item in pool)
 
@@ -142,7 +138,7 @@ def test_author_gap_set_uses_the_mined_sentence_and_three_contrasts() -> None:
         "put on",
         best=evidence("Я надел пальто.", "I put on a coat.", "надел"),
     )
-    result = author_candidates([item], dictionary(), {})
+    result = MiningAuthor.author_candidates([item], dictionary(), {})
     assert result.stats["authored"] == 1
     assert not result.findings
     authored = result.sets[0]
@@ -163,7 +159,7 @@ def test_author_weak_set_fills_only_the_free_slots() -> None:
         best=evidence("Цены растут.", "Prices are rising.", "цены"),
         free_slots=3,
     )
-    result = author_candidates([item], dictionary(), {1: fields("Цена растёт.")})
+    result = MiningAuthor.author_candidates([item], dictionary(), {1: fields("Цена растёт.")})
     assert result.stats["authored"] == 1
     assert result.sets[0].note_id == 1
     assert len(result.sets[0].sentences) == 3
@@ -181,6 +177,6 @@ def test_author_skips_a_full_weak_note() -> None:
         best=evidence("Цены растут.", "Prices are rising.", "цены"),
         free_slots=0,
     )
-    result = author_candidates([item], dictionary(), {1: fields("a", "b", "c", "d")})
+    result = MiningAuthor.author_candidates([item], dictionary(), {1: fields("a", "b", "c", "d")})
     assert result.stats["authored"] == 0
     assert result.skipped_full == ("цена",)

@@ -136,11 +136,11 @@ lint-github: deps   # CI only: findings surface as PR annotations
 
 # pyrefly + BOTH-direction baseline lock (new errors AND stale entries fail)
 typecheck: deps
-	@$(PYTHON) scripts/pyrefly-lock.py check --pyrefly-config pyrefly.toml
+	@$(PYTHON) scripts/pyrefly_lock.py check --pyrefly-config pyrefly.toml
 
 # After a deliberate diagnostic change, commit the refresh
 typecheck-update-baseline: deps
-	@$(PYTHON) scripts/pyrefly-lock.py update-baseline --pyrefly-config pyrefly.toml
+	@$(PYTHON) scripts/pyrefly_lock.py update-baseline --pyrefly-config pyrefly.toml
 
 format: setup
 	@$(RUFF) check --fix anki_deck_audit/ tests/

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from anki_deck_audit.ankiconnect import AnkiConnect
 
@@ -30,7 +31,7 @@ class DeckChanges:
 
         deck: str
         model: str
-        fields: dict[str, str]
+        fields: Any
         allow_duplicate: bool = True
 
         def to_dict(self) -> AnkiConnect.NotePayload:
@@ -38,7 +39,7 @@ class DeckChanges:
                 deckName=self.deck,
                 modelName=self.model,
                 fields=dict(self.fields),
-                options=AnkiConnect.NotePayload.Options(allowDuplicate=self.allow_duplicate),
+                options=AnkiConnect.NoteOptions(allowDuplicate=self.allow_duplicate),
             )
 
     @dataclass(frozen=True)

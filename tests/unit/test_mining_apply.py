@@ -10,24 +10,13 @@ from conftest import allow_morphology
 from pyfakefs.fake_filesystem import FakeFilesystem
 
 from anki_deck_audit.ankiconnect import AnkiConnect
-from anki_deck_audit.mining_apply import (
-    MINING_TEMPLATES,
-    AmendOptions,
-    MiningApplyOptions,
-    apply_mining_sets,
-    load_mining_sets,
-    new_note_fields,
-    normalize_sentence,
-    patch_fields,
-    suspend_amended_words,
-    validate_sets,
-)
-from anki_deck_audit.mining_author import MiningSet
+from anki_deck_audit.mining_apply import MiningApply
+from anki_deck_audit.mining_author import MiningAuthor
 from anki_deck_audit.sentences import Sentences
 
 
-def gap_set() -> MiningSet:
-    return MiningSet(
+def gap_set() -> MiningAuthor.MiningSet:
+    return MiningAuthor.MiningSet(
         lemma="дать",
         word="дать",
         tag="v",
@@ -46,12 +35,12 @@ def gap_set() -> MiningSet:
 
 
 def test_sentence_normalization_ignores_stress_case_and_punctuation() -> None:
-    assert normalize_sentence("Это общеизве́стно.") == "это общеизвестно"
-    assert normalize_sentence("Это   общеизвестно!") == "это общеизвестно"
+    assert MiningApply.normalize_sentence("Это общеизве́стно.") == "это общеизвестно"
+    assert MiningApply.normalize_sentence("Это   общеизвестно!") == "это общеизвестно"
 
 
 def test_new_note_fields_include_frequency_and_lengths() -> None:
-    fields = new_note_fields(gap_set())
+    fields = MiningApply.new_note_fields(gap_set())
     assert fields["Frequency"] == "0"
     assert fields["Word"] == "дать"
     assert fields["First Exs"] == "Я дала обещание."
@@ -60,7 +49,7 @@ def test_new_note_fields_include_frequency_and_lengths() -> None:
 
 
 def test_patch_fields_only_touches_the_authored_slots() -> None:
-    patch = patch_fields(gap_set())
+    patch = MiningApply.patch_fields(gap_set())
     assert set(patch) == {
         "Second Exs",
         "Second Tra",
@@ -76,11 +65,11 @@ def test_patch_fields_only_touches_the_authored_slots() -> None:
 
 
 def test_validate_sets_accepts_a_well_formed_gap() -> None:
-    assert validate_sets([gap_set()], {}) == []
+    assert MiningApply.validate_sets([gap_set()], {}) == []
 
 
 def test_validate_sets_rejects_an_empty_first_example() -> None:
-    bad = MiningSet(
+    bad = MiningAuthor.MiningSet(
         lemma="дать",
         word="дать",
         tag="v",
@@ -92,11 +81,11 @@ def test_validate_sets_rejects_an_empty_first_example() -> None:
         pos="INFN",
         sentences=gap_set().sentences,
     )
-    assert validate_sets([bad], {})
+    assert MiningApply.validate_sets([bad], {})
 
 
 def test_trusted_set_skips_the_pymorphy_form_gate() -> None:
-    trusted = MiningSet(
+    trusted = MiningAuthor.MiningSet(
         lemma="напряг",
         word="напряг",
         tag="nm",
@@ -109,11 +98,11 @@ def test_trusted_set_skips_the_pymorphy_form_gate() -> None:
         trusted=True,
         sentences=(Sentences.Sentence(slot=2, ru="Этот напряг быстро прошёл.", en="That tension passed quickly."),),
     )
-    assert validate_sets([trusted], {}) == []
+    assert MiningApply.validate_sets([trusted], {}) == []
 
 
 def test_templates_use_top_level_tts_not_conditionals() -> None:
-    by_name = {template.name: template for template in MINING_TEMPLATES}
+    by_name = {template.name: template for template in MiningApply.MINING_TEMPLATES}
     assert set(by_name) == {
         "Listening",
         "Speaking",
@@ -137,15 +126,17 @@ def test_load_mining_sets_reads_lists_and_skips_summary(fs: FakeFilesystem) -> N
     (tmp_path / "a.json").write_text(json.dumps([payload]), encoding="utf-8")
     (tmp_path / "b.json").write_text(json.dumps(payload), encoding="utf-8")
     (tmp_path / "summary.json").write_text(json.dumps({"stats": {}}), encoding="utf-8")
-    sets = load_mining_sets(tmp_path)
+    sets = MiningApply.load_mining_sets(tmp_path)
     assert len(sets) == 2
     assert sets[0].lemma == "дать"
 
 
 class _FakeTransport(AnkiConnect.Transport):
     def __init__(self, owner: Any) -> None:
+        super().__init__("http://fake.invalid")
         self.owner = owner
 
+    @override
     def send(self, request: AnkiConnect.Request) -> Any:
         return self.owner.handle(request["action"], **request["params"])
 
@@ -182,10 +173,10 @@ def test_dry_run_writes_nothing(fs: FakeFilesystem) -> None:
     fs.create_dir(tmp_path)
     allow_morphology(fs)
     client = DryRunClient()
-    report = apply_mining_sets(
+    report = MiningApply.apply_mining_sets(
         client,
         [gap_set()],
-        MiningApplyOptions(
+        MiningApply.MiningApplyOptions(
             dry_run=True,
             backup_dir=tmp_path / "backups",
             manifest_path=tmp_path / "manifest.json",
@@ -247,10 +238,10 @@ def test_suspend_amended_words_is_targeted_and_backed_up(fs: FakeFilesystem) -> 
     manifest = tmp_path / "mining.json"
     manifest.write_text(json.dumps({"updated": [{"note_id": 1, "lemma": "мочь"}]}), encoding="utf-8")
     client = SuspendClient()
-    report = suspend_amended_words(
+    report = MiningApply.suspend_amended_words(
         client,
         manifest,
-        AmendOptions(
+        MiningApply.AmendOptions(
             dry_run=False,
             backup_dir=tmp_path / "backups",
             out_manifest=tmp_path / "suspensions.json",

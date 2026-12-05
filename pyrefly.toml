@@ -18,6 +18,10 @@
 
 preset = "default"
 
+# pytest puts tests/unit on sys.path so `from conftest import ...` resolves;
+# pyrefly must resolve it the same way.
+search-path = ["tests/unit"]
+
 [errors]
 missing-override-decorator = true   # every override must carry @override — real correctness guard for structurally-typed frameworks
 missing-super-call = true           # __init__ must call super().__init__() — caught a real test-stub bug

@@ -7,9 +7,9 @@ from pathlib import Path
 
 from pyfakefs.fake_filesystem import FakeFilesystem
 
-from anki_deck_audit.commands.render_mining import render as render_mining
-from anki_deck_audit.commands.render_mining_by_state import render as render_by_state
-from anki_deck_audit.commands.render_proposal import render_dir as render_proposals
+from anki_deck_audit.commands.render_mining import RenderMining
+from anki_deck_audit.commands.render_mining_by_state import RenderMiningByState
+from anki_deck_audit.commands.render_proposal import RenderProposal
 from anki_deck_audit.commands.render_sentences import render_dir as render_sentences
 
 CANDIDATE = {
@@ -60,9 +60,9 @@ def test_render_mining_and_by_state(fs: FakeFilesystem) -> None:
     fs.create_dir(tmp_path)
     source = tmp_path / "candidates.json"
     write_candidates(source)
-    target = render_mining(source, tmp_path / "candidates.md", limit=10)
+    target = RenderMining.render(source, tmp_path / "candidates.md", limit=10)
     assert "| `куст` |" in target.read_text(encoding="utf-8")
-    state = render_by_state(source, tmp_path / "by-state.md")
+    state = RenderMiningByState.render(source, tmp_path / "by-state.md")
     assert "GAP — no word card" in state.read_text(encoding="utf-8")
 
 
@@ -108,7 +108,7 @@ def test_render_proposals(fs: FakeFilesystem) -> None:
         ),
         encoding="utf-8",
     )
-    target = render_proposals(batch)
+    target = RenderProposal.render_dir(batch)
     text = target.read_text(encoding="utf-8")
     assert "## `Deck`" in text
     assert "| front | back |" in text

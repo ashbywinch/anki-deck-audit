@@ -9,9 +9,8 @@ from types import SimpleNamespace
 from conftest import allow_morphology
 from pyfakefs.fake_filesystem import FakeFilesystem
 
-from anki_deck_audit.commands import mine_new as mine_new_module
-from anki_deck_audit.commands.mine_new import MineNewDeps, MineNewRequest
-from anki_deck_audit.mining import Candidate, Evidence
+from anki_deck_audit.commands.mine_new import MineNew
+from anki_deck_audit.mining import Mining
 
 
 class Note:
@@ -28,7 +27,7 @@ def test_mine_new_keeps_gap_candidates_evidenced_by_new_notes(fs: FakeFilesystem
     tmp_path = Path("/work")
     fs.create_dir(tmp_path)
     allow_morphology(fs)
-    evidence = Evidence(
+    evidence = Mining.Evidence(
         mining_note_id=10,
         ru="Куст растёт.",
         en="The bush grows.",
@@ -37,7 +36,7 @@ def test_mine_new_keeps_gap_candidates_evidenced_by_new_notes(fs: FakeFilesystem
         chars=12,
         words=2,
     )
-    candidate = Candidate(
+    candidate = Mining.Candidate(
         lemma="куст",
         word="куст",
         pos="NOUN",
@@ -58,10 +57,10 @@ def test_mine_new_keeps_gap_candidates_evidenced_by_new_notes(fs: FakeFilesystem
 
     out = tmp_path / "mining-new.json"
     assert (
-        mine_new_module.mine_new(
+        MineNew.mine_new(
             object(),
-            MineNewRequest(since="1970-01-01", out=out, dictionary_dir=tmp_path),
-            MineNewDeps(
+            MineNew.MineNewRequest(since="1970-01-01", out=out, dictionary_dir=tmp_path),
+            MineNew.MineNewDeps(
                 pull=lambda client, deck: Deck([Note(10)]),
                 analyze=lambda *args, **kwargs: SimpleNamespace(candidates=[candidate]),
                 load=lambda path: {},
