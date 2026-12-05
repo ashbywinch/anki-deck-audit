@@ -15,7 +15,7 @@
 
 ```mermaid
 flowchart BT
-    text[morph.py — pymorphy3 tagging + paradigms]
+    text[morphology.py — pymorphy3 tagging + paradigms]
     io[ankiconnect.py — HTTP client]
     data[pull.py — snapshots + JSON cache]
     coverage[coverage.py — deck profiles, axes, gaps]
@@ -58,7 +58,7 @@ flowchart BT
 Enforced by `tests/unit/test_architecture.py` (absolute patterns per
 `skill://archunitpython-glob-rules`); allowed dependency sets:
 
-- `morph.py`, `ankiconnect.py` — stdlib/third-party only (no layers).
+- `morphology.py`, `ankiconnect.py` — stdlib/third-party only (no layers).
 - `pull.py` — depends on `ankiconnect`.
 - `coverage.py` — `morph` + `pull`.
 - `performance.py` — `coverage` + `pull`.

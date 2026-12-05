@@ -29,6 +29,9 @@ __pycache__/
 htmlcov/
 coverage.xml
 
+# pinned tool bundles (provisioned by make install-lucidlint)
+.tools/
+
 # build artifacts
 *.egg-info/
 

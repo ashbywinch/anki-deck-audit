@@ -5,10 +5,10 @@ patterns match nothing and make the check pass vacuously
 (skill://archunitpython-glob-rules).
 
 Layers (one module each, bottom-up):
-  proposal    anki_deck_audit/proposal.py    — stdlib only (model + JSON loader)
+  proposal    anki_deck_audit/shared/proposal.py    — stdlib only (model + JSON loader)
   dictionary  anki_deck_audit/dictionary.py  — stdlib only (CSV stress/gloss tables)
   corpus      anki_deck_audit/corpus.py      — text (Tatoeba sentence selection)
-  text        anki_deck_audit/morph.py       — stdlib + pymorphy3 only
+  text        anki_deck_audit/morphology.py       — stdlib + pymorphy3 only
   io          anki_deck_audit/ankiconnect.py — stdlib only
   data        anki_deck_audit/pull.py        — io
   coverage    anki_deck_audit/coverage.py    — data, io, text, proposal
@@ -19,7 +19,7 @@ Layers (one module each, bottom-up):
   mining      anki_deck_audit/mining.py      — data, dictionary, text (pure classification)
   mining_author anki_deck_audit/mining_author.py — dictionary, mining, sentences, text
   mining_apply  anki_deck_audit/mining_apply.py  — data, io, mining, mining_author, remedy, sentences, writes
-  writes      anki_deck_audit/writes.py      — io (the only mutation path)
+  writes      anki_deck_audit/deck_changes.py — io (the only mutation path)
   importing   anki_deck_audit/importing.py   — io, proposal, writes
   remedy      anki_deck_audit/remedy.py      — io, sentences, writes
   output      anki_deck_audit/report.py      — coverage, performance, data, io, text
@@ -35,10 +35,10 @@ from archunitpython import project_layers
 
 ROOT = str(Path(__file__).resolve().parents[2])
 
-PROPOSAL = f"{ROOT}/anki_deck_audit/proposal.py"
+PROPOSAL = f"{ROOT}/anki_deck_audit/shared/proposal.py"
 DICTIONARY = f"{ROOT}/anki_deck_audit/dictionary.py"
 CORPUS = f"{ROOT}/anki_deck_audit/corpus.py"
-TEXT = f"{ROOT}/anki_deck_audit/morph.py"
+TEXT = f"{ROOT}/anki_deck_audit/morphology.py"
 IO = f"{ROOT}/anki_deck_audit/ankiconnect.py"
 DATA = f"{ROOT}/anki_deck_audit/pull.py"
 COVERAGE = f"{ROOT}/anki_deck_audit/coverage.py"
@@ -49,7 +49,7 @@ SENTENCES = f"{ROOT}/anki_deck_audit/sentences.py"
 MINING = f"{ROOT}/anki_deck_audit/mining.py"
 MINING_AUTHOR = f"{ROOT}/anki_deck_audit/mining_author.py"
 MINING_APPLY = f"{ROOT}/anki_deck_audit/mining_apply.py"
-WRITES = f"{ROOT}/anki_deck_audit/writes.py"
+WRITES = f"{ROOT}/anki_deck_audit/deck_changes.py"
 IMPORTING = f"{ROOT}/anki_deck_audit/importing.py"
 REMEDY = f"{ROOT}/anki_deck_audit/remedy.py"
 OUTPUT = f"{ROOT}/anki_deck_audit/report.py"
@@ -89,14 +89,10 @@ def test_architecture_layers() -> None:
     layers = layers.where_layer("coverage").may_only_depend_on_layers("data", "io", "text", "proposal")
     layers = layers.where_layer("performance").may_only_depend_on_layers("coverage", "data", "io", "text")
     layers = layers.where_layer("words").may_only_depend_on_layers("performance", "data")
-    layers = layers.where_layer("low_words").may_only_depend_on_layers(
-        "data", "dictionary", "mining", "sentences"
-    )
+    layers = layers.where_layer("low_words").may_only_depend_on_layers("data", "dictionary", "mining", "sentences")
     layers = layers.where_layer("sentences").may_only_depend_on_layers("text")
     layers = layers.where_layer("mining").may_only_depend_on_layers("data", "dictionary", "text")
-    layers = layers.where_layer("mining_author").may_only_depend_on_layers(
-        "dictionary", "mining", "sentences", "text"
-    )
+    layers = layers.where_layer("mining_author").may_only_depend_on_layers("dictionary", "mining", "sentences", "text")
     layers = layers.where_layer("mining_apply").may_only_depend_on_layers(
         "data", "io", "mining", "mining_author", "remedy", "sentences", "writes"
     )
@@ -105,15 +101,44 @@ def test_architecture_layers() -> None:
     layers = layers.where_layer("remedy").may_only_depend_on_layers("io", "sentences", "writes")
     layers = layers.where_layer("output").may_only_depend_on_layers("coverage", "performance", "data", "io", "text")
     layers = layers.where_layer("commands").may_only_depend_on_layers(
-        "proposal", "dictionary", "corpus", "text", "io", "data", "coverage", "performance",
-        "words", "low_words", "sentences", "mining", "mining_author", "mining_apply",
-        "writes", "importing", "remedy", "output",
+        "proposal",
+        "dictionary",
+        "corpus",
+        "text",
+        "io",
+        "data",
+        "coverage",
+        "performance",
+        "words",
+        "low_words",
+        "sentences",
+        "mining",
+        "mining_author",
+        "mining_apply",
+        "writes",
+        "importing",
+        "remedy",
+        "output",
     )
     layers = layers.where_layer("cli").may_only_depend_on_layers(
         "commands",
-        "proposal", "dictionary", "importing", "output", "coverage", "performance", "words",
-        "low_words", "sentences", "mining", "mining_author", "mining_apply", "writes", "remedy",
-        "data", "io", "text",
+        "proposal",
+        "dictionary",
+        "importing",
+        "output",
+        "coverage",
+        "performance",
+        "words",
+        "low_words",
+        "sentences",
+        "mining",
+        "mining_author",
+        "mining_apply",
+        "writes",
+        "remedy",
+        "data",
+        "io",
+        "text",
     )
 
     violations = layers.check()

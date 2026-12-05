@@ -9,7 +9,7 @@ from typing import Any, ClassVar, override
 
 import pytest
 
-from anki_deck_audit.ankiconnect import AnkiConnect, AnkiConnectError
+from anki_deck_audit.ankiconnect import AnkiConnect
 
 
 class _Handler(BaseHTTPRequestHandler):
@@ -55,11 +55,11 @@ def test_invoke_raises_on_anki_error(server: Any) -> None:
     _Handler.response = {"result": None, "error": "boom"}
     port = server.server_address[1]
     client = AnkiConnect(f"http://127.0.0.1:{port}")
-    with pytest.raises(AnkiConnectError, match="boom"):
+    with pytest.raises(AnkiConnect.Error, match="boom"):
         client.invoke("version")
 
 
 def test_invoke_raises_when_unreachable() -> None:
     client = AnkiConnect("http://127.0.0.1:1")
-    with pytest.raises(AnkiConnectError):
+    with pytest.raises(AnkiConnect.Error):
         client.invoke("version")

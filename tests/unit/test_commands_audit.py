@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from typing import cast
 
-from anki_deck_audit.commands.audit_examples import audit_examples
-from anki_deck_audit.remedy import sentence_deck
+from anki_deck_audit.commands.audit_examples import AuditExamples
+from anki_deck_audit.remedy import Remedy
 
-SHORT = sentence_deck(20, listening=True)
+SHORT = Remedy.sentence_deck(20, listening=True)
 
 
 def note(note_id: int, **fields: str) -> dict:
@@ -18,7 +18,6 @@ def note(note_id: int, **fields: str) -> dict:
 
 
 class FakeClient:
-
     def find_notes(self, query: str) -> list[int]:
         return [1, 2]
 
@@ -63,7 +62,7 @@ class FakeClient:
 
 
 def test_audit_reports_each_class() -> None:
-    report = audit_examples(client=FakeClient(), sample=5)
+    report = AuditExamples.audit_examples(client=FakeClient(), sample=5)
     counts = cast(dict[str, int], report["counts"])
     assert counts["stress"] == 1
     assert counts["generated_filler"] == 1

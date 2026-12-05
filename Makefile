@@ -18,13 +18,24 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 
-.PHONY: help setup deps uv-sync install-hooks test test-e2e check lint lint-check lint-github typecheck typecheck-update-baseline format coverage clean
+.PHONY: help setup deps uv-sync install-hooks install-lucidlint lucidlint test test-e2e check lint lint-check lint-github typecheck typecheck-update-baseline format coverage clean
 
 # Tool paths. uv is the package manager (installs itself if missing).
 PYTHON := .venv/bin/python
 UV := $(shell command -v uv 2>/dev/null || echo $(HOME)/.local/bin/uv)
 RUFF := .venv/bin/ruff
 PYTEST := .venv/bin/pytest
+
+# lucidlint is a self-contained release bundle, not a pip dependency: the
+# pinned binary keeps CI and the developer on the same scanner. The bundle
+# lives in the gitignored .tools/ tree; the version marker is written only
+# after the SHA256SUMS check passes, so a stale bundle from an earlier pin
+# is detected and replaced instead of silently gate-keeping the wrong rules.
+LUCIDLINT_VERSION ?= 0.10.0
+LUCIDLINT_ARCH ?= x86_64-unknown-linux-musl
+LUCIDLINT_DIR := .tools/lucidlint
+LUCIDLINT_BUNDLE := $(LUCIDLINT_DIR)/lucidlint.py
+LUCIDLINT_VERSION_FILE := $(LUCIDLINT_DIR)/version.txt
 
 # Colors
 GREEN := \033[0;32m
@@ -40,12 +51,13 @@ help:
 	@echo "  make lint         Check code quality"
 	@echo "  make format       Auto-fix formatting issues"
 	@echo "  make coverage     Run tests with coverage report"
+	@echo "  make lucidlint    Run the pinned code-health gate (no baseline)"
 	@echo "  make clean        Remove .venv and generated files"
 	@echo ""
 	@echo "Operational commands live in the CLI:"
 	@echo "  uv run anki-deck-audit --help"
 
-setup: deps install-hooks
+setup: deps install-hooks install-lucidlint
 	@[ -f .env ] || cp .env.example .env
 	@echo -e "${GREEN}✓ Setup complete${NC}"
 
@@ -68,12 +80,40 @@ install-hooks:
 	done
 	@echo -e "${GREEN}✓ Hooks installed (pre-commit: lint + gitleaks; pre-push: make check)${NC}"
 
+# lucidlint is pinned to a release, not a dev dependency. The version marker
+# is authoritative: a bundle whose marker matches the pin IS the pinned
+# scanner; anything else is re-downloaded (a stale bundle silently runs an
+# old rule set — the failure mode this marker exists to prevent).
+install-lucidlint:
+	@if [ "$$(cat $(LUCIDLINT_VERSION_FILE) 2>/dev/null)" = "$(LUCIDLINT_VERSION)" ]; then \
+	  echo "lucidlint $(LUCIDLINT_VERSION) already provisioned"; \
+	else \
+	  echo "provisioning lucidlint $(LUCIDLINT_VERSION)"; \
+	  rm -rf $(LUCIDLINT_DIR); \
+	  mkdir -p $(LUCIDLINT_DIR); \
+	  curl -fsSLo $(LUCIDLINT_DIR)/lucidlint-v$(LUCIDLINT_VERSION)-$(LUCIDLINT_ARCH).tar.gz \
+	    https://github.com/ashbywinch/lucidlint/releases/download/v$(LUCIDLINT_VERSION)/lucidlint-v$(LUCIDLINT_VERSION)-$(LUCIDLINT_ARCH).tar.gz; \
+	  curl -fsSLo $(LUCIDLINT_DIR)/SHA256SUMS \
+	    https://github.com/ashbywinch/lucidlint/releases/download/v$(LUCIDLINT_VERSION)/SHA256SUMS; \
+	  (cd $(LUCIDLINT_DIR) && grep "lucidlint-v$(LUCIDLINT_VERSION)-$(LUCIDLINT_ARCH).tar.gz" SHA256SUMS | sha256sum --check --status); \
+	  tar -xzf $(LUCIDLINT_DIR)/lucidlint-v$(LUCIDLINT_VERSION)-$(LUCIDLINT_ARCH).tar.gz -C $(LUCIDLINT_DIR) --strip-components=1; \
+	  rm -f $(LUCIDLINT_DIR)/lucidlint-v$(LUCIDLINT_VERSION)-$(LUCIDLINT_ARCH).tar.gz $(LUCIDLINT_DIR)/SHA256SUMS; \
+	  echo "$(LUCIDLINT_VERSION)" > $(LUCIDLINT_VERSION_FILE); \
+	fi
+
+# The gate has no baseline: every finding is work to do. --warn keeps the
+# scanner's exit out of the decision, so the summary below is the single
+# source of truth (a scanner crash still fails the first line loudly).
+lucidlint: install-lucidlint
+	@$(PYTHON) $(LUCIDLINT_BUNDLE) --repo . --warn --json > $(LUCIDLINT_DIR)/.last.json
+	@$(PYTHON) -c 'import json, sys; d = json.load(open(sys.argv[1])); a = d["actions"]; f = sum(x["severity"] == "fail" for x in a); w = len(a) - f; print(f"lucidlint: {len(a)} finding(s) — {f} fail, {w} warn" if a else "lucidlint: clean"); sys.exit(1 if a else 0)' $(LUCIDLINT_DIR)/.last.json
+
 # The exact gate a push must pass — run identically by CI and the pre-push
 # hook (single source of truth; no test run — too slow for a hook, and CI's
 # `make test` already includes these).
-check: deps lint-check typecheck
+check: deps lint-check typecheck lucidlint
 
-test: deps lint-check typecheck
+test: deps lint-check typecheck lucidlint
 	@$(PYTEST) tests/ -q --tb=short
 
 test-e2e: deps lint-check
@@ -96,11 +136,11 @@ lint-github: deps   # CI only: findings surface as PR annotations
 
 # pyrefly + BOTH-direction baseline lock (new errors AND stale entries fail)
 typecheck: deps
-	@$(PYTHON) scripts/pyrefly-lock.py check --pyrefly-config pyrefly.toml
+	@$(PYTHON) scripts/pyrefly_lock.py check --pyrefly-config pyrefly.toml
 
 # After a deliberate diagnostic change, commit the refresh
 typecheck-update-baseline: deps
-	@$(PYTHON) scripts/pyrefly-lock.py update-baseline --pyrefly-config pyrefly.toml
+	@$(PYTHON) scripts/pyrefly_lock.py update-baseline --pyrefly-config pyrefly.toml
 
 format: setup
 	@$(RUFF) check --fix anki_deck_audit/ tests/

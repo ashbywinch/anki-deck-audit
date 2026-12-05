@@ -6,23 +6,19 @@ from pathlib import Path
 from typing import override
 
 import pytest
+from pyfakefs.fake_filesystem import FakeFilesystem
 
 from anki_deck_audit.ankiconnect import AnkiConnect
-from anki_deck_audit.importing import (
-    ImportResult,
-    import_planned,
-    missing_decks,
-    plan_notes,
-)
-from anki_deck_audit.proposal import Proposal, ProposalCard
-from anki_deck_audit.writes import DeckChanges, WriteBlockedError
+from anki_deck_audit.deck_changes import DeckChanges
+from anki_deck_audit.importing import Importing
+from anki_deck_audit.shared.proposal import Proposal
 
 
 def proposal(deck: str, *cards: tuple[str, str]) -> Proposal:
     return Proposal(
         deck=deck,
         gap="test",
-        cards=[ProposalCard(front=front, back=back) for front, back in cards],
+        cards=Proposal.Cards([Proposal.Card(front=front, back=back) for front, back in cards]),
     )
 
 
@@ -36,7 +32,6 @@ class FakeClient(AnkiConnect):
         self.calls: list[str] = []
         self.exported: list[str] = []
 
-    @override
     def deck_names(self) -> list[str]:
         return list(self._decks)
 
@@ -62,7 +57,7 @@ def test_plan_notes_flattens_proposals() -> None:
         proposal("D1", ("A", "А"), ("B", "Б")),
         proposal("D2", ("C", "В")),
     ]
-    planned = plan_notes(proposals)
+    planned = Importing.plan(proposals)
     assert [(note.deck, note.front, note.back) for note in planned] == [
         ("D1", "A", "А"),
         ("D1", "B", "Б"),
@@ -77,17 +72,17 @@ def test_plan_notes_flattens_proposals() -> None:
 def test_missing_decks_reports_absent_names() -> None:
     client = FakeClient(["D1"])
     proposals = [proposal("D1", ("A", "А")), proposal("D2", ("B", "Б"))]
-    assert missing_decks(client, proposals) == ["D2"]
+    assert Importing.missing(client, proposals) == ["D2"]
 
 
 def test_import_planned_gates_then_adds() -> None:
     client = FakeClient(["D1", "D2"])
-    planned = plan_notes([proposal("D1", ("A", "А")), proposal("D2", ("B", "Б"), ("C", "В"))])
-    results = import_planned(client, planned)
+    planned = Importing.plan([proposal("D1", ("A", "А")), proposal("D2", ("B", "Б"), ("C", "В"))])
+    results = Importing.run(client, planned)
     assert client.calls == ["canAddNotes", "addNotes"]
     assert results == [
-        ImportResult(deck="D1", added=1, first_ids=[100]),
-        ImportResult(deck="D2", added=2, first_ids=[101, 102]),
+        Importing.Result(deck="D1", added=1, first_ids=[100]),
+        Importing.Result(deck="D2", added=2, first_ids=[101, 102]),
     ]
 
 
@@ -100,12 +95,14 @@ def test_import_planned_fails_when_blocked() -> None:
             return super().invoke(action, **params)
 
     client = BlockingClient(["D1"])
-    planned = plan_notes([proposal("D1", ("A", "А"), ("B", "Б"))])
-    with pytest.raises(WriteBlockedError, match="blocked"):
-        import_planned(client, planned)
+    planned = Importing.plan([proposal("D1", ("A", "А"), ("B", "Б"))])
+    with pytest.raises(DeckChanges.Error, match="blocked"):
+        Importing.run(client, planned)
 
 
-def test_backup_exports_apkg(tmp_path: Path) -> None:
+def test_backup_exports_apkg(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
     client = FakeClient(["A::B", "C"])
     exported = DeckChanges(client).backup(["A::B", "C"], tmp_path)
     assert len(exported) == 2

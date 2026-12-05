@@ -206,3 +206,27 @@ proved it. No later phase depends on a later one.
   lists the commands; live ``mine-new --since 2026-11-16`` returns the 4
   remaining GAPs; ``mine-verify`` reproduces the 18-note batch with 0
   failures.
+
+## Phase 15 — lucidlint gate, no baseline
+
+- **Input**: the repo had no lucidlint install, target, or baseline, so the
+  three-LSP standard's gate-findings linter was absent; `make test` was green
+  without it. The scaffold also mis-described lucidlint as a pip dev dep.
+- **Output**: a pinned release bundle provisioned into gitignored
+  `.tools/lucidlint/` by `make install-lucidlint` (version + SHA256 marker);
+  `make lucidlint` runs it and is part of `make check`/`make test`. No
+  `lucidlint.json` baseline: every finding was fixed, and the remaining
+  architecture/record/named-constant policies are documented in
+  `.lucidlint.toml` with checkable reasons. The Python conventions section
+  (three-LSP, Typer B008 exemption, flat layout, no-baseline gate) is in
+  ``docs/coding-standards.md``.
+- **Code**: records are named (`EvidenceScore`, `CardState`, `NoteForms`,
+  `CorpusScore`, `SurfaceInfo`, `SlotFields`, `WrittenSets`, `MiningPlan`,
+  `BatchManifestInput`); the parameter tails became option objects
+  (`MineNewRequest`, `ImproveRequest`, `MiningApplyOptions`,
+  `RemedyApplyOptions`); feature extractors read one `FeatureInput`; shared
+  batching/JSON loading lives in `batch.py`; the mining/remedy passes split
+  into named steps.
+- **Gate**: ``make test`` 120 passed, coverage 82%, ``make lucidlint`` clean
+  (0 fail, 0 warn), pyrefly lock clean.
+

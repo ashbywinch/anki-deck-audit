@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from anki_deck_audit.sentences import load_sentence_sets
+from anki_deck_audit.sentences import Sentences
 
 
 def _word_context(path: Path) -> dict[int, dict[str, object]]:
@@ -22,7 +22,7 @@ def _word_context(path: Path) -> dict[int, dict[str, object]]:
 
 
 def render_dir(sentences_dir: Path, words_path: Path) -> Path:
-    sets = load_sentence_sets(sentences_dir)
+    sets = Sentences.load(sentences_dir)
     if not sets:
         raise SystemExit(f"no sentence-set JSON in {sentences_dir}")
     context = _word_context(words_path)

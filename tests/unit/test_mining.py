@@ -2,22 +2,16 @@
 
 from __future__ import annotations
 
-from anki_deck_audit.dictionary import Dictionary, Entry
-from anki_deck_audit.mining import (
-    Candidate,
-    analyze_mining,
-    content_reading,
-    headword_index,
-    tokenize,
-)
-from anki_deck_audit.pull import Card, DeckSnapshot, Note
+from anki_deck_audit.dictionary import Dictionary
+from anki_deck_audit.mining import Mining
+from anki_deck_audit.pull import Pull
 
 WORD_DECK = "_Русский Язык::Аудирование (Слова)"
 MINING_DECK = "_Русский Язык::Аудирование::1.5 Sentence Mining"
 
 
-def card(card_id: int, note_id: int, ordinal: int, interval: int) -> Card:
-    return Card(
+def card(card_id: int, note_id: int, ordinal: int, interval: int) -> Pull.Card:
+    return Pull.Card(
         id=card_id,
         note_id=note_id,
         model_name="Russian Vocabulary",
@@ -33,82 +27,84 @@ def card(card_id: int, note_id: int, ordinal: int, interval: int) -> Card:
     )
 
 
-def word_note(note_id: int, word: str, tag: str, meaning: str, *examples: tuple[str, str]) -> Note:
+def word_note(note_id: int, word: str, tag: str, meaning: str, *examples: tuple[str, str]) -> Pull.Note:
     fields = {"Word": word, "Tag": tag, "Meaning": meaning}
     for index, (ru, en) in enumerate(examples, start=1):
         names = ("First", "Second", "Third", "Fourth")
         fields[f"{names[index - 1]} Exs"] = ru
         fields[f"{names[index - 1]} Tra"] = en
-    return Note(id=note_id, model_name="Russian Vocabulary", tags=(), fields=fields)
+    return Pull.Note(id=note_id, model_name="Russian Vocabulary", tags=(), fields=fields)
 
 
-def mining_note(note_id: int, front: str, back: str) -> Note:
-    return Note(id=note_id, model_name="Basic (and reversed card)", tags=(), fields={"Front": front, "Back": back})
+def mining_note(note_id: int, front: str, back: str) -> Pull.Note:
+    return Pull.Note(id=note_id, model_name="Basic (and reversed card)", tags=(), fields={"Front": front, "Back": back})
 
 
-def words_snapshot(notes: list[Note], intervals: dict[int, int]) -> DeckSnapshot:
+def words_snapshot(notes: list[Pull.Note], intervals: dict[int, int]) -> Pull.DeckSnapshot:
     cards = [card(note_id + 1000, note_id, 0, interval) for note_id, interval in intervals.items()]
-    return DeckSnapshot(deck_name=WORD_DECK, notes=notes, cards=cards)
+    return Pull.DeckSnapshot(deck_name=WORD_DECK, notes=notes, cards=cards)
 
 
-def mining_snapshot(notes: list[Note]) -> DeckSnapshot:
+def mining_snapshot(notes: list[Pull.Note]) -> Pull.DeckSnapshot:
     cards = [card(note_id + 5000, note_id, 0, 100) for note_id in (note.id for note in notes)]
-    return DeckSnapshot(deck_name=MINING_DECK, notes=notes, cards=cards)
+    return Pull.DeckSnapshot(deck_name=MINING_DECK, notes=notes, cards=cards)
 
 
 def dictionary() -> Dictionary:
     return Dictionary(
-        {
-            "надеть": Entry(
-                bare="надеть",
-                accented="наде'ть",
-                translations_en="put on",
-                pos="VERB",
-                aspect="perfective",
-                partner="надевать",
-            ),
-            "показать": Entry(
-                bare="показать",
-                accented="показа'ть",
-                translations_en="show",
-                pos="VERB",
-                aspect="perfective",
-                partner="показывать",
-            ),
-            "надевать": Entry(
-                bare="надевать",
-                accented="надева'ть",
-                translations_en="put on",
-                pos="VERB",
-                aspect="imperfective",
-                partner="надеть",
-            ),
-            "показывать": Entry(
-                bare="показывать",
-                accented="пока'зывать",
-                translations_en="show",
-                pos="VERB",
-                aspect="imperfective",
-                partner="показать",
-            ),
-            "лягушка": Entry(
-                bare="лягушка",
-                accented="лягу'шка",
-                translations_en="frog",
-                pos="NOUN",
-                gender="femn",
-            ),
-        }
+        Dictionary.Entries(
+            {
+                "надеть": Dictionary.Entry(
+                    bare="надеть",
+                    accented="наде'ть",
+                    translations_en="put on",
+                    pos="VERB",
+                    aspect="perfective",
+                    partner="надевать",
+                ),
+                "показать": Dictionary.Entry(
+                    bare="показать",
+                    accented="показа'ть",
+                    translations_en="show",
+                    pos="VERB",
+                    aspect="perfective",
+                    partner="показывать",
+                ),
+                "надевать": Dictionary.Entry(
+                    bare="надевать",
+                    accented="надева'ть",
+                    translations_en="put on",
+                    pos="VERB",
+                    aspect="imperfective",
+                    partner="надеть",
+                ),
+                "показывать": Dictionary.Entry(
+                    bare="показывать",
+                    accented="пока'зывать",
+                    translations_en="show",
+                    pos="VERB",
+                    aspect="imperfective",
+                    partner="показать",
+                ),
+                "лягушка": Dictionary.Entry(
+                    bare="лягушка",
+                    accented="лягу'шка",
+                    translations_en="frog",
+                    pos="NOUN",
+                    gender="femn",
+                ),
+            }
+        )
     )
 
 
-def candidates_by_lemma(candidates: tuple[Candidate, ...]) -> dict[str, Candidate]:
+def candidates_by_lemma(candidates: tuple[Mining.Candidate, ...]) -> dict[str, Mining.Candidate]:
     return {candidate.lemma: candidate for candidate in candidates}
 
 
 def test_tokenize_repairs_latin_lookalikes_and_stress() -> None:
-    assert tokenize("Полотенцe и вода́") == ["Полотенце", "и", "вода"]
-    assert content_reading("Полотенцe") is not None
+    assert Mining.tokenize("Полотенцe и вода́") == ["Полотенце", "и", "вода"]
+    assert Mining.content_reading("Полотенцe") is not None
 
 
 def test_headword_index_pools_examples_and_uses_the_strongest_card() -> None:
@@ -119,7 +115,7 @@ def test_headword_index_pools_examples_and_uses_the_strongest_card() -> None:
         ],
         {1: 100, 2: 800},
     )
-    index = headword_index(words)
+    index = Mining.headword_index(words)
     group = index.by_lemma["надевать"]
     assert group.best.interval == 800
     assert group.known
@@ -150,7 +146,7 @@ def test_gap_and_weak_and_known_are_classified_by_the_actual_lemma() -> None:
             mining_note(105, "Я выпил воды.", "I drank water."),
         ]
     )
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     found = candidates_by_lemma(analysis.candidates)
 
     assert set(found) == {"надеть", "показать", "правда", "дом"}
@@ -192,7 +188,7 @@ def test_two_distinct_related_examples_make_a_word_covered() -> None:
         {1: 300, 2: 500},
     )
     mining = mining_snapshot([mining_note(101, "Он показал город.", "He showed the city.")])
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     assert analysis.stats["covered"] == 1
     assert analysis.stats["candidates"] == 0
 
@@ -212,7 +208,7 @@ def test_one_related_example_is_not_coverage() -> None:
         {1: 300, 2: 500},
     )
     mining = mining_snapshot([mining_note(101, "Он показал город.", "He showed the city.")])
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     assert analysis.stats["covered"] == 0
     assert analysis.stats["candidates"] == 1
 
@@ -225,7 +221,7 @@ def test_pronominal_homographs_and_names_are_not_candidates() -> None:
             mining_note(102, "Волков пришёл.", "Volkov came."),
         ]
     )
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     found = {candidate.lemma for candidate in analysis.candidates}
     assert "том" not in found
     assert "волков" not in found
@@ -246,7 +242,7 @@ def test_duplicate_lemmas_get_one_candidate_with_all_evidence() -> None:
             mining_note(102, "Он надел шапку.", "He put on a hat."),
         ]
     )
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     found = candidates_by_lemma(analysis.candidates)
     assert len(found) == 1
     assert len(found["надеть"].evidence) == 2
@@ -275,7 +271,7 @@ def test_homograph_notes_do_not_mask_the_real_headword() -> None:
             mining_note(103, "В хорошем доме.", "In a good house."),
         ]
     )
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     found = candidates_by_lemma(analysis.candidates)
     assert found["мочь"].classification == "WEAK"
     assert found["мочь"].interval == 163
@@ -286,7 +282,7 @@ def test_homograph_notes_do_not_mask_the_real_headword() -> None:
 def test_single_word_note_requests_an_authored_first_example() -> None:
     words = words_snapshot([word_note(1, "вода́", "nf", "water")], {1: 400})
     mining = mining_snapshot([mining_note(101, "Лягушка", "Frog")])
-    analysis = analyze_mining(mining, words, dictionary=dictionary())
+    analysis = Mining.analyze_mining(mining, words, dictionary=dictionary())
     found = candidates_by_lemma(analysis.candidates)
     assert found["лягушка"].needs_authored_first
     assert found["лягушка"].best.ru == "Лягушка"

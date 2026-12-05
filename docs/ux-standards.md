@@ -171,5 +171,5 @@ tracks the input 1:1 with no easing.
   action is explicit and confirmed.
 - **Surface-specific standards live in the repo.** Chat surfaces, capture
   flows, and other recurring patterns get their own documented standard
-  (e.g. `docs/CHAT-UX.md`), which the components layer beneath it — same
+  (for example, a chat-UX doc in the repo's `docs/`), which the components layer beneath it — same
   rule as the code modules.

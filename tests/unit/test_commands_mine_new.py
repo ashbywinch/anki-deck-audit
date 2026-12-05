@@ -6,8 +6,11 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-from anki_deck_audit.commands import mine_new as mine_new_module
-from anki_deck_audit.mining import Candidate, Evidence
+from conftest import allow_morphology
+from pyfakefs.fake_filesystem import FakeFilesystem
+
+from anki_deck_audit.commands.mine_new import MineNew
+from anki_deck_audit.mining import Mining
 
 
 class Note:
@@ -20,10 +23,11 @@ class Deck:
         self.notes = notes
 
 
-def test_mine_new_keeps_gap_candidates_evidenced_by_new_notes(
-    tmp_path: Path, monkeypatch
-) -> None:
-    evidence = Evidence(
+def test_mine_new_keeps_gap_candidates_evidenced_by_new_notes(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
+    allow_morphology(fs)
+    evidence = Mining.Evidence(
         mining_note_id=10,
         ru="Куст растёт.",
         en="The bush grows.",
@@ -32,7 +36,7 @@ def test_mine_new_keeps_gap_candidates_evidenced_by_new_notes(
         chars=12,
         words=2,
     )
-    candidate = Candidate(
+    candidate = Mining.Candidate(
         lemma="куст",
         word="куст",
         pos="NOUN",
@@ -50,20 +54,18 @@ def test_mine_new_keeps_gap_candidates_evidenced_by_new_notes(
         best=evidence,
         needs_authored_first=False,
     )
-    monkeypatch.setattr(mine_new_module, "pull_deck_state", lambda client, deck: Deck([Note(10)]))
-    monkeypatch.setattr(
-        mine_new_module, "analyze_mining", lambda *args, **kwargs: SimpleNamespace(candidates=[candidate])
-    )
-    monkeypatch.setattr(mine_new_module, "load_dictionary", lambda path: {})
-    monkeypatch.setattr(mine_new_module, "Dictionary", lambda data: data)
 
     out = tmp_path / "mining-new.json"
     assert (
-        mine_new_module.mine_new(
-            client=object(),
-            since="1970-01-01",
-            out=out,
-            dictionary_dir=tmp_path,
+        MineNew.mine_new(
+            object(),
+            MineNew.MineNewRequest(since="1970-01-01", out=out, dictionary_dir=tmp_path),
+            MineNew.MineNewDeps(
+                pull=lambda client, deck: Deck([Note(10)]),
+                analyze=lambda *args, **kwargs: SimpleNamespace(candidates=[candidate]),
+                load=lambda path: {},
+                dictionary_factory=lambda data: data,
+            ),
         )
         == 0
     )
