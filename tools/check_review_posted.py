@@ -130,7 +130,7 @@ class CheckReviewPosted:
                 if not location:
                     return None
                 return CheckReviewPosted._read_location(location)
-        except HTTPError, KeyError, ValueError, urllib.error.URLError:
+        except (HTTPError, KeyError, ValueError, urllib.error.URLError):
             return None
 
     @staticmethod
@@ -146,6 +146,15 @@ class CheckReviewPosted:
             # the bot job) for the real reason; this fallback is the honest
             # admission that the review did not post.
             return "the bot's job log is not served while the job is still running (run this check from a separate job)"
+        # A skipped synchronize is not a failed one: PR-Agent logs why and exits
+        # 0, so without this branch every agent-pushed head reads as "no log
+        # output" and the real fix (the config key) is invisible.
+        if "Skipping synchronize: bot commit detected" in log:
+            return (
+                "the review was skipped because the head was pushed by a bot — set "
+                "push_trigger_ignore_bot_commits = false in [github_action_config] of "
+                ".pr_agent.toml (the harness pushes every commit as an App)"
+            )
         # The raw job blob is TIMESTAMPZ + message lines with no step prefixes
         # (the runner's processed view adds them); the bot's own records are the
         # structured JSON lines with a "text" field — those carry the markers.
