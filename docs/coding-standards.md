@@ -379,6 +379,21 @@ without a check is a wish:
   (including possibly-unbound-across-flows, which ruff does not cover);
   lucidlint owns the house code-health findings. Do not duplicate a
   diagnostic across servers.
+- **`tools/` and `scripts/` must parse on the CI runner's python, not just
+  the pin.** Those scripts run as `python3` (3.12 on the runner) while the
+  package targets 3.14, so syntax the pin accepts can die in CI — and
+  nothing imports them, so no local gate sees it. `ruff format` under
+  `target-version = "py314"` rewrites `except (A, B):` into the 3.14-only
+  `except A, B:`; write multi-type handlers as one name
+  (`ERRORS = (A, B)` then `except ERRORS:`). `tests/unit/test_tools_syntax.py`
+  parses every tool at `feature_version=(3, 12)` and fails on a regression.
+- **Every action a workflow uses is pinned to a commit whose comment is
+  true.** `.github/workflows/action-pins.yml` runs
+  `tools/action_pins.py`: the ref must be a full commit SHA, a comment
+  naming `vX.Y.Z` must point at that tag, and a commit no release carries
+  must say `untagged` — a claim the check verifies. That is why Dependabot
+  can group the action bumps into one PR: the pins are checked, not
+  eyeballed.
 
 ### lucidlint — the house gate, no baseline
 

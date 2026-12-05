@@ -62,6 +62,9 @@ class CheckReviewPosted:
         "Traceback (most recent call last)",
     )
     _SIZE_RE = re.compile(r"Tokens:\s*(\d+),\s*total tokens over limit:\s*(\d+)")
+    # One name, not a parenthesised tuple: ruff format rewrites the tuple form to
+    # 3.14-only syntax, and this tool runs on the CI runner's older python3.
+    LOG_ERRORS = (HTTPError, KeyError, ValueError, urllib.error.URLError)
     REDIRECT_STATUS = 302
     SNIPPET_CHARS = 200
     TAB_CHAR = 9
@@ -130,7 +133,7 @@ class CheckReviewPosted:
                 if not location:
                     return None
                 return CheckReviewPosted._read_location(location)
-        except (HTTPError, KeyError, ValueError, urllib.error.URLError):
+        except CheckReviewPosted.LOG_ERRORS:
             return None
 
     @staticmethod
@@ -264,5 +267,6 @@ class CheckReviewPosted:
             return 1
         return 0
 
-    if __name__ == "__main__":
-        sys.exit(main())
+
+if __name__ == "__main__":
+    sys.exit(CheckReviewPosted.main())

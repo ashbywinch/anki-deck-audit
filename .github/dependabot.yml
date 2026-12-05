@@ -12,8 +12,10 @@
 # - Patch/minor and major bumps are grouped per ecosystem: one PR per week
 #   per class. Patch/minor auto-merge on green CI (dependabot-automerge.yml);
 #   majors stay human-reviewed and never auto-merge.
-# - github-actions bumps are NEVER grouped: an action ref bump is a SHA-pin
-#   update per the coding standard and needs the pin treatment by a human.
+# - github-actions bumps ARE grouped: one PR for every action that moved. The
+#   pin treatment is automated, not eyeballed — `.github/workflows/action-pins.yml`
+#   fails the PR unless every changed commit really is the release its comment
+#   names, so grouping cannot hide a bad pin.
 
 version: 2
 updates:
@@ -30,3 +32,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
