@@ -59,6 +59,7 @@ quote-style = "double"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]  # tests import the tooling scripts (tools/, scripts/) as modules
 
 [tool.coverage.run]
 omit = ["*/__main__.py", "*/cli.py"]  # entry points — the Typer app and its handlers are exercised live

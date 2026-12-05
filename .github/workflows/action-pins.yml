@@ -1,0 +1,28 @@
+# Action pins — every `uses:` line is a commit, and its comment is true.
+#
+# Why this exists: an action reference is two things that must agree — a commit
+# (which code actually runs) and a comment (which release that commit claims to
+# be). Nothing else compares them, Dependabot rewrites both halves, and a moved
+# tag silently changes what runs. The check reads each claim and resolves the tag
+# against the action's own repository, so a wrong label fails the pull request
+# instead of being merged.
+#
+# It runs on every pull request, not only Dependabot's: a hand-edited pin gets the
+# same treatment. `git ls-remote` is plain git, so there is no API token or rate
+# limit involved.
+
+name: Action pins
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  action-pins:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Check every action pin
+        run: python3 tools/action_pins.py
