@@ -62,7 +62,7 @@ jobs:
             exit 1
           fi
 
-      - uses: the-pr-agent/pr-agent@b249e568e0c0fb6c674ace55fe95d02f62f8f3b3   # pin a real release SHA — @latest does not resolve
+      - uses: the-pr-agent/pr-agent@c5af43a14fc9830574e37edce3b7a85a31d68555   # pin a real release SHA — @latest does not resolve
         id: pr-agent
         env:
           # Cloudflare AI Gateway: routes OpenCode -> DeepSeek fallback.
