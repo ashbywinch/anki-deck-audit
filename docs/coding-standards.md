@@ -379,13 +379,11 @@ without a check is a wish:
   old rule set). `make lucidlint` runs it; `make check` and `make test`
   include it, so CI, the pre-push hook, and the developer run the same
   scanner.
-- **No `lucidlint.json` baseline.** A baseline is a debt ledger that grows
-  silently; this repo has none. Every finding is fixed, or the rule is a
-  documented policy decision in `.lucidlint.toml` with a why a reviewer can
-  check (the current file names the domain-record, named-constant,
-  module-shape, typed-boundary, flat-layout and pure-function policies).
-  A per-site `# lucidlint: ignore <signal> <why>` is for one occurrence
-  whose local fact makes it the exception, never for a family of findings.
+- **No `lucidlint.json` baseline and no rule-level config ignores.** A
+  baseline is a debt ledger and a config ignore is the same debt hidden one
+  level up; this repo has neither. Every finding is fixed. A per-site
+  `# lucidlint: ignore <signal> <why>` is only for one occurrence whose
+  local fact makes it the exception, never for a family of findings.
 - **Tests.** Use pyfakefs where the filesystem is incidental; reach a real
   `tmp_path` only when the filesystem is the subject (JSON artifacts,
   `.apkg` backups, the docs-link walk). Prefer a dependency-injection fake
