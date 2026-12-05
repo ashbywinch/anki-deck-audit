@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from anki_deck_audit.ankiconnect import AnkiConnect
-from anki_deck_audit.batch import chunks
+from anki_deck_audit.batch import Batch
 from anki_deck_audit.mining_apply import (
     LISTENING_ORDS,
     SPEAKING_ORDS,
@@ -104,7 +104,7 @@ def _verify_updated(item: dict[str, Any], client: Any, failures: list[str]) -> N
 
 
 def _verify_suspended(manifest: dict[str, Any], client: Any, failures: list[str]) -> None:
-    for chunk in chunks(manifest.get("suspended", []), CHUNK):
+    for chunk in Batch.chunks(manifest.get("suspended", []), CHUNK):
         states = client.are_suspended(chunk)
         not_suspended = sum(1 for state in states if state is False)
         if not_suspended:

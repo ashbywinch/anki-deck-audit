@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from anki_deck_audit.batch import load_sets
+from anki_deck_audit.batch import Batch
 from anki_deck_audit.morph import Word, lemma, paradigm, read_tokens, readings
 
 SENTENCE_SLOTS = (2, 3, 4)
@@ -117,7 +117,7 @@ class Finding:
 
 def load_sentence_sets(dir_path: Path) -> list[SentenceSet]:
     """Every set in every ``*.json`` under ``dir_path``, sorted by filename."""
-    return load_sets(dir_path, SentenceSet.from_payload)
+    return Batch.load_sets(dir_path, SentenceSet.from_payload)
 
 
 def free_slots(fields: dict[str, str]) -> list[int]:
@@ -260,7 +260,6 @@ def _gender_findings(
     return []
 
 
-# lucidlint: ignore complexity the ordered checks are the published sentence gate
 def validate(
     sentence_set: SentenceSet,
     fields: dict[str, str],

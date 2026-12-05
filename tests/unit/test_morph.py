@@ -29,6 +29,7 @@ def test_analyze_marks_unknown_tokens() -> None:
     unknown = [word for word in words if word.pos == "UNKN"]
     assert any(word.text == "ъъъ" for word in unknown)
 
+
 def test_stress_marks_are_stripped_before_parsing() -> None:
     # pymorphy3 cannot parse the combining acute accent Anki stores.
     assert strip_stress("вода́") == "вода"
@@ -69,12 +70,26 @@ def test_read_tokens_includes_adverbs_and_hyphenated_words() -> None:
 
 def test_gender_number_property_plural() -> None:
     plur = Word(
-        text="джунгли", normalized="джунгли", pos="NOUN", gender=None, number="plur",
-        case="nomn", tense=None, aspect=None, person=None,
+        text="джунгли",
+        normalized="джунгли",
+        pos="NOUN",
+        gender=None,
+        number="plur",
+        case="nomn",
+        tense=None,
+        aspect=None,
+        person=None,
     )
     assert plur.gender_number == "plur"
     masc = Word(
-        text="дом", normalized="дом", pos="NOUN", gender="masc", number="sing",
-        case="nomn", tense=None, aspect=None, person=None,
+        text="дом",
+        normalized="дом",
+        pos="NOUN",
+        gender="masc",
+        number="sing",
+        case="nomn",
+        tense=None,
+        aspect=None,
+        person=None,
     )
     assert masc.gender_number == "masc/sing"

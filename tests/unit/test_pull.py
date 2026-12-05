@@ -5,6 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, override
 
+from pyfakefs.fake_filesystem import FakeFilesystem
+
 from anki_deck_audit.ankiconnect import AnkiConnect
 from anki_deck_audit.pull import (
     BUTTON_AGAIN,
@@ -102,14 +104,25 @@ def test_pull_note_family_collects_cards_across_decks() -> None:
     assert snapshot.reviews_for_card(10)[0].button == BUTTON_AGAIN
 
 
-def test_snapshot_cache_round_trip(tmp_path: Path) -> None:
+def test_snapshot_cache_round_trip(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
     snapshot = DeckSnapshot(
         deck_name="D",
         notes=[Note(id=1, model_name="Basic", tags=("tag",), fields={"Front": "F"})],
         cards=[
             Card(
-                id=10, note_id=1, model_name="Basic", deck_name="D", queue=2,
-                card_type=2, reps=1, lapses=0, interval=5, due=0, left=0,
+                id=10,
+                note_id=1,
+                model_name="Basic",
+                deck_name="D",
+                queue=2,
+                card_type=2,
+                reps=1,
+                lapses=0,
+                interval=5,
+                due=0,
+                left=0,
             )
         ],
         reviews=[

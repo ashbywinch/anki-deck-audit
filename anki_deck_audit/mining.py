@@ -1018,7 +1018,6 @@ def _candidate_for(value: str, classification: str, context: CandidateContext) -
         tag = target.tag
         meaning = target.meaning
         note_ids = tuple(note.note_id for note in matches)
-# lucidlint: ignore duplicate-block matched/GAP fill the same candidate state from different sources
         interval = strongest.interval
         reps = strongest.reps
         lapses = strongest.lapses

@@ -2,7 +2,7 @@
 
 One ``Basic`` card per proposal (English front, Russian back), no tags, no
 annotations. This module owns the proposal→plan mapping; the mutations
-themselves live in :mod:`anki_deck_audit.writes`.
+themselves live in :mod:`anki_deck_audit.deck_changes`.
 """
 
 from __future__ import annotations
@@ -10,8 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from anki_deck_audit.ankiconnect import AnkiConnect
+from anki_deck_audit.deck_changes import DeckChanges
 from anki_deck_audit.proposal import Proposal
-from anki_deck_audit.writes import DeckChanges, NotePayload
 
 MODEL_NAME = "Basic"
 
@@ -22,8 +22,8 @@ class PlannedNote:
     front: str
     back: str
 
-    def to_payload(self) -> NotePayload:
-        return NotePayload(
+    def to_payload(self) -> DeckChanges.NotePayload:
+        return DeckChanges.NotePayload(
             deck=self.deck,
             model=MODEL_NAME,
             fields={"Front": self.front, "Back": self.back},

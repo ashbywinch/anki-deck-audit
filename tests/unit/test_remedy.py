@@ -6,6 +6,8 @@ from pathlib import Path
 from typing import Any, override
 
 import pytest
+from conftest import allow_morphology
+from pyfakefs.fake_filesystem import FakeFilesystem
 
 from anki_deck_audit.ankiconnect import AnkiConnect
 from anki_deck_audit.remedy import (
@@ -52,9 +54,18 @@ def water_set() -> SentenceSet:
     )
 
 
+class _FakeTransport(AnkiConnect.Transport):
+    def __init__(self, owner: Any) -> None:
+        self.owner = owner
+
+    def send(self, request: AnkiConnect.Request) -> Any:
+        return self.owner.handle(request["action"], **request["params"])
+
+
 class FakeCollection(AnkiConnect):
     def __init__(self) -> None:
         super().__init__("http://fake.invalid")
+        self.transport = _FakeTransport(self)
         self.notes = {1: note_fields()}
         self.cards: dict[int, dict[str, Any]] = {
             10: {"cardId": 10, "note": 1, "ord": 0, "deckName": WORD_DECK, "queue": 2},
@@ -68,8 +79,7 @@ class FakeCollection(AnkiConnect):
         self.next_card = 100
         self.calls: list[str] = []
 
-    @override
-    def invoke(self, action: str, **params: Any) -> Any:
+    def handle(self, action: str, **params: Any) -> Any:
         self.calls.append(action)
         if action == "notesInfo":
             return [
@@ -135,8 +145,15 @@ class FakeCollection(AnkiConnect):
             return 1
         raise AssertionError(f"unexpected action {action}")
 
+    @override
+    def invoke(self, action: str, **params: Any) -> Any:
+        return self.handle(action, **params)
 
-def test_dry_run_writes_nothing(tmp_path: Path) -> None:
+
+def test_dry_run_writes_nothing(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
+    allow_morphology(fs)
     client = FakeCollection()
     report = apply_sentence_sets(
         client,
@@ -156,7 +173,10 @@ def test_dry_run_writes_nothing(tmp_path: Path) -> None:
     assert not (tmp_path / "manifest.json").exists()
 
 
-def test_apply_writes_fields_moves_cards_and_suspends_the_word(tmp_path: Path) -> None:
+def test_apply_writes_fields_moves_cards_and_suspends_the_word(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
+    allow_morphology(fs)
     client = FakeCollection()
     manifest = tmp_path / "manifest.json"
     report = apply_sentence_sets(
@@ -186,7 +206,10 @@ def test_apply_writes_fields_moves_cards_and_suspends_the_word(tmp_path: Path) -
     assert manifest.exists()
 
 
-def test_gate_stops_the_batch_before_any_write(tmp_path: Path) -> None:
+def test_gate_stops_the_batch_before_any_write(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
+    allow_morphology(fs)
     client = FakeCollection()
     bad = SentenceSet(
         note_id=1,

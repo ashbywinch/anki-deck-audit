@@ -13,7 +13,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from anki_deck_audit.batch import chunks
+from anki_deck_audit.batch import Batch
+from anki_deck_audit.deck_changes import DeckChanges
 from anki_deck_audit.mining_apply import (
     LISTENING_ORDS,
     SPEAKING_ORDS,
@@ -21,7 +22,6 @@ from anki_deck_audit.mining_apply import (
     WORDS_DECK,
 )
 from anki_deck_audit.remedy import sentence_deck
-from anki_deck_audit.writes import DeckChanges
 
 CARD_CHUNK = 200
 
@@ -58,7 +58,7 @@ def route_word_deck(
 ) -> int:
     """Move every non-word card out of ``deck`` by its ``Length N`` band."""
     card_ids = client.find_cards(f'deck:"{deck}"')
-    cards: list[dict] = [card for chunk in chunks(card_ids, CARD_CHUNK) for card in client.cards_info(chunk)]
+    cards: list[dict] = [card for chunk in Batch.chunks(card_ids, CARD_CHUNK) for card in client.cards_info(chunk)]
     by_deck, skipped = _route(cards)
 
     print(f"{sum(len(v) for v in by_deck.values())} cards to move; {len(skipped)} skipped")

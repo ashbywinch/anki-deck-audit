@@ -10,7 +10,7 @@ from typing import Any
 
 import typer
 
-from anki_deck_audit.ankiconnect import AnkiConnect, AnkiConnectError
+from anki_deck_audit.ankiconnect import AnkiConnect
 from anki_deck_audit.commands.audit_examples import audit_examples as run_audit_examples
 from anki_deck_audit.commands.audit_examples import render_report as render_example_report
 from anki_deck_audit.commands.audit_examples import write_report
@@ -29,6 +29,7 @@ from anki_deck_audit.commands.route_word_deck import route_word_deck as run_rout
 from anki_deck_audit.commands.unsuspend_new_words import unsuspend_new_words as run_unsuspend_new_words
 from anki_deck_audit.commands.verify_mining import verify as verify_mining
 from anki_deck_audit.coverage import analyze_deck
+from anki_deck_audit.deck_changes import DeckChanges
 from anki_deck_audit.dictionary import Dictionary, load_dictionary
 from anki_deck_audit.importing import (
     import_planned,
@@ -79,8 +80,7 @@ from anki_deck_audit.remedy import (
 )
 from anki_deck_audit.report import DeckReport, render_report
 from anki_deck_audit.sentences import free_slots, load_sentence_sets
-from anki_deck_audit.words import rank_weak_words
-from anki_deck_audit.writes import DeckChanges
+from anki_deck_audit.words import Words
 
 DEFAULT_ROOTS = [
     "_Русский Язык::Грамматика",
@@ -115,7 +115,7 @@ def _resolve_decks(client: AnkiConnect, roots: list[str]) -> list[str]:
     """Fail fast with a helpful message when Anki or the roots are wrong."""
     try:
         deck_names = client.deck_names()
-    except AnkiConnectError as exc:
+    except AnkiConnect.Error as exc:
         raise SystemExit(f"AnkiConnect error: {exc}\nIs Anki running with the AnkiConnect add-on installed?") from exc
     matched = expand_roots(deck_names, roots)
     if not matched:
@@ -221,12 +221,12 @@ def _cmd_weak_words(args: argparse.Namespace) -> int:
     client = _client(args.url)
     try:
         note_ids = client.find_notes(f'deck:"{args.deck}"')
-    except AnkiConnectError as exc:
+    except AnkiConnect.Error as exc:
         raise SystemExit(f"AnkiConnect error: {exc}") from exc
     if not note_ids:
         raise SystemExit(f"deck not found or empty: {args.deck}")
     snapshot = pull_note_family(client, note_ids, args.deck)
-    entries = rank_weak_words(snapshot, tag=args.tag or None)
+    entries = Words(snapshot).rank(tag=args.tag or None)
     note_index = {note.id: note for note in snapshot.notes}
     payload: list[dict[str, Any]] = []
     for entry in entries:
@@ -309,7 +309,7 @@ def _cmd_mine_candidates(args: argparse.Namespace) -> int:
     try:
         mining = pull_deck_state(client, args.mining_deck)
         words = pull_deck_state(client, args.words_deck)
-    except AnkiConnectError as exc:
+    except AnkiConnect.Error as exc:
         raise SystemExit(f"AnkiConnect error: {exc}") from exc
     if not mining.notes:
         raise SystemExit(f"deck not found or empty: {args.mining_deck}")
@@ -357,7 +357,7 @@ def _cmd_low_words(args: argparse.Namespace) -> int:
     client = _client(args.url)
     try:
         words = pull_deck_state(client, args.words_deck)
-    except AnkiConnectError as exc:
+    except AnkiConnect.Error as exc:
         raise SystemExit(f"AnkiConnect error: {exc}") from exc
     dictionary = Dictionary(load_dictionary(args.dictionary_dir)) if args.dictionary_dir else Dictionary()
     low = select_low_words(words, dictionary, max_interval=args.max_interval)
@@ -457,7 +457,7 @@ def _cmd_low_words_apply(args: argparse.Namespace) -> int:
             try:
                 client.sync()
                 print("normal AnkiWeb sync requested")
-            except AnkiConnectError as exc:
+            except AnkiConnect.Error as exc:
                 raise SystemExit(f"sync failed (no full sync forced): {exc}") from exc
     return 0
 
@@ -473,7 +473,7 @@ def _cmd_mine_author(args: argparse.Namespace) -> int:
     client = _client(args.url)
     try:
         words = pull_deck_state(client, args.words_deck)
-    except AnkiConnectError as exc:
+    except AnkiConnect.Error as exc:
         raise SystemExit(f"AnkiConnect error: {exc}") from exc
     fields_by_note = {note.id: dict(note.fields) for note in words.notes}
     result = author_candidates(candidates, dictionary, fields_by_note)
@@ -528,7 +528,7 @@ def _cmd_mine_apply(args: argparse.Namespace) -> int:
         try:
             client.sync()
             print("normal AnkiWeb sync requested")
-        except AnkiConnectError as exc:
+        except AnkiConnect.Error as exc:
             raise SystemExit(f"sync failed (no full sync forced): {exc}") from exc
     return 0
 
@@ -581,7 +581,7 @@ def _finish(args: argparse.Namespace, client: AnkiConnect, out_manifest: Path) -
             try:
                 client.sync()
                 print("normal AnkiWeb sync requested")
-            except AnkiConnectError as exc:
+            except AnkiConnect.Error as exc:
                 raise SystemExit(f"sync failed (no full sync forced): {exc}") from exc
 
 
@@ -974,7 +974,7 @@ def sync(
     client = _client(url)
     try:
         client.sync()
-    except AnkiConnectError as exc:
+    except AnkiConnect.Error as exc:
         raise SystemExit(f"sync failed (no full sync forced): {exc}") from exc
     print("normal AnkiWeb sync requested")
 

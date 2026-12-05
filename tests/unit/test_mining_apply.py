@@ -6,6 +6,9 @@ import json
 from pathlib import Path
 from typing import Any, override
 
+from conftest import allow_morphology
+from pyfakefs.fake_filesystem import FakeFilesystem
+
 from anki_deck_audit.ankiconnect import AnkiConnect
 from anki_deck_audit.mining_apply import (
     MINING_TEMPLATES,
@@ -126,7 +129,10 @@ def test_templates_use_top_level_tts_not_conditionals() -> None:
         assert "{{#" not in template.front + template.back
 
 
-def test_load_mining_sets_reads_lists_and_skips_summary(tmp_path: Path) -> None:
+def test_load_mining_sets_reads_lists_and_skips_summary(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
+    allow_morphology(fs)
     payload = gap_set().to_payload()
     (tmp_path / "a.json").write_text(json.dumps([payload]), encoding="utf-8")
     (tmp_path / "b.json").write_text(json.dumps(payload), encoding="utf-8")
@@ -136,13 +142,21 @@ def test_load_mining_sets_reads_lists_and_skips_summary(tmp_path: Path) -> None:
     assert sets[0].lemma == "дать"
 
 
+class _FakeTransport(AnkiConnect.Transport):
+    def __init__(self, owner: Any) -> None:
+        self.owner = owner
+
+    def send(self, request: AnkiConnect.Request) -> Any:
+        return self.owner.handle(request["action"], **request["params"])
+
+
 class DryRunClient(AnkiConnect):
     def __init__(self) -> None:
         super().__init__("http://fake.invalid")
+        self.transport = _FakeTransport(self)
         self.calls: list[str] = []
 
-    @override
-    def invoke(self, action: str, **params: Any) -> Any:
+    def handle(self, action: str, **params: Any) -> Any:
         self.calls.append(action)
         if action == "findNotes":
             return []
@@ -158,8 +172,15 @@ class DryRunClient(AnkiConnect):
             return []
         raise AssertionError(f"unexpected action {action}")
 
+    @override
+    def invoke(self, action: str, **params: Any) -> Any:
+        return self.handle(action, **params)
 
-def test_dry_run_writes_nothing(tmp_path: Path) -> None:
+
+def test_dry_run_writes_nothing(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
+    allow_morphology(fs)
     client = DryRunClient()
     report = apply_mining_sets(
         client,
@@ -176,15 +197,19 @@ def test_dry_run_writes_nothing(tmp_path: Path) -> None:
     assert "updateNoteFields" not in client.calls
     assert not (tmp_path / "manifest.json").exists()
 
+    @override
+    def invoke(self, action: str, **params: Any) -> Any:
+        return self.handle(action, **params)
+
 
 class SuspendClient(AnkiConnect):
     def __init__(self) -> None:
         super().__init__("http://fake.invalid")
+        self.transport = _FakeTransport(self)
         self.calls: list[str] = []
         self.suspended: set[int] = set()
 
-    @override
-    def invoke(self, action: str, **params: Any) -> Any:
+    def handle(self, action: str, **params: Any) -> Any:
         self.calls.append(action)
         if action == "findCards":
             return [10]
@@ -215,7 +240,10 @@ class SuspendClient(AnkiConnect):
         raise AssertionError(f"unexpected action {action}")
 
 
-def test_suspend_amended_words_is_targeted_and_backed_up(tmp_path: Path) -> None:
+def test_suspend_amended_words_is_targeted_and_backed_up(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
+    allow_morphology(fs)
     manifest = tmp_path / "mining.json"
     manifest.write_text(json.dumps({"updated": [{"note_id": 1, "lemma": "мочь"}]}), encoding="utf-8")
     client = SuspendClient()

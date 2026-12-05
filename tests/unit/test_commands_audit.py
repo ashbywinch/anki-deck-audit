@@ -18,7 +18,6 @@ def note(note_id: int, **fields: str) -> dict:
 
 
 class FakeClient:
-
     def find_notes(self, query: str) -> list[int]:
         return [1, 2]
 

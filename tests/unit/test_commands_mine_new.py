@@ -6,6 +6,9 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
+from conftest import allow_morphology
+from pyfakefs.fake_filesystem import FakeFilesystem
+
 from anki_deck_audit.commands import mine_new as mine_new_module
 from anki_deck_audit.commands.mine_new import MineNewDeps, MineNewRequest
 from anki_deck_audit.mining import Candidate, Evidence
@@ -21,7 +24,10 @@ class Deck:
         self.notes = notes
 
 
-def test_mine_new_keeps_gap_candidates_evidenced_by_new_notes(tmp_path: Path) -> None:
+def test_mine_new_keeps_gap_candidates_evidenced_by_new_notes(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
+    allow_morphology(fs)
     evidence = Evidence(
         mining_note_id=10,
         ru="Куст растёт.",

@@ -4,7 +4,7 @@ The orchestration around :mod:`anki_deck_audit.sentences`: read the notes,
 run the quality gate, back the decks up, add the missing card templates,
 patch the example fields, move the new cards into the short-sentence decks,
 and (optionally) suspend the listening word cards. Every mutation goes
-through :class:`anki_deck_audit.writes.DeckChanges`.
+through :class:`anki_deck_audit.deck_changes.DeckChanges`.
 """
 
 from __future__ import annotations
@@ -15,14 +15,14 @@ from pathlib import Path
 from typing import Any
 
 from anki_deck_audit.ankiconnect import AnkiConnect
-from anki_deck_audit.batch import write_json
+from anki_deck_audit.batch import Batch
+from anki_deck_audit.deck_changes import DeckChanges
 from anki_deck_audit.sentences import (
     Finding,
     SentenceSet,
     field_updates,
     validate_all,
 )
-from anki_deck_audit.writes import CardTemplate, DeckChanges, template_differs
 
 MODEL = "Russian Vocabulary"
 LISTENING_ROOT = "_Русский Язык::Аудирование"
@@ -72,21 +72,21 @@ def route_default_sentence_cards(
     return {deck: len(card_ids) for deck, card_ids in by_deck.items()}
 
 
-def sentence_templates(slots: tuple[tuple[int, str, str], ...]) -> tuple[CardTemplate, ...]:
+def sentence_templates(slots: tuple[tuple[int, str, str], ...]) -> tuple[DeckChanges.CardTemplate, ...]:
     """Top-level-TTS card templates for the requested sentence slots."""
-    out: list[CardTemplate] = []
+    out: list[DeckChanges.CardTemplate] = []
     for slot, exs, tra in slots:
         suffix = "" if slot == 1 else str(slot)
         tts = "{{tts ru_RU:" + exs + "}}"
         out.append(
-            CardTemplate(
+            DeckChanges.CardTemplate(
                 name=f"Listening{suffix}",
                 front='<div class="center">{{' + exs + "}}</div>\n" + tts,
                 back='<div class="center">{{' + exs + "}}</div>\n" + '<div class="center">{{' + tra + "}}</div>",
             )
         )
         out.append(
-            CardTemplate(
+            DeckChanges.CardTemplate(
                 name=f"Speaking{suffix}",
                 front='<div class="center">{{' + tra + "}}</div>",
                 back='<div class="center">{{'
@@ -101,7 +101,7 @@ def sentence_templates(slots: tuple[tuple[int, str, str], ...]) -> tuple[CardTem
     return tuple(out)
 
 
-def _templates() -> tuple[CardTemplate, ...]:
+def _templates() -> tuple[DeckChanges.CardTemplate, ...]:
     """The slot-3/4 card templates, shaped like the working Basic TTS card."""
     return sentence_templates(((3, "Third Exs", "Third Tra"), (4, "Fourth Exs", "Fourth Tra")))
 
@@ -211,7 +211,9 @@ def _dry_run_report(
         notes=tuple(sentence_set.note_id for sentence_set in sets),
         fields_changed=sum(len(patch) for patch in pending.values()),
         templates_written=tuple(
-            template.name for template in REMEDY_TEMPLATES if template_differs(client, options.model, template)
+            template.name
+            for template in REMEDY_TEMPLATES
+            if DeckChanges.template_differs(client, options.model, template)
         ),
         cards_created=expected_cards,
         cards_moved={
@@ -274,7 +276,6 @@ def _write_sets(
     return WrittenSets(manifest_notes=manifest_notes, moved=moved, created_cards=created_cards, word_cards=word_cards)
 
 
-# lucidlint: ignore complexity the write order is the audited mutation sequence
 def apply_sentence_sets(
     client: AnkiConnect,
     sets: list[SentenceSet],
@@ -311,7 +312,7 @@ def apply_sentence_sets(
         "backups": [str(path) for path in backups],
         "notes": written.manifest_notes,
     }
-    write_json(options.manifest_path, manifest)
+    Batch.write_json(options.manifest_path, manifest)
     report = RemedyReport(
         dry_run=False,
         notes=tuple(sentence_set.note_id for sentence_set in sets),

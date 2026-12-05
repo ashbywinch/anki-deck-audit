@@ -53,7 +53,6 @@ def collocation(first: str, lemma: str) -> tuple[str, str] | None:
                 noun = tokens[index]
                 break
         if noun:
-# lucidlint: ignore duplicate-block the two break levels are the deliberate outward noun search
             break
     if noun is None:
         return None

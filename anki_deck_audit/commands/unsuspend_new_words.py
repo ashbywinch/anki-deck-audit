@@ -14,8 +14,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from anki_deck_audit.batch import chunks
-from anki_deck_audit.writes import DeckChanges
+from anki_deck_audit.batch import Batch
+from anki_deck_audit.deck_changes import DeckChanges
 
 CARD_CHUNK = 200
 WORDS_DECK = "_Русский Язык::Аудирование (Слова)"
@@ -31,7 +31,7 @@ def unsuspend_new_words(
 ) -> int:
     """Release never-seen suspended word cards (``queue=-1``, ``reps=0``)."""
     card_ids = client.find_cards(f'deck:"{deck}"')
-    cards: list[dict] = [card for chunk in chunks(card_ids, CARD_CHUNK) for card in client.cards_info(chunk)]
+    cards: list[dict] = [card for chunk in Batch.chunks(card_ids, CARD_CHUNK) for card in client.cards_info(chunk)]
     candidates = [
         card for card in cards if int(card["ord"]) == 0 and int(card["queue"]) == -1 and int(card["reps"]) == 0
     ]

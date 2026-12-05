@@ -87,6 +87,8 @@ def deck_performance(snapshot: DeckSnapshot, perfs: dict[int, CardPerf]) -> Deck
         total_reviews=sum(p.reviews for p in reviewed),
         total_agains=sum(p.agains for p in reviewed),
     )
+
+
 def _median_again_rate(perfs: dict[int, CardPerf]) -> float:
     rates = [entry.again_rate for entry in perfs.values() if entry.reviews >= MIN_REVIEWS_FOR_RATE]
     return statistics.median(rates) if rates else 0.0
@@ -122,9 +124,7 @@ class ComboPerf:
         return self.agains / self.reviews if self.reviews else 0.0
 
 
-def combo_performance(
-    snapshot: DeckSnapshot, perfs: dict[int, CardPerf], coverage: DeckCoverage
-) -> list[ComboPerf]:
+def combo_performance(snapshot: DeckSnapshot, perfs: dict[int, CardPerf], coverage: DeckCoverage) -> list[ComboPerf]:
     """Aggregate review outcomes per (axis, combination)."""
     out: list[ComboPerf] = []
     for axis, by_combo in coverage.combo_notes.items():

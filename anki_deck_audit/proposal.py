@@ -32,16 +32,12 @@ class Proposal:
         return cls(
             deck=str(payload["deck"]),
             gap=str(payload["gap"]),
-            cards=[
-                ProposalCard(front=str(item["front"]), back=str(item["back"]))
-                for item in payload["cards"]
-            ],
+            cards=[ProposalCard(front=str(item["front"]), back=str(item["back"])) for item in payload["cards"]],
         )
 
 
 def load_proposals(dir_path: Path) -> list[Proposal]:
     """Every proposal JSON under ``dir_path``, sorted by filename."""
     return [
-        Proposal.from_payload(json.loads(path.read_text(encoding="utf-8")))
-        for path in sorted(dir_path.glob("*.json"))
+        Proposal.from_payload(json.loads(path.read_text(encoding="utf-8"))) for path in sorted(dir_path.glob("*.json"))
     ]

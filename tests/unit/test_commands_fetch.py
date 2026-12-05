@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from pyfakefs.fake_filesystem import FakeFilesystem
+
 from anki_deck_audit.commands.fetch import Datasets, fetch
 
 
@@ -26,7 +28,9 @@ def opener(calls: list[tuple[str, int]]):
     return open_url
 
 
-def test_fetch_dictionary_downloads_then_reuses(tmp_path: Path) -> None:
+def test_fetch_dictionary_downloads_then_reuses(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
     calls: list[tuple[str, int]] = []
     first = fetch(tmp_path, Datasets.DICTIONARY, opener=opener(calls))
     assert len(first) == 4
@@ -35,7 +39,9 @@ def test_fetch_dictionary_downloads_then_reuses(tmp_path: Path) -> None:
     assert len(calls) == 4
 
 
-def test_fetch_tatoeba_downloads_then_reuses(tmp_path: Path) -> None:
+def test_fetch_tatoeba_downloads_then_reuses(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
     calls: list[tuple[str, int]] = []
     first = fetch(tmp_path, Datasets.TATOEBA, opener=opener(calls))
     assert len(first) == 3

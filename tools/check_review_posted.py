@@ -99,7 +99,6 @@ def _job_log(repo: str, token: str) -> str | None:
         except HTTPError as e:
             if e.code != REDIRECT_STATUS:
                 raise
-# lucidlint: ignore duplicate-block redirect read uses bare urlopen: the signed-blob workaround
             location = e.headers.get("Location")
             if not location:
                 return None
@@ -201,7 +200,6 @@ def main() -> int:
         try:
             run = _get_json(f"https://api.github.com/repos/{repo}/actions/runs/{run_id}", token)
             reviewed_after = run["run_started_at"]
-        # lucidlint: ignore swallow the run API is best-effort data availability — the ::warning print surfaces the degradation at runtime, and re-raising would fail the check when the committer-date anchor is still a conservative fallback
         except (HTTPError, KeyError, ValueError) as e:
             # fall back to the committer date — the run API may lag or the
             # token may lack actions: read. Never silent: a degraded anchor

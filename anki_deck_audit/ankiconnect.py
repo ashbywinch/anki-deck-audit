@@ -8,125 +8,178 @@ from __future__ import annotations
 
 import json
 import urllib.request
-from typing import Any
-
-DEFAULT_URL = "http://127.0.0.1:8765"
-
-
-class AnkiConnectError(RuntimeError):
-    """AnkiConnect reported an error or is unreachable."""
+from typing import Any, NamedTuple, TypedDict
 
 
 class AnkiConnect:
     """Minimal client for the AnkiConnect add-on."""
 
+    DEFAULT_URL = "http://127.0.0.1:8765"
+    VERSION = 6
+
+    class Request(TypedDict):
+        """The JSON envelope every AnkiConnect call sends."""
+
+        action: str
+        version: int
+        params: dict[str, Any]
+
+    class NotePayload(TypedDict):
+        """One note payload for addNotes/canAddNotes."""
+
+        class Options(TypedDict):
+            allowDuplicate: bool
+
+        deckName: str
+        modelName: str
+        fields: dict[str, str]
+        options: Options
+
+    class NoteUpdate(TypedDict):
+        """The note object updateNoteFields expects."""
+
+        id: int
+        fields: dict[str, str]
+
+    class Template(TypedDict):
+        """One card template's Front/Back content."""
+
+        Front: str
+        Back: str
+
+    class TemplateSpec(TypedDict):
+        """The named template payload modelTemplateAdd expects."""
+
+        Name: str
+        Front: str
+        Back: str
+
+    class ModelTemplates(TypedDict):
+        """The modelTemplates map updateModelTemplates expects."""
+
+        name: str
+        templates: dict[str, Any]
+
+    class Actions:
+        """The action table: method name -> (Anki action, positional params)."""
+
+        class Action(NamedTuple):
+            name: str
+            params: tuple[str, ...]
+
+        DECK_NAMES = Action("deckNames", ())
+        FIND_NOTES = Action("findNotes", ("query",))
+        FIND_CARDS = Action("findCards", ("query",))
+        ADD_NOTES = Action("addNotes", ("notes",))
+        CAN_ADD_NOTES = Action("canAddNotes", ("notes",))
+        DELETE_NOTES = Action("deleteNotes", ("notes",))
+        SUSPEND = Action("suspend", ("cards",))
+        UNSUSPEND = Action("unsuspend", ("cards",))
+        ARE_SUSPENDED = Action("areSuspended", ("cards",))
+        CHANGE_DECK = Action("changeDeck", ("cards", "deck"))
+        CREATE_DECK = Action("createDeck", ("deck",))
+        MODEL_TEMPLATES = Action("modelTemplates", ("modelName",))
+        NOTES_INFO = Action("notesInfo", ("notes",))
+        CARDS_INFO = Action("cardsInfo", ("cards",))
+        LATEST_REVIEW_ID = Action("getLatestReviewID", ("deck",))
+        SYNC = Action("sync", ())
+
+    class Error(RuntimeError):
+        """AnkiConnect reported an error or is unreachable."""
+
+    class Transport:
+        """The HTTP boundary: one JSON request in, one result out."""
+
+        def __init__(self, base_url: str) -> None:
+            self.base_url: str = base_url.rstrip("/")
+
+        def send(self, request: AnkiConnect.Request) -> Any:
+            payload = json.dumps(request).encode("utf-8")
+            http_request = urllib.request.Request(
+                self.base_url, data=payload, headers={"Content-Type": "application/json"}
+            )
+            try:
+                with urllib.request.urlopen(http_request, timeout=120) as response:
+                    body = json.load(response)
+            except OSError as exc:
+                raise AnkiConnect.Error(f"AnkiConnect unreachable at {self.base_url}: {exc}") from exc
+            if body.get("error"):
+                raise AnkiConnect.Error(f"{request['action']}: {body['error']}")
+            return body["result"]
+
     def __init__(self, base_url: str = DEFAULT_URL) -> None:
-        self._base_url: str = base_url.rstrip("/")
+        self.transport: AnkiConnect.Transport = self.Transport(base_url)
+
+    def _request(self, action: str, **params: Any) -> Request:
+        return self.Request(action=action, version=self.VERSION, params=params)
 
     def invoke(self, action: str, **params: Any) -> Any:
         """Call an AnkiConnect action with keyword params; return its result."""
-        payload = json.dumps({"action": action, "version": 6, "params": params}).encode("utf-8")
-        request = urllib.request.Request(
-            self._base_url, data=payload, headers={"Content-Type": "application/json"}
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=120) as response:
-                body = json.load(response)
-        except OSError as exc:
-            raise AnkiConnectError(f"AnkiConnect unreachable at {self._base_url}: {exc}") from exc
-        if body.get("error"):
-            raise AnkiConnectError(f"{action}: {body['error']}")
-        return body["result"]
+        return self.transport.send(self._request(action, **params))
 
-    def deck_names(self) -> list[str]:
-        return self.invoke("deckNames")
+    def __getattr__(self, name: str) -> Any:
+        """Resolve the thin read/write methods from the action table."""
+        entry = getattr(self.Actions, name.upper(), None)
+        if entry is None:
+            raise AttributeError(name)
 
-    def find_notes(self, query: str) -> list[int]:
-        return self.invoke("findNotes", query=query)
+        def call(*args: Any, **params: Any) -> Any:
+            if len(args) > len(entry.params):
+                raise TypeError(f"{name} takes at most {len(entry.params)} positional arguments")
+            bound = dict(zip(entry.params, args, strict=False)) | params
+            return self.invoke(entry.name, **bound)
 
-    def find_cards(self, query: str) -> list[int]:
-        return self.invoke("findCards", query=query)
-
-    def add_notes(self, notes: list[dict[str, Any]]) -> list[int | None]:
-        """``addNotes`` — one id per payload, ``None`` where Anki refused."""
-        return self.invoke("addNotes", notes=notes)
-
-    def can_add_notes(self, notes: list[dict[str, Any]]) -> list[bool]:
-        return self.invoke("canAddNotes", notes=notes)
+        return call
 
     def update_note_fields(self, note_id: int, fields: dict[str, str]) -> None:
-        self.invoke("updateNoteFields", note={"id": note_id, "fields": fields})
+        self.transport.send(self._request("updateNoteFields", note=self.NoteUpdate(id=note_id, fields=fields)))
 
-    def delete_notes(self, notes: list[int]) -> None:
-        """Delete notes; used only to remove non-word cards created by mistake."""
-        self.invoke("deleteNotes", notes=list(notes))
-
-    def suspend(self, cards: list[int]) -> bool:
-        """Suspend cards; AnkiConnect mutates the list it receives, so copy it."""
-        return self.invoke("suspend", cards=list(cards))
-
-    def unsuspend(self, cards: list[int]) -> bool:
-        return self.invoke("unsuspend", cards=list(cards))
-
-    def set_card_queue(self, card_id: int, queue: int) -> bool:
+    def queue_card(self, card_id: int, queue: int) -> bool:
         """Set one card's queue directly (0 = new, -1 = suspended).
 
         Anki 26.09's AnkiConnect ``unsuspend`` calls the obsolete
         ``requireReset()`` and can leave the collection locked; the specific
         queue update avoids that UI reset.
         """
-        result = self.invoke(
-            "setSpecificValueOfCard",
-            card=card_id,
-            keys=["queue"],
-            newValues=[queue],
-            warning_check=True,
+        result = self.transport.send(
+            self._request(
+                "setSpecificValueOfCard",
+                card=card_id,
+                keys=["queue"],
+                newValues=[queue],
+                warning_check=True,
+            )
         )
         return bool(result and result[0] is True)
 
-    def are_suspended(self, cards: list[int]) -> list[bool | None]:
-        return self.invoke("areSuspended", cards=list(cards))
+    def add_model_template(self, model: str, template: TemplateSpec) -> None:
+        self.transport.send(self._request("modelTemplateAdd", modelName=model, template=template))
 
-    def change_deck(self, cards: list[int], deck: str) -> None:
-        self.invoke("changeDeck", cards=list(cards), deck=deck)
-
-    def create_deck(self, name: str) -> int:
-        return self.invoke("createDeck", deck=name)
-
-    def model_templates(self, model: str) -> dict[str, dict[str, str]]:
-        return self.invoke("modelTemplates", modelName=model)
-
-    def add_model_template(self, model: str, name: str, front: str, back: str) -> None:
-        self.invoke(
-            "modelTemplateAdd",
-            modelName=model,
-            template={"Name": name, "Front": front, "Back": back},
-        )
-
-    def update_model_templates(self, model: str, templates: dict[str, dict[str, str]]) -> None:
+    def update_model_templates(self, model: ModelTemplates) -> None:
         """Update existing card templates; ``modelTemplateAdd`` only adds."""
-        self.invoke("updateModelTemplates", model={"name": model, "templates": templates})
+        self.transport.send(self._request("updateModelTemplates", model=model))
+
+    class ReviewRow(NamedTuple):
+        """One cardReviews row: the tuple AnkiConnect returns, named."""
+
+        time: int
+        card_id: int
+        usn: int
+        button: int
+        new_interval: int
+        prev_interval: int
+        factor: int
+        duration: int
+        review_type: int
+
+    def card_reviews(self, deck: str, start_id: int) -> list[ReviewRow]:
+        """The named review rows for one deck."""
+        rows = self.transport.send(self._request("cardReviews", deck=deck, startID=start_id))
+        return [self.ReviewRow(*row) for row in rows]
 
     def reviews_of_cards(self, cards: list[int]) -> dict[int, list[dict[str, Any]]]:
         """Per-card review log, keyed by card id (AnkiConnect keys are strings)."""
-        raw: dict[str, list[dict[str, Any]]] = self.invoke("getReviewsOfCards", cards=list(cards))
+        raw: dict[str, list[dict[str, Any]]] = self.transport.send(
+            self._request("getReviewsOfCards", cards=list(cards))
+        )
         return {int(card): rows for card, rows in raw.items()}
-
-    def export_package(self, deck: str, path: str, *, include_sched: bool = True) -> bool:
-        return self.invoke("exportPackage", deck=deck, path=path, includeSched=include_sched)
-
-    def notes_info(self, notes: list[int]) -> list[dict[str, Any]]:
-        return self.invoke("notesInfo", notes=notes)
-
-    def cards_info(self, cards: list[int]) -> list[dict[str, Any]]:
-        return self.invoke("cardsInfo", cards=cards)
-
-    def latest_review_id(self, deck: str) -> int:
-        return self.invoke("getLatestReviewID", deck=deck)
-
-    def sync(self) -> None:
-        """Normal AnkiWeb sync; a full sync is never forced."""
-        self.invoke("sync")
-
-    def card_reviews(self, deck: str, start_id: int) -> list[list[Any]]:
-        return self.invoke("cardReviews", deck=deck, startID=start_id)

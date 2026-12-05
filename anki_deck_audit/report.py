@@ -53,7 +53,6 @@ def _coverage_rows(coverage: DeckCoverage) -> Iterable[str]:
         yield f"**{axis}**\n\n| combo | notes |\n|---|---|\n{rows}"
 
 
-# lucidlint: ignore complexity the section order and thresholds are the report UX contract
 def _deck_section(deck: str, report: DeckReport) -> Iterable[str]:
     snapshot = report.snapshot
     coverage = report.coverage

@@ -214,7 +214,6 @@ def _adj_form(forms: dict[str, str], form_pos: str, tag: Any, text: str, gender:
 
 
 def _form_for_pos(forms: dict[str, str], form_pos: str, tag: Any, text: str, gender: str) -> None:
-    # lucidlint: ignore conditional-polymorphism the four arms are the closed pymorphy POS grammar
     if form_pos == "NOUN":
         _noun_form(forms, tag, text)
     elif form_pos in {"VERB", "INFN"}:
@@ -399,7 +398,6 @@ def _english_gloss(meaning: str) -> str:
     return text
 
 
-# lucidlint: ignore complexity the branches are the six Russian noun classes
 def _noun_pool(candidate: Candidate, sheet: FormSheet, gloss: str) -> list[Draft]:
     """The noun frames: invariant, gendered nc, plural-only, and the cases."""
     pool: list[Draft] = []
@@ -412,7 +410,6 @@ def _noun_pool(candidate: Candidate, sheet: FormSheet, gloss: str) -> list[Draft
     if candidate.tag == "nc":
         nom = sheet.get("nom") or sheet.word
         gen = sheet.get("gen") or nom
-        # lucidlint: ignore duplicate-block each noun class has its own three argument frames
         _add(pool, f"Этот хороший {nom} пришёл.", f"This good {gloss} (male) came.")
         _add(pool, f"Эта хорошая {nom} пришла.", f"This good {gloss} (female) came.")
         _add(pool, f"У меня нет {gen}.", f"I don't have a {gloss}.")
@@ -628,7 +625,6 @@ def _select(
     return None, findings
 
 
-# lucidlint: ignore complexity the loop is the documented batch authoring policy
 def author_candidates(
     candidates: list[Candidate],
     dictionary: Dictionary,

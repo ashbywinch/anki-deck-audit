@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from anki_deck_audit.pull import BUTTON_AGAIN, Card, DeckSnapshot, Note, Review
-from anki_deck_audit.words import rank_weak_words, word_strength
+from anki_deck_audit.words import Words
 
 
 def note(note_id: int, word: str, *, tags: tuple[str, ...] = ()) -> Note:
@@ -15,9 +15,7 @@ def note(note_id: int, word: str, *, tags: tuple[str, ...] = ()) -> Note:
     )
 
 
-def card(
-    card_id: int, note_id: int, *, ordinal: int = 0, lapses: int = 0, reps: int = 0, queue: int = 2
-) -> Card:
+def card(card_id: int, note_id: int, *, ordinal: int = 0, lapses: int = 0, reps: int = 0, queue: int = 2) -> Card:
     return Card(
         id=card_id,
         note_id=note_id,
@@ -53,7 +51,7 @@ def test_word_strength_aggregates_both_word_cards() -> None:
         cards=[card(10, 1, ordinal=0, lapses=3), card(11, 1, ordinal=1, lapses=4, queue=-1)],
         reviews=[review(10, BUTTON_AGAIN), review(10), review(11)],
     )
-    entry = word_strength(snapshot)[0]
+    entry = Words(snapshot).strength()[0]
     assert entry.word_lapses == 7
     assert entry.word_reviews == 3
     assert entry.word_agains == 1
@@ -76,7 +74,7 @@ def test_rank_unions_leech_tag_with_lapse_evidence() -> None:
         ],
         reviews=[review(10), review(11), review(12)],
     )
-    ranked = rank_weak_words(snapshot)
+    ranked = Words(snapshot).rank()
     assert [entry.note_id for entry in ranked] == [1, 2]
     assert ranked[0].word == "трудное"
     assert ranked[1].leech_tagged
@@ -89,7 +87,7 @@ def test_high_again_rate_qualifies_without_lapses() -> None:
         cards=[card(10, 1, lapses=0, reps=30)],
         reviews=[review(10, BUTTON_AGAIN) for _ in range(10)] + [review(10) for _ in range(20)],
     )
-    assert rank_weak_words(snapshot)[0].note_id == 1
+    assert Words(snapshot).rank()[0].note_id == 1
 
 
 def test_rank_can_disable_the_tag() -> None:
@@ -99,4 +97,4 @@ def test_rank_can_disable_the_tag() -> None:
         cards=[card(10, 1)],
         reviews=[],
     )
-    assert rank_weak_words(snapshot, tag=None) == []
+    assert Words(snapshot).rank(tag=None) == []

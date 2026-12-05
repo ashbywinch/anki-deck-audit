@@ -18,6 +18,8 @@ from anki_deck_audit.proposal import Proposal, load_proposals
 
 PROPOSALS = Path(__file__).resolve().parents[2] / "proposals"
 FORBIDDEN_MARKERS = ("(", ")", "[", "]")
+
+
 def _proposal_files() -> Iterable[tuple[Path, Proposal]]:
     dirs = sorted({path.parent for path in PROPOSALS.glob("*/**/*.json")})
     assert dirs, "no proposal JSON files found"
@@ -50,8 +52,7 @@ def test_no_annotations_or_tags() -> None:
         for index, card in enumerate(proposal.cards):
             for marker in FORBIDDEN_MARKERS:
                 assert marker not in card.front and marker not in card.back, (
-                    f"{path.name} card {index}: annotation marker {marker!r} in "
-                    f"{card.front!r} / {card.back!r}"
+                    f"{path.name} card {index}: annotation marker {marker!r} in {card.front!r} / {card.back!r}"
                 )
 
 
@@ -60,8 +61,7 @@ def test_no_feminine_past_tense_forms() -> None:
         for index, card in enumerate(proposal.cards):
             for word in analyze(card.back):
                 assert not (word.is_past and word.gender == "femn"), (
-                    f"{path.name} card {index}: feminine past form {word.text!r} "
-                    f"({word.normalized}) in {card.back!r}"
+                    f"{path.name} card {index}: feminine past form {word.text!r} ({word.normalized}) in {card.back!r}"
                 )
 
 

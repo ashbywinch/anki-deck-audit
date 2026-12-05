@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from pyfakefs.fake_filesystem import FakeFilesystem
+
 from anki_deck_audit.commands.route_word_deck import route_word_deck
 from anki_deck_audit.commands.unsuspend_new_words import unsuspend_new_words
 
@@ -66,20 +68,26 @@ class FakeClient:
             },
         ]
 
-    def export_package(self, deck: str, path: str) -> None:
-        Path(path).parent.mkdir(parents=True, exist_ok=True)
-        Path(path).write_bytes(b"backup")
-        self.exported.append(Path(path))
+    def invoke(self, action: str, **params: object) -> object:
+        if action == "exportPackage":
+            path = Path(str(params["path"]))
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"backup")
+            self.exported.append(path)
+            return True
+        raise AssertionError(f"unexpected action {action}")
 
     def change_deck(self, cards: list[int], deck: str) -> None:
         self.moved.setdefault(deck, []).extend(cards)
 
-    def set_card_queue(self, card: int, queue: int) -> bool:
+    def queue_card(self, card: int, queue: int) -> bool:
         self.released.append(card)
         return True
 
 
-def test_route_moves_sentence_and_speaking_word_cards(tmp_path: Path) -> None:
+def test_route_moves_sentence_and_speaking_word_cards(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
     client = FakeClient()
     manifest = tmp_path / "route.json"
     assert (
@@ -96,7 +104,9 @@ def test_route_moves_sentence_and_speaking_word_cards(tmp_path: Path) -> None:
     assert "unknown ordinal" in manifest.read_text(encoding="utf-8")
 
 
-def test_unsuspend_releases_only_never_seen_cards(tmp_path: Path) -> None:
+def test_unsuspend_releases_only_never_seen_cards(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
     client = FakeClient()
     manifest = tmp_path / "unsuspend.json"
     assert (

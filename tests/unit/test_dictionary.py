@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from conftest import allow_morphology
+from pyfakefs.fake_filesystem import FakeFilesystem
+
 from anki_deck_audit.dictionary import (
     Dictionary,
     load_dictionary,
@@ -23,7 +26,10 @@ def test_stress_marks_convert_apostrophes_to_anki_acute() -> None:
     assert normalize("Челове'к") == "человек"
 
 
-def test_load_dictionary_reads_stress_meaning_partner_and_forms(tmp_path: Path) -> None:
+def test_load_dictionary_reads_stress_meaning_partner_and_forms(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
+    allow_morphology(fs)
     write_table(
         tmp_path / "verbs.csv",
         "bare,accented,translations_en,translations_de,aspect,partner,past_m,past_f,presfut_sg1",
@@ -52,7 +58,10 @@ def test_load_dictionary_reads_stress_meaning_partner_and_forms(tmp_path: Path) 
     assert dictionary.partner("надевать") == "надеть"
 
 
-def test_missing_dictionary_is_empty_not_an_error(tmp_path: Path) -> None:
+def test_missing_dictionary_is_empty_not_an_error(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
+    allow_morphology(fs)
     dictionary = Dictionary(load_dictionary(tmp_path))
     assert dictionary.lookup("надеть") is None
     assert dictionary.word("наде'ть") == "надеть"

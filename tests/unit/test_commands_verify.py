@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from pyfakefs.fake_filesystem import FakeFilesystem
+
 from anki_deck_audit.commands.verify_mining import verify
 from anki_deck_audit.mining_apply import SPEAKING_WORDS_DECK, WORDS_DECK
 from anki_deck_audit.remedy import sentence_deck
@@ -66,7 +68,9 @@ class FakeClient:
         return templates
 
 
-def test_verify_accepts_a_good_manifest(tmp_path: Path) -> None:
+def test_verify_accepts_a_good_manifest(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
     manifest = tmp_path / "manifest.json"
     manifest.write_text(
         json.dumps({"created": [{"note_id": 1, "word": "куст"}], "updated": [], "suspended": [2, 3]}),

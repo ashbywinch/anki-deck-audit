@@ -5,6 +5,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from conftest import allow_morphology
+from pyfakefs.fake_filesystem import FakeFilesystem
+
 from anki_deck_audit.sentences import (
     Sentence,
     SentenceSet,
@@ -266,7 +269,10 @@ def test_field_updates_skip_identical_slots() -> None:
     assert "Third Exs" in identical
 
 
-def test_load_sentence_sets_accepts_lists_and_single_objects(tmp_path: Path) -> None:
+def test_load_sentence_sets_accepts_lists_and_single_objects(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
+    allow_morphology(fs)
     payload = {
         "note_id": 7,
         "word": "вода́",

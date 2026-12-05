@@ -6,8 +6,10 @@ from pathlib import Path
 from typing import override
 
 import pytest
+from pyfakefs.fake_filesystem import FakeFilesystem
 
 from anki_deck_audit.ankiconnect import AnkiConnect
+from anki_deck_audit.deck_changes import DeckChanges
 from anki_deck_audit.importing import (
     ImportResult,
     import_planned,
@@ -15,7 +17,6 @@ from anki_deck_audit.importing import (
     plan_notes,
 )
 from anki_deck_audit.proposal import Proposal, ProposalCard
-from anki_deck_audit.writes import DeckChanges, WriteBlockedError
 
 
 def proposal(deck: str, *cards: tuple[str, str]) -> Proposal:
@@ -101,11 +102,13 @@ def test_import_planned_fails_when_blocked() -> None:
 
     client = BlockingClient(["D1"])
     planned = plan_notes([proposal("D1", ("A", "А"), ("B", "Б"))])
-    with pytest.raises(WriteBlockedError, match="blocked"):
+    with pytest.raises(DeckChanges.Error, match="blocked"):
         import_planned(client, planned)
 
 
-def test_backup_exports_apkg(tmp_path: Path) -> None:
+def test_backup_exports_apkg(fs: FakeFilesystem) -> None:
+    tmp_path = Path("/work")
+    fs.create_dir(tmp_path)
     client = FakeClient(["A::B", "C"])
     exported = DeckChanges(client).backup(["A::B", "C"], tmp_path)
     assert len(exported) == 2
