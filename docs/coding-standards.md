@@ -322,12 +322,13 @@ without a check is a wish:
   runs dependabot (weekly) for its package ecosystem(s) and
   `github-actions`. Patch and minor bumps group per ecosystem and
   auto-merge on green CI; major package bumps group per ecosystem but are
-  human-reviewed, never auto-merged; `github-actions` ref bumps are never
-  grouped and never auto-merged — an action ref bump is a SHA-pin update
-  under the scaffold CI rule (every action pins to a commit SHA, never the
-  mutable tag) and needs the pin treatment by a human. The exact
-  config and the auto-merge workflow are the scaffold examples; the
-  review bot flags a PR that removes or weakens them.
+  human-reviewed, never auto-merged; `github-actions` ref bumps group into
+  one PR and are never auto-merged. Each action names a commit SHA, never a
+  mutable tag, and `tools/action_pins.py` (the `action-pins` job) resolves
+  every comment against the action's real tags — so grouping cannot hide a
+  moved tag, which is why the pin treatment is checked by CI rather than by
+  a human. The exact config and the auto-merge workflow are the scaffold
+  examples; the review bot flags a PR that removes or weakens them.
 
 ### Suppressions carry checkable evidence
 
