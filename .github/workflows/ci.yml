@@ -51,7 +51,7 @@ jobs:
           format: markdown
           output: both
       - name: Post coverage comment
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v2.9.4 (latest v2; bare v2 tag deleted upstream)
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
         if: github.event_name == 'pull_request'
         with:
           recreate: true
